@@ -2,6 +2,21 @@
 
 Agreed with the owner. When it changes, the changed part is rewritten.
 
+## Why it exists
+
+Most evenings stay on the surface. People who like each other still talk about work, plans and the
+news, and never find out what the other person really thinks, wants or remembers. Between Us gives
+them permission to ask. Because the question comes from the card, nobody has to be brave enough to
+ask it themselves, and nobody is prying. It turns an ordinary night into one where you learn
+something about a friend, a date or a stranger that you'd never have guessed, and sometimes
+something about yourself. Its value is that moment of surprise and the closeness that follows. It is
+an invitation, not a game to win.
+
+So the phone is the host: it sets the mood and then steps back. The question is the guest of honour,
+and nothing on the screen competes with it. It feels like a beautiful object you're glad to bring
+out, a sign that tonight is a bit special, never an app with settings. Calm and warm, never busy:
+controls are found without thinking, because attention belongs to the people, not the screen.
+
 ## What it is
 
 A way into another person. Between Us lets a conversation go where it rarely gets to on its own,

@@ -9,7 +9,8 @@ What is particular to this product. What the Keeper is and how it works is gener
 card. Notes: `cards.md`, `taste.md`; `panel.md` for the card panel.
 
 **B) Looks**: colours, lines, type, layout, card faces, animation. The rulebook every design and
-build follows is `DESIGN.md` (the owner's own words), with `PRODUCT.md` beside it for Impeccable.
+build follows is `DESIGN.md` (the owner's own words), with `PRODUCT.md` beside it for Impeccable. Every design brief opens with
+`vision.md`, "Why it exists", and walks through a night with the game moment by moment.
 Notes: `look.md`, `taste.md`,
 the pictures in `.claude/keeper/references/`, `DESIGN-SYSTEM.md` for the named values and the
 file in `design/` for the screen being changed. Every design job goes to the `designer` agent; the
