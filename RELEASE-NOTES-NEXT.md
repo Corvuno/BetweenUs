@@ -13,5 +13,5 @@ Rules:
 - Do not add detail. Update or merge an existing headline instead of adding a new one.
 - The size label line ("**Medium update.**") is added by the script.
 -->
-- Four new cards, and twenty cards reworded.
+- Four new cards, and twenty-one cards reworded.
 - Smaller fixes throughout.

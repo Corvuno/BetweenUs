@@ -477,7 +477,7 @@ const NEWDECK_CARDS = [
   { id: 386, level: "kinks", question: "Watching, or being watched — which does more for you?" },
   { id: 387, level: "kinks", question: "The pain, given or taken, that turned into pleasure..." },
   { id: 388, level: "kinks", question: "Who outside the bedroom knows about your kinky side — and do they understand?" },
-  { id: 389, level: "kinks", question: "Which kink once felt too far that's now just a Tuesday — and what still gives you pause on a Saturday night?" },
+  { id: 389, level: "kinks", question: "Which kink once felt too far that's now just a Tuesday?" },
   { id: 390, level: "kinks", question: "Name a fantasy you've kept to yourself — and what it would take to try it." },
   { id: 391, level: "kinks", question: "Quote the words that turned you on instantly." },
   { id: 392, level: "kinks", question: "Who do you turn into in bed — and what does someone do to bring them out?" },

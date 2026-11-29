@@ -751,6 +751,13 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
 
+## Patch v7.45 — Kink 5 (#197)
+
+- **Kink 5, question 389** (rewording)
+  - Old: "Which kink once felt too far that's now just a Tuesday — and what still gives you pause on a Saturday night?"
+  - New: "Which kink once felt too far that's now just a Tuesday?"
+  - Why: two questions in one; the owner dropped the Saturday half.
+
 ## Patch v7.44 — Body 12 (#184)
 
 - **Body 12, question 509** (replacement; question 144 retired)
