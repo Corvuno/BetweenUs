@@ -14,3 +14,4 @@ Rules:
 - The size label line ("**Medium update.**") is added by the script.
 -->
 - Turning on Three now always shows three cards straight away, also right after opening the app mid-hand.
+- One new card.

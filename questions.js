@@ -209,7 +209,7 @@ const NEWDECK_CARDS = [
   // ─── VALUES ───
   { id: 157, level: "values", question: "There's something you'd refuse to do, whatever it cost..." },
   { id: 158, level: "values", question: "Who's the most decent person you know, and what makes them so?" },
-  { id: 159, level: "values", question: "If you had to guess, how much of your life is choice and how much is circumstance?" },
+  { id: 510, level: "values", question: "Who did you once stand up for, and how did it turn out?" },
   { id: 160, level: "values", question: "What line have you watched someone cross that told you everything?" },
   { id: 161, level: "values", question: "Quote the sentence your parents repeated — that you now live by, or against." },
   { id: 162, level: "values", question: "What's something you pretend to have a strong opinion on, but don't care about at all?" },
@@ -591,7 +591,7 @@ const RETIRED_CARDS = [
   { id: 282, level: "shadow", question: "Tell about hurting someone without meaning to." },
   { id: 152, level: "wish", question: "What's something you own or do mainly because you once thought you'd want it?" },
   { id: 233, level: "roots", question: "What did family holidays show you about your parents that home didn't?" },
-  { id: 144, level: "body", question: "When did your body last let you down?" },
+  { id: 144, level: "body", question: "When did your body last let you down?" },  { id: 159, level: "values", question: "If you had to guess, how much of your life is choice and how much is circumstance?" },
 ];
 
 const ALL_CARDS = NEWDECK_CARDS.concat(COLBERT_CARDS, ARON_CARDS, MAGIC_CARDS);

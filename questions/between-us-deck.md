@@ -751,6 +751,13 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
 
+## Patch v7.46 — Values 3 (#197)
+
+- **Values 3, question 510** (replacement; question 159 retired)
+  - Old: "If you had to guess, how much of your life is choice and how much is circumstance?"
+  - New: "Who did you once stand up for, and how did it turn out?"
+  - Why: unclear, and not about principles; the owner wanted a card that shows someone's inner compass, on the lighter side. Owner's pick from five.
+
 ## Patch v7.45 — Kink 5 (#197)
 
 - **Kink 5, question 389** (rewording)
