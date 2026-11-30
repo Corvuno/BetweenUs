@@ -603,7 +603,13 @@ function setPickMode(on) {
       // Turning this on IS the draw — show the next step's three straight
       // away (only from the front of a begun hand, and only if there is a next step).
       // At the start screen it only sets Three: Draw Cards or Draw starts the hand with three.
-      if (state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) nextCard();
+      // The draw is never swallowed: not by the start card lying over a hand carried on from the last visit
+      // (it lifts here, as part of this draw), nor by Next's guard against double taps (the tap was on Three).
+      if (state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
+        uncoverStartBack();
+        _nextLockedUntil = 0;
+        nextCard();
+      }
       updateDeckInfo();
     } else if (state.pickerOpen && state.pickOptions) {
       const o = state.pickOptions;
