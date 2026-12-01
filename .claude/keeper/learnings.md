@@ -1,9 +1,11 @@
 # Learnings
 
-A log of what the owner called really good or really wrong: what they were given, how they
-responded, and why. It is not a rule book. Nothing here is obeyed line by line; the Keeper reads
-it to fine-tune `baseline.md` and its own way of working, and the owner approves those changes.
-An entry is a few plain lines, not verbatim, with no date or mood.
+Written by the Keeper, rarely: only when the owner calls something really good or really wrong.
+Not read in product sessions. The weekly Keeper update reads it, proposes changes to the
+Keeper's core behaviours, and clears what it used.
+
+Each entry: what the owner was given, how they responded, and why. Own words, a few lines, no
+quotes, dates or moods.
 
 ## Went well
 
@@ -83,4 +85,4 @@ An entry is a few plain lines, not verbatim, with no date or mood.
   choices felt like fighting jelly; a single numbered run lets them pick in one line.
 - **Rules piling up.** Given Keeper files full of always/never lines written after misses. The
   owner felt like fighting jelly. Why: later sessions obeyed them to the letter, which narrowed the
-  work and caused the next miss. Hence `baseline.md` and this log.
+  work and caused the next miss.

@@ -27,8 +27,7 @@ move or hide a control (C).
 
 ## What else to read, and when
 
-- Every session: `baseline.md`, how to work with the owner and the few fixed rules. When something
-  went really well or really wrong: `learnings.md`, which is a log, never rules.
+- Every session: `baseline.md`, how card, design and animation work runs on this product.
 
 - Any design or wording work: `look.md`, `taste.md`, and `vision.md` ("The screen, on every
   device").
