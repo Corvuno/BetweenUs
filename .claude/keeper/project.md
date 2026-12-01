@@ -8,8 +8,8 @@ What is particular to this product. What the Keeper is and how it works is gener
 **A) The deck**: questions, categories and chapters. The owner approves the exact words of every
 card. Notes: `cards.md`, `taste.md`; `panel.md` for the card panel.
 
-**B) Looks**: colours, lines, type, layout, card faces, animation. The rulebook every design and
-build follows is `DESIGN.md` (the owner's own words), with `PRODUCT.md` beside it for Impeccable. Every design brief opens with
+**B) Looks**: colours, lines, type, layout, card faces, animation. The owner's own words on the look,
+where every design starts, are `DESIGN.md`, with `PRODUCT.md` beside it for Impeccable. Every design brief opens with
 `vision.md`, "Why it exists", and walks through a night with the game moment by moment.
 Notes: `look.md`, `taste.md`,
 the pictures in `.claude/keeper/references/`, `DESIGN-SYSTEM.md` for the named values and the
@@ -26,6 +26,9 @@ They pull on each other: a new or changed category or chapter (A) changes the se
 move or hide a control (C).
 
 ## What else to read, and when
+
+- Every session: `baseline.md`, how to work with the owner and the few fixed rules. When something
+  went really well or really wrong: `learnings.md`, which is a log, never rules.
 
 - Any design or wording work: `look.md`, `taste.md`, and `vision.md` ("The screen, on every
   device").

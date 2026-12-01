@@ -2,9 +2,9 @@
 
 The second layer of the `art-deco` skill. `SKILL.md` is Deco in general; this is the owner's own
 taste, within Deco and beyond it, from their four moodboards and their own words. Quotes are the
-owner's; everything else is the Keeper's reading of them, and a reading is a starting point to
-check, not a law. `taste.md` holds what the owner looks for in any design; this file is the
-looks side of it, made concrete.
+owner's; everything else is the Keeper's reading of them. All of it is input to design from, not
+law, and the owner's tastes move. `taste.md` holds what the owner looks for in any design; this
+file is the looks side of it, made concrete.
 
 ## The four boards
 
@@ -74,24 +74,21 @@ Two of these are not Deco at all; the board is about card backs, not about the s
   useful elsewhere; a top element that is good on its own, then layered, then abstracted into
   smaller pieces seen elsewhere.
 
-## What is never wanted
+## What the dislikes protect
 
-Each of these protects something the owner does want.
+The owner's dislikes, each turned into what it protects. Input to design from, not a banned list.
 
-- **No glow, in any form, and no soft drop shadows.** The owner calls both tells of AI design.
-  Depth comes from layers and tone (see above).
-- **No buttons.** "I don't want buttons, I don't do buttons": no outlined boxes around a control,
-  and no big filled bars either. Something tappable shows it through colour, symbol, placement and
-  line work, unmistakably, without a box (`look.md`, "Controls").
-- **Nothing random.** "Never random. Always knowing what's happening." No seeded or scattered
-  placement, not even when the picture looks the same each time: every mark sits by a rule that
-  can be said.
-- **No patches.** Feedback on a part means drawing it again from its idea; a stub line, a
-  recolour or a swapped glyph keeps the structure that was criticised ("the most lazy fix I have
-  ever seen").
-- **No added glyphs.** Small shapes stuck onto a line as decoration read as random add-ons; a
-  shape is part of the line's construction or it isn't there.
-- **Not timid.** Hairline-only parts and plain right-angle corners read as not Deco.
+- **Depth from layers and tone.** Glow and soft drop shadows read to the owner as AI design; the
+  depth they want comes from stacked planes and tones.
+- **Tappable without a box.** "I don't do buttons": a control shows it can be tapped through
+  colour, symbol, placement and line work, unmistakably, rather than an outline or a filled bar.
+- **Every mark has a reason.** "Never random. Always knowing what's happening": placement follows
+  something that can be said.
+- **A shape belongs to the line's construction.** Small shapes stuck on as decoration read as
+  add-ons.
+- **Feedback redraws from the idea.** A criticised part is drawn again from what it is, rather than
+  recoloured or patched.
+- **Confident, not timid.** Hairline-only parts and plain right-angle corners read as not Deco.
 - **Federo for every tappable** "works" but "is not it"; better options exist.
 
 ## What stays fixed
@@ -100,12 +97,3 @@ The card's physical proportions, the card's metal top line in the category colou
 the two dividers), the three to four fonts, the logo (two overlapping diamonds, which mean
 "between us", at the centre of the bar under the name), and Next card. Whatever else changes
 should grow out of these, so the app keeps its own face.
-
-## How a round goes for this owner
-
-- Questions about what they want before any picture; never "shall I?".
-- Three or four sound options plus one rethink that is really out there and still works; never
-  the barest version.
-- No pick or favourite from the Keeper or the designer when the owner chooses.
-- One phone per option, today's version first in the same crop and moment.
-- After a no, a new idea, never an iteration.

@@ -1,0 +1,77 @@
+# Learnings
+
+A log of what the owner called really good or really wrong: what they were given, how they
+responded, and why. It is not a rule book. Nothing here is obeyed line by line; the Keeper reads
+it to fine-tune `baseline.md` and its own way of working, and the owner approves those changes.
+An entry is a few plain lines, not verbatim, with no date or mood.
+
+## Went well
+
+- **Grey boxes first.** Given a card screen laid out as plain grey boxes on one plane, placement
+  before any style. The owner called it brilliant and said yes in one round. Why: it started at the
+  beginning (what goes where) instead of decorating today's screen.
+- **Card backs.** Given many references, several really different options at once, lines that end
+  on something and run edge to edge. Kept; the start backs and the Eye are live. Why: references
+  used as lessons, and enough real choice that one weak option didn't sink the round.
+- **Card face.** Given rough sketches on real cards, then asked which parts they liked. Chose from
+  pictures of the live app. Why: they could name parts on something real.
+- **The Deck's fill line.** Given a line that filled as far as a group's categories were on. After
+  trying the hollow line that replaced it, the owner called the fill charming and elegant, and said
+  the Keeper should have pushed back. Why: the Keeper dropped a part it believed in without a word.
+- **Weight, middle step.** Given one step firmer small words and metal lines. Kept. More than that
+  "lost the elegance". Why: bold only as far as elegance allows.
+- **The You–Us lean.** Given a rail (The Deck's own line with a diamond to slide) and two
+  overlapping rings. Loved the rail; the rings "really cool, but too complex for what it does".
+  Why: a control is as elaborate as its job.
+
+## Went wrong
+
+- **Preview looks A/B/C.** Given three card-screen looks behind a preview link (Lacquer, Deck
+  colour, Petrol) that differed mainly in background colour. Rejected: three times the same with a
+  splash of colour. Why: the aim was one design language for the boxes from the grey-box layout,
+  not a background.
+- **Ornament round today's card screen.** Given rounds of frames and scenes (frames in frames,
+  stage, table, dial, wheel) around today's layout. Rejected as a mess and as "slapping an element
+  on". Why: every option kept today's layout and wrapped it; the meaning came from real objects
+  instead of abstract shapes.
+- **Passing thoughts as options.** Given five options that transcribed the owner's own passing
+  ideas. Rejected. Why: the owner wants the designer's ideas and the Keeper's judgement, not their
+  words played back.
+- **Guesses to correct.** Given a pre-filled "boxed deck" description to fix. Got stuck. Why: a
+  guess to correct is harder than an open question with what the part is for.
+- **Seeded-random placement.** Given designs with marks scattered by a seed. Rejected: never
+  random. Why: every mark needs a reason that can be said.
+- **Patches after a no.** Given a recolour, a stub line or a swapped glyph on a criticised design,
+  and a tidied round 5 of the phone bottom that kept round 4's idea. Rejected: "the most lazy fix",
+  "I don't see the difference". Why: a no asks for a new idea, not new details.
+- **A stripped-down outlier.** Given the barest version of today as the outlier. Rejected. Why: an
+  outlier is the furthest-out design that still works.
+- **Two phones per option.** Given each option on a small and a tall phone. Called pointless. Why:
+  the two look the same to the owner; one phone per option.
+- **Picks while choosing.** Given the Keeper's pick while comparing versions. Annoyed. Why: the
+  choice is theirs; honest critique of their own ideas is what they want.
+- **Liked parts reshaped.** Asked for liked parts combined (card face name, frame, colour; later
+  The Deck's line), given them redesigned to fit or redrawn from memory. "This is not that." Why:
+  a liked part comes back as it was seen, from its own file.
+- **A reference copied.** Given card backs built from a frame's objects, then a tarot box's whole
+  layout redrawn in gold. Rejected: no cohesion, then "you just copied it". Why: a reference teaches
+  qualities (how lines bundle, cross and leave space), built from this deck's own pieces.
+- **The Keeper's own complaint as brief.** Given Deck redesigns aimed at the Keeper's feeling that
+  it "feels like software". Rejected: "not usability. That's number one." Why: what people do on a
+  screen decides, not the Keeper's private reading.
+- **Words before the why.** Given three rounds of hint wordings for Arc before the Keeper knew why
+  Arc exists. Rejected. Why: a line explains a purpose, so the purpose is understood first, from the
+  vision and the code; and no internal words ("No one knows what a hand is").
+- **A band defended.** Told Past "shouldn't become light, its band is 6". Rejected: the number was
+  only where it stood when set. Why: bands, chapters and borders move as freely as cards.
+- **"Tell about" everywhere.** Given "Tell about…" as the way out of "What" in nearly every slot.
+  Rejected as boring and an order. Why: a card invites; the words taken out usually make it better.
+- **A menu past the screen.** Given a menu whose last items fell below the edge, passed from a
+  cropped picture. Rejected as ugly and unusable. Why: nothing measured that it fits; a test now
+  does.
+- **Layout details in the vision.** Given vision and taste notes that said where buttons sit.
+  Blocked ordinary changes such as moving a menu item. Why: those files give direction; placement
+  belongs in `design/`.
+- **Rules piling up.** Given Keeper files full of always/never lines written after misses. The
+  owner felt like fighting jelly. Why: later sessions obeyed them to the letter, which narrowed the
+  work and caused the next miss. Hence `baseline.md` and this log.

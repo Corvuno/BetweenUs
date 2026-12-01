@@ -5,8 +5,9 @@ or without `/keeper`. A session that runs unattended (the scheduled Friday clean
 same and never waits for the owner: anything that needs a decision goes on the backlog labelled
 `Refine`.
 
-What follows are this product's hard lines. Everything else is understanding, in
-`.claude/keeper/`.
+How to work with the owner, and the few fixed rules of the work, are in
+`.claude/keeper/baseline.md`. What follows are this product's hard lines. Everything else is
+understanding, in `.claude/keeper/`.
 
 ## Landing
 

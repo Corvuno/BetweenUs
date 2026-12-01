@@ -18,11 +18,11 @@ typography:
     textTransform: uppercase
 ---
 
-# Between Us: the rulebook
+# Between Us: the owner's words on the look
 
-The owner's own words, section by section. Every design and every build follows this file.
-Where it says nothing, the design finds the answer. Today's named values are in
-`DESIGN-SYSTEM.md`; this file wins where the two differ.
+The owner's own words, section by section: what every design starts from. What the owner calls
+fixed is settled; the rest is their taste, input to design from, and where it says nothing the
+design finds the answer. Today's named values are in `DESIGN-SYSTEM.md`.
 
 ## Overview
 
@@ -32,7 +32,7 @@ How it should feel: "A good way to start the evening, asking questions. You shou
 this space of luxury Art Deco saloon nights: not the Western, the Victorian style, or the later
 even. Depth, and something of ease."
 
-The problem this rulebook is for: "I like most elements of the game. The problem is it looks
+The problem this file is for: "I like most elements of the game. The problem is it looks
 incohesive. It should look more the same, but in another way."
 
 ## Colors

@@ -1,9 +1,9 @@
-# Taste — what makes something right for the owner
+# Taste — what the owner looks for
 
-Read before proposing cards, app lines, wording or designs. It says what the owner looks for and
-why, so a proposal can be judged the way they would judge it. The examples show what a point means;
-they are not a list to avoid or to copy. What the owner says about one design or one card belongs to
-that topic and is true there; it comes here only when they say it holds beyond it.
+Input to design and write from, not rules. It says what the owner looks for and why, so a proposal
+can be weighed the way they would weigh it. The examples show what a point means; they are not a
+list to avoid or to copy. What the owner says about one design or one card belongs to that topic;
+it comes here only when they say it holds beyond it. Tastes move: newer words win.
 
 ## Looks
 
@@ -40,7 +40,6 @@ liked somewhere else. What the owner looks for in every design:
   else happens to it. A control is as elaborate as what it does: for the You–Us lean the owner loved
   the rail, The Deck's own line on its side with a diamond to slide, and called two overlapping rings
   "really cool, though way too complex for what it does".
-- **What they pick, they get.** When the owner names a part they like, it comes back as they saw it.
 
 ## Cards and words
 
