@@ -77,6 +77,10 @@ An entry is a few plain lines, not verbatim, with no date or mood.
 - **Layout details in the vision.** Given vision and taste notes that said where buttons sit.
   Blocked ordinary changes such as moving a menu item. Why: those files give direction; placement
   belongs in `design/`.
+- **Options in loose groups.** Given choices for a new category and a card slot spread over several
+  messages, unnumbered or numbered per group. Asked for every option numbered in one run so they can
+  reply with numbers, and said it would bring them much more joy. Why: answering in prose to loose
+  choices felt like fighting jelly; a single numbered run lets them pick in one line.
 - **Rules piling up.** Given Keeper files full of always/never lines written after misses. The
   owner felt like fighting jelly. Why: later sessions obeyed them to the letter, which narrowed the
   work and caused the next miss. Hence `baseline.md` and this log.
