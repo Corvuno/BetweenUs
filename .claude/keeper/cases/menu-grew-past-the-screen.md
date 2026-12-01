@@ -12,4 +12,4 @@ Resolved.
   fits, and nothing measured it.
 - Changed: the menu's gaps follow one rhythm that steps down on shorter screens, and a test fails
   when any line or the foot falls outside the screen on three phone sizes
-  (`design/under-card.md`, "Menu").
+  (`design/card-screen.md`, "Menu").

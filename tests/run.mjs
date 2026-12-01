@@ -1588,7 +1588,7 @@ async function run() {
     assert(r.fillable > 200 && r.fillable < r.states - 200, `the random states are one-sided (${r.fillable} of ${r.states} fillable)`);
   });
 
-  await check('under the card (phone): Next card between bands, Spotlight and Menu as plain 44px words that do not touch it; no Back, Three or Twist buttons', async () => {
+  await check('card screen (phone): Next card is a gold word with no bar, Spotlight left and Next card right on one row on the plane, Selected deck with Menu opposite it above the card, the ticker between; plain 44px words; no Back, Three or Twist buttons', async () => {
     await closeCategorySheet();
     await freshHand({ three: false });
     await page.locator('#card').click();
@@ -1596,30 +1596,33 @@ async function run() {
     await page.waitForTimeout(1100);
     const r = await page.evaluate(() => {
       const box = id => { const b = document.getElementById(id).getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom, w: b.width, h: b.height }; };
-      return { next: box('btn-next'), spot: box('btnParty'), menu: box('btn-menu'), gone: ['btn-prev', 'btnPick', 'btnTwist'].filter(id => document.getElementById(id).offsetParent !== null),
-        lines: [...document.querySelectorAll('.nav-lines')].map(e => e.querySelectorAll('.nl-bands path').length), icons: [...document.querySelectorAll('#btnParty svg, #btn-menu svg')].filter(e => e.getBoundingClientRect().width).length };
+      const next = getComputedStyle(document.getElementById('btn-next')), app = getComputedStyle(document.querySelector('.app'), '::before');
+      return { next: box('btn-next'), spot: box('btnParty'), menu: box('btn-menu'), card: box('card'), tok: box('tokCats'), tick: box('ticker'), gone: ['btn-prev', 'btnPick', 'btnTwist'].filter(id => document.getElementById(id).offsetParent !== null),
+        word: { bg: next.backgroundImage, bgc: next.backgroundColor, color: next.color, border: next.borderTopWidth }, plane: { bg: app.backgroundColor, bottom: document.querySelector('.app').getBoundingClientRect().bottom },
+        icons: [...document.querySelectorAll('#btnParty svg, #btn-menu svg')].filter(e => e.getBoundingClientRect().width).length, hints: [...document.querySelectorAll('.row-hint')].filter(e => e.getBoundingClientRect().width).length };
     });
+    const vw = await page.evaluate(() => innerWidth);
     assert(!r.gone.length, `a computer-only button shows on the phone: ${r.gone}`);
-    assert(Math.abs(r.next.h - 34) < 0.5, `Next card is ${r.next.h}px tall, not the slim 34px`);
-    assert(r.lines.length === 2 && r.lines.every(n => n === 3), `Next card should have three bands a side: ${r.lines}`);
-    assert(r.icons === 0, 'Spotlight or Menu has an icon');
-    for (const [name, b] of [['Spotlight', r.spot], ['Menu', r.menu]]) {
-      assert(b.h >= 44 && b.w >= 44, `${name}'s tap area is ${b.w} x ${b.h}`);
-      assert(b.t >= r.next.b, `${name}'s tap area overlaps Next card`);
-    }
-    assert(r.spot.l < r.next.l && r.menu.r > r.next.r, 'Spotlight and Menu are not under the outer ends of the lines');
+    assert(r.word.bg === 'none' && r.word.bgc === 'rgba(0, 0, 0, 0)' && r.word.border === '0px', `Next card still has a bar or a box: ${JSON.stringify(r.word)}`);
+    assert(r.word.color === 'rgb(201, 168, 76)', `Next card's word is not gold: ${r.word.color}`);
+    assert(r.plane.bg === 'rgb(22, 19, 16)' && r.plane.bottom >= await page.evaluate(() => innerHeight) - 1, `the plane is not --surface or does not reach the bottom edge: ${JSON.stringify(r.plane)}`);
+    assert(r.icons === 0 && r.hints === 0, 'Spotlight or Menu has an icon, or a hint shows under a word');
+    for (const [name, b] of [['Spotlight', r.spot], ['Menu', r.menu], ['Next card', r.next]]) assert(b.h >= 44 && b.w >= 44, `${name}'s tap area is ${b.w} x ${b.h}`);
+    assert(r.spot.r <= r.next.l && Math.abs((r.spot.t + r.spot.b) / 2 - (r.next.t + r.next.b) / 2) <= 2, 'Spotlight and Next card are not on one row, Spotlight left');
+    assert(r.menu.b <= r.card.t && r.menu.r >= r.card.r - 2 && r.tok.l <= r.card.l + 2 && r.tok.b <= r.card.t, 'Selected deck and Menu are not on one row above the card, on its edges');
+    assert(r.tick.t >= r.card.b && r.tick.b <= r.spot.t && Math.abs((r.tick.l + r.tick.r) / 2 - vw / 2) <= 2, 'the ticker is not centred between the card and the bottom row');
+    assert(r.next.r >= r.card.r - 2 && r.spot.l <= r.card.l + 2, 'the bottom row is not on the card\'s edges');
   });
 
-  await check('under the card: the Next card bar keeps one width, place and type through a hand (Draw Card to Next hand), and its hairlines take the bar\'s colour at the end of a hand and go back to gold on the next', async () => {
+  await check('card screen: Next card keeps one place and type through a hand (Draw Card to Next hand), and its word takes the pause colour at the end of a hand and goes back to gold on the next', async () => {
     await closeCategorySheet();
     await freshHand({ three: false });
     const bar = () => page.evaluate(() => {
       const e = document.getElementById('btn-next'), r = e.getBoundingClientRect(), cs = getComputedStyle(e);
-      return { label: e.textContent.trim(), key: [r.left.toFixed(1), r.width.toFixed(1), cs.fontSize, cs.letterSpacing].join(' '), oneLine: e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth,
-        lines: [...document.querySelectorAll('.nav-lines')].map(l => getComputedStyle(l).getPropertyValue('--nl').trim()) };
+      return { label: e.textContent.trim(), key: [r.right.toFixed(1), r.top.toFixed(1), r.height.toFixed(1), cs.fontSize, cs.letterSpacing].join(' '), oneLine: e.scrollHeight <= e.clientHeight + 1 && e.scrollWidth <= e.clientWidth, color: cs.color };
     });
     const seen = new Map();
-    const note = async () => { const b = await bar(); assert(b.oneLine, `"${b.label}" does not fit on one line in the bar`); seen.set(b.label, b); return b; };
+    const note = async () => { const b = await bar(); assert(b.oneLine, `"${b.label}" does not fit on one line`); seen.set(b.label, b); return b; };
     await note();
     for (let i = 0; i < 20 && !(await page.evaluate(() => state.currentIndex >= state.visibleDeck.length)); i++) {
       await page.locator('#card').click(); await page.waitForTimeout(300); await note();
@@ -1630,16 +1633,13 @@ async function run() {
     await imTap('#card'); await note();   // the list side: the same words
     for (const l of ['Draw Card', 'Next Card', 'End of hand', 'Next hand']) assert(seen.has(l), `the walk never showed "${l}" (${[...seen.keys()]})`);
     const keys = new Set([...seen.values()].map(b => b.key));
-    assert(keys.size === 1, `the bar changes size, place or type between states: ${[...seen].map(([l, b]) => `${l}: ${b.key}`).join(' | ')}`);
-    const gold = (await page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--gold').trim())).toLowerCase();
-    assert(seen.get('Draw Card').lines.every(c => c === 'rgb(201, 168, 76)' || c === gold), `hairlines are not gold in play: ${seen.get('Draw Card').lines}`);
-    const end = seen.get('Next hand').lines;
-    const pause = await page.evaluate(() => document.body.style.getPropertyValue('--im-target').trim());
-    const rgb = await page.evaluate(c => { const d = document.createElement('i'); d.style.color = c; document.body.append(d); const v = getComputedStyle(d).color; d.remove(); return v; }, pause);
-    assert(end.every(c => c === rgb), `hairlines ${end} are not the pause colour ${rgb} at the end of a hand`);
+    assert(keys.size === 1, `the word changes place or type between states: ${[...seen].map(([l, b]) => `${l}: ${b.key}`).join(' | ')}`);
+    assert(seen.get('Draw Card').color === 'rgb(201, 168, 76)', `the word is not gold in play: ${seen.get('Draw Card').color}`);
+    const end = seen.get('Next hand').color;
+    assert(end !== 'rgb(201, 168, 76)', `the word is still gold at the end of a hand: ${end}`);
     const hb = await page.locator('#btn-next').boundingBox();
     await page.mouse.click(hb.x + hb.width / 2, hb.y + hb.height / 2); await page.waitForTimeout(1000);
-    assert((await bar()).lines.every(c => c === 'rgb(201, 168, 76)'), 'hairlines did not go back to gold on the next hand');
+    assert((await bar()).color === 'rgb(201, 168, 76)', 'the word did not go back to gold on the next hand');
   });
 
   await check('Three is set in The Deck: Off and On words in the settings line at the end of the list, above Draw Cards; it can be set at the start screen', async () => {
@@ -4005,8 +4005,8 @@ async function run() {
     await pg.waitForTimeout(900);
   };
   const figure = pg => pg.evaluate(() => {
-    // the count is right-aligned: its left edge follows its own digits, so only its right edge, top and bottom are held
-    const box = id => { const b = document.getElementById(id).getBoundingClientRect(); return [id === 'progCount' ? '' : b.left, b.top, b.right, b.bottom].map(v => v === '' ? '' : Math.round(+v)).join(','); };
+    // the count and the Next card word are aligned to a right edge: their left edge follows their own words, so only the right edge, top and bottom are held
+    const box = id => { const b = document.getElementById(id).getBoundingClientRect(); return [id === 'progCount' || id === 'btn-next' ? '' : b.left, b.top, b.right, b.bottom].map(v => v === '' ? '' : Math.round(+v)).join(','); };
     return ['card', 'progress', 'progCount', 'btn-next', 'btn-menu'].map(box).join(' | ');
   });
   const saved = async (pg, click) => {
@@ -4060,9 +4060,9 @@ async function run() {
         };
         const place = async id => {
           await settled();
-          return pg.evaluate(({ id, wide }) => { const b = document.getElementById(id).getBoundingClientRect(); return { shown: document.getElementById(id).offsetParent !== null, top: Math.round(b.top), h: Math.round(b.height), x: Math.round(wide ? b.right : b.left + b.width / 2) }; }, { id, wide });
+          return pg.evaluate(({ id, wide }) => { const b = document.getElementById(id).getBoundingClientRect(); return { shown: document.getElementById(id).offsetParent !== null, top: Math.round(b.top), h: Math.round(b.height), x: Math.round(wide ? b.right : b.left) }; }, { id, wide });
         };
-        // on a phone the box includes the hint, whose line count follows the font, so only its top and centre are compared there
+        // on a phone the word has no hint: its top and left edge are compared there
         const same = (a, b, what) => assert(a.shown && b.shown && Math.abs(a.top - b.top) <= 1 && (!wide || a.h === b.h) && Math.abs(a.x - b.x) <= 1, `${name}: ${what} is not in the same place: ${JSON.stringify(a)} vs ${JSON.stringify(b)}`);
         const hintOf = () => pg.evaluate(() => { const h = document.querySelector('#btnWays .row-hint'); const cs = getComputedStyle(h); return { vis: cs.visibility, op: +cs.opacity, text: h.textContent }; });
         const ways = await place('btnWays');
@@ -4131,20 +4131,21 @@ async function run() {
     }
   });
 
-  await check('computer: Three, Spotlight, Twist stacked top right on the card\'s right edge, Selected deck with Menu under it top left on its left edge, Back left, Next card centred and ticks with count right under the card, no hairlines; Menu and The Deck both open from the left', async () => {
+  await check('computer: one plane with Selected deck and Menu high on the left of the card, Three, Spotlight and Twist stacked high on the right, and under the card Back on its left edge, the ticker centred and Next card on its right edge; Menu and The Deck both open from the left', async () => {
     for (const [w, h] of [[1366, 768], [1440, 900], [1920, 1080]]) {
       const { ctx, pg } = await freshApp({ viewport: { width: w, height: h }, hasTouch: false });
       try {
         await drawCards(pg, 2); await pg.waitForTimeout(900);
         const g = await pg.evaluate(() => {
           const r = id => document.getElementById(id).getBoundingClientRect();
-          return { card: r('card'), tok: r('tokCats'), spot: r('btnParty'), pick: r('btnPick'), twist: r('btnTwist'), back: r('btn-prev'), prog: r('progress'), menu: r('btn-menu'), next: r('btn-next'), count: r('progCount'), lines: [...document.querySelectorAll('.nav-lines')].filter(e => getComputedStyle(e).display !== 'none').length,
+          return { card: r('card'), tok: r('tokCats'), spot: r('btnParty'), pick: r('btnPick'), twist: r('btnTwist'), back: r('btn-prev'), prog: r('progress'), menu: r('btn-menu'), next: r('btn-next'), count: r('progCount'), plane: getComputedStyle(document.querySelector('.app'), '::before').backgroundColor,
             hints: [...document.querySelectorAll('#screenRow .row-hint')].map(e => +getComputedStyle(e).opacity), over: document.documentElement.scrollWidth - innerWidth };
         });
         const near = (a, b) => Math.abs(a - b) <= 4;
-        assert(near(g.tok.left, g.card.left) && near(g.menu.left, g.card.left) && near(g.back.left, g.card.left) && near(g.pick.right, g.card.right) && near(g.spot.right, g.card.right) && near(g.twist.right, g.card.right) && near(g.prog.right, g.card.right) && near(g.count.right, g.card.right), `${w}: outer edges off the card's edges: ${JSON.stringify({ card: [g.card.left, g.card.right], tok: g.tok.left, menu: g.menu.left, back: g.back.left, pick: g.pick.right, spot: g.spot.right, twist: g.twist.right, prog: g.prog.right })}`);
-        assert(g.pick.bottom <= g.spot.top + 1 && g.spot.bottom <= g.twist.top + 1 && g.twist.bottom < g.card.top && g.menu.top >= g.tok.bottom - 1 && g.menu.bottom < g.card.top, `${w}: Three, Spotlight, Twist are not stacked above the card, or Menu is not under Selected deck`);
-        assert(Math.abs((g.next.left + g.next.right) / 2 - w / 2) <= 2 && g.back.top >= g.card.bottom && g.next.top >= g.card.bottom && g.prog.top >= g.card.bottom && g.count.top >= g.prog.bottom - 1 && g.lines === 0 && g.over <= 0, `${w}: bottom row: ${JSON.stringify({ lines: g.lines, over: g.over })}`);
+        assert(g.tok.right <= g.card.left && g.menu.right <= g.card.left && g.pick.left >= g.card.right && g.spot.left >= g.card.right && g.twist.left >= g.card.right && g.tok.top < g.card.top + g.card.height / 4 && g.pick.top < g.card.top + g.card.height / 4, `${w}: Selected deck, Menu and Three, Spotlight, Twist are not high on either side of the card`);
+        assert(g.pick.bottom <= g.spot.top + 1 && g.spot.bottom <= g.twist.top + 1 && g.menu.top >= g.tok.bottom - 1 && g.menu.bottom < g.card.bottom, `${w}: Three, Spotlight, Twist are not stacked, or Menu is not under Selected deck`);
+        assert(near(g.back.left, g.card.left) && near(g.next.right, g.card.right) && Math.abs((g.prog.left + g.prog.right) / 2 - (g.card.left + g.card.right) / 2) <= 2 && g.back.top >= g.card.bottom && g.next.top >= g.card.bottom && g.prog.top >= g.card.bottom && g.count.top >= g.prog.bottom - 1 && g.over <= 0, `${w}: bottom row: ${JSON.stringify({ over: g.over, back: g.back.left, next: g.next.right, card: [g.card.left, g.card.right] })}`);
+        assert(g.plane === 'rgb(22, 19, 16)' && g.card.width > w * .4 && g.card.height > h * .5, `${w}: the plane is ${g.plane} or the card is small: ${g.card.width} x ${g.card.height}`);
         assert(g.hints.every(o => o === 0), `${w}: a hint shows at rest: ${g.hints}`);
         if (w === 1440) {
           // once Spotlight has worked its hint is retired on the phone, but on a computer hovering it still shows the hint

@@ -10,7 +10,6 @@
 @property --rail-l{syntax:'<color>';inherits:true;initial-value:transparent;}
 @property --bd-a{syntax:'<color>';inherits:false;initial-value:#c9a84c;}
 @property --bd-b{syntax:'<color>';inherits:false;initial-value:#a07830;}
-@property --nl{syntax:'<color>';inherits:true;initial-value:#c9a84c;}   /* the bands beside Next card */
 :root{
   --bg:#0e0c0a;--surface:#161310;--card-bg:#1a1612;
   --gold:#c9a84c;--gold-l:#e8c97a;--cream:#f0e8d8;
@@ -45,7 +44,6 @@
      copper = the deck's own frame, celadon = the play-style row,
      --preset = the active preset's colour (set from renderShell). */
   --copper:#C67B28;--celadon:#A9C7B6;--celadon-bright:#eef7f1;
-  --under-row-h:90px;   /* the row under Next card: Spotlight's word and hint, or Change and Save at the end of a hand, whichever is taller */
   --gold-btn-h:34px;   /* the gold button's height: Next card under the card and Draw Cards in The Deck */
   --preset:var(--gold);
   --preset-deep:var(--preset); /* a shade deeper, for filled areas (start-card diamond + rule); set in renderShell */
@@ -447,9 +445,7 @@ body.showing-hand-summary .card-question{
 @keyframes cardDrawFade{from{opacity:0;}to{opacity:1;}}
 
 /* ── CONTROLS ── */
-.controls-wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);justify-items:center;row-gap:11px;grid-template-rows:auto auto auto minmax(var(--under-row-h),auto);margin-top:12px;
-  container-type:inline-size;opacity:0;transform:translateY(7px);transition:opacity .34s .2s var(--ease-out),transform .34s .2s var(--ease-out);}
-.controls-wrap.in{opacity:1;transform:none;}
+.controls-wrap{display:contents;}   /* its parts are items of the card screen's grid ("THE CARD SCREEN" at the end of this file) */
 /* the progress dots: one per card, up to 20 on screen at once — past that
    the window slides to keep the current card visible, everything scrolled
    out of frame simply isn't drawn (not compressed or shown differently).
@@ -504,57 +500,27 @@ body.showing-hand-summary .card-question{
   font-family:'Poiret One',cursive;font-size:17px;letter-spacing:.22em;
   line-height:1;color:var(--gold-l);white-space:nowrap;
 }
-/* Under the card (agreement #113): the ticks and count, then Next card between three hairlines a side (the title's figure),
-   then Spotlight and Menu as plain words under the outer ends of the lines. One grid, in --u: 1px of the 375-wide mockup,
-   so 360 and 412 phones get the same figure scaled. The rows below are the phone's; the wide-screen block places the
-   same parts around the card. */
-.controls-wrap > *{--u:min(1.2px,calc(100cqw / 339));}
-.progress,.prog-count,.draw-more-btn,.deck-info{grid-column:1 / -1;}
-.progress{grid-row:1;} .prog-count{grid-row:2;}
+/* Under the card (design/card-screen.md): the hand ticker, Back, Next card, Spotlight and Menu are plain words and a small ticker,
+   no box round any of them. "THE CARD SCREEN" at the end of this file places them. */
 .nav-row{display:contents;}
-.nav-lines{grid-row:3;justify-self:stretch;height:var(--gold-btn-h);position:relative;
-  --nl:var(--gold);   /* the lines take the bar's colour: gold in play, the pause colour at the end of a hand */
-  transition:--nl .2s ease;
-  --gap:calc(6 * var(--u));}   /* bar edge to where the bands start */
-/* The bands beside Next card (design/under-card.md): the bar under the name's streamline bands, in gold at three quarters
-   of their strength so the button stays the brightest gold. Three bands at 5.6px apart leave the button and round the
-   corner upward on one turning centre, all ending on one line; heaviest at the bottom. Drawn from the outer end, so the
-   curl keeps its shape and the straight part takes whatever room the button leaves; outer end 24px from the screen edge. */
-.nl-bands{position:absolute;top:calc(50% - 20px);height:40px;width:calc(100% - 6 * var(--u));left:calc(6 * var(--u));
-  overflow:hidden;color:var(--nl);opacity:.75;fill:none;}
-.nl-bands path{stroke:currentColor;}
-.nl-b1{stroke-width:1px;} .nl-b2{stroke-width:1.25px;} .nl-b3{stroke-width:2px;}
-.nav-lines--l{grid-column:1;margin-inline-end:var(--gap);}
-.nav-lines--r{grid-column:3;margin-inline-start:var(--gap);}
-.nav-lines--r .nl-bands{left:auto;right:calc(6 * var(--u));transform:scaleX(-1);}
-/* End of a hand: the lines follow the bar to the pause colour (--im-target, the one the bar reads) over the same .6s. */
-.controls-wrap:has(#btn-next.hold-mode) .nav-lines{--nl:var(--im-target);transition:--nl .6s ease;}
-/* One width in every state, so the bar never changes shape: wide enough for every label, with even room each side.
-   In em because the label's type is in rem and steps up with the screen; the width follows it. */
-#btn-next{grid-column:2;grid-row:3;width:14.5em;white-space:nowrap;}
-/* Spotlight and Menu: plain words in the quiet tone, no icon, no box. The tap area is 44px tall and starts a row-gap under Next card. */
-.quiet-word{display:flex;flex-direction:column;align-items:flex-start;min-width:44px;min-height:44px;padding:4px calc(6 * var(--u)) 0;
+#btn-next{white-space:nowrap;}
+/* Spotlight and Menu: plain words in the quiet tone, no icon, no box. The tap area is at least 44px tall. */
+.quiet-word{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:44px;min-height:44px;padding:0;
   background:none;border:none;cursor:pointer;color:var(--stone);text-align:left;
   font:500 var(--fs-1)/1 'Jost',sans-serif;letter-spacing:var(--track-3);text-transform:uppercase;transition:color .2s;}
 .quiet-word:focus-visible{outline:none;text-decoration:underline solid var(--gold) 1px;text-underline-offset:6px;}   /* keyboard focus: the gold word with a thin gold underline, never a box */
 .quiet-word:active,.quiet-word:focus-visible{color:var(--gold);}
 @media (hover:hover) and (pointer:fine){.quiet-word:hover{color:var(--gold);}}
-#screenRow{grid-column:1;grid-row:4;justify-self:start;justify-content:flex-start;align-items:flex-start;}
-#screenRow :is(#btnWays,#btnParty,#btnSave){flex-shrink:0;margin-inline:auto;width:calc(112px + 12 * var(--u));}   /* one slot width for the three words: the hint's 112px plus the side padding, so a longer word runs on to the right instead of widening its slot */   /* centred in its column; where the fixed Next card bar leaves the column too narrow it keeps its width and runs on to the right */
-#screenRow :is(#btnWays,#btnParty,#btnSave) .row-lbl{white-space:nowrap;}   /* the word stays on one line, running on past the slot, never wrapping */
+#screenRow :is(#btnWays,#btnParty,#btnSave) .row-lbl{white-space:nowrap;}
 .quiet-word svg{display:none;}   /* the words carry icons on a wide screen only */
-#btn-menu{grid-column:3;grid-row:4;justify-self:end;align-items:flex-end;}
-/* Phone: Spotlight (or Ways to play, or Save) and Menu each centred under the straight part of the bands beside Next card,
-   which runs from the bands' curl (6u + 18.4px in from the column's outer edge, .nl-bands) to the bar's gap. A word
-   wider than that part stays centred on it and runs out evenly on both sides; the hint is centred under its word. */
-html:not(.pc) #screenRow{justify-self:center;justify-content:center;margin-inline:calc(6 * var(--u) + 18.4px) calc(6 * var(--u));}
-html:not(.pc) #btn-menu{justify-self:center;align-items:center;margin-inline:calc(6 * var(--u)) calc(6 * var(--u) + 18.4px);}
-html:not(.pc) #screenRow :is(#btnWays,#btnParty,#btnSave){align-items:center;text-align:center;}
-html:not(.pc) #screenRow .row-hint{text-align:center;}
 #btn-prev,#btnPick,#btnTwist{display:none;}   /* Back is a swipe on the phone, Three a setting in The Deck, Twist a line in the Menu; the buttons are for a computer */
 .quiet-word:disabled{opacity:.32;pointer-events:none;}   /* as Spotlight's Back */
-:is(#btnPick,#btnWays,#btnParty,#btnSave,#btnTwist) .row-hint{margin-top:7px;max-width:112px;font:italic 400 var(--fs-4)/1.15 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--celadon-dim);}
+:is(#btnPick,#btnWays,#btnParty,#btnSave,#btnTwist) .row-hint{display:none;margin-top:7px;max-width:112px;font:italic 400 var(--fs-4)/1.15 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--celadon-dim);}
 .btn-draw{--bd-a:#c9a84c;--bd-b:#a07830;background:linear-gradient(135deg,var(--bd-a) 0%,var(--bd-b) 100%);border:none;color:var(--bg);font-family:'Federo','Jost',sans-serif;font-size:var(--fs-2);font-weight:400;letter-spacing:var(--track-2);text-transform:uppercase;height:var(--gold-btn-h);padding:0;cursor:pointer;transition:opacity .2s,color .2s,transform .16s var(--ease-out),--bd-a .2s ease,--bd-b .2s ease;text-align:center;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;}
+/* Next card (design/card-screen.md): the word in gold on the plane, no bar and no box; it keeps the button's type, and its colour (--bd-a) is the word's colour. */
+#btn-next,#btn-next.hold-mode{background:none;color:var(--bd-a);min-height:44px;height:auto;padding:0;
+  transition:opacity .2s,transform .16s var(--ease-out),--bd-a .2s ease;}
+#btn-next.hold-mode{transition:opacity .2s,transform .16s var(--ease-out),--bd-a .6s ease;}
 /* The gold moves with the rest of the button (.2s) in and out; only the end-of-hand colour (hold-mode) eases slowly. */
 @media (hover:hover) and (pointer:fine){.btn-draw:hover{--bd-a:#ddb85c;--bd-b:#b08840;}}
 .btn-draw:active{transform:scale(.97);}
@@ -660,7 +626,7 @@ html:not(.pc) #screenRow .row-hint{text-align:center;}
    --u: the whole card scales with its width, never with the question's length, and every question breaks
    into the same lines on every phone. Hairlines (borders, frame lines, the top bar) stay 1px/3px.
    It sits here, after the hand list and Twist rules, so it wins over their plain sizes. */
-@media(max-width:559px){
+@media (max-width:559px),(orientation:landscape) and (max-height:500px){
   .card-area{container-type:inline-size;--u:calc(100cqw / 376);}
   .card{aspect-ratio:556/360;overflow:hidden;--text-gap:calc(8 * var(--u));--name-size:calc(18 * var(--u));}
   .card-id{top:calc(12 * var(--u));font-size:calc(var(--fs-2) * var(--u));}
@@ -1931,35 +1897,95 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
 /* fullscreen, end of a hand: the count slot is empty — no rules around nothing */
 .party-overlay.is-hand-end .pc-rule{display:none;}
 
-/* ══ WIDE SCREENS — the computer layout (agreement 2026-10-18-pc-layout, round 12; top right 2026-11-08, #128) ══
+/* ══ THE CARD SCREEN — the phone (design/card-screen.md) ══
+   One grid holds the screen: the logo on the dark at the top, then one plane (--surface, rounded top corners, down to the bottom edge)
+   that carries everything else. Upright: Selected deck with Menu opposite it, the card, the hand ticker, then Spotlight left and
+   Next card right; the spare height is shared out between the rows so the plane has no empty strip at the bottom. Sideways, the
+   plane is two strips either side of the card, the card as tall as the screen allows with its real proportions. The computer's
+   layout is "WIDE SCREENS" below. The logo's block, the card and every control keep their own styles. */
+.app{--plane-r:28px;--plane-pad:26px;--app-pb:calc(env(safe-area-inset-bottom) + 30px);max-width:460px;min-height:100vh;min-height:100dvh;padding:0 18px var(--app-pb);box-sizing:border-box;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:minmax(auto,2fr) auto minmax(auto,3fr) auto auto;
+  grid-template-areas:"head head" "side side" "card card" "tick tick" "spot next";
+  align-items:center;justify-items:stretch;}
+body{padding-bottom:0;}
+.app::before{content:'';position:absolute;z-index:-1;grid-row:2 / -1;top:calc(var(--plane-pad) * -1);bottom:calc(var(--app-pb) * -1);left:50%;width:100vw;transform:translateX(-50%);
+  background:var(--surface);border-radius:var(--plane-r) var(--plane-r) 0 0;pointer-events:none;}
+.header{grid-area:head;padding:22px 0 calc(var(--plane-pad) + 6px);}
+.header,.tok-line{max-width:none;}
+.tok-line{grid-area:side;justify-content:space-between;align-items:center;gap:16px;padding:0;margin:0;}
+.tok-preset{align-items:flex-start;padding:10px 0 12px;}
+.tok-rule{display:none;}
+.card-wrap{grid-area:card;margin:0;}
+.ticker{grid-area:tick;justify-self:center;width:min(100%,170px);display:flex;flex-direction:column;gap:11px;margin:10px 0;}
+#screenRow{grid-area:spot;justify-self:start;align-self:center;width:auto;}
+#btn-next{grid-area:next;justify-self:end;align-self:center;}
+.draw-more-btn,.deck-info{grid-column:1 / -1;}
+
+@media (orientation:landscape) and (max-height:500px){
+  :where(:root:not(.pc)) .app{--strip-min:160px;--sp-l:max(14px,env(safe-area-inset-left));--sp-r:max(14px,env(safe-area-inset-right));--card-gap:14px;--cardW:min(calc((100dvh - 2 * var(--card-gap)) * 556 / 360), calc(100vw - 2 * var(--strip-min) - 2 * var(--card-gap)));
+    max-width:none;padding:max(var(--card-gap),env(safe-area-inset-top)) 0 max(var(--card-gap),env(safe-area-inset-bottom));box-sizing:border-box;
+    grid-template-columns:minmax(0,1fr) calc(var(--cardW) + 2 * var(--card-gap)) minmax(0,1fr);
+    grid-template-rows:auto minmax(0,1fr) auto;
+    grid-template-areas:"head card tick" "side card next" "side card spot";
+    align-items:center;}
+  :where(:root:not(.pc)) .app::before,:where(:root:not(.pc)) .app::after{content:'';position:absolute;z-index:-1;top:calc(max(var(--card-gap),env(safe-area-inset-top)) * -1);bottom:calc(max(var(--card-gap),env(safe-area-inset-bottom)) * -1);width:auto;transform:none;border-radius:0;
+    background:var(--surface);pointer-events:none;}
+  :where(:root:not(.pc)) .app::before{grid-row:1 / -1;grid-column:1;left:0;right:0;}
+  :where(:root:not(.pc)) .app::after{grid-row:1 / -1;grid-column:3;left:0;right:0;}
+  :where(:root:not(.pc)) .card{max-width:none;}
+  :where(:root:not(.pc)) :is(.header,.tok-line){width:auto;margin-inline:var(--sp-l) 14px;}
+  :where(:root:not(.pc)) :is(.ticker,#screenRow,#btn-next){margin-inline:0 var(--sp-r);}
+  :where(:root:not(.pc)) .header{padding:0;text-align:center;}
+  :where(:root:not(.pc)) .header{container-type:inline-size;}
+  :where(:root:not(.pc)) .title{font-size:calc(100cqw / 5.8);}   /* the title is 5.63em wide: it fills the strip on one line, whatever the strip's width */
+  :where(:root:not(.pc)) .subtitle{margin-top:8px;text-wrap:balance;}   /* one line when the strip is wide enough, otherwise two even ones */
+  :where(:root:not(.pc)) .tok-hint{display:block;}   /* "tap to change" on a line of its own, without its dot */
+  :where(:root:not(.pc)) .tok-dot{display:none;}
+  :where(:root:not(.pc)) .tok-line{grid-area:side;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 0 0;}
+  :where(:root:not(.pc)) .tok{white-space:normal;text-align:center;}
+  :where(:root:not(.pc)) .tok-preset{align-items:center;}
+  :where(:root:not(.pc)) :is(.ticker,#screenRow,#btn-next){justify-self:center;}
+  :where(:root:not(.pc)) .card-wrap{padding-inline:var(--card-gap);}
+}
+
+/* ══ WIDE SCREENS — the computer layout (design/card-screen.md; earlier rounds: agreement 2026-10-18-pc-layout, #128) ══
    Under html.pc, which the script at the top of between-us.html sets: a computer window at least 720px across (where
    this layout stops fitting), and a touch screen at least 900px wide whose screen's short side is at least 600px (a tablet). A phone, and a tablet
-   held upright, get the phone layout; there is nothing in between. The card is a real card as large as the window allows; the controls sit
-   outside it, aligned to its edges: logo + tagline top centre, Selected deck with Menu under it top left,
-   Three / Spotlight / Twist top right (Ways to play before the first card and Save at the end of a hand
-   stand in Spotlight's slot), Back left, the Next card bar centred and the ticks with the count right under the card.
+   held upright, get the phone layout; there is nothing in between. Logo and tagline stand on the dark at the top; everything else sits on one
+   wide plane that rises from the bottom edge: Selected deck with Menu under it high on the left, Three / Spotlight / Twist high on the right
+   (Ways to play before the first card and Save at the end of a hand stand in Spotlight's slot), the card between them, and one row
+   under the card on its edges: Back left, the hand ticker centred, the Next card word right. The card is as large as the window allows.
    Nothing here changes what a control does.
-   --pcW is the card's width; 184px (scaled) plus 74px is everything on screen that isn't the card: the header, the margins and the bottom row. */
+   --pcW is the card's width: the window's height less everything that isn't the card (--pc-chrome: the logo's room with the plane's top air,
+   the air under the card, the bottom row and the bottom edge), or what the width leaves for the two stacks. */
 
-  :root:where(.pc){--k:1;--pcW:min(calc(100% - 116px), max(240px, calc((100dvh - 184px * var(--k) - 74px) * 556 / 360)));
+  :root:where(.pc){--k:1;--plane-in:clamp(16px,2.4vw,40px);--plane-r:clamp(48px,5.5vw,96px);--plane-pad:calc(var(--k)*40px);
+    --pc-head:calc(var(--k)*196px);   /* the logo's room above the plane, its top air included */
+    --pc-bar:calc(var(--k)*84px);     /* the row under the card: air, then Back, the ticker and Next card */
+    --pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*34px + 28px);   /* + the plane's top air, + the bottom edge */
+    --plane-x:clamp(16px,1.8vw,32px);   /* a stack's distance from the plane's edge */
+    --pc-side:calc(214px + var(--plane-in) + var(--plane-x));   /* a stack's width and the plane's inset: the card leaves this much on each side */
+    --pcW:min(calc(100% - 2 * var(--pc-side)), max(240px, calc((100dvh - var(--pc-chrome)) * 556 / 360)));
     --chrome-fs:var(--fs-1);--wide-hint-fs:var(--fs-4);--deck-fs:var(--fs-6);}   /* the words round the card, and the picked deck's name, at one step each; the next step up from 1600x900 (--k from .9) */
   :where(.pc) body{padding:0;min-height:100dvh;justify-content:center;align-items:center;}
-  :where(.pc) .app{max-width:none;width:max(var(--pcW), min(100vw - 32px, 780px));   /* a small card (a short window): the chrome keeps 780px, up to 16px from the window's edges, so the logo, the stacks and their hints keep clear of each other */
-    height:min(100dvh, calc((100vw - 116px) * 360 / 556 + 184px * var(--k) + 74px));   /* a window taller than the card needs: the whole composition sits together in the middle */
-    padding:0 0 calc(var(--k)*28px);box-sizing:border-box;
-    display:grid;grid-template-columns:1fr auto 1fr;grid-template-rows:auto auto minmax(0,1fr) auto auto;
+  :where(.pc) .app{--app-pb:28px;max-width:none;width:100%;height:100dvh;min-height:0;padding:0 0 var(--app-pb);box-sizing:border-box;
+    grid-template-columns:minmax(0,1fr) var(--pcW) minmax(0,1fr);
+    grid-template-rows:minmax(var(--pc-head),1fr) auto var(--pc-bar);
+    grid-template-areas:"head head head" "side card scr" ". bar .";
     align-items:start;justify-items:stretch;}
-  :where(.pc) .controls-wrap,:where(.pc) .nav-row{display:contents;}
-  :where(.pc) .header,:where(.pc) .tok-line,:where(.pc) .controls-wrap{max-width:none;}
+  :where(.pc) .app::before{left:var(--plane-in);right:var(--plane-in);width:auto;transform:none;}
+  :where(.pc) :is(.header,.tok-line){max-width:none;}
 
   /* logo + tagline */
-  :where(.pc) .header{grid-column:1 / -1;grid-row:1 / 3;justify-self:center;width:auto;padding:calc(var(--k)*13px) 0 calc(var(--k)*9px + 20px);pointer-events:none;}   /* tightened above, and the room saved sits under the tagline, so it keeps clear air above the card */
+  :where(.pc) .header{grid-area:head;justify-self:center;align-self:start;width:auto;padding:calc(var(--k)*13px) 0 0;pointer-events:none;}
   :where(.pc) .title{font-size:max(44px,calc(var(--k)*54px));}
   :where(.pc) .title-rule{width:calc(var(--k)*378px);margin:calc(var(--k)*8px) auto 0;}
   :where(.pc) .subtitle{margin-top:calc(var(--k)*7px);}
 
   /* Selected deck, top left */
-  :where(.pc) .tok-line{grid-column:1;grid-row:1;justify-self:start;width:auto;max-width:calc((100vw - 116px) / 2 - 140px);padding:calc(var(--k)*20px) 0 0;margin:0;justify-content:flex-start;}   /* a narrow window: the line wraps before it reaches the title */
+  :where(.pc) .tok-line{grid-area:side;justify-self:start;width:auto;max-width:100%;box-sizing:border-box;margin:0;
+    padding:calc(var(--k)*16px) 0 0 calc(var(--plane-in) + var(--plane-x));flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:calc(var(--k)*8px);}   /* a narrow column: the line wraps before it reaches the card */
   :where(.pc) .tok-preset,:where(.pc) .tok-preset .tok-lbl{white-space:normal;text-align:left;}
   :where(.pc) .tok-preset{flex-direction:column;align-items:flex-start;gap:calc(var(--k)*5px);padding:0;border-bottom:0;}
   :where(.pc) .tok-preset .tok-lbl{font-size:var(--wide-hint-fs);letter-spacing:var(--track-text);text-transform:none;color:var(--sand);}
@@ -1974,22 +2000,20 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
     :where(.pc) #tokHint::after{content:" \00b7  click to change";font-size:var(--wide-hint-fs);letter-spacing:var(--track-text);}
   }
 
-  /* Menu under Selected deck, top left: the icon at the outer edge */
-  :where(.pc) #btn-menu{grid-column:1;grid-row:2;justify-self:start;align-self:start;}
+  /* Menu sits under Selected deck, in the same stack: the icon at the outer edge */
   /* Three, Spotlight, Twist top right, right-aligned: words with their icons at the card's right edge, the hint beside the
      word on hover only. Ways to play (before the first card) and Save (at the end of a hand) take Spotlight's slot.
      The pitch is the one Spotlight's own Close button keeps. */
-  :where(.pc) #screenRow{grid-column:3;grid-row:1 / 3;justify-self:end;align-self:start;width:auto;flex-direction:column;justify-content:flex-start;align-items:flex-end;
-    gap:calc(var(--k)*3px);padding:calc(var(--k)*20px) 0 0;}
-  :where(.pc) #screenRow .quiet-word,:where(.pc) #btn-menu,:where(.pc) #btn-prev{position:relative;align-items:center;justify-content:flex-start;
+  :where(.pc) #screenRow{grid-area:scr;justify-self:end;align-self:start;width:auto;flex-direction:column;justify-content:flex-start;align-items:flex-end;
+    gap:calc(var(--k)*3px);padding:calc(var(--k)*16px) calc(var(--plane-in) + var(--plane-x)) 0 0;}
+  :where(.pc) :is(#screenRow .quiet-word,#btn-menu,#btn-prev){position:relative;align-items:center;justify-content:flex-start;
     gap:calc(var(--k)*10px);min-width:0;min-height:0;margin:0;padding:calc(var(--k)*4px) 0;font-size:var(--chrome-fs);}
-  :where(.pc) #screenRow :is(#btnWays,#btnParty,#btnSave){margin:0;width:auto;}   /* the phone centres these in their column */
   :where(.pc) #screenRow .quiet-word{flex-direction:row-reverse;}
   :where(.pc) #btn-menu,:where(.pc) #btn-prev{flex-direction:row;}
   :where(.pc) #btn-prev,:where(.pc) #btnPick,:where(.pc) #btnTwist{display:flex;}
   :where(.pc) .quiet-word svg{display:block;flex:none;width:calc(var(--k)*20px);height:calc(var(--k)*20px);}
   :where(.pc) #screenRow #btnWays{min-height:calc(var(--k)*28px);}   /* no icon, but the same box as Spotlight and Save (icon plus padding) */
-  :where(.pc) #screenRow .row-hint{position:absolute;right:100%;top:50%;transform:translateY(-50%);margin:0 calc(var(--k)*18px) 0 0;
+  :where(.pc) #screenRow .row-hint{display:block;position:absolute;right:100%;top:50%;transform:translateY(-50%);margin:0 calc(var(--k)*18px) 0 0;
     max-width:none;white-space:nowrap;text-align:right;font-size:var(--wide-hint-fs);line-height:1.15;
     opacity:0;transition:opacity .2s;pointer-events:none;}
   /* hover and keyboard focus always show the hint here; "taught" only retires the phone's hint at rest */
@@ -1999,9 +2023,8 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
   :where(.pc) #btnPick.on .row-lbl,:where(.pc) #btnTwist.on .row-lbl{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px;}   /* "on": the same underline Spotlight's own Three and Twist wear */
 
   /* the card */
-  :where(.pc) .card-wrap{grid-column:1 / -1;grid-row:3;align-self:stretch;margin:0 0 calc(var(--k)*30px);width:100%;min-height:0;container-type:size;
-    display:flex;align-items:center;justify-content:center;}
-  :where(.pc) .card-area{width:min(100cqw, calc(100cqh * 556 / 360));aspect-ratio:556/360;flex:none;}
+  :where(.pc) .card-wrap{grid-area:card;align-self:start;margin:0;width:100%;aspect-ratio:556/360;}   /* its height follows the card's width, so the plane's rows add up to the window */
+  :where(.pc) .card-area{height:100%;}
   :where(.pc) .card{width:100%;height:100%;aspect-ratio:auto;max-width:none;margin:0;container-type:inline-size;overflow:hidden;}
   /* the card's details on a big card (owner's option C, 2026-10-21): a heavier top line with a sharp glint at the sheen's
      peak and ends fading over a fixed run, 1.5px frame lines, a slightly bigger star */
@@ -2025,12 +2048,10 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
   :where(.pc) .card.is-hand-list .card-question{font-size:1rem;line-height:normal;}
   :where(.pc) .hd-list{--hd-fs:2.2cqw;justify-content:safe center;gap:.9em;}
 
-  /* bottom row, on the card's edges: Back left, the Next card bar centred, the ticks with the count under them right */
-  :where(.pc) #btn-prev{grid-column:1;grid-row:4 / 6;justify-self:start;align-self:center;}
-  :where(.pc) #btn-next{grid-column:2;grid-row:4 / 6;align-self:center;}
-  :where(.pc) .nav-lines,:where(.pc) .prog-count-rule{display:none;}   /* the hairlines beside Next card are the phone's */
-  :where(.pc) .progress{grid-column:3;grid-row:4;justify-self:end;width:calc(var(--k)*190px);}
-  :where(.pc) .prog-count{grid-column:3;grid-row:5;justify-self:end;margin-top:calc(var(--k)*4px);}
+  /* bottom row, on the card's edges: Back left, the hand ticker centred, the Next card word right */
+  :where(.pc) :is(#btn-prev,#ticker,#btn-next){grid-area:bar;align-self:center;}
+  :where(.pc) #btn-prev{justify-self:start;} :where(.pc) #ticker{justify-self:center;width:calc(var(--k)*190px);} :where(.pc) #btn-next{justify-self:end;}
+  :where(.pc) .prog-count-rule{display:none;}
   :where(.pc) .draw-more-btn,:where(.pc) .deck-info{display:none;}
   /* Three: the three options use the card's size, not the phone's */
   :where(.pc) .card-area{container-type:inline-size;}
@@ -2048,21 +2069,20 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
   :where(.pc) .twist-sentence.twist{font-size:3.3cqw;line-height:1.3;}
 
 
-/* A narrow computer window (under 820px): the logo can no longer sit between Selected deck and Three / Spotlight / Twist,
-   so it takes the top row on its own and the two stacks go under it. 132px more chrome than the row above (--pcW). */
+/* A narrow computer window (under 820px), or The Deck docked beside the app (the app is then the room that is left): the card leaves no
+   room beside it, so the two stacks go on the plane above the card. */
 @media (max-width:819px){
-  :root:where(.pc){--pcW:min(calc(100% - 116px), max(240px, calc((100dvh - 184px * var(--k) - 206px) * 556 / 360)));}
-  :where(.pc) .app{height:min(100dvh, calc((100vw - 116px) * 360 / 556 + 184px * var(--k) + 206px));
-    grid-template-rows:auto auto auto minmax(0,1fr) auto auto;}
-  :where(.pc) .header{grid-row:1;padding-bottom:calc(var(--k)*9px + 6px);}
-  :where(.pc) .tok-line{grid-row:2;max-width:none;padding-top:0;}
-  :where(.pc) #btn-menu{grid-row:3;margin-top:calc(var(--k)*8px);}
-  :where(.pc) #screenRow{grid-row:2 / 4;padding-top:0;}
-  :where(.pc) .card-wrap{grid-row:4;margin-top:20px;}
-  :where(.pc) :is(#btn-prev,#btn-next){grid-row:5 / 7;}
-  :where(.pc) .progress{grid-row:5;}
-  :where(.pc) .prog-count{grid-row:6;}
+  :root:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
+  :where(.pc) .app{grid-template-rows:minmax(var(--pc-head),1fr) auto auto var(--pc-bar);
+    grid-template-areas:"head head head" "side side scr" ". card ." ". bar .";}
+  :where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
+  :where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
 }
+html.deck-docked:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
+.deck-docked:where(.pc) .app{grid-template-rows:minmax(var(--pc-head),1fr) auto auto var(--pc-bar);
+  grid-template-areas:"head head head" "side side scr" ". card ." ". bar .";}
+.deck-docked:where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
+.deck-docked:where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
 
 @media (min-width:1600px) and (min-height:900px){
   :root:where(.pc){--chrome-fs:var(--fs-3);--wide-hint-fs:var(--fs-5);--deck-fs:var(--fs-7);}
@@ -2110,5 +2130,5 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
 
 /* Colour changes ease (~.6s); under reduced motion they are instant. Last in the file so it wins. */
 @media (prefers-reduced-motion:reduce){
-  body,.btn-draw,.btn-draw.hold-mode,.nav-lines,.controls-wrap:has(#btn-next.hold-mode) .nav-lines,.c-accent,.party-c-accent,.card-frame::after,.party-frame::after{transition:none;}
+  body,.btn-draw,.btn-draw.hold-mode,#btn-next,#btn-next.hold-mode,.c-accent,.party-c-accent,.card-frame::after,.party-frame::after{transition:none;}
 }

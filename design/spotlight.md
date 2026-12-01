@@ -12,7 +12,7 @@ Twins and what they share (main / Spotlight):
   and on keyboard focus; "on" is an underline under the word (1px, offset 7px) and the colour stays
   celadon; disabled opacity `.32`. Words Jost 400, `--track-3`, uppercase. Spotlight keeps its own size
   (`--fs-1`, `--fs-4` on PC) and its arrows stay plain glyphs (no bordered square). The main screen's
-  Spotlight and Menu are quiet words (`--stone`), see `under-card.md`.
+  Spotlight and Menu are quiet words (`--stone`), see `card-screen.md`.
 - **The real full screen:** in a phone browser, opening Spotlight also asks the phone for the
   real full screen, so the address bar goes (`enterRealFullscreen` in `presentation.js`). The
   installed app and a computer don't ask. Leaving full screen the phone's way (back, the swipe

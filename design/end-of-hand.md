@@ -8,7 +8,7 @@ tap on it starts the next hand: nothing is ever held. All of it follows the colo
 colour is the last drawn card's chapter colour, held as `--im-color` on `<body>` (set by
 `paintHandSide` in `presentation.js`). Fullscreen shows the same things in its own layout
 (`.party-overlay.is-hand-end` / `.is-hand-list`). Under the card, Save takes Spotlight's place
-(see `under-card.md`).
+(see `card-screen.md`).
 
 ## The message after the last card
 `.end-msg`, `.party-question.is-end-msg`. Lettered like INTERMEZZO, because that word reads well:

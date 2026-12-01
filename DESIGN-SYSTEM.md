@@ -107,13 +107,13 @@ gold while touched). Custom edition colouring: `design/custom-colours.md`.
 ### Sizes and layout
 | Token | Value | For |
 |---|---|---|
-| `--gold-btn-h` | 34px | the gold button's height (Next card, Draw Cards) |
-| `--under-row-h` | 90px | the row under Next card: Spotlight's word and hint, or Change and Save, whichever is taller |
+| `--gold-btn-h` | 34px | the gold button's height (Draw Cards) |
+| `--plane-r`, `--plane-pad` | 28px / 26px on the phone; `clamp(48px,5.5vw,96px)` / 40px * `--k` wide | the card screen's plane: its top corner radius, and its air above the first row (`card-screen.md`) |
 | `--frame-line` | 80% | how much of its colour the card frame's inner line keeps (category, After Dark's mark, Wildcard's gold; the same in Spotlight). At the end of a hand `--frame-rest` takes its share of this, not of the full colour (`card-face.md`) |
 | `--title-stroke` | .017em | the title's stroke in its own colour (`.title`): Poiret One has one cut, so the stroke firms it; in em, so it scales with the title on every screen |
 | `--dock-w` | `clamp(560px,42vw,640px)` | The Deck docked panel width |
 | `--pick-ease` | .2s, .45s while category lines are on | how fast a category's state eases (`deck-category-lines.md`) |
-| `--k`, `--pcW` | wide screens | scale and the card's width (`under-card.md`) |
+| `--k`, `--pcW` | wide screens | scale and the card's width (`card-screen.md`) |
 | `--u`, `--bracket-inset`, `--text-gap` | on `.card-area` / `.card` | phone card scaling and the question's side padding (`card-question-width.md`); the card face's frame and name sizes (`card-face.md`) |
 
 ### The metal line
@@ -131,8 +131,7 @@ Intermezzo). Plain `ease` / `ease-in-out` are not used for entering things.
 
 ### Registered properties (`@property`, syntax `<color>`)
 `--im-color` (inherits, #c9a84c; pause colour on `<body>`), `--rail-d` / `--rail-m` / `--rail-l`
-(inherit, transparent), `--bd-a` #c9a84c / `--bd-b` #a07830 (no inherit), `--nl` #c9a84c (no
-inherit; hairlines beside Next card). Also `--p` (`<number>`, 0) and `--a` (`<angle>`, 0deg) for
+(inherit, transparent), `--bd-a` #c9a84c / `--bd-b` #a07830 (no inherit). Also `--p` (`<number>`, 0) and `--a` (`<angle>`, 0deg) for
 the card-closing ring and frame.
 
 ## Rules that hold everywhere
@@ -161,8 +160,7 @@ soft radius.
 `var(--gold-btn-h)` (34px), padding 0 sideways, square corners; hover
 `linear-gradient(135deg,#ddb85c,#b08840)` (the gradient lightens, never `filter:brightness()`);
 press: `.btn-draw` scales to .97, `.cat-go-btn` to .98. Slim on purpose: under the card the
-question must be the brightest thing. Width differs: Next card `14.5em` (`design/under-card.md`),
-Draw Cards fills the sheet.
+question must be the brightest thing. Next card on the main screen is not this bar: it is the same word in gold on the plane, with no fill (`design/card-screen.md`); Draw Cards fills the sheet.
 
 **Motion rules.** Buttons never use `transition: all`: name the properties. Every `:hover` rule sits in
 `@media (hover:hover) and (pointer:fine)` so nothing stays lit after a phone tap; keyboard
@@ -179,8 +177,8 @@ never shrinks such text to fit; it changes the arrangement (wrap, stack, scroll)
 rule: "Text" above), the gold button, the corner rule and the After Dark red mapping.
 
 ## Index of `design/` (open one only when working on that screen)
-- `under-card.md`: bottom of the main screen, phone and wide: Next card, hairlines, Spotlight /
-  Menu / Ways to play / Save words, Menu panel.
+- `card-screen.md`: the whole main screen, phone upright, phone sideways and wide: the plane, Next card as a gold word,
+  Spotlight / Menu / Ways to play / Save words, Menu panel.
 - `three-twist.md`: where Three and Twist live.
 - `end-of-hand.md`: end message, Intermezzo back, the flip, Hold/Tap button, hand list.
 - `card-closes.md`: message-to-Intermezzo closing animation.
