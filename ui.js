@@ -1436,7 +1436,7 @@ window.addEventListener('resize', setWideScale);
   }
 
   sw.addEventListener('click', e => {
-    const b = e.target.closest('button[data-look]');
+    const b = /** @type {HTMLElement} */ (/** @type {Element} */ (e.target).closest('button[data-look]'));
     if (b) setLook(b.dataset.look);
   });
   if (root.dataset.look) { sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.look === root.dataset.look))); watch(); syncTicker(); }
