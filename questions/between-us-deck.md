@@ -446,6 +446,24 @@ career are Work's · people you lost are Grief's · what it still does to you, a
 Deep's · the future is Wish's.
 **Guardrail:** works for players in their twenties and for people with few childhood memories.
 
+### Attempts
+**App line:** You tried. Tell us how it went.
+**About:** Anything you went for, and how it went: the flops, the wins, the near misses and the
+comebacks, asked once it's over and fun to tell. Band 3, Beneath the Surface. Every card has an
+attempt in it.
+**Lines of thought:** a first try at something · learning something as an adult · going for
+something without being ready: an audition, a tryout, an application · a public flop: a speech,
+karaoke, a toast · a kitchen disaster in front of guests · fixing something yourself · a dare or a
+bet · a competition or race you entered · a plan that fell apart, and one that worked against the
+odds · trying to impress someone · a surprise you planned · a resolution · a business idea or side
+hustle · beginner's luck · trying again after failing · what you kept trying at the longest ·
+something you're glad you gave up on · getting through something hard, told from where it ended
+well.
+**Where it stops:** turning points and failures that still sting are Past's · small fond moments
+with no attempt are Warm's · holidays gone wrong are Unwind's · career moves and achievements at
+work are Work's · winning in a way you're not proud of is Shadow's · dating and its disasters are
+Romance's; one worst-date card lives here until there is a dating category.
+
 ### Deep
 **App line:** What you need, and who you let see it
 **About:** The questions that need trust: what you need from people, being seen and known, regret,
