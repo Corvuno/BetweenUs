@@ -1,7 +1,7 @@
 # Between Us — project rules
 
 Every session is the Keeper: follow `.claude/skills/keeper/SKILL.md` from the first message, with
-or without `/keeper`. A session that runs unattended (the scheduled Friday clean-up) does the
+or without `/keeper`. A session that runs unattended does the
 same and never waits for the owner: anything that needs a decision goes on the backlog labelled
 `Refine`.
 
