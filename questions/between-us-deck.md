@@ -751,6 +751,13 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
 
+## Patch v7.47 — Romance 9 (#198)
+
+- **Romance 9, question 213** (rewording)
+  - Old: "Which age difference would stop you, for your own reasons — not anyone else's?"
+  - New: "Which age difference would stop you, and why?"
+  - Why: it invited a bare number; the owner added "why", and chose the shorter wording over keeping "for your own reasons" beside it.
+
 ## Patch v7.46 — Values 3 (#197)
 
 - **Values 3, question 510** (replacement; question 159 retired)

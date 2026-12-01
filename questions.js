@@ -271,7 +271,7 @@ const NEWDECK_CARDS = [
   { id: 210, level: "date", question: "What relationship rule do you question more than you admit?" },
   { id: 211, level: "date", question: "Which frightens you more: a relationship costing your freedom, or no relationship at all?" },
   { id: 212, level: "date", question: "Have you ever loved two people at the same time — and what did you do about it?" },
-  { id: 213, level: "date", question: "Which age difference would stop you, for your own reasons — not anyone else's?" },
+  { id: 213, level: "date", question: "Which age difference would stop you, and why?" },
   { id: 214, level: "date", question: "Which love story — your own or borrowed — do you retell most gladly?" },
   { id: 215, level: "date", question: "What are you like single — and do you like that version?" },
   { id: 216, level: "date", question: "The one that got away, and whether they really did..." },
