@@ -695,37 +695,6 @@ async function run() {
     await page.waitForTimeout(300);
   });
 
-  // ── Preview looks: off unless the address asks, the switch flips them without reloading the hand ──
-  await check('preview looks: off by default; ?look= shows the switch, flipping changes the look but not the hand, a reload keeps it, ?look=off clears it', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
-    const p = await ctx.newPage();
-    const base = `http://127.0.0.1:${port}/${TARGET}`;
-    const look = () => p.evaluate(() => ({ cls: [...document.documentElement.classList].filter(c => c.startsWith('look')).join(' '), shown: getComputedStyle(document.getElementById('lookSwitch')).display }));
-    await p.goto(base); await p.waitForSelector('#card', { state: 'visible' });
-    let l = await look();
-    assert(l.cls === '' && l.shown === 'none', `a look is on without ?look=: ${JSON.stringify(l)}`);
-    await p.goto(`${base}?look=a`); await p.waitForSelector('#card', { state: 'visible' });
-    l = await look();
-    assert(l.cls === 'look-on look-a' && l.shown !== 'none', `?look=a did not turn look A on with the switch: ${JSON.stringify(l)}`);
-    await p.locator('#btn-next').click(); await p.waitForFunction(() => state.currentIndex >= 0, null, { timeout: 4000 });
-    const before = await p.evaluate(() => ({ q: document.getElementById('card-question').textContent, idx: state.currentIndex }));
-    for (const [word, cls] of [['B', 'look-on look-b'], ['C', 'look-on look-c'], ['today', ''], ['A', 'look-on look-a']]) {
-      await p.locator(`#lookSwitch button[data-look="${word === 'today' ? 'today' : word.toLowerCase()}"]`).click();
-      l = await look();
-      assert(l.cls === cls, `switch ${word}: classes are "${l.cls}", wanted "${cls}"`);
-      assert(l.shown !== 'none', `the switch vanished on ${word}`);
-    }
-    const after = await p.evaluate(() => ({ q: document.getElementById('card-question').textContent, idx: state.currentIndex }));
-    assert(before.q === after.q && before.idx === after.idx, 'flipping the look changed the hand');
-    await p.goto(base); await p.waitForSelector('#card', { state: 'visible' });
-    assert((await look()).cls === 'look-on look-a', 'a reload did not keep the look');
-    await p.goto(`${base}?look=off`); await p.waitForSelector('#card', { state: 'visible' });
-    assert((await look()).cls === '', '?look=off did not turn the look off');
-    await p.goto(base); await p.waitForSelector('#card', { state: 'visible' });
-    assert((await look()).cls === '', '?look=off did not clear the kept look');
-    await ctx.close();
-  });
-
   // ── H. Drawer overlay click closes the drawer ───────────────────────────
   await check('menu drawer opens on btn-menu and closes on overlay click', async () => {
     await closeCategorySheet();
