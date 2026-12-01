@@ -30,6 +30,11 @@ An entry is a few plain lines, not verbatim, with no date or mood.
   colour, Petrol) that differed mainly in background colour. Rejected: three times the same with a
   splash of colour. Why: the aim was one design language for the boxes from the grey-box layout,
   not a background.
+- **Parts before a whole.** Given a round of card borders, corners, top bars and tap looks, each
+  part with its own options and a mixer to combine them, meant as one design language. Rejected
+  before choosing: "we are doing elements again". Why: cohesion starts from one overall look and
+  feel (a mood, a palette, a theme that comes back everywhere); parts are cut from that afterwards,
+  and the Keeper should have said the brief was element by element before drawing.
 - **Ornament round today's card screen.** Given rounds of frames and scenes (frames in frames,
   stage, table, dial, wheel) around today's layout. Rejected as a mess and as "slapping an element
   on". Why: every option kept today's layout and wrapped it; the meaning came from real objects
