@@ -97,3 +97,27 @@ Selected deck. Colbert and The 36 hide Spotlight but keep Save.
   `#menuDrawer` (10px; 7px on screens up to 760px high; 5px up to 680px), and the sheet may take 92% of
   the screen's height. A line stays at least 44px tall. Adding a line means checking it still fits
   (the test "menu on a phone: every line and the foot are on screen").
+
+## Preview looks
+Three looks for this screen (version 2 of the spec: A Lacquer, B Deck colour, C Petrol), behind the address
+`?look=a|b|c`. Off unless asked: without the parameter nothing changes. `?look=today` shows the switch on today's look,
+`?look=off` clears it. The look is kept in storage (`bu.look`) once asked for, so a reload keeps it. While one is on, a quiet
+row of words (`#lookSwitch`: today, A, B, C; top left, bottom left on a phone sideways) flips between them without
+touching the hand. The script at the top of `between-us.html` sets `html.look-on` and `html.look-a|b|c` before the first
+paint; every rule is at the end of `styles.css` ("PREVIEW LOOKS") under those classes; `ui.js` keeps the switch and the
+ticker's share of the hand (`--lk-frac`). The ornament shapes are the four `<i>` in `.lk-art`; the dividers are the
+`.tr-look-a|b|c` drawings beside the original.
+- All three: the card (`--card-bg`) is darker than the plane and has no shadow; a tappable is a ring as tall as a capital
+  at a 2px weight; a quiet word gets a line half its length ending on a ring (`currentColor`: `--stone`, gold on touch;
+  leading on right-aligned words); Next card is three stepped gold lines, the longest the length of "NEXT CARD" (92px, shortened
+  on narrow phones and in the strips), pointing forward, each on a ring (Back mirrors it on a computer); the ticker is a
+  line 92px long, solid for the drawn share, a ring at the current card, the count beside it (under it in the strips). The
+  divider has a bold bar a side, the middle line running into the outer diamond and tracing it, one compass arc a side ending
+  on the outer ring, and the coloured pair.
+- A: plane copper 14% on `--bg`, band copper 8% round its edge; the plane's top edge rises to the centre in three steps
+  (sideways: each strip's inner top corner steps down towards the card). Divider bars end in three steps.
+- B: plane the deck's colour 16% (`--lk-preset`, a registered colour, so it eases when the deck changes), then bands of 11% and
+  7% under the card from the ticker down (sideways: vertical bands full height in the strips). Divider bars have rounded ends
+  and a speed line.
+- C: plane petrol 22%; two big quarter-bands (petrol 28% and 34%) in each top corner, the width of a third of a phone's screen or
+  a control stack on a computer. Divider arcs larger, ring ends solid discs.

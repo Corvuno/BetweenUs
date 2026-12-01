@@ -2132,3 +2132,122 @@ html.deck-docked:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chro
 @media (prefers-reduced-motion:reduce){
   body,.btn-draw,.btn-draw.hold-mode,#btn-next,#btn-next.hold-mode,.c-accent,.party-c-accent,.card-frame::after,.party-frame::after{transition:none;}
 }
+
+/* ══ PREVIEW LOOKS (version 2) — three looks for the card screen, behind ?look=a|b|c (design/card-screen.md, "Preview looks") ══
+   Off unless the address asks for one: the script at the top of between-us.html sets html.look-on and html.look-a|b|c, and every
+   rule below hangs on those. Shared: the card is darker than the plane and loses its shadow; tappables are a ring as tall as a
+   capital at the solid weight; quiet words a line half their length; Next card three stepped lines in gold ending on rings;
+   the ticker a line as long as "NEXT CARD"; the divider has a drawing of its own. A: the plane's top edge in three steps.
+   B: the deck's colour with a floor of three bands. C: petrol with big quarter-bands in the top corners. */
+@property --lk-preset{syntax:'<color>';inherits:true;initial-value:#c9a84c;}
+.lk-art,.look-switch,.tr-look{display:none;}
+html[data-look] .look-switch{display:flex;align-items:center;gap:6px;position:fixed;z-index:3;top:max(4px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));
+  font:500 var(--fs-1)/1 'Jost',sans-serif;letter-spacing:var(--track-1);color:var(--text-helper);}
+.look-switch button{background:none;border:0;padding:8px 4px;margin:0;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;transition:color .2s;}
+.look-switch button[aria-pressed="true"]{color:var(--cream);}
+@media (hover:hover) and (pointer:fine){.look-switch button:hover{color:var(--gold);}}
+.look-switch button:focus-visible{outline:none;text-decoration:underline solid var(--gold) 1px;text-underline-offset:6px;}
+
+html.look-on{--lk-ring:9px;--lk-w:2px;--lk-word:92px;--lk-gap:8px;--lk-nl:clamp(30px,calc(100vw - 345px),92px);   /* a ring as tall as a capital; the solid weight; the length of "NEXT CARD" */
+  --lk-ground:var(--lk-plane);}
+html.look-a{--lk-plane:color-mix(in srgb,var(--copper) 14%,var(--bg));--lk-bandc:color-mix(in srgb,var(--copper) 8%,var(--bg));--lk-band:10px;--lk-sh:12px;}
+html.look-b{--lk-preset:var(--preset,var(--gold));transition:--lk-preset .5s ease;
+  --lk-t1:color-mix(in srgb,var(--lk-preset) 16%,var(--bg));--lk-t2:color-mix(in srgb,var(--lk-preset) 11%,var(--bg));--lk-t3:color-mix(in srgb,var(--lk-preset) 7%,var(--bg));--lk-plane:var(--lk-t1);}
+html.look-c{--lk-plane:color-mix(in srgb,var(--petrol) 22%,var(--bg));--lk-q1:color-mix(in srgb,var(--petrol) 28%,var(--bg));--lk-q2:color-mix(in srgb,var(--petrol) 34%,var(--bg));--lk-R:33vw;}
+html.look-a:where(.pc){--lk-sh:22px;--lk-band:clamp(14px,1.6vw,26px);}
+html.look-c:where(.pc){--lk-R:214px;}
+@media (prefers-reduced-motion:reduce){html.look-b{transition:none;}}
+
+html.look-on .card{box-shadow:none;}
+html.look-on .app::before,html.look-on .app::after{z-index:-2;}
+html.look-on .tr-svg:not(.tr-look){display:none;}
+html.look-a .tr-look-a,html.look-b .tr-look-b,html.look-c .tr-look-c{display:block;}
+
+/* ── the plane (upright and computer: .app::before; sideways: the two strips) ── */
+html.look-on .app::before,html.look-on:not(.pc) .app::after{background:var(--lk-plane);}
+html.look-a .app::before{border:var(--lk-band) solid var(--lk-bandc);border-bottom:0;box-sizing:border-box;}
+html.look-on .lk-art{display:block;position:absolute;z-index:-1;pointer-events:none;grid-column:1 / -1;left:50%;width:100vw;transform:translateX(-50%);}
+html.look-on:where(.pc) .lk-art{left:var(--plane-in);right:var(--plane-in);width:auto;transform:none;}
+html.look-on .lk-art i{position:absolute;box-sizing:border-box;}
+/* A: the plane's top edge rises towards the centre in three hard-edged steps, each with the band round its edge */
+html.look-a .lk-art{grid-row:2;top:calc(var(--plane-pad) * -1);height:0;}
+html.look-a .lk-art i{left:50%;transform:translateX(-50%);background:var(--lk-plane);border:var(--lk-band) solid var(--lk-bandc);border-bottom:0;}
+html.look-a .lk-art i:nth-child(1){width:86%;bottom:calc(var(--lk-band) * -1);height:calc(var(--lk-sh) + var(--lk-band));}
+html.look-a .lk-art i:nth-child(2){width:58%;bottom:calc(var(--lk-sh) - var(--lk-band));height:calc(var(--lk-sh) + var(--lk-band));}
+html.look-a .lk-art i:nth-child(3){width:30%;bottom:calc(var(--lk-sh) * 2 - var(--lk-band));height:calc(var(--lk-sh) + var(--lk-band));}
+html.look-a .lk-art i:nth-child(4){display:none;}
+/* B: a floor of three bands under the card from the ticker down (the plane is the first), top corners rounded like the plane's */
+html.look-b .lk-art{grid-row:4 / -1;top:0;bottom:calc(var(--app-pb) * -1);}
+html:where(.pc).look-b .lk-art{grid-row:-2 / -1;}
+html.look-b .lk-art i{left:0;right:0;bottom:0;border-radius:var(--plane-r) var(--plane-r) 0 0;}
+html.look-b .lk-art i:nth-child(1){display:none;}
+html.look-b .lk-art i:nth-child(2){top:30%;background:var(--lk-t2);}
+html.look-b .lk-art i:nth-child(3){top:62%;background:var(--lk-t3);}
+html.look-b .lk-art i:nth-child(4){display:none;}
+/* C: two big quarter-bands of flat tone in each top corner, sharing the corner's centre */
+html.look-c .lk-art{grid-row:2;top:calc(var(--plane-pad) * -1);height:var(--lk-R);border-radius:var(--plane-r) var(--plane-r) 0 0;overflow:hidden;}
+html.look-c .lk-art i{top:0;width:var(--lk-R);height:var(--lk-R);}
+html.look-c .lk-art i:nth-child(1){left:0;border-radius:0 0 100% 0;background:var(--lk-q1);}
+html.look-c .lk-art i:nth-child(2){left:0;width:calc(var(--lk-R) * .62);height:calc(var(--lk-R) * .62);border-radius:0 0 100% 0;background:var(--lk-q2);}
+html.look-c .lk-art i:nth-child(3){right:0;border-radius:0 0 0 100%;background:var(--lk-q1);}
+html.look-c .lk-art i:nth-child(4){right:0;width:calc(var(--lk-R) * .62);height:calc(var(--lk-R) * .62);border-radius:0 0 0 100%;background:var(--lk-q2);}
+
+/* ── the ticker: a line as long as "NEXT CARD", solid for the drawn share, a ring at the current card, the count beside it (--lk-frac, ui.js) ── */
+html.look-on .ticker{width:auto;max-width:none;flex-direction:row;align-items:center;gap:14px;}
+html.look-on #progress{width:var(--lk-word);height:var(--lk-ring);padding:0;margin:0;box-sizing:border-box;position:relative;flex:none;-webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(var(--border-strong),var(--border-strong)) left center/100% 1px no-repeat,linear-gradient(var(--gold),var(--gold)) left center/calc(var(--lk-frac,0) * 100%) var(--lk-w) no-repeat;}
+html.look-on #progress>*{display:none;}
+html.look-on .prog-count-rule{display:none;}
+html.look-on #progress::after{content:'';position:absolute;top:0;left:calc(var(--lk-frac,0) * (100% - var(--lk-ring)));width:var(--lk-ring);height:var(--lk-ring);box-sizing:border-box;border:var(--lk-w) solid var(--gold);border-radius:50%;background:var(--lk-ground);}
+
+/* ── tappables: quiet words get a line half their length (--stone, gold on touch) ending on a ring; right-aligned words lead with it ── */
+html.look-on .quiet-word .row-lbl{position:relative;display:inline-block;}
+html.look-on .quiet-word .row-lbl::after{content:'';position:absolute;left:calc(100% + var(--lk-gap));top:50%;width:50%;height:1px;background:currentColor;}
+html.look-on .quiet-word .row-lbl::before{content:'';position:absolute;left:calc(150% + var(--lk-gap));top:50%;width:var(--lk-ring);height:var(--lk-ring);box-sizing:border-box;border:var(--lk-w) solid currentColor;border-radius:50%;transform:translateY(-50%);}
+html.look-on:not(.pc) #btn-menu .row-lbl::after,html.look-on:where(.pc) #screenRow .row-lbl::after{left:auto;right:calc(100% + var(--lk-gap));}
+html.look-on:not(.pc) #btn-menu .row-lbl::before,html.look-on:where(.pc) #screenRow .row-lbl::before{left:auto;right:calc(150% + var(--lk-gap));}
+html.look-on #btn-prev .row-lbl::before,html.look-on #btn-prev .row-lbl::after{content:none;}
+/* Next card: three stepped lines in gold, the longest as long as the word, pointing forward, each ending on a ring; Back mirrors it on a computer */
+html.look-on #btn-next{position:relative;padding-right:calc(var(--lk-nl) + var(--lk-ring) + 12px);}
+html.look-on #btn-next::after,html.look-on:where(.pc) #btn-prev::before{content:'';position:absolute;top:50%;height:25px;width:calc(var(--lk-nl) + var(--lk-ring));transform:translateY(-50%);
+  --lk-ln:linear-gradient(var(--bd-a),var(--bd-a));--lk-rg:radial-gradient(circle at center,transparent calc(var(--lk-ring) / 2 - var(--lk-w) - .1px),var(--bd-a) calc(var(--lk-ring) / 2 - var(--lk-w)) calc(var(--lk-ring) / 2 - .5px),transparent calc(var(--lk-ring) / 2));
+  background:
+    var(--lk-ln) 0 4.5px/var(--lk-nl) var(--lk-w) no-repeat,var(--lk-ln) 0 11.5px/calc(var(--lk-nl) * .66) var(--lk-w) no-repeat,var(--lk-ln) 0 18.5px/calc(var(--lk-nl) * .33) var(--lk-w) no-repeat,
+    var(--lk-rg) var(--lk-nl) 0/var(--lk-ring) var(--lk-ring) no-repeat,var(--lk-rg) calc(var(--lk-nl) * .66) 7px/var(--lk-ring) var(--lk-ring) no-repeat,var(--lk-rg) calc(var(--lk-nl) * .33) 14px/var(--lk-ring) var(--lk-ring) no-repeat;}
+html.look-on #btn-next::after{right:0;}
+html.look-on:where(.pc) #btn-prev::before{right:calc(100% + 12px);transform:translateY(-50%) scaleX(-1);}
+
+/* ── the divider's own drawings: bold bar, the middle line woven into the outer diamond, one compass arc a side, the coloured pair ── */
+.tr-bar{stroke:var(--gold);stroke-width:4px;stroke-linecap:round;}
+.tr-speed{stroke:var(--gold);stroke-width:1px;}
+.tr-step{fill:var(--gold);stroke:none;}
+.tr-arc{stroke:var(--gold);stroke-width:1px;}
+.tr-arc--big{stroke-width:1.4px;}
+.tr-look .tr-ring{fill:var(--bg);}
+.tr-disc{fill:var(--gold);stroke:none;}
+.tr-look .tr-fine{stroke:var(--gold);stroke-width:1px;}
+
+/* ── sideways phone: the strips are the plane ── */
+@media (orientation:landscape) and (max-height:500px){
+  html.look-on:not(.pc) .lk-art{display:none;}
+  html.look-on:not(.pc){--lk-nl:30px;--lk-gap:6px;}
+  html.look-on:not(.pc) .quiet-word .row-lbl::after{width:30%;}
+  html.look-on:not(.pc) .quiet-word .row-lbl::before{left:calc(130% + var(--lk-gap));}
+  html.look-on:not(.pc) #btn-menu .row-lbl::before{left:auto;right:calc(130% + var(--lk-gap));}
+  html.look-on:not(.pc) .ticker{flex-direction:column;gap:8px;}
+  html.look-a:not(.pc) .app::before{border:0;border-left:var(--lk-band) solid var(--lk-bandc);
+    clip-path:polygon(0 0,calc(100% - 36px) 0,calc(100% - 36px) 16px,calc(100% - 24px) 16px,calc(100% - 24px) 32px,calc(100% - 12px) 32px,calc(100% - 12px) 48px,100% 48px,100% 100%,0 100%);}
+  html.look-a:not(.pc) .app::after{border:0;border-right:var(--lk-band) solid var(--lk-bandc);
+    clip-path:polygon(36px 0,100% 0,100% 100%,0 100%,0 48px,12px 48px,12px 32px,24px 32px,24px 16px,36px 16px);}
+  html.look-b:not(.pc) .app::before{background:linear-gradient(90deg,var(--lk-t3) 0 33.4%,var(--lk-t2) 0 66.7%,var(--lk-t1) 0);}
+  html.look-b:not(.pc) .app::after{background:linear-gradient(270deg,var(--lk-t3) 0 33.4%,var(--lk-t2) 0 66.7%,var(--lk-t1) 0);}
+  html.look-c:not(.pc) .app::before{background:radial-gradient(circle at 0 0,var(--lk-q2) 0 52px,var(--lk-q1) 0 84px,transparent 0),var(--lk-plane);}
+  html.look-c:not(.pc) .app::after{background:radial-gradient(circle at 100% 0,var(--lk-q2) 0 52px,var(--lk-q1) 0 84px,transparent 0),var(--lk-plane);}
+  html[data-look]:not(.pc) .look-switch{top:auto;bottom:max(0px,env(safe-area-inset-bottom));}   /* the logo is at the top here */
+  html[data-look]:not(.pc) .look-switch button{padding:2px 4px;}
+}
+/* phone upright: Spotlight, Ways to play or Save share the row with Next card, so their line is a quarter of the word */
+@media not all and (orientation:landscape) and (max-height:500px){
+  html.look-on:not(.pc) #screenRow .row-lbl::after{width:25%;}
+  html.look-on:not(.pc) #screenRow .row-lbl::before{left:calc(125% + var(--lk-gap));}
+}
