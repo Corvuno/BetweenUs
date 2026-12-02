@@ -37,6 +37,12 @@ quotes, dates or moods.
   before choosing: "we are doing elements again". Why: cohesion starts from one overall look and
   feel (a mood, a palette, a theme that comes back everywhere); parts are cut from that afterwards,
   and the Keeper should have said the brief was element by element before drawing.
+- **A style drawn as screens.** Asked for a general style first (one visual language), given four
+  directions drawn as whole screens around a frame, then pushed by the Keeper towards bold solid
+  shapes for fizz. Rejected: screens again, all heavy with no light touch, and the frame moved
+  today's controls. Why: a language is shown as its elements on their own (lines, edges, corners,
+  tap words, headings, colour, type); fizz is a light hand, small bright points among fine lines;
+  the live app's layout stays as it is.
 - **Ornament round today's card screen.** Given rounds of frames and scenes (frames in frames,
   stage, table, dial, wheel) around today's layout. Rejected as a mess and as "slapping an element
   on". Why: every option kept today's layout and wrapped it; the meaning came from real objects
