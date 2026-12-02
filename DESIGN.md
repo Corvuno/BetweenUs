@@ -41,8 +41,7 @@ morning.
 The problem this file is for: "I like most elements of the game. The problem is it looks
 incohesive. It should look more the same, but in another way." Cohesion is one thought done
 everywhere: the same few shapes, lines, headings and tap signals on every screen, phone and
-computer alike, so the app reads as one application. The same kind of thing behaves the same way
-everywhere.
+computer alike, so the app reads as one application.
 
 A design is judged whole, on the screen and at the moment it is used: a part works because of what
 sits around it, and something turned down in one place can be right in another. Pretty and
@@ -55,17 +54,16 @@ deck's own pieces; their objects and layouts stay behind.
 From across the table the screen is something to look at: one strong overall shape, sure of
 itself, with a clear order that tells the eye where to go. Up close it has a lot of air, so each
 part is its own and nothing smothers you. The owner's references (`.claude/keeper/references/`)
-all work this way: a big, simple shape from afar, fine work worth finding up close.
+work this way.
 
 The light touch: "it's not about the amount of gold, it's what you do with it." Strength comes
 from the overall shape and from how fine work is gathered, not from thickness. A thin, even
 screen where everything is equally quiet has no order and is not the light touch either.
 
-Everything leads to one centre, the way the owner's card backs lead to their eye or star. In this
-app the centre is the question.
-
-The overall shape matters as much as the detail. The streamline house and the stepped glass lamp
-on the owner's boards carry themselves through geometry and silhouette alone.
+There is always something for the eye to focus on, and clear lines that lead it there: a
+hierarchy, which need not be a centre. The overall shape matters as much as the detail; a good
+piece carries itself through geometry and silhouette alone. Rhythm and repetition make it
+sparkle, and layers give it depth.
 
 ## Colors
 
@@ -78,15 +76,14 @@ It's always two distinct colours that show you what you have activated, which I 
 gives it colour and it changes a bit while you play. It makes the game feel alive and not dull. So
 that should absolutely stay."
 
-The card face may carry a colour of its own.
+The card face may carry a colour of its own. Colour runs in one family.
 
 ## Typography
 
 Fixed, not up for discussion: the title in Poiret One, the question in Bodoni Moda, and the
 category header above the question.
 
-The fonts in the app: Poiret One, Bodoni Moda, Federo and Jost. Federo on every tappable thing
-works but is not it.
+The fonts in the app: Poiret One, Bodoni Moda, Federo and Jost.
 
 "The biggest thing is the title, then the question, then the category, and then the rest of things.
 There are a few headings."
@@ -103,18 +100,16 @@ Also fixed: the card's shape, and its top line in the category colour.
 
 ## Elevation & Depth
 
-"Like the back of a card. Recognisable from far and pretty up close." Three tones in layers, as in
-the owner's favourite card backs (grey, black and gold), give the depth: something faint behind
-something clear, planes stacked on planes, all made by tone and never by light.
+"Like the back of a card. Recognisable from far and pretty up close." Tones in layers give the depth:
+something faint behind something clear, made by tone and never by light.
 
 ## Shapes
 
 "Art Deco shapes. A lot of graphical, straight lines and bent lines. Round next to straight. Any Art
 Deco shape could be."
 
-The owner loves round shapes: rings, discs, arcs, capsule ends, drawn with the compass. Geometric
-over freely curved. What makes a piece work is contrast: round living inside straight, ornament
-set against a plain shape, like the stepped base of the lamp setting off its clean glass fan.
+The owner loves round shapes, and geometric over freely curved. What makes a piece work is
+contrast: round living inside straight, ornament set against a plain shape.
 
 Lines have a job and a direction and lead the eye somewhere. Every mark is there for a reason that
 can be said.
@@ -125,12 +120,10 @@ can be said.
 way to get into Menu and Spotlight. And the Menu, where the deck has space for the presets that draw
 a number of cards, the chapters that hold categories that hold cards, and the way it shuffles."
 
-Interactions are clear at a glance. What can be tapped shows it through colour, symbol, placement
-and line work, without a box around it; what opens shows that it opens. A control is as elaborate
-as what it does, and is found without thinking: attention belongs to the people at the table.
+Interactions must be clear. A control is as elaborate as what it does, and is found without
+thinking: attention belongs to the people at the table.
 
-Parts travel: a corner, a line or an emblem good on its own comes back, layered or smaller,
-elsewhere in the app.
+Parts travel: what is good on its own comes back, layered or smaller, elsewhere in the app.
 
 Fixed: the logo (two overlapping diamonds, meaning "between us", at the centre of the line under
 the name) and Next card as a gold word.

@@ -104,3 +104,8 @@ quotes, dates or moods.
 - **Rules piling up.** Given Keeper files full of always/never lines written after misses. The
   owner felt like fighting jelly. Why: later sessions obeyed them to the letter, which narrowed the
   work and caused the next miss.
+- **Examples written in as rules.** Given a design overview that named the menu's unfolding, the
+  lamp's base, the house and the card backs' eye inside its lines, and one centre for everything
+  read from three pictures. Called overcorrecting again. Why: the owner talks in examples; the
+  point behind one (interactions must be clear, the eye needs something to land on) goes into the
+  core, the example stays in the conversation.
