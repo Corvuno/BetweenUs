@@ -26,6 +26,12 @@ quotes, dates or moods.
   overlapping rings. Loved the rail; the rings "really cool, but too complex for what it does".
   Why: a control is as elaborate as its job.
 
+- **The gold card's gold.** Given a read of the gold winged card back: even its solid gold is cut
+  into thin stripes with black gaps, and its lines come in two close weights (fine for the flow,
+  slightly firmer for what matters). The owner said that is exactly what they see, and that it is
+  the light touch. Why: it looked at how the weight is handled instead of how much gold there is,
+  which the heavy rounds had missed.
+
 ## Went wrong
 
 - **Preview looks A/B/C.** Given three card-screen looks behind a preview link (Lacquer, Deck
