@@ -1,180 +1,188 @@
 ---
 name: art-deco
-description: Art Deco for Between Us, in two layers kept apart. This file is the style in general (where it comes from, its grammar, how it is built, what is not Deco), mapped to the reference pictures in .claude/keeper/references/. owner-taste.md beside it is what the owner likes in it. Load both before designing, judging or describing any look in this product; the designer agent always does.
+description: How to see, design and judge Art Deco - how the style handles weight, gold, line, shape, colour, rhythm and space, and why it works. A general craft skill, for any product or object. Load it before designing, judging or describing anything meant to be Art Deco.
 ---
 
 # Art Deco
 
-Between Us speaks Art Deco: "pretty and elegant, and also bold and out there" (`vision.md`). No
-general design skill knows the style, so this one holds it. It has two layers, and keeping them
-apart matters:
+This is a way of looking, not a checklist. It explains how Art Deco handles weight, gold, line,
+shape, colour and space, and why it works, so you can design and judge a case it never mentions.
+Where a sentence sounds like a rule, it is a tendency with a reason; when the reason doesn't hold
+for the piece in front of you, follow the reason. What a particular product needs from the style
+(what must read first, its colours, its owner's taste) comes from that product's own design
+brief, not from here.
 
-- **This file is Deco in general**: what the style is, what makes a shape Deco and what only
-  looks a bit like it. It lets you judge whether something is good Deco at all, and it gives you
-  more to draw from than the owner's favourites.
-- **`owner-taste.md` is what the owner likes** within Deco and beyond it, from their four
-  moodboards and their own words. Where the two differ, the owner's taste decides what is made;
-  this file decides whether it is well made.
+## What the ornament is for
 
-A design is good for this product when it is real Deco (this file), is what the owner likes
-(`owner-taste.md`), fits the app as it is (`look.md`, `DESIGN-SYSTEM.md`) and serves the
-question on the card (`taste.md`).
+Deco ornament frames and leads to something: a door, a clock face, a name, a jewel, a figure. The
+thing it holds reads first and the ornament makes it feel special. When ornament competes with
+what it holds, it has stopped being Deco and become decoration. Good Deco ornament also grows out
+of the piece's own construction, from one idea, rather than being placed around it.
+
+## The heart of it: how weight is handled
+
+Art Deco is not a list of shapes (fans, sunbursts, ziggurats). At its best it is a way of handling
+weight: a clear hierarchy, so the eye always has something to focus on, and clear lines that
+lead it there. The focus doesn't have to be one centre. A green and gold fan wall has no single
+middle: the rhythm of the arcs carries the eye up to the one gold fan where the gold gathers. A
+divider leads along its bundles to its jewel; a frame leads round to its corners. The eye follows
+the lines to where things gather, rests in the quiet, and comes back. Everything else here is a
+way of getting that.
+
+**Far a strong shape, close a lot of air.** From across a room a good piece reads as one clear
+silhouette worth looking at. Up close it opens into fine work with room between the lines, so it
+rewards a look without smothering. A piece that only works from far turns heavy; one that only
+works up close turns flimsy and loses its order.
+
+**It's what you do with gold, not how much.** A black playing card with a gold winged figure can
+carry a great deal of gold and still feel light, because almost none of it is a smooth slab. Look
+closely and even the solid wings are stripes: gold cut into thin bands with black gaps between
+them, the way an engraver or a die-cutter would make it. The dark shows through the gold
+everywhere. That is how Deco is rich without being heavy. A plain filled area of gold, at any
+size, is where heaviness starts.
+
+**Weight from gathering, not thickness.** Lines stay fine. Presence comes from more lines, closer
+together, gathered where it matters: a bundle, a double rule, a row of dots, a fan of rays. A
+second weight, a touch firmer, marks what should read first (the jewel at the centre of a divider,
+a main spine, the ring that holds the rest). In a good set of Deco dividers the hexagons, rings and
+diamonds are drawn a little firmer than the long trailing lines, and that small difference is why
+the centre reads first. When something needs to be stronger, first gather more fine lines, or put
+a field of tone behind it.
+
+**Mass, when there is any, is tone.** Real weight comes from a flat field of colour or dark tone,
+with the fine line laid on top as its edge, or from gold that is broken up: ribbed, cut, engraved.
+
+## Contrast is the engine
+
+Deco gets its life from opposites set right next to each other.
+
+- **Round inside straight.** Arcs, rings, fans and quarter circles held by a calm straight edge: a
+  big circle running through a rectangular frame, a quarter circle inside a right-angled corner, a
+  hexagon held between rings.
+- **Ornament against plain shape.** A French frosted-glass wall lamp shows it best: the glass fan is
+  clean stepped geometry with no decoration at all, and the ornament lives only in the brass base.
+  Each makes the other read. Ornament everywhere cancels itself out; put it where it has a plain
+  shape to play against.
+- **Gathering against quiet.** Detail collects at a few places (a centre disc, the corners, the
+  middle of an edge) with quieter stretches between. The quiet is part of the design.
+- **Firm against fine**: two close line weights, each with a job.
+
+## Shape and silhouette
+
+The overall shape matters as much as any detail. A Streamline house or that lamp has almost no
+ornament and is elegant through geometry alone: how the masses step, curve and balance, and what
+they do from afar. Before any inner work, decide the outline, how it sits in its space, and whether
+it reads as one thing. Density and ornament come after, and can be turned up or down per part
+without losing the family: a box lid can be rich, a frame airy, a page calm, and they belong
+together because they share the same handling of weight and contrast.
+
+Symmetry about a centre line is Deco's natural stance: frontal, like a door or a façade, often
+mirrored top to bottom as well, as playing cards are, so it reads from either side. When a piece is
+symmetrical its centre is often the richest place, but a repeat, a corner or one accent in a field
+can hold the focus just as well, as long as the lines lead there.
+
+Curves have a centre you could point to: compass arcs, rings, nested arches, quarter-circle
+corners, fan scales. A built curve sits easily beside a straight line; a freehand one fights it.
+Natural subjects (wings, birds, flowers, water, the Egyptian eye) appear, made with the compass and
+ruler: feathers as stepped rows, petals as arcs, water as stacked parallels. That is the
+difference from Art Nouveau, the style before, which drew the same subjects as free, swirling
+growth.
+
+## Rhythm and layers
+
+**Rhythm.** Rays, dots, steps, fans and bands repeat evenly, or change by a clear step. The repeat
+is what sparkles: a row of tiny dots along an edge, rays alternating long and short, a band of small
+diamonds. Small, precise, repeated sparks at the gathering points give fizz without busyness; a
+few kinds of mark, repeated, sparkle more than many different ones. Every
+mark has a reason you can say: an angle step, a spacing, a place in the construction. That ruled
+quality is what separates Deco from decoration.
+
+**Layers.** Depth comes from stacking: a ground, something faint behind (a grey hairline pattern, a
+ghost of the same contour), and the clear line or gold in front. Planes of tone overlap with hard
+edges; a fan stands in front of an arch; a line passes behind a solid. Depth built this way stays
+crisp at any size, where glow, blur or soft shadow would only imitate it.
+
+**Line ends.** A line finishes on something: a dot, a ring, a small bar, a step, a turn into another
+line, a meeting. A line that just stops looks unfinished; one that ends well looks made. And a
+line goes somewhere: it leads the eye to what the piece holds, rather than only sitting beside it.
+
+**Frames and corners.** A Deco border is often several nested frames, each with its own job (an
+edge, a line, a band of small repeats, an inner line), cut or stepped at the corners and the middle
+of each side, with the cuts getting their own small ornament. Corners are built: chamfered, stepped,
+notched with a quarter circle, or filled with a small fan, the frame lines crossing and running past
+each other instead of meeting in a plain right angle.
+
+## Material and texture
+
+Deco's beauty is partly material: gold leaf and brass, black lacquer, marble, frosted and pressed
+glass, veneers laid as a mirror image about a centre line, inlay, shagreen, enamel. Many great Deco
+pieces are not drawings of a texture; they are stone, they are gilding, they are glass.
+
+In a drawn or screen design, texture works when it belongs to a thing: veining inside a marble fan,
+the brushed surface of a brass edge, a touch in one spot that makes a surface come alive. It
+brings a part close and tangible, and it is strongest when the plain areas around it stay plain:
+the same contrast that drives everything else.
+
+## Colour
+
+Colour is handled the way weight is: a few fields, held by fine line.
+
+- **One family, many tones.** A blue Deco card box can be all blues: a deep navy ground, a mid blue
+  in flat fields (rings, a star, arched end panels), and one pale fine line drawn over both. Depth
+  comes from stepping the tone, not from adding colours, so the piece stays calm with a lot going
+  on.
+- **Two tones alternating, metal as the edge.** A green and gold fan panel alternates a dark and a
+  lighter green from fan to fan, so the rhythm is carried by tone; the gold only draws rims and
+  ribs, with one gold fan as the place where it gathers. Colour is the mass, gold is the line.
+- **Gold on dark, with a ghost between.** Black ground, a grey pattern far behind, gold in front.
+  The grey is a colour used as depth rather than accent.
+- **Flat areas, hard edges.** A colour fills a shape; it is rarely a wash or a gradient. Where two
+  areas meet the edge is clean, often marked by the fine line.
+- **Light grounds** (cream, ivory, white render, frosted glass) work the same way in reverse: the
+  dark line or the metal is the drawing, and the shape does the rest.
+- The classic grounds are black, navy, petrol, jade, burgundy, slate and cream; the classic metals
+  gold, brass, silver and chrome.
 
 ## Where it comes from
 
-Art Deco is the decorative style of roughly the two decades between the World Wars, named after
-the 1925 Paris *Exposition internationale des Arts décoratifs et industriels modernes*. It was the
-first style to be modern and luxurious at once: ornament made with the geometry of the machine.
+Art Deco is the style of roughly the two decades between the World Wars, named after the 1925 Paris
+exposition of decorative arts. It joined luxury ornament to the geometry of the machine. Its
+sources explain its shapes: the Vienna Secession (the grid, ornament inside a frame), Cubism
+(faceted planes), the Ballets Russes (saturated colour on black), Tutankhamun's tomb (wings, the
+eye, the scarab, gold on black), stepped pyramids (the ziggurat), and the machine itself (the
+repeated part, chrome).
 
-- **Its sources** explain its shapes. The Vienna Secession and Wiener Werkstätte gave it the
-  square, the grid and ornament kept inside a frame. Cubism and Futurism gave it faceted planes
-  and lines of speed. The Ballets Russes gave it saturated colour on black. The opening of
-  Tutankhamun's tomb (1922) gave it the Egyptian vocabulary: wings, the eye, the scarab, the
-  lotus, stepped pylons and gold on black. Mesoamerican stepped pyramids gave it the ziggurat.
-  The machine gave it the gear, the rivet, chrome and the repeated part.
-- **French luxe (the 1920s)**: one-off objects in rare materials. Ruhlmann's furniture in macassar
-  ebony and ivory inlay, Lalique and Sabino frosted glass, Edgar Brandt's wrought iron (gates and
-  screens of fans, spirals and bars), Jean Dunand's lacquer, Cassandre's posters. Ornament is
-  dense, fine and precious.
-- **American skyscraper Deco (late 1920s and early 1930s)**: the Chrysler Building's crown of
-  stacked sunburst arches, the Empire State and Rockefeller Center. New York's 1916 zoning law
-  forced towers to step back as they rose; the setback became the style's signature shape.
-  Lobbies, elevator doors and mailboxes carried fans and rays in inlaid wood and metal.
-- **Streamline Moderne (the 1930s)**: the Depression and the age of the aeroplane and ocean liner
-  strip the ornament back. Horizontal bands, rounded corners, porthole windows, three parallel
-  "speed lines", white render and chrome. Bold in form, quiet in decoration.
-- **Its materials teach its look**: gold leaf and brass against black lacquer; chrome; frosted and
-  pressed glass in stepped fans; burr walnut and other veneers laid as a mirror image about a
-  centre line; inlay and marquetry (flat areas of different materials meeting at a hard edge);
-  shagreen; terrazzo; enamel. Depth in Deco comes from materials and planes set against each
-  other, never from soft light.
+It had two temperaments, and knowing which one a job wants matters:
 
-## The grammar
+- **The fine, precious side**: Cartier and Boucheron jewellery, Lalique and Sabino glass, engraved
+  menus and invitations, Ruhlmann's inlaid furniture, Puiforcat's silver, Egyptian-revival playing
+  cards and boxes. Fine line, rare material, detail you discover, richness carried lightly.
+- **The loud, monumental side**: skyscraper crowns, cinema façades, posters with big sunbursts and
+  chevrons, heavy fills. Commanding from far; heavy when it becomes the whole voice of something
+  meant to be handled up close.
 
-These are the moves that make a shape Deco. Each one says how it is built and where to see it in
-the references (`.claude/keeper/references/`, file names below).
+Streamline Moderne, the later 1930s, stripped ornament back to shape: horizontal bands, curved
+corners, porthole windows, white render, chrome. It teaches silhouette.
 
-1. **Symmetry about one axis.** Nearly everything is mirrored left to right about a vertical
-   centre, often top to bottom as well. The composition is frontal, like a façade or a door. The
-   centre is the most important and usually the richest place. *Seen in:* almost all; clearest in
-   `poster-door-sunrise-gold-on-black.jpg`, `egyptian-gold-box-front.jpg`,
-   `owner-cabinet-mirrored-grain.jpg`.
-2. **The stepped setback (ziggurat).** A shape narrows in steps as it rises, or an outline steps
-   in towards the centre. It turns a rectangle into a tower, a frame corner into a staircase, a
-   line's end into a bracket. *Seen in:* `poster-tower-arches-gold-on-black.jpg`,
-   `sconce-stepped-glass-*.webp`, `streamline-house-stepped-bay.jpg`,
-   `gold-frames-hatched-panels-boxes.jpg`, `pattern-fans-and-stepped-frames.jpg`.
-3. **Fan, sunburst and sunrise.** Rays spread from one point, usually a half circle sitting on a
-   base, so the fan rises. Rays are evenly spaced by angle, often alternating long and short, and
-   often held inside an arch or a stepped outline. *Seen in:* `elevator-doors-fan-inlaid-wood.jpg`,
-   `gate-sunrise-bars.jpg`, `gates-iron-sunburst.jpg`, `emblems-twelve-fan-shapes.jpg`,
-   `sunbursts-in-diamonds-on-teal.jpg`, `fan-scales-green-and-gold.jpg`.
-4. **Chevron and zigzag.** Pointed angles stacked or repeated: speed, energy, the stepped pyramid
-   seen in outline. *Seen in:* `emblems-fans-and-chevrons.jpg`, `poster-fan-and-chevrons-gold.jpg`,
-   `dividers-stepped-bars-and-dots.jpg`.
-5. **Lines in bundles, ending on terminals.** Lines come in parallel groups (three is the classic
-   number, five and seven too), evenly spaced, often of stepped lengths: the line nearest the
-   centre reaches furthest, or the reverse. A line never just stops: it ends on a dot, a ring, a
-   small bar, a step or a turn into another line. A bundle can turn a corner together, keeping its
-   spacing, like the bands of a streamline building. *Seen in:* all the `dividers-*` sheets,
-   `circuit-lines-heart-mark.jpg` (lines ending on square terminals),
-   `streamline-house-curved-balconies-bw.jpg`, `streamline-stepped-curves-concrete.jpg`.
-6. **Curves are constructed.** Deco curves come from a compass: arcs about fixed centres, nested
-   arches, concentric rings, half circles, quarter-circle corners, fan scales (overlapping arcs in
-   a brick pattern). A curve has a centre you could point to. Free, flowing curves are the
-   exception and come from Streamline (a band rounding a corner) or a single stylised wave. *Seen
-   in:* `pattern-arches-gold-line-on-black.jpg`, `arches-rising-gold-on-burgundy.jpg`,
-   `fans-and-discs-gold-navy-areas.jpg`, `dividers-sunrise-and-rings-on-navy.jpg`;
-   `waves-fine-gold-on-green.jpg` is the one free curve.
-7. **Solid next to fine.** A heavy filled shape (a band, a disc, a wedge, a block of colour) sits
-   right beside hairlines. The contrast of weights is what makes it bold and elegant at once. Three
-   weights is the usual set: a solid, a mid line, a hairline. *Seen in:*
-   `poster-arches-black-gold-grey-areas.jpg`, `emblems-fans-and-chevrons.jpg`,
-   `egyptian-black-aces-gold-lines.jpg`.
-8. **A strong outer shape, fine inner work.** From a distance a Deco piece reads as one clear
-   silhouette (a tower, a fan, a door, a frame); close up that silhouette is filled with
-   hatching, pinstripes, small repeats. It reads at three distances: the shape across the room,
-   the structure at arm's length, the fine work up close. *Seen in:*
-   `egyptian-gold-winged-figure-corner.jpg` (hatching in the dark), `panel-fans-and-arches-dense-gold.jpg`,
-   `dense-geometric-star-black-white.jpg`.
-9. **Frames within frames.** A border is several nested frames, each with its own job: a solid
-   outer edge, a line, a band of small repeats, an inner line. Frames are cut and stepped at the
-   corners and at the middle of each side, and the cuts get their own small ornament. The middle
-   is a window. *Seen in:* `card-frame-gold-lines.jpg`, `portrait-frame-crossing-lines-gold.jpg`,
-   `invitation-cards-gold-frames.jpg`, `deck-box-gold-frame-1920s.png`,
-   `frames-and-dividers-gold-on-slate.jpg`.
-10. **Corners are built.** A Deco corner is cut (a chamfer), stepped, notched with a quarter circle,
-    or filled with a small fan; the lines of the frame cross and run past each other at the
-    corner instead of meeting in a plain right angle. *Seen in:* `corners-and-elements-sheet.jpg`,
-    `dividers-and-corners-gold-on-black.jpg`, `dividers-and-corners-fine-line.jpg`.
-11. **Layers and planes.** Shapes stand in front of other shapes: a fan in front of an arch in
-    front of a band; planes of different tone overlap with hard edges; lines weave over and under.
-    Depth comes from this stacking and from tone (dark, mid, metal), not from blur or light.
-    *Seen in:* `fans-and-discs-gold-navy-areas.jpg`, `fan-scales-green-and-gold.jpg`,
-    `dividers-layered-diamonds-and-fans.jpg`, `poster-arches-black-gold-grey-areas.jpg`.
-12. **Rhythm by rule.** Repeats are even, or change by a rule (lengths step down by one unit,
-    spacing halves towards the centre). Nothing is scattered. A pattern is a module repeated on a
-    grid, edge to edge. *Seen in:* `pattern-fans-fine-gold-on-navy.jpg`,
-    `gate-panel-lattice-gold.jpg`, `cards-dense-gold-patterns.webp`.
-13. **Nature, made geometric.** Flowers, leaves, birds, gazelles, fountains and the Egyptian wing
-    and eye appear, but drawn with the compass and the ruler: petals as arcs, feathers as stepped
-    rows, water as stacked parallels. *Seen in:* `egyptian-gold-eye-wings-deck-edge.jpg`,
-    `egyptian-teal-crescents-and-box.jpg`, `door-iron-scrolls-and-flower.jpg`.
-14. **Type.** Geometric display capitals, often tall and thin with wide spacing, or with
-    contrasting thick and hairline strokes; the type is part of the ornament. This app's faces
-    (Poiret One, Federo, Bodoni Moda, Cormorant Garamond, Jost) are in `DESIGN-SYSTEM.md`.
-15. **Colour.** Metal on a dark ground is the core: gold or brass on black, navy, petrol, jade or
-    burgundy. Colour sits in flat areas with hard edges, metal draws the lines and edges. A
-    second colour is used in blocks, not washes. Silver, ivory and cream are the light grounds.
+Most good Deco for objects held in the hand or seen close (cards, boxes, pages, screens) borrows its
+strong silhouette from the monumental side and everything else from the fine side.
 
-## How it is built
+## How to work
 
-- **Start from the axis and the silhouette.** Decide the centre line and the one strong outer
-  shape first; inner work comes last.
-- **Draw half, then mirror.** Build on a grid or module (a unit that every spacing and length is
-  a multiple of), so steps, bundles and repeats line up.
-- **Three weights, chosen once**: solid, line, hairline. Fine lines keep their weight when a
-  piece is scaled; lengths and counts change, not stroke weight.
-- **Every line ends on something** (dot, ring, bar, step, a join with another line) and every
-  curve has a centre.
-- **Every mark has a rule**: an angle step, a spacing, a position on the grid. If you cannot say
-  why a mark sits where it does, it is not Deco; it is decoration added.
-- **Depth from planes**: overlap shapes with hard edges, step the tone from dark to mid to metal,
-  let a line pass behind a solid. No blur, no glow, no soft shadow.
-- **In SVG**: draw arcs with real centres and radii, mirror with a transform rather than by eye,
-  set line caps deliberately (butt for crisp ends against a terminal, round only where the
-  terminal is the round), keep strokes at the system weights, and avoid filters.
-- **Check at three distances**: thumbnail size (does the silhouette read), screen size (does the
-  structure lead the eye to the centre), zoomed in (is there fine work worth finding).
-
-## What is not Deco
-
-These look close and are where Deco attempts usually go wrong:
-
-- **Art Nouveau** (the style before it): whiplash curves, vines, flowing hair, asymmetry,
-  organic growth. Scrollwork and acanthus are Nouveau or Baroque. Deco took the same subjects and
-  made them geometric.
-- **Generic "deco flair"**: thin lines added beside a heading only to flank it, with no
-  structure, no terminals and nowhere to lead the eye. It reads as stock, or as made by AI.
-- **Clip-art Gatsby**: a fan, a feather and some gold glitter pasted around a thing. Deco
-  ornament is built into the structure of the object, not stuck onto it.
-- **Ornament thrown around a centre**: a frame with an empty window plus rings plus coloured
-  wedges turns into a roulette table or a mirror. Ornament has to make one composition.
-- **Scattered sparkle and random texture**: anything placed by chance. Deco is ruled.
-- **Soft light**: glows, gradients standing in for material, drop shadows. Deco depth is hard
-  edged.
-- **Bauhaus and plain modernism**: the same geometry with the ornament taken away. Deco keeps the
-  ornament.
-- **All one weight**: hairlines everywhere is timid; heavy everywhere loses the elegance. The
-  style lives in the contrast.
-
-## The references, and the owner's boards
-
-- `.claude/keeper/references/` holds about seventy pictures the owner gathered as "this is Art
-  Deco", indexed with the owner's words in its `README.md`. Read the index; open the pictures the
-  job touches.
-- `.claude/keeper/references/moodboards/` holds the owner's four boards. What they say about the
-  owner's own taste is in `owner-taste.md`.
-- A reference teaches qualities (how lines and dark balance, how areas are cut, where the eye is
-  led). Its layout and its objects are never redrawn; the product builds the quality from its own
-  pieces, and every design names the references it drew from.
+- **Start from the piece's job and its silhouette.** What it holds, how it reads from far, where the
+  eye goes first and which lines take it there. Inner work comes last.
+- **Decide where things gather** before drawing them: which one or few places get the sparkle, and
+  what stays quiet so they can.
+- **Draw half, then mirror**, on a grid or module so steps, bundles and repeats line up.
+- **Choose the two line weights once** and keep them when the piece scales; change lengths and
+  counts, not stroke weight.
+- **For weight, reach in this order**: gather fine lines; add a field of tone behind; cut gold into
+  stripes or bands. A plain slab or a thick line comes last, and is worth questioning.
+- **Look at three distances**: thumbnail (does the shape read), normal size (does the eye go to what
+  the piece holds, then to the gathering points), zoomed in (is there air, and fine work worth
+  finding).
+- **Build it properly**: arcs with real centres and radii, mirroring by transform, line caps chosen on
+  purpose, no filters standing in for depth.
+- **Name the references** a design drew from, and the quality it took from each. A reference teaches
+  qualities (how weight is spread, where the eye is led, what plays against what); its objects and
+  layout stay behind.
