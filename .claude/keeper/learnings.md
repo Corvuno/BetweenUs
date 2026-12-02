@@ -31,6 +31,10 @@ quotes, dates or moods.
   slightly firmer for what matters). The owner said that is exactly what they see, and that it is
   the light touch. Why: it looked at how the weight is handled instead of how much gold there is,
   which the heavy rounds had missed.
+- **Lessons held against favourites.** Told that a lesson would from now on be written as its
+  reason, as narrow as the miss, and checked against the references the owner loves before it
+  lands. The owner liked the idea. Why: their favourites are the clearest picture of what they
+  want, so a sentence that one of them breaks is too wide.
 
 ## Went wrong
 

@@ -110,8 +110,7 @@ place that way belongs; that is what separates Deco from decoration.
 ghost of the same contour), and the clear line or gold in front. Planes of tone overlap with hard
 edges; a fan stands in front of an arch; a line passes behind a solid. Depth built this way stays
 crisp at any size. Light belongs where a material carries it: a sheen running along gold, a
-highlight on a metal edge, the soft brightness of frosted glass. It makes a surface real. A glow
-does the opposite: its halo blurs the hard edges that make Deco read, so it stays out.
+highlight on a metal edge, the soft brightness of frosted glass. It makes a surface real.
 
 **Line ends.** A line finishes on something: a dot, a ring, a small bar, a step, a turn into another
 line, a meeting. A line that just stops looks unfinished; one that ends well looks made. And a
