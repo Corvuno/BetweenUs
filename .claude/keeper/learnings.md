@@ -34,6 +34,12 @@ quotes, dates or moods.
 
 ## Went wrong
 
+- **Fixes as an addendum.** Given a design skill that ended with a list of symptoms and their
+  fixes, written as advice rather than bans. The owner called it wrong: fixes are band-aids that pile
+  up into a rulebook nobody gets through. Why: a lesson belongs inside the core teaching, rewritten
+  there; gathering fixes, finding what they share and folding that into the core is the work, and a
+  list added at the end skips it.
+
 - **Preview looks A/B/C.** Given three card-screen looks behind a preview link (Lacquer, Deck
   colour, Petrol) that differed mainly in background colour. Rejected: three times the same with a
   splash of colour. Why: the aim was one design language for the boxes from the grey-box layout,
