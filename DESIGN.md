@@ -103,7 +103,10 @@ Also fixed: the card's shape, and its top line in the category colour.
 
 "Like the back of a card. Recognisable from far and pretty up close." Tones in layers give the depth:
 something faint behind something clear. Light comes in the way material carries it, as the
-sheen on gold or the shine in the card backs; glow stays out.
+sheen on gold or the shine in the card backs. Glow stays out: "glow mostly solves an issue that
+should be solved otherwise. Attention to something, more colour, a little extra punch, softness.
+And it's way way overused." When a part seems to want glow, find which of those it is after and
+solve that.
 
 ## Shapes
 
