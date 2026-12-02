@@ -34,23 +34,28 @@ silhouette worth looking at. Up close it opens into fine work with room between 
 rewards a look without smothering. A piece that only works from far turns heavy; one that only
 works up close turns flimsy and loses its order.
 
-**It's what you do with gold, not how much.** A black playing card with a gold winged figure can
-carry a great deal of gold and still feel light, because almost none of it is a smooth slab. Look
-closely and even the solid wings are stripes: gold cut into thin bands with black gaps between
-them, the way an engraver or a die-cutter would make it. The dark shows through the gold
-everywhere. That is how Deco is rich without being heavy. A plain filled area of gold, at any
-size, is where heaviness starts.
+**It's what you do with gold, not how much.** Gold earns its place through its shape, the dark
+around it, and where it gathers. Solid gold, cut gold and gold line are all ways to get there,
+each with its own job. A black playing card with a gold winged figure carries a great deal of gold
+and still feels light: its wings are cut into thin bands with black between them, the way an
+engraver or a die-cutter would make it, so the dark shows through everywhere and the gold reads
+as rich rather than heavy. A green and gold fan panel has one fan in solid gold among darker fans,
+and it is the jewel of the wall: a clear shape, set against plenty of dark, at the place the
+rhythm leads to. A frosted-glass wall lamp stands on a solid brass base under a plain glass fan,
+and the metal reads as the weight that holds it up. Gold turns heavy when it loses those three
+things: when it has no shape of its own, no dark around it, and no place where it gathers.
 
 **Weight from gathering, not thickness.** Lines stay fine. Presence comes from more lines, closer
 together, gathered where it matters: a bundle, a double rule, a row of dots, a fan of rays. A
 second weight, a touch firmer, marks what should read first (the jewel at the centre of a divider,
 a main spine, the ring that holds the rest). In a good set of Deco dividers the hexagons, rings and
 diamonds are drawn a little firmer than the long trailing lines, and that small difference is why
-the centre reads first. When something needs to be stronger, first gather more fine lines, or put
-a field of tone behind it.
+the centre reads first. When something needs to be stronger, gather more fine lines, put a field
+of tone behind it, or give it a solid shape: whichever keeps the shape clear and air around it.
 
-**Mass, when there is any, is tone.** Real weight comes from a flat field of colour or dark tone,
-with the fine line laid on top as its edge, or from gold that is broken up: ribbed, cut, engraved.
+**Mass is a clear shape.** Real weight comes from a flat field with a clean edge, often a fine
+line: a dark tone, a colour, or metal, solid or broken up (ribbed, cut, engraved). Its outline
+is what makes it read as made rather than poured.
 
 ## Contrast is the engine
 
@@ -176,8 +181,9 @@ strong silhouette from the monumental side and everything else from the fine sid
 - **Draw half, then mirror**, on a grid or module so steps, bundles and repeats line up.
 - **Choose the two line weights once** and keep them when the piece scales; change lengths and
   counts, not stroke weight.
-- **For weight, reach in this order**: gather fine lines; add a field of tone behind; cut gold into
-  stripes or bands. A plain slab or a thick line comes last, and is worth questioning.
+- **Choose the tool for weight by what the piece needs**: gathered fine lines for presence with air,
+  a field of tone for calm mass, a solid shape of gold or colour for where the eye should land, cut
+  gold for richness that stays light. Whichever it is, give it a shape and dark around it.
 - **Look at three distances**: thumbnail (does the shape read), normal size (does the eye go to what
   the piece holds, then to the gathering points), zoomed in (is there air, and fine work worth
   finding).

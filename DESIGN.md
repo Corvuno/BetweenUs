@@ -57,7 +57,8 @@ part is its own and nothing smothers you. The owner's references (`.claude/keepe
 work this way.
 
 The light touch: "it's not about the amount of gold, it's what you do with it." Strength comes
-from the overall shape and from how fine work is gathered, not from thickness. A thin, even
+from the overall shape, from where gold and fine work gather, and from the dark around them, not
+from thickness. A thin, even
 screen where everything is equally quiet has no order and is not the light touch either.
 
 There is always something for the eye to focus on, and clear lines that lead it there: a
