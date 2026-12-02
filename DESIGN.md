@@ -102,7 +102,8 @@ Also fixed: the card's shape, and its top line in the category colour.
 ## Elevation & Depth
 
 "Like the back of a card. Recognisable from far and pretty up close." Tones in layers give the depth:
-something faint behind something clear, made by tone and never by light.
+something faint behind something clear. Light comes in the way material carries it, as the
+sheen on gold or the shine in the card backs; glow stays out.
 
 ## Shapes
 
@@ -113,7 +114,7 @@ The owner loves round shapes, and geometric over freely curved. What makes a pie
 contrast: round living inside straight, ornament set against a plain shape.
 
 Lines have a job and a direction and lead the eye somewhere. Every mark is there for a reason that
-can be said.
+can be said and really adds to the design; regular or irregular, anything that does belongs.
 
 ## Components
 
@@ -132,7 +133,9 @@ the name) and Next card as a gold word.
 ## Do's and Don'ts
 
 - Original: every element is made for this deck, and nothing looks like stock or AI design.
-- Depth from layers and tone; light stays out of it.
-- Tappable things are words, symbols and line work, never a classic interface button.
+- Depth from layers and tone, with light as a sheen on real material.
+- A control is made from the deck's own words, lines and shapes, so it looks like part of the deck
+  and is clearly tappable.
 - Every element earns its place; what is real is real, and nothing pretends to be something else.
-- A criticised part is drawn again from what it is, not patched or recoloured.
+- A no on the idea gets a new idea, drawn from what the part is; a no on a detail gets that detail
+  fixed well, as part of the whole.

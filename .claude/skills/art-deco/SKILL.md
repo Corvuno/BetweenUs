@@ -45,13 +45,16 @@ rhythm leads to. A frosted-glass wall lamp stands on a solid brass base under a 
 and the metal reads as the weight that holds it up. Gold turns heavy when it loses those three
 things: when it has no shape of its own, no dark around it, and no place where it gathers.
 
-**Weight from gathering, not thickness.** Lines stay fine. Presence comes from more lines, closer
-together, gathered where it matters: a bundle, a double rule, a row of dots, a fan of rays. A
-second weight, a touch firmer, marks what should read first (the jewel at the centre of a divider,
-a main spine, the ring that holds the rest). In a good set of Deco dividers the hexagons, rings and
-diamonds are drawn a little firmer than the long trailing lines, and that small difference is why
-the centre reads first. When something needs to be stronger, gather more fine lines, put a field
-of tone behind it, or give it a solid shape: whichever keeps the shape clear and air around it.
+**Weight from gathering, and line weights with a job.** Presence comes from lines gathered where
+it matters (a bundle, a double rule, a row of dots, a fan of rays) and from giving each line the
+weight its job needs. A few weights, each with a role: the finest for flow and air, a firmer one
+for what should read first (the jewel at the centre of a divider, the ring that holds the rest), a
+bold line or band where the piece needs a spine or an edge with presence. In a good set of Deco
+dividers the hexagons, rings and diamonds are drawn a little firmer than the long trailing lines,
+and that difference is why the centre reads first. The steps between the weights are what make the
+order read. When something needs to be stronger, gather more lines, make the line that matters
+firmer, put a field of tone behind it, or give it a solid shape: whichever keeps the shape clear
+and air around it.
 
 **Mass is a clear shape.** Real weight comes from a flat field with a clean edge, often a fine
 line: a dark tone, a colour, or metal, solid or broken up (ribbed, cut, engraved). Its outline
@@ -70,7 +73,7 @@ Deco gets its life from opposites set right next to each other.
   shape to play against.
 - **Gathering against quiet.** Detail collects at a few places (a centre disc, the corners, the
   middle of an edge) with quieter stretches between. The quiet is part of the design.
-- **Firm against fine**: two close line weights, each with a job.
+- **Bold against fine**: line weights side by side, each with a job.
 
 ## Shape and silhouette
 
@@ -99,13 +102,16 @@ growth.
 is what sparkles: a row of tiny dots along an edge, rays alternating long and short, a band of small
 diamonds. Small, precise, repeated sparks at the gathering points give fizz without busyness; a
 few kinds of mark, repeated, sparkle more than many different ones. Every
-mark has a reason you can say: an angle step, a spacing, a place in the construction. That ruled
-quality is what separates Deco from decoration.
+mark is there for a reason you can say and makes the design better: an angle step, a spacing, a
+place in the construction, the grain of a material. Regular or irregular, anything that earns its
+place that way belongs; that is what separates Deco from decoration.
 
 **Layers.** Depth comes from stacking: a ground, something faint behind (a grey hairline pattern, a
 ghost of the same contour), and the clear line or gold in front. Planes of tone overlap with hard
 edges; a fan stands in front of an arch; a line passes behind a solid. Depth built this way stays
-crisp at any size, where glow, blur or soft shadow would only imitate it.
+crisp at any size. Light belongs where a material carries it: a sheen running along gold, a
+highlight on a metal edge, the soft brightness of frosted glass. It makes a surface real. A glow
+does the opposite: its halo blurs the hard edges that make Deco read, so it stays out.
 
 **Line ends.** A line finishes on something: a dot, a ring, a small bar, a step, a turn into another
 line, a meeting. A line that just stops looks unfinished; one that ends well looks made. And a
@@ -119,7 +125,7 @@ each other instead of meeting in a plain right angle.
 
 ## Material and texture
 
-Deco's beauty is partly material: gold leaf and brass, black lacquer, marble, frosted and pressed
+Deco's beauty is partly material: gold leaf and brass catching the light, black lacquer, marble, frosted and pressed
 glass, veneers laid as a mirror image about a centre line, inlay, shagreen, enamel. Many great Deco
 pieces are not drawings of a texture; they are stone, they are gilding, they are glass.
 
@@ -130,7 +136,7 @@ the same contrast that drives everything else.
 
 ## Colour
 
-Colour is handled the way weight is: a few fields, held by fine line.
+Colour is handled the way weight is: a few fields, held by line.
 
 - **One family, many tones.** A blue Deco card box can be all blues: a deep navy ground, a mid blue
   in flat fields (rings, a star, arched end panels), and one pale fine line drawn over both. Depth
@@ -138,11 +144,13 @@ Colour is handled the way weight is: a few fields, held by fine line.
   on.
 - **Two tones alternating, metal as the edge.** A green and gold fan panel alternates a dark and a
   lighter green from fan to fan, so the rhythm is carried by tone; the gold only draws rims and
-  ribs, with one gold fan as the place where it gathers. Colour is the mass, gold is the line.
+  ribs, with one solid gold fan as the place where it gathers. Here colour is the mass and gold
+  mostly the line.
 - **Gold on dark, with a ghost between.** Black ground, a grey pattern far behind, gold in front.
   The grey is a colour used as depth rather than accent.
-- **Flat areas, hard edges.** A colour fills a shape; it is rarely a wash or a gradient. Where two
-  areas meet the edge is clean, often marked by the fine line.
+- **Areas with hard edges.** A colour fills a shape, and where two areas meet the edge is clean,
+  often marked by the fine line. A gradient earns its place as light on a material, such as the
+  sweep across gilding or the shading on a metal rim.
 - **Light grounds** (cream, ivory, white render, frosted glass) work the same way in reverse: the
   dark line or the metal is the drawing, and the shape does the rest.
 - The classic grounds are black, navy, petrol, jade, burgundy, slate and cream; the classic metals
@@ -163,14 +171,15 @@ It had two temperaments, and knowing which one a job wants matters:
   menus and invitations, Ruhlmann's inlaid furniture, Puiforcat's silver, Egyptian-revival playing
   cards and boxes. Fine line, rare material, detail you discover, richness carried lightly.
 - **The loud, monumental side**: skyscraper crowns, cinema façades, posters with big sunbursts and
-  chevrons, heavy fills. Commanding from far; heavy when it becomes the whole voice of something
-  meant to be handled up close.
+  chevrons, bold fills. Commanding from far, sure of itself, and what grabs attention across a
+  room.
 
 Streamline Moderne, the later 1930s, stripped ornament back to shape: horizontal bands, curved
 corners, porthole windows, white render, chrome. It teaches silhouette.
 
-Most good Deco for objects held in the hand or seen close (cards, boxes, pages, screens) borrows its
-strong silhouette from the monumental side and everything else from the fine side.
+Good Deco for objects held in the hand or seen close (cards, boxes, pages, screens) mixes the two on
+purpose: the loud side gives presence and something that grabs the eye, the fine side gives detail
+that rewards a close look. Each part takes the mix its job needs.
 
 ## How to work
 
@@ -179,8 +188,8 @@ strong silhouette from the monumental side and everything else from the fine sid
 - **Decide where things gather** before drawing them: which one or few places get the sparkle, and
   what stays quiet so they can.
 - **Draw half, then mirror**, on a grid or module so steps, bundles and repeats line up.
-- **Choose the two line weights once** and keep them when the piece scales; change lengths and
-  counts, not stroke weight.
+- **Choose the line weights once**, a few with clear jobs, and keep them as the piece scales so it
+  stays one family; change lengths and counts first.
 - **Choose the tool for weight by what the piece needs**: gathered fine lines for presence with air,
   a field of tone for calm mass, a solid shape of gold or colour for where the eye should land, cut
   gold for richness that stays light. Whichever it is, give it a shape and dark around it.
@@ -188,7 +197,7 @@ strong silhouette from the monumental side and everything else from the fine sid
   the piece holds, then to the gathering points), zoomed in (is there air, and fine work worth
   finding).
 - **Build it properly**: arcs with real centres and radii, mirroring by transform, line caps chosen on
-  purpose, no filters standing in for depth.
+  purpose, depth built from layers and light drawn as a sheen on the material.
 - **Name the references** a design drew from, and the quality it took from each. A reference teaches
   qualities (how weight is spread, where the eye is led, what plays against what); its objects and
   layout stay behind.

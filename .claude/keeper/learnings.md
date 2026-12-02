@@ -104,6 +104,14 @@ quotes, dates or moods.
 - **Rules piling up.** Given Keeper files full of always/never lines written after misses. The
   owner felt like fighting jelly. Why: later sessions obeyed them to the letter, which narrowed the
   work and caused the next miss.
+- **Dislikes widened into bans.** Given an Art Deco skill and design overview where specific
+  dislikes had become wide bans in calm words: no glow became never light, too heavy became no
+  solid gold and only fine lines in two weights, one scattered round became nothing irregular,
+  pill buttons became no framed control, lazy patches became always redraw. Designers worked around
+  them. Called limiting again. Why: each rewrite turned a negative into "what it protects" by
+  rewording the ban instead of finding the reason, and each correction went to the far end. The
+  owner's loved references (the lamp, the gold fan, the card backs' light) broke the sentences, and
+  nobody checked them against those.
 - **Examples written in as rules.** Given a design overview that named the menu's unfolding, the
   lamp's base, the house and the card backs' eye inside its lines, and one centre for everything
   read from three pictures. Called overcorrecting again. Why: the owner talks in examples; the

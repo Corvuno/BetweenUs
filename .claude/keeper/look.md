@@ -27,8 +27,8 @@ its own file in `design/`, that file holds its details.
 - A control's place follows from what it does, how often it is used and what it belongs with.
   Back is left, forward is right. A control with nothing to do at a moment gives its place to one
   that has.
-- Controls are words: they show they can be tapped through colour, symbol, placement and line
-  work. Next card is a gold word.
+- Controls are made from the deck's own words, lines and shapes, and show they can be tapped
+  through colour, symbol, placement and line work. Next card is a gold word.
 - Everything pickable on one screen shares one picked look, one alignment and one label style.
   Main choices such as the presets stay in view; a screen that is too full scrolls.
 - Usability decides: a control that is used stays where it is used.
@@ -40,7 +40,8 @@ its own file in `design/`, that file holds its details.
   (`design/card-screen.md`).
 - A computer is mouse-first at desk distance: controls at desktop size, only the question sized
   for distance.
-- When something grows, fine lines keep their weight; lengths and icons grow a little.
+- When something grows, line weights stay as chosen so it stays one family; lengths and icons
+  grow a little.
 - The owner tests on an Android phone with rotation lock off.
 
 ## Motion
