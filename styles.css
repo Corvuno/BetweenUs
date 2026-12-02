@@ -1977,8 +1977,8 @@ body{padding-bottom:0;}
   :where(.pc) body{padding:0;min-height:100dvh;justify-content:center;align-items:center;}
   :where(.pc) .app{--app-pb:28px;max-width:none;width:100%;height:100dvh;min-height:0;padding:0 0 var(--app-pb);box-sizing:border-box;
     grid-template-columns:minmax(0,1fr) var(--pcW) minmax(0,1fr);
-    grid-template-rows:minmax(var(--pc-head),1fr) auto var(--pc-bar);
-    grid-template-areas:"head head head" "side card scr" ". bar .";
+    grid-template-rows:var(--pc-head) 1fr auto var(--pc-bar) 1fr;
+    grid-template-areas:"head head head" ". . ." "side card scr" ". bar ." ". . .";
     align-items:start;justify-items:stretch;}
   :where(.pc) .app::before{--sheet-in:min(var(--plane-in),16px);left:var(--plane-in);right:var(--plane-in);width:auto;transform:none;}
   :where(.pc) :is(.header,.tok-line){max-width:none;}
@@ -2075,18 +2075,17 @@ body{padding-bottom:0;}
   :where(.pc) .twist-sentence.twist{font-size:3.3cqw;line-height:1.3;}
 
 
-/* A narrow computer window (under 820px), or The Deck docked beside the app (the app is then the room that is left): the card leaves no
-   room beside it, so the two stacks go on the plane above the card. */
-@media (max-width:819px){
-  :root:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
-  :where(.pc) .app{grid-template-rows:minmax(var(--pc-head),1fr) auto auto var(--pc-bar);
-    grid-template-areas:"head head head" "side side scr" ". card ." ". bar .";}
-  :where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
-  :where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
-}
+/* The stacks above the card: html.pc-stack (set with html.pc at the top of between-us.html) when that gives a larger card
+   (a window under 820px across, a square or a tall one), or The Deck docked beside the app (the app is then the room that is left).
+   Either way the spare height is shared above and below the card's block, so it sits in the middle of the sheet. */
+html.pc-stack:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
+.pc-stack:where(.pc) .app{grid-template-rows:var(--pc-head) 1fr auto auto var(--pc-bar) 1fr;
+  grid-template-areas:"head head head" ". . ." "side side scr" ". card ." ". bar ." ". . .";}
+.pc-stack:where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
+.pc-stack:where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
 html.deck-docked:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
-.deck-docked:where(.pc) .app{grid-template-rows:minmax(var(--pc-head),1fr) auto auto var(--pc-bar);
-  grid-template-areas:"head head head" "side side scr" ". card ." ". bar .";}
+.deck-docked:where(.pc) .app{grid-template-rows:var(--pc-head) 1fr auto auto var(--pc-bar) 1fr;
+  grid-template-areas:"head head head" ". . ." "side side scr" ". card ." ". bar ." ". . .";}
 .deck-docked:where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
 .deck-docked:where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
 

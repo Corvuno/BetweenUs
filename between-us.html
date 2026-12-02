@@ -31,16 +31,27 @@
   function decide(){
     var pc=touch.matches ? innerWidth>=900 && Math.min(screen.width,screen.height)>=600
       : innerWidth>=500 && (innerWidth>=720 || innerHeight<innerWidth*1.6) && (innerWidth>=820 || innerHeight>=500);
+    root.classList.toggle('pc-stack',pc && stackWins());
     if(root.classList.contains('pc')===pc) return;
     root.classList.toggle('pc',pc);
     dispatchEvent(new Event('layoutchange'));
+  }
+  /* Computer layout: the card is as large as the window allows. Its two stacks of words go beside the card, or on the sheet
+     above it when that gives a larger card (a narrow, square or tall window). The sizes follow styles.css "WIDE SCREENS"
+     (--k, --plane-in, --plane-x, --pc-side, --pc-chrome, --pcW). */
+  function stackWins(){
+    var W=innerWidth, H=innerHeight; if(W<820) return true;
+    var k=Math.max(0.62,Math.min(1,Math.min(W/1920,H/1080)*1.08)), cl=function(a,v,b){return Math.max(a,Math.min(b,v));};
+    var pin=cl(16,W*.024,40), px=cl(16,W*.018,32), base=196*k+84*k+28;
+    var card=function(side,above){return Math.min(W-2*side,Math.max(240,(H-base-above)*556/360));};
+    return card(pin*2+16,130*k) > card(214+pin+px,34*k);
   }
   decide();
   addEventListener('resize',decide);
   touch.addEventListener('change',decide);
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261202a">
+<link rel="stylesheet" href="styles.css?v=20261202b">
 </head>
 <body class="before-first-card">
 <div class="app">
@@ -560,19 +571,19 @@
   </div>
 </div>
 
-<script src="questions.js?v=20261202a"></script>
-<script src="categories.js?v=20261202a"></script>
-<script src="config.js?v=20261202a"></script>
-<script src="gilt.js?v=20261202a"></script>
-<script src="state.js?v=20261202a"></script>
-<script src="deck.js?v=20261202a"></script>
-<script src="backs.js?v=20261202a"></script>
-<script src="card.js?v=20261202a"></script>
-<script src="library.js?v=20261202a"></script>
-<script src="session.js?v=20261202a"></script>
-<script src="selection.js?v=20261202a"></script>
-<script src="presentation.js?v=20261202a"></script>
-<script src="ui.js?v=20261202a"></script>
+<script src="questions.js?v=20261202b"></script>
+<script src="categories.js?v=20261202b"></script>
+<script src="config.js?v=20261202b"></script>
+<script src="gilt.js?v=20261202b"></script>
+<script src="state.js?v=20261202b"></script>
+<script src="deck.js?v=20261202b"></script>
+<script src="backs.js?v=20261202b"></script>
+<script src="card.js?v=20261202b"></script>
+<script src="library.js?v=20261202b"></script>
+<script src="session.js?v=20261202b"></script>
+<script src="selection.js?v=20261202b"></script>
+<script src="presentation.js?v=20261202b"></script>
+<script src="ui.js?v=20261202b"></script>
 <script>
 // Installable + offline (see sw.js). Only on http(s): the downloaded single-file
 // copies open from file:// and skip this.

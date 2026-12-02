@@ -56,9 +56,9 @@ The computer layout (`html.pc`: see the script at the top of `between-us.html`).
 - `--pcW` (the card's width) is the smaller of the window's height less everything that isn't the card
   (`--pc-chrome`: `--pc-head`, `--pc-bar` and the air and bottom edge) and the width less two stacks
   (`--pc-side`). The card's height follows its width (`aspect-ratio`), so the rows add up to the
-  window; spare height goes to the logo's row, so the sheet stays near the bottom edge and the card is the
+  window; spare height is shared above and below the card's block (two `1fr` rows), and the card is the
   largest thing on it. `--k` (from `setWideScale`) scales the logo's room and the bottom row.
-- Under 820px across the card leaves no room beside it: the two stacks sit on the sheet above the card.
+- The two stacks go on the sheet above the card (`html.pc-stack`, set beside `html.pc` at the top of `between-us.html`) whenever that gives a larger card: under 820px across, and in square or tall windows (the switch falls at about 1.5 to 1.65 times as wide as tall, where both arrangements give the same card, so nothing jumps). The spare height is shared above and below the card's block, so the card sits in the middle of the sheet.
 - The menu's panel, Played, Favourites and Ways to play open from the right, The Deck from the left: a menu
   panel on the left would open behind The Deck when it is docked. Docked (`deck-docked.md`) the app is the
   room that is left, so the plane and card ease with the body's padding.
