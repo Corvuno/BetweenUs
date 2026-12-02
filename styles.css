@@ -1972,6 +1972,7 @@ body{padding-bottom:0;}
     --pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*34px + 28px);   /* + the plane's top air, + the bottom edge */
     --plane-x:clamp(16px,1.8vw,32px);   /* a stack's distance from the plane's edge */
     --pc-side:calc(214px + var(--plane-in) + var(--plane-x));   /* a stack's width and the plane's inset: the card leaves this much on each side */
+    --ctl-gap:calc(var(--k)*24px);   /* the stacks' distance from the card: they belong to it, beside it or above it */
     --pcW:min(calc(100% - 2 * var(--pc-side)), max(240px, calc((100dvh - var(--pc-chrome)) * 556 / 360)));
     --chrome-fs:var(--fs-1);--wide-hint-fs:var(--fs-4);--deck-fs:var(--fs-6);}   /* the words round the card, and the picked deck's name, at one step each; the next step up from 1600x900 (--k from .9) */
   :where(.pc) body{padding:0;min-height:100dvh;justify-content:center;align-items:center;}
@@ -1990,8 +1991,8 @@ body{padding-bottom:0;}
   :where(.pc) .subtitle{margin-top:calc(var(--k)*7px);}
 
   /* Selected deck, top left */
-  :where(.pc) .tok-line{grid-area:side;justify-self:start;width:auto;max-width:100%;box-sizing:border-box;margin:0;
-    padding:calc(var(--k)*16px) 0 0 calc(var(--plane-in) + var(--plane-x));flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:calc(var(--k)*8px);}   /* a narrow column: the line wraps before it reaches the card */
+  :where(.pc) .tok-line{grid-area:side;justify-self:end;width:auto;max-width:100%;box-sizing:border-box;margin:0;
+    padding:calc(var(--k)*16px) var(--ctl-gap) 0 0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:calc(var(--k)*8px);}   /* a narrow column: the line wraps before it reaches the card */
   :where(.pc) .tok-preset,:where(.pc) .tok-preset .tok-lbl{white-space:normal;text-align:left;}
   :where(.pc) .tok-preset{flex-direction:column;align-items:flex-start;gap:calc(var(--k)*5px);padding:0;border-bottom:0;}
   :where(.pc) .tok-preset .tok-lbl{font-size:var(--wide-hint-fs);letter-spacing:var(--track-text);text-transform:none;color:var(--sand);}
@@ -2010,8 +2011,8 @@ body{padding-bottom:0;}
   /* Three, Spotlight, Twist top right, right-aligned: words with their icons at the card's right edge, the hint beside the
      word on hover only. Ways to play (before the first card) and Save (at the end of a hand) take Spotlight's slot.
      The pitch is the one Spotlight's own Close button keeps. */
-  :where(.pc) #screenRow{grid-area:scr;justify-self:end;align-self:start;width:auto;flex-direction:column;justify-content:flex-start;align-items:flex-end;
-    gap:calc(var(--k)*3px);padding:calc(var(--k)*16px) calc(var(--plane-in) + var(--plane-x)) 0 0;}
+  :where(.pc) #screenRow{grid-area:scr;justify-self:start;align-self:start;width:auto;flex-direction:column;justify-content:flex-start;align-items:flex-end;
+    gap:calc(var(--k)*3px);padding:calc(var(--k)*16px) 0 0 var(--ctl-gap);}
   :where(.pc) :is(#screenRow .quiet-word,#btn-menu,#btn-prev){position:relative;align-items:center;justify-content:flex-start;
     gap:calc(var(--k)*10px);min-width:0;min-height:0;margin:0;padding:calc(var(--k)*4px) 0;font-size:var(--chrome-fs);}
   :where(.pc) #screenRow .quiet-word{flex-direction:row-reverse;}
@@ -2026,6 +2027,11 @@ body{padding-bottom:0;}
   :where(.pc) body #screenRow .quiet-word .row-hint{visibility:visible;}
   @media (hover:hover) and (pointer:fine){:where(.pc) #screenRow .quiet-word:hover .row-hint{opacity:1;}}
   :where(.pc) #screenRow .quiet-word:focus-visible .row-hint{opacity:1;}
+  /* beside the card the stack hugs its right edge, so a word's hint shows under the stack, not over the card */
+  html.pc:not(.pc-stack,.deck-docked) #screenRow{position:relative;box-sizing:border-box;width:calc(var(--ctl-gap) + var(--chrome-fs) * 9.8);}   /* as wide as its widest word, Ways to play, so the words' right edge stays put when Ways to play, Spotlight and Save take turns */
+  html.pc:not(.pc-stack,.deck-docked) #screenRow .quiet-word{position:static;}
+  html.pc:not(.pc-stack,.deck-docked) #screenRow .row-hint{right:0;top:100%;transform:none;margin:calc(var(--k)*10px) 0 0;
+    width:max-content;max-width:calc(100% - var(--ctl-gap));white-space:normal;text-wrap:balance;}
   :where(.pc) #btnPick.on .row-lbl,:where(.pc) #btnTwist.on .row-lbl{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px;}   /* "on": the same underline Spotlight's own Three and Twist wear */
 
   /* the card */
@@ -2077,17 +2083,13 @@ body{padding-bottom:0;}
 
 /* The stacks above the card: html.pc-stack (set with html.pc at the top of between-us.html) when that gives a larger card
    (a window under 820px across, a square or a tall one), or The Deck docked beside the app (the app is then the room that is left).
-   Either way the spare height is shared above and below the card's block, so it sits in the middle of the sheet. */
-html.pc-stack:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
-.pc-stack:where(.pc) .app{grid-template-rows:var(--pc-head) 1fr auto auto var(--pc-bar) 1fr;
-  grid-template-areas:"head head head" ". . ." "side side scr" ". card ." ". bar ." ". . .";}
-.pc-stack:where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
-.pc-stack:where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
-html.deck-docked:where(.pc){--pc-side:calc(var(--plane-in) * 2 + 16px);--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
-.deck-docked:where(.pc) .app{grid-template-rows:var(--pc-head) 1fr auto auto var(--pc-bar) 1fr;
-  grid-template-areas:"head head head" ". . ." "side side scr" ". card ." ". bar ." ". . .";}
-.deck-docked:where(.pc) .tok-line{padding-left:calc(var(--plane-in) + 16px);}
-.deck-docked:where(.pc) #screenRow{padding-right:calc(var(--plane-in) + 16px);}
+   The stacks stand on the card's own edges, a short gap above it, so stacks, card and bottom row are one block; the spare height
+   is shared above and below that block, and the card keeps some sheet on either side. */
+html:is(.pc-stack,.deck-docked):where(.pc){--pc-side:calc(var(--plane-in) + clamp(40px,6vw,96px));--pc-chrome:calc(var(--pc-head) + var(--pc-bar) + var(--k)*130px + 28px);}
+:is(.pc-stack,.deck-docked):where(.pc) .app{grid-template-rows:var(--pc-head) 1fr auto auto var(--pc-bar) 1fr;
+  grid-template-areas:"head head head" ". . ." ". side ." ". card ." ". bar ." ". . .";}
+:is(.pc-stack,.deck-docked):where(.pc) .tok-line{justify-self:start;align-self:end;padding:0 0 var(--ctl-gap);}
+:is(.pc-stack,.deck-docked):where(.pc) #screenRow{grid-area:side;justify-self:end;align-self:end;padding:0 0 var(--ctl-gap);}
 
 @media (min-width:1600px) and (min-height:900px){
   :root:where(.pc){--chrome-fs:var(--fs-3);--wide-hint-fs:var(--fs-5);--deck-fs:var(--fs-7);}
