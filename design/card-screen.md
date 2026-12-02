@@ -1,18 +1,20 @@
 # The card screen
 
-Everything on the main screen sits in one grid (`.app`) placed by named areas. The logo block (title,
-divider, tagline) stands on the dark at the top; everything else sits on one plane: `--surface`, rounded
-top corners (`--plane-r`), drawn by `.app::before` so it can reach past the column to the screen's edge.
+Everything on the main screen sits in one grid (`.app`) placed by named areas, on one sheet drawn by
+`.app::before`: `--surface`, rounded on every corner (`--plane-r`), `--sheet-in` in from the screen's
+edges, with a hairline outline (`--border`). Its top edge runs through the middle of the title, so the
+title stands on the edge, and the outline opens round the title, 14px clear each side. `placeSheet` in
+`ui.js` measures the title's place and width into `--sheet-top` and `--title-gap` (on resize, when the
+fonts load and when the grid changes size).
 No control has a box or an outline: each is a word, as `look.md` says. The card (`--card-bg`, its own
-border and shadow) stands out from the plane. Every control keeps its own type style.
+border and shadow) stands out from the sheet. Every control keeps its own type style.
 
 ## Phone upright
 - Areas, top to bottom: logo; Selected deck (`#tokLine`, left) with Menu (`#btn-menu`, right) on one
   row; the card; the hand ticker (`#ticker`, bars and count, 170px wide, centred); Spotlight (left) and
   Next card (right) on one row. Menu lives inside `#tokLine` so the two stay a pair on every layout.
-- The plane starts `--plane-pad` (26px) above the Selected deck row and runs to the bottom edge,
-  past the safe area (`--app-pb`). The app is at least the screen's height; the spare height is shared
-  by the logo's row and the card's row (2 : 3), and the card is centred in its row, so the plane has no
+- The sheet is 10px in from the sides and from the bottom edge (above the safe area). The app is at least the screen's height; the spare height is shared
+  by the logo's row and the card's row (2 : 3), and the card is centred in its row, so the sheet has no
   empty strip at the bottom on a short or a tall phone. The bottom row sits `--app-pb` (30px) above the edge.
 - The card keeps the phone's card scale (`--u`, 1/376 of its width) and its proportions.
 - Selected deck keeps its type and underline, left-aligned; its two hairlines are not drawn.
@@ -28,7 +30,8 @@ border and shadow) stands out from the plane. Every control keeps its own type s
 
 ## Phone sideways
 `@media (orientation:landscape) and (max-height:500px)`, phone layout only. Three columns: a left strip,
-the card, a right strip; the strips are `--surface` and the middle is the dark ground.
+the card, a right strip, all on one sheet 6px in from the screen's edges (the notch's safe area where it
+is larger), 20px corners. The title stands inside the sheet here, so its outline stays whole.
 - The card is as tall as the screen allows less 14px each side (`--card-gap`), with its real proportions,
   and never leaves a strip narrower than 160px (`--strip-min`): `--cardW` is the smaller of the two.
 - Left strip: logo (the title is sized to the strip width so it stays on one line, then divider and tagline, which wraps balanced), then Selected deck (its "tap to change" on its own line, no dot) and Menu at the foot. Right
@@ -40,11 +43,11 @@ the card, a right strip; the strips are `--surface` and the middle is the dark g
 
 ## Wide screens
 The computer layout (`html.pc`: see the script at the top of `between-us.html`).
-- Areas: logo across the top; below, on the plane, Selected deck with Menu under it (left), the card,
+- Areas: logo across the top; below, on the sheet, Selected deck with Menu under it (left), the card,
   Three / Spotlight / Twist (right); under the card one row: Back at the card's left edge, the ticker
-  centred, Next card at its right edge. The plane (`.app::before`) spans the width less `--plane-in` on
-  each side, with `--plane-r` corners (`clamp(48px,5.5vw,96px)`), rises from the bottom edge and starts
-  `--plane-pad` above the card. Stacks sit `--plane-x` in from the plane's edge, level with the card's top.
+  centred, Next card at its right edge. The sheet spans the width less `--plane-in` on
+  each side, with `--plane-r` corners (`clamp(48px,5.5vw,96px)`), stops `--sheet-in` (the smaller of
+  `--plane-in` and 16px) above the bottom edge and starts at the title's middle. Stacks sit `--plane-x` in from the sheet's edge, level with the card's top.
 - Three, Spotlight and Twist are `.quiet-word`s at the 31px * `--k` pitch of Spotlight's own Close: icon at
   the outer edge, hint beside the word on hover and keyboard focus only. Three and Twist switch the same
   settings as The Deck and the menu (`syncSpotlightSettings`) and show "on" with an underline. Back
@@ -53,9 +56,9 @@ The computer layout (`html.pc`: see the script at the top of `between-us.html`).
 - `--pcW` (the card's width) is the smaller of the window's height less everything that isn't the card
   (`--pc-chrome`: `--pc-head`, `--pc-bar` and the air and bottom edge) and the width less two stacks
   (`--pc-side`). The card's height follows its width (`aspect-ratio`), so the rows add up to the
-  window; spare height goes to the logo's row, so the plane stays on the bottom edge and the card is the
+  window; spare height goes to the logo's row, so the sheet stays near the bottom edge and the card is the
   largest thing on it. `--k` (from `setWideScale`) scales the logo's room and the bottom row.
-- Under 820px across the card leaves no room beside it: the two stacks sit on the plane above the card.
+- Under 820px across the card leaves no room beside it: the two stacks sit on the sheet above the card.
 - The menu's panel, Played, Favourites and Ways to play open from the right, The Deck from the left: a menu
   panel on the left would open behind The Deck when it is docked. Docked (`deck-docked.md`) the app is the
   room that is left, so the plane and card ease with the body's padding.

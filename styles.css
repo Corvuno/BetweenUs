@@ -1898,19 +1898,25 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
 .party-overlay.is-hand-end .pc-rule{display:none;}
 
 /* ══ THE CARD SCREEN — the phone (design/card-screen.md) ══
-   One grid holds the screen: the logo on the dark at the top, then one plane (--surface, rounded top corners, down to the bottom edge)
-   that carries everything else. Upright: Selected deck with Menu opposite it, the card, the hand ticker, then Spotlight left and
+   One grid holds the screen on one sheet (--surface, rounded on every corner, a --sheet-in inset from the screen's edges, a hairline
+   outline): its top edge runs through the title's middle and opens round the title (--sheet-top and --title-gap, set by placeSheet in
+   ui.js), so the title stands on the edge and everything else sits on the sheet. Upright: Selected deck with Menu opposite it, the card, the hand ticker, then Spotlight left and
    Next card right; the spare height is shared out between the rows so the plane has no empty strip at the bottom. Sideways, the
-   plane is two strips either side of the card, the card as tall as the screen allows with its real proportions. The computer's
+   sheet runs under the strips and the card, the card as tall as the screen allows with its real proportions. The computer's
    layout is "WIDE SCREENS" below. The logo's block, the card and every control keep their own styles. */
-.app{--plane-r:28px;--plane-pad:26px;--app-pb:calc(env(safe-area-inset-bottom) + 30px);max-width:460px;min-height:100vh;min-height:100dvh;padding:0 18px var(--app-pb);box-sizing:border-box;
+.app{--plane-r:28px;--plane-pad:26px;--sheet-in:10px;--app-pb:calc(env(safe-area-inset-bottom) + 30px);max-width:460px;min-height:100vh;min-height:100dvh;padding:0 18px var(--app-pb);box-sizing:border-box;
   display:grid;grid-template-columns:minmax(0,1fr) auto;
   grid-template-rows:minmax(auto,2fr) auto minmax(auto,3fr) auto auto;
   grid-template-areas:"head head" "side side" "card card" "tick tick" "spot next";
   align-items:center;justify-items:stretch;}
 body{padding-bottom:0;}
-.app::before{content:'';position:absolute;z-index:-1;grid-row:2 / -1;top:calc(var(--plane-pad) * -1);bottom:calc(var(--app-pb) * -1);left:50%;width:100vw;transform:translateX(-50%);
-  background:var(--surface);border-radius:var(--plane-r) var(--plane-r) 0 0;pointer-events:none;}
+.app::before{content:'';position:absolute;z-index:-1;grid-row:1 / -1;top:var(--sheet-top,0px);bottom:calc(var(--sheet-in) + env(safe-area-inset-bottom) - var(--app-pb));
+  left:50%;width:calc(100vw - 2 * var(--sheet-in));transform:translateX(-50%);box-sizing:border-box;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--plane-r);pointer-events:none;
+  /* the top edge opens round the title: the 2px strip along the top keeps all but the title's width, the rest is whole */
+  --sheet-mask:linear-gradient(#000 0 0) 0 2px / 100% calc(100% - 2px) no-repeat,
+    linear-gradient(to right,#000 calc(50% - var(--title-gap,0px)),transparent 0 calc(50% + var(--title-gap,0px)),#000 0) 0 0 / 100% 2px no-repeat;
+  -webkit-mask:var(--sheet-mask);mask:var(--sheet-mask);}
 .header{grid-area:head;padding:22px 0 calc(var(--plane-pad) + 6px);}
 .header,.tok-line{max-width:none;}
 .tok-line{grid-area:side;justify-content:space-between;align-items:center;gap:16px;padding:0;margin:0;}
@@ -1929,10 +1935,10 @@ body{padding-bottom:0;}
     grid-template-rows:auto minmax(0,1fr) auto;
     grid-template-areas:"head card tick" "side card next" "side card spot";
     align-items:center;}
-  :where(:root:not(.pc)) .app::before,:where(:root:not(.pc)) .app::after{content:'';position:absolute;z-index:-1;top:calc(max(var(--card-gap),env(safe-area-inset-top)) * -1);bottom:calc(max(var(--card-gap),env(safe-area-inset-bottom)) * -1);width:auto;transform:none;border-radius:0;
-    background:var(--surface);pointer-events:none;}
-  :where(:root:not(.pc)) .app::before{grid-row:1 / -1;grid-column:1;left:0;right:0;}
-  :where(:root:not(.pc)) .app::after{grid-row:1 / -1;grid-column:3;left:0;right:0;}
+  /* one sheet under both strips and the card; the title stands inside it, so its top edge stays whole */
+  :where(:root:not(.pc)) .app::before{--sheet-in:6px;grid-row:1 / -1;grid-column:1 / -1;width:auto;transform:none;border-radius:20px;-webkit-mask:none;mask:none;
+    top:calc(var(--sheet-in) - max(var(--card-gap),env(safe-area-inset-top)));bottom:calc(var(--sheet-in) - max(var(--card-gap),env(safe-area-inset-bottom)));
+    left:max(var(--sheet-in),env(safe-area-inset-left));right:max(var(--sheet-in),env(safe-area-inset-right));}
   :where(:root:not(.pc)) .card{max-width:none;}
   :where(:root:not(.pc)) :is(.header,.tok-line){width:auto;margin-inline:var(--sp-l) 14px;}
   :where(:root:not(.pc)) :is(.ticker,#screenRow,#btn-next){margin-inline:0 var(--sp-r);}
@@ -1974,7 +1980,7 @@ body{padding-bottom:0;}
     grid-template-rows:minmax(var(--pc-head),1fr) auto var(--pc-bar);
     grid-template-areas:"head head head" "side card scr" ". bar .";
     align-items:start;justify-items:stretch;}
-  :where(.pc) .app::before{left:var(--plane-in);right:var(--plane-in);width:auto;transform:none;}
+  :where(.pc) .app::before{--sheet-in:min(var(--plane-in),16px);left:var(--plane-in);right:var(--plane-in);width:auto;transform:none;}
   :where(.pc) :is(.header,.tok-line){max-width:none;}
 
   /* logo + tagline */

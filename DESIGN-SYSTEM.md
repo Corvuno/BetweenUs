@@ -108,7 +108,8 @@ gold while touched). Custom edition colouring: `design/custom-colours.md`.
 | Token | Value | For |
 |---|---|---|
 | `--gold-btn-h` | 34px | the gold button's height (Draw Cards) |
-| `--plane-r`, `--plane-pad` | 28px / 26px on the phone; `clamp(48px,5.5vw,96px)` / 40px * `--k` wide | the card screen's plane: its top corner radius, and its air above the first row (`card-screen.md`) |
+| `--plane-r`, `--plane-pad` | 28px / 26px on the phone; `clamp(48px,5.5vw,96px)` / 40px * `--k` wide | the card screen's sheet: its corner radius, and the air between the logo and the first row (`card-screen.md`) |
+| `--sheet-in` | 10px on the phone, 6px sideways, `min(--plane-in,16px)` wide (bottom) | the sheet's inset from the screen's edges (`card-screen.md`) |
 | `--frame-line` | 80% | how much of its colour the card frame's inner line keeps (category, After Dark's mark, Wildcard's gold; the same in Spotlight). At the end of a hand `--frame-rest` takes its share of this, not of the full colour (`card-face.md`) |
 | `--title-stroke` | .017em | the title's stroke in its own colour (`.title`): Poiret One has one cut, so the stroke firms it; in em, so it scales with the title on every screen |
 | `--dock-w` | `clamp(560px,42vw,640px)` | The Deck docked panel width |
