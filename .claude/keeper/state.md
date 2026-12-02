@@ -60,6 +60,7 @@ settings (#157), the faint names (#168), a design mood board for controls and th
 
 ## Noticed, not yet raised or settled
 
+- The owner: the menu doesn't show that its parts unfold.
 - On the phone, Spotlight carries a line of explanation and Menu carries none.
 - The three swipe-back tests fail when run on their own (`--only=swipe`) and pass in the full run.
 - "Spotlight's place (computer)" sometimes fails in an `--only=computer` run and passes on a rerun.

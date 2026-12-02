@@ -11,8 +11,21 @@ owner said about it. The owner may also add files directly on GitHub.
 
 `moodboards/`: four boards the owner made for the app's one design language: `1-lines.jpg`
 (divider sets), `2-things.jpg` (fan scales, a stepped-glass sconce, a streamline house, layered
-fans), `3-card-frames.jpg` and `4-card-backs.jpg`. They show what the owner likes within Deco;
-what the owner said about each is in `.claude/skills/art-deco/owner-taste.md`.
+fans), `3-card-frames.jpg` and `4-card-backs.jpg`. They show what the owner likes within Deco.
+
+- **Lines**: bundles of fine lines that bend round the centre and become the shape that holds it,
+  so line and emblem are one woven thing; rings, capsules, hexagons and dots as ends and centres.
+  The owner: the top bar should be rounder and come from the two divider plates; dividers are a
+  slim and a very slim version of it, an element that returns.
+- **Things**: the house is bold and subdued in one piece; the lamp is low weight. The owner likes
+  their overall shapes and how the geometry works from afar; the lamp works by contrast, its
+  stepped base setting off the clean glass fan.
+- **Card frames**: the top black frame and the bottom row are the owner's favourites; wanted is a
+  card back's richness (elements inside elements) with Deco frames.
+- **Card backs**: three colour layers (grey, black, gold) give depth; a strong shape from afar,
+  then the words, then tiny details up close. Two of the four are not Deco; the board is about
+  card backs. The gold winged back is the light touch: even its solid gold is cut into thin
+  stripes with black gaps ("it's not about the amount of gold, it's what you do with it").
 
 ## Index
 Sent by the owner on 2026-11-06 as "some deco art" (no comment per image). Several are stock previews
@@ -113,3 +126,9 @@ that rise from a base; a tall centre, mirrored left to right; many are doors and
   `invitation-cards-gold-frames.jpg`, `deck-box-gold-frame-1920s.png`.
 - Mood: `underwater-city-hall-green.jpg` (a deco hall under water, all in green),
   `staircase-railing-scrolls.jpeg`.
+
+- `card-back-gold-winged-pair.png`: the gold winged card back, twice. The owner's light touch: solid
+  gold cut into stripes and gaps, fine frame work, three layers, one mirrored shape round an eye.
+- `card-box-blue-rings.jpg`, `card-back-blue-star.jpg`: a blue box and card back in one colour
+  family: one fine pale line over flat tone planes, rhythm of tiny repeats round concentric rings.
+  Not Where Should We Begin (whose build the owner loves, not its styling).

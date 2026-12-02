@@ -9,6 +9,6 @@ owner is in the Keeper itself (`.claude/skills/keeper/`).
   where it stops, then its twelve cards, each with three numbered alternatives.
 - **Card text** changes after the owner's yes to those exact words (`CLAUDE.md`).
 - **Animations** are made with the `animate` skill.
-- **Design** goes to the `designer` with the `art-deco` skill. The taste notes (`taste.md`,
-  `DESIGN.md`, the art-deco skill's `owner-taste.md`) are where a design starts from, and they
-  move as the owner's taste moves.
+- **Design** goes to the `designer` with the `art-deco` skill. The design overview
+  (`DESIGN.md`) is where a design starts from, and it
+  moves as the owner's taste moves.

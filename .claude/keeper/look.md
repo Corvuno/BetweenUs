@@ -1,16 +1,16 @@
 # How Between Us looks, moves and reads
 
 What the product is like today and what the owner has settled about it. Read with `vision.md`
-("The screen, on every device", "How it looks"), `taste.md` and `DESIGN.md`. Where a screen has
+("The screen, on every device", "How it looks") and `DESIGN.md`. Where a screen has
 its own file in `design/`, that file holds its details.
 
 ## Where the look comes from
 
 - The line under the title and the logo are the source: gold line work in stepped bundles where
-  every line ends on something, solid bands beside fine lines, layered diamonds, symmetry about a
+  every line ends on something, layered diamonds, symmetry about a
   centre (`design/title-bar.md`). New elements are family of these, or simply pretty.
 - References in `.claude/keeper/references/` give qualities the owner names in them, built from
-  this deck's own pieces (`taste.md`, "References teach").
+  this deck's own pieces (`DESIGN.md`, "Overview").
 - Settled by the owner: the logo and its emblem stay as they are unless they ask; the small diamond
   belongs to After Dark and elsewhere lives only inside a control, never on a dividing line;
   chapter and category colours, tints included, change only when they say so.

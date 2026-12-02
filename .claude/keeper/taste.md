@@ -7,39 +7,7 @@ it comes here only when they say it holds beyond it. Tastes move: newer words wi
 
 ## Looks
 
-Design is whole and contextual. A part works because of what sits around it: change this and that
-may start to work, and something turned down in one place can be right in another. So a design is
-judged as a whole, on the screen and at the moment it is used, never assembled from parts that were
-liked somewhere else. What the owner looks for in every design:
-
-- **Bold.** Confidence: a shape that commits, a line that carries weight and holds the structure,
-  colour used fully, a clear order on the screen so the eye knows where to go. Elegant and sure of
-  itself, never timid. The first versions of the app were the timid kind: thin, even, everything
-  equally quiet. The title, the line under it and the card face now are the bold kind, and the owner
-  calls the line and the logo awesome. Bold goes as far as the elegance allows: one step more weight
-  on the small words worked; more than that "lost the elegance".
-- **Elegant and readable together.** Pretty and clear at once; neither is given up for the other.
-- **Lines that lead the eye.** Line work with a direction and a job, that takes the eye somewhere.
-  Lines with no purpose but to flank something read as generic ("the standard deco flair for AI").
-- **Playfulness.** Something going on, something to discover; never clean, predictable and safe for
-  its own sake. A screen where everything is "muted and all over the place" is the opposite.
-- **Uniformity.** The same kind of thing behaves the same way everywhere in the app: a fix to one
-  hint, one setting or one sheet is a fix to all of its kind ("not only for the slider, for all
-  hints... uniformity?!").
-- **Centre and symmetry** are the basis of a composition.
-- **Art Deco is the language**: its geometry, symmetry and line work, "pretty and elegant, and also
-  bold and out there". Egyptian is close and mixes with it. Modern elements are welcome while the
-  whole stays bold, and an element may simply be pretty. Every element is made for this deck.
-- **References teach, they are not taken.** The owner's references are in `references/`, with what
-  they said about each. What to take from them is what they have in common and how the lines work
-  together ("Look at what all have in common. Look at the lines, how it works together"), built from
-  this deck's own pieces.
-- **It is about the questions.** People use the app around a table and hand it to each other;
-  controls are found and used without thinking, and never become a concept of their own ("way too
-  convoluted… it should be about the questions"). It looks good because people use it, whatever
-  else happens to it. A control is as elaborate as what it does: for the You–Us lean the owner loved
-  the rail, The Deck's own line on its side with a diamond to slide, and called two overlapping rings
-  "really cool, though way too complex for what it does".
+What the owner wants from the look is in `DESIGN.md`, the design overview.
 
 ## Cards and words
 

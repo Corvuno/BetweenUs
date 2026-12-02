@@ -76,8 +76,9 @@ stays clear of gambling and card-table words. "Draw" is the verb for every card 
 
 ## How it looks
 
-Art deco is the language: its geometry, symmetry and line work. Pretty and elegant, and also bold
-and out there. Modern elements are welcome as long as the whole stays bold. An element may also
+Art deco is the language: its geometry, symmetry and line work. Pretty, elegant and sure of
+itself: a strong shape from afar, air up close. Modern elements are welcome as long as the whole
+stays one language. An element may also
 simply be pretty without deco ornament, as long as it sits well with the rest. Every element is made
 for this deck: original ornament, such as the hairline, the mark and the woven card back, in place
 of stock design. The accent colour is still open.

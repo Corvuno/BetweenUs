@@ -11,11 +11,10 @@ card. Notes: `cards.md`, `taste.md`; `panel.md` for the card panel.
 **B) Looks**: colours, lines, type, layout, card faces, animation. The owner's own words on the look,
 where every design starts, are `DESIGN.md`, with `PRODUCT.md` beside it for Impeccable. Every design brief opens with
 `vision.md`, "Why it exists", and walks through a night with the game moment by moment.
-Notes: `look.md`, `taste.md`,
+Notes: `look.md`,
 the pictures in `.claude/keeper/references/`, `DESIGN-SYSTEM.md` for the named values and the
 file in `design/` for the screen being changed. Every design job goes to the `designer` agent; the
-product's style skill, which it always loads, is `art-deco` (`.claude/skills/art-deco/`: Deco in
-general in `SKILL.md`, the owner's own taste in `owner-taste.md`). Placement, form, size and colour are yours to
+product's style skill, which it always loads, is `art-deco` (`.claude/skills/art-deco/`: Deco craft in general; what Between Us wants from it is `DESIGN.md`). Placement, form, size and colour are yours to
 decide and show; the builder builds only from the design the owner chose.
 
 **C) How the app works**: behaviour, screens, flows, settings, profiles, saving, offline. Options
@@ -29,7 +28,7 @@ move or hide a control (C).
 
 - Every session: `baseline.md`, how card, design and animation work runs on this product.
 
-- Any design or wording work: `look.md`, `taste.md`, and `vision.md` ("The screen, on every
+- Any design or wording work: `DESIGN.md`, `look.md`, and `vision.md` ("The screen, on every
   device").
 - Any card work: `cards.md` and `taste.md`.
 - Any build: `build-rules.md`, which has a part for each area, and `CHECKS.md`.
