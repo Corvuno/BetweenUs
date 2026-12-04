@@ -206,6 +206,20 @@ const NEWDECK_CARDS = [
   { id: 155, level: "wish", question: "What do you want that would surprise the people who know you?" },
   { id: 156, level: "wish", question: "What did you want last year that you've already stopped wanting?" },
 
+  // ─── ATTEMPTS ───
+  { id: 511, level: "attempts", question: "What were you surprisingly good at the very first time you tried it?" },
+  { id: 512, level: "attempts", question: "The time you said yes before you knew how, and how you pulled it off..." },
+  { id: 513, level: "attempts", question: "When did you freeze in front of a room, and how did you get out of it?" },
+  { id: 514, level: "attempts", question: "What's the most ambitious thing you've tried to cook, and how did it turn out?" },
+  { id: 515, level: "attempts", question: "What did you once win that nobody here would guess?" },
+  { id: 516, level: "attempts", question: "What worked out when everyone, you included, expected it to fail?" },
+  { id: 517, level: "attempts", question: "The second attempt that went better than the first, and what you changed..." },
+  { id: 518, level: "attempts", question: "Something you quit and never once missed..." },
+  { id: 519, level: "attempts", question: "Something you were told you'd never manage, and the day you did..." },
+  { id: 520, level: "attempts", question: "What did you try to look cool doing, and how did that end?" },
+  { id: 521, level: "attempts", question: "When did you bluff your way into somewhere you didn't belong?" },
+  { id: 522, level: "attempts", question: "What's the cheekiest thing you've ever asked for and actually got?" },
+
   // ─── VALUES ───
   { id: 157, level: "values", question: "There's something you'd refuse to do, whatever it cost..." },
   { id: 158, level: "values", question: "Who's the most decent person you know, and what makes them so?" },

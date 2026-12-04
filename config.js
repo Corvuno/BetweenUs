@@ -111,7 +111,7 @@ const NL_DEFAULT        = window.NL_DEFAULT || false;
 // lists the After Dark categories that still make a preset Custom.
 const PRESETS = {
   open: {
-    on:        ["warm","quick","connect","deep","self","culture","life","values","wish","home","roots","past","unwind","body","mind","spirit","friends","date","attract","world","work","raw","grief","family","us","usfriend","uslove","uscolleague","usintimate","shadow","bare"],
+    on:        ["warm","quick","connect","deep","self","culture","life","values","wish","attempts","home","roots","past","unwind","body","mind","spirit","friends","date","attract","world","work","raw","grief","family","us","usfriend","uslove","uscolleague","usintimate","shadow","bare"],
     available: ["colbert","aron","magic","flesh","carnal","kinks","backup"],
     customisedBy: ["usintimate"],
     subtitle:  "Everything on the table"
@@ -122,7 +122,7 @@ const PRESETS = {
   // matches neither "Everything" (broader) nor any narrower preset, so it has
   // its own preset and button.
   balanced: {
-    on:        ["culture","life","home","work","unwind","world","self","mind","body","values","wish",
+    on:        ["culture","life","home","work","unwind","world","self","mind","body","values","wish","attempts",
                 "family","spirit","connect","friends","date","attract","us","usfriend","uslove"],
     // Arrive (warm/quick) and Into the Deep (past/roots included) are listed
     // as available, not left out: unlisted categories are hidden entirely, and
@@ -140,22 +140,22 @@ const PRESETS = {
     subtitle:  "No history required."
   },
   work: {
-    on:        ["quick","warm","culture","life","home","work","unwind","world","mind","wish","uscolleague"],
+    on:        ["quick","warm","culture","life","home","work","unwind","world","mind","wish","attempts","uscolleague"],
     available: ["attract","friends","aron","magic"],
     subtitle:  "Professional, mostly."
   },
   friends: {
-    on:        ["warm","culture","life","unwind","connect","friends","attract","usfriend"],
+    on:        ["warm","culture","life","unwind","connect","friends","attract","attempts","usfriend"],
     available: ["self","values","family","flesh","bare","past","deep","aron","magic"],
     subtitle:  "Getting to know another side."
   },
   family_p: {
     on:        ["warm","quick","culture","life","home","family","past"],
-    available: ["connect","usfriend","roots","magic"],
+    available: ["connect","attempts","usfriend","roots","magic"],
     subtitle:  "The people who knew you first."
   },
   dating: {
-    on:        ["warm","culture","life","connect","date","attract","wish","values","spirit"],
+    on:        ["warm","culture","life","connect","date","attract","attempts","wish","values","spirit"],
     available: ["self","flesh","bare","carnal","aron","magic"],
     subtitle:  "Humble beginnings with potential."
   },

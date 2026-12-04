@@ -35,7 +35,7 @@ What follows are this product's hard lines. Everything else is understanding, in
 - Card text in `questions.js` is never edited, swapped or added without the owner approving
   those exact words for that slot. A general request is not permission; the owner naming a bad
   card is permission to remove it, not to choose its replacement.
-- Card text lives only in `questions.js` (34 categories, 12 cards each); categories and chapters
+- Card text lives only in `questions.js` (35 categories, 12 cards each); categories and chapters
   in `categories.js`.
 - Every card mentioned is cited as **Category, number, "question text"** (current category name,
   slot number), alone on its own line, in bold. A comment goes on the next line, starts with

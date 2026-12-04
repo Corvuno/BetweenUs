@@ -42,7 +42,7 @@ what is no longer true is removed. Backlog items are named by number and title.
 Deck: the audit of how cards ask (#184) continues: heavier versions of Roots' five lightest cards,
 then a rewording round toward six question-word cards in twelve per category. Past to depth 5 in
 Beneath the Surface is agreed and held: Roots would be alone at depth 6, and Arc then repeats it.
-A trial happy category in Beneath the Surface is being refined (#198). Around these: plain words for The Deck's
+Attempts, the trial light category in Beneath the Surface, is live; next for #198 is the owner's verdict after playing it, then lighter cards for the heaviest middle categories (Values, Mind, Romance, Self). Around these: plain words for The Deck's
 settings (#157), the faint names (#168), a design mood board for controls and the computer layout
 (#147), accessibility fixes in `Next`. The website (#71) is parked.
 

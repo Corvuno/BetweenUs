@@ -462,7 +462,7 @@ well.
 **Where it stops:** turning points and failures that still sting are Past's · small fond moments
 with no attempt are Warm's · holidays gone wrong are Unwind's · career moves and achievements at
 work are Work's · winning in a way you're not proud of is Shadow's · dating and its disasters are
-Romance's; one worst-date card lives here until there is a dating category.
+Romance's.
 
 ### Deep
 **App line:** What you need, and who you let see it
@@ -768,6 +768,35 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 # Change log
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
+
+## Patch v7.48 — new category Attempts (#198)
+
+A trial light category in Beneath the Surface, band 3: anything you went for, and how it went. The owner's picks from 42 options; the last three chosen for real fun.
+
+- **Attempts 1, question 511** (new)
+  - New: "What were you surprisingly good at the very first time you tried it?"
+- **Attempts 2, question 512** (new)
+  - New: "The time you said yes before you knew how, and how you pulled it off..."
+- **Attempts 3, question 513** (new)
+  - New: "When did you freeze in front of a room, and how did you get out of it?"
+- **Attempts 4, question 514** (new)
+  - New: "What's the most ambitious thing you've tried to cook, and how did it turn out?"
+- **Attempts 5, question 515** (new)
+  - New: "What did you once win that nobody here would guess?"
+- **Attempts 6, question 516** (new)
+  - New: "What worked out when everyone, you included, expected it to fail?"
+- **Attempts 7, question 517** (new)
+  - New: "The second attempt that went better than the first, and what you changed..."
+- **Attempts 8, question 518** (new)
+  - New: "Something you quit and never once missed..."
+- **Attempts 9, question 519** (new)
+  - New: "Something you were told you'd never manage, and the day you did..."
+- **Attempts 10, question 520** (new)
+  - New: "What did you try to look cool doing, and how did that end?"
+- **Attempts 11, question 521** (new)
+  - New: "When did you bluff your way into somewhere you didn't belong?"
+- **Attempts 12, question 522** (new)
+  - New: "What's the cheekiest thing you've ever asked for and actually got?"
 
 ## Patch v7.47 — Romance 9 (#198)
 
