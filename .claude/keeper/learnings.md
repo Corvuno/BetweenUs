@@ -121,3 +121,7 @@ quotes, dates or moods.
   read from three pictures. Called overcorrecting again. Why: the owner talks in examples; the
   point behind one (interactions must be clear, the eye needs something to land on) goes into the
   core, the example stays in the conversation.
+- **Rounds shrank after judging.** Given design rounds where options the Keeper sent back were
+  dropped without a replacement, so fewer than three plus an outlier arrived. Called stupid. Why:
+  judging was treated as filtering; the owner wants a full choice every round, so a dropped option
+  is replaced with a new one before the round goes out.
