@@ -13,4 +13,4 @@ Rules:
 - Do not add detail. Update or merge an existing headline instead of adding a new one.
 - The size label line ("**Medium update.**") is added by the script.
 -->
-- A new category, Attempts: twelve cards about things you went for and how they went.
+- A new category, Attempts: twelve cards about things you went for and how they went, in every preset.

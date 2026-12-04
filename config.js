@@ -135,7 +135,7 @@ const PRESETS = {
   // Every preset below is banded: "on" respects the depth ceiling the
   // subtitle promises, "available" is the honest stretch beyond it.
   newpeople: {
-    on:        ["quick","warm","culture","life","home","work","unwind","world"],
+    on:        ["quick","warm","culture","life","home","work","unwind","world","attempts"],
     available: [],
     subtitle:  "No history required."
   },
@@ -150,8 +150,8 @@ const PRESETS = {
     subtitle:  "Getting to know another side."
   },
   family_p: {
-    on:        ["warm","quick","culture","life","home","family","past"],
-    available: ["connect","attempts","usfriend","roots","magic"],
+    on:        ["warm","quick","culture","life","home","family","past","attempts"],
+    available: ["connect","usfriend","roots","magic"],
     subtitle:  "The people who knew you first."
   },
   dating: {
@@ -160,17 +160,17 @@ const PRESETS = {
     subtitle:  "Humble beginnings with potential."
   },
   partner: {
-    on:        ["us","uslove","connect","wish","family","body","spirit","self","values","date"],
+    on:        ["us","uslove","connect","wish","attempts","family","body","spirit","self","values","date"],
     available: ["past","roots","deep","raw","shadow","grief","usintimate","flesh","carnal","bare","kinks","aron","magic"],
     subtitle:  "Just the two of you."
   },
   latenight: {
     on:        ["connect","self","values","wish","deep","unwind"],
-    available: ["raw","shadow","grief","past","roots","usintimate","flesh","carnal","bare","kinks"],
+    available: ["attempts","raw","shadow","grief","past","roots","usintimate","flesh","carnal","bare","kinks"],
     subtitle:  "When it doesn't need softening."
   },
   solo: {
-    on:        ["self","wish","mind","values","spirit"],
+    on:        ["self","wish","attempts","mind","values","spirit"],
     available: ["past","roots","deep","magic"],
     subtitle:  "The one conversation you don't perform."
   },
