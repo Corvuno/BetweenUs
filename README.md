@@ -1,5 +1,8 @@
 # Between Us
 
+
+**Why it exists:** most evenings stay on the surface. Even people who like each other talk about work and plans, and never find out what the other person really thinks or remembers. Between Us gives them permission to ask. The question comes from the card, so nobody has to be brave and nobody is prying. It's an invitation, not a game to win.
+
 A deck-of-questions card game, played in the browser. No build step — the source is a
 handful of plain HTML/CSS/JS files, opened directly.
 
@@ -131,3 +134,6 @@ once — every profile picks them up automatically, since there's only one shell
 of each file.
 `between-us-work.html` and `between-us-dev.html` should never need touching; they're
 redirects, not copies.
+
+
+What that means for the design: the phone is the host. It sets the mood and then steps back, and the question is the guest of honour. It should feel like a beautiful object you're glad to bring out, never like an app with settings. It should be calm and warm, because attention belongs to the people at the table.
