@@ -7,6 +7,13 @@ How images get here: the owner sends them in any session; that session saves eac
 (a short descriptive file name, e.g. `facade-stepped-tiers.jpg`) and adds one line below on what the
 owner said about it. The owner may also add files directly on GitHub.
 
+## The looking session
+
+`way-of-seeing.md`: nine of these pictures looked at one by one with the owner (how each is drawn,
+not what it is), what they share, and the owner's answers. The way of seeing behind the Art Deco
+skill and `DESIGN.md`. `frames-four-gold-line-on-grey.jpg` came in with that session: four frames
+in one thin gold line on grey, quiet long sides, the life in corners and midpoints.
+
 ## The owner's moodboards
 
 `moodboards/`: four boards the owner made for the app's one design language: `1-lines.jpg`
