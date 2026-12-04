@@ -13,6 +13,3 @@ Rules:
 - Do not add detail. Update or merge an existing headline instead of adding a new one.
 - The size label line ("**Medium update.**") is added by the script.
 -->
-- Turning on Three now always shows three cards straight away, also right after opening the app mid-hand.
-- One new card and one reworded.
-- The card screen is rearranged: everything sits on one sheet that the title stands on, on the phone upright and sideways and on the computer, and Next card is now a gold word.
