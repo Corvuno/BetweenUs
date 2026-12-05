@@ -13,12 +13,13 @@ overlap.
 - The inner pair keeps the colour of the picked deck.
 - The drawing: a bold middle line runs from an end dot through three orbs that grow toward the logo (a firm
   ring, a fine inner ring and a dot; the smallest, at the ends, only a ring and a dot) into the logo's side
-  points. Each side's bold bar runs in above the logo, bends round its point as a crescent and runs out below;
-  a thin line follows the same course a clear step outside it, so the two read as one double line. The bold
-  ends are cut at an angle along the logo's edges, and the thin line ends on the same diagonal. The deck's
-  pair stops just short of the curves and touches no curve. Fine round arcs sit only in the outer stretch,
-  between the orbs, so the middle by the logo stays full. The nearer a line is to the middle, the further it
-  reaches.
+  points. Round the logo sits a triple rule: a bold gold bracket that bends round each side point, a line in
+  the deck's colour, and a thin gold line, all ending on the deck's pair. The deck's pair runs along the
+  middle line from the arch out past the second orb. The lines step like the original bar: big, even steps,
+  the outermost shortest and each line nearer the middle reaching further; each ends on a dot, the bold
+  bracket on an angled cut along the logo's edge. Fine round arcs between the orbs cascade, the one by the
+  logo almost filling its space and each further out smaller; no arc touches a line's end, and the middle by
+  the logo stays full.
 
 ## How it is built
 
