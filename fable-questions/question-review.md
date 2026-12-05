@@ -30,7 +30,10 @@ Come to it fresh: don't read the change log, the bench or the retired names in
    7), its line in the app (`desc`) and its chapter (names in `CHAPTERS_META`).
 4. What each category is about and where it stops: the "WRITER BRIEFS" section of
    `questions/between-us-deck.md`.
-5. How a card is built: the "HOUSE STYLE" section of the same file (stop before its "How this
+5. Why the deck asks the way it does: `fable-questions/question-research.md`, the research
+   (theory and direction, not rules). It ends with an open question you may explore: a depth for
+   each card.
+6. How a card is built: the "HOUSE STYLE" section of the same file (stop before its "How this
    works in practice" part), `.claude/keeper/cards.md`, and the "Cards and words" part of
    `.claude/keeper/taste.md`.
 

@@ -3,6 +3,7 @@
 Load one job at a time:
 
 - Design: `design-brief.md`, which points to `open-issues.md` and the rest of the repository.
-- Questions: `question-review.md`, on its own.
+- Questions: `question-review.md`, on its own; it points to `question-research.md`, the research
+  behind the deck.
 
 Work made from these goes into `fable-out/` at the repository root, which git ignores.
