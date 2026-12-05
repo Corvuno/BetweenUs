@@ -21,8 +21,10 @@ judgement. The owner doesn't program and reads on a phone.
   the whole project. For this job you are a designer only. Its hard lines still hold: card text
   in `questions.js` is never changed, and `between-us-classic.html` and `between-us-first.html`
   are never touched.
-- **Don't commit, push or change the app.** Put everything you make in a new folder
-  `fable-out/` at the repository root, and leave it uncommitted.
+- **Don't change the app, and never commit to `main`.** Put everything you make in a folder
+  `fable-out/` at the repository root. Commit it to a branch named `fable` (create it from `main`
+  if it doesn't exist) and push that branch, so the owner can see your work. Push again whenever
+  you add to it.
 - **Come to it fresh.** Don't read the design history: `.claude/keeper/agreements/`,
   `.claude/keeper/history/`, `.claude/keeper/cases/`, `.claude/keeper/learnings.md`,
   `.claude/keeper/state.md`, `design/shelved*`, past rounds anywhere, or the git log of design

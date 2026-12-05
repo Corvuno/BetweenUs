@@ -14,7 +14,8 @@ actually do. What a card should leave behind: "I'd never have guessed that about
 You are working in the real Between Us repository. Its `CLAUDE.md` makes every session "the
 Keeper"; for this job you are a reviewer only. Card text in `questions.js` is never changed:
 everything you write is a proposal in a new file, `fable-out/question-review.md` at the
-repository root, left uncommitted. Don't commit or push.
+repository root. Commit it to a branch named `fable` (create it from `main` if it doesn't exist)
+and push that branch, so the owner can see it. Never commit to `main`.
 
 Come to it fresh: don't read the change log, the bench or the retired names in
 `questions/between-us-deck.md`, the git history of the cards, or anything under
