@@ -123,12 +123,12 @@ const PRESETS = {
   // its own preset and button.
   balanced: {
     on:        ["culture","life","home","work","unwind","world","self","mind","body","values","wish","attempts",
-                "family","spirit","connect","friends","date","attract","us","usfriend","uslove"],
-    // Arrive (warm/quick) and Into the Deep (past/roots included) are listed
+                "family","spirit","past","connect","friends","date","attract","us","usfriend","uslove"],
+    // Arrive (warm/quick) and Into the Deep are listed
     // as available, not left out: unlisted categories are hidden entirely, and
     // a chapter with only some of its categories on shows "part" on load, so
     // a first click would complete it instead of clearing it.
-    available: ["uscolleague","warm","quick","past","roots","deep","raw","shadow","grief","usintimate","flesh","carnal","bare","kinks","colbert","aron","magic","backup"],
+    available: ["uscolleague","warm","quick","roots","deep","raw","shadow","grief","usintimate","flesh","carnal","bare","kinks","colbert","aron","magic","backup"],
     customisedBy: ["usintimate"],
     subtitle:  "Just enough edge."
   },

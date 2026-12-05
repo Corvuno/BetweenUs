@@ -458,10 +458,15 @@ function _arcRuns(ordered, handSize) {
       const hot = at.filter(isAD);
       if (hot.some(fresh)) at = hot;
     }
-    const tiers = [fresh, c => c.level !== prev, () => true];
+    /* a depth that holds only the category just played borrows from the
+       nearest depth instead of repeating (owner): a repeat is the last resort */
+    const notPrev = c => c.level !== prev;
+    const tries = [{ pool: at, ok: fresh }, { pool: at, ok: notPrev },
+      ...order.slice(1).flatMap(k => [{ pool: atDepth(k), ok: fresh }, { pool: atDepth(k), ok: notPrev }]),
+      { pool: at, ok: () => true }];
     let card;
-    for (const ok of tiers) {
-      const fit = at.filter(ok);
+    for (const { pool, ok } of tries) {
+      const fit = pool.filter(ok);
       if (fit.length) { card = fit.reduce((best, c) => ((used.get(c.level) ?? 0) < (used.get(best.level) ?? 0) ? c : best)); break; }
     }
     rest.splice(rest.indexOf(card), 1);
