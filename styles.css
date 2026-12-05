@@ -82,18 +82,20 @@ body{
   width:min(100%,320px);margin:12px auto 0;}
 .tr-svg{display:block;width:100%;height:auto;overflow:visible;}
 .tr-svg path,.tr-svg circle{vector-effect:non-scaling-stroke;}
-/* The bar under the name (design/title-bar.md): lines grow out of the logo's diamonds in steps, the nearer the middle
-   the further they reach; solid gold bands off the diamonds' tips; every fine line stops on a dot, the middle line on
-   a ring. Line weights stay fixed when the bar grows on a computer. */
-.tr-band{stroke:var(--gold);stroke-width:2px;stroke-linecap:round;}
-.tr-fine{stroke:var(--gold);stroke-width:1px;}
-.tr-deck{stroke:url(#trP);stroke-width:1.25px;}
-.tr-spine{stroke:var(--gold);stroke-width:1.25px;}
+/* The bar under the name (design/title-bar.md): a bold middle line runs through orbs that grow toward the logo; each
+   side's bold bar bends round the logo's point as a crescent and runs out again, paired with a thin line on the same
+   course; the deck's pair stops short of the curves; fine arcs only in the outer stretch. Weights stay fixed when the
+   bar grows on a computer. */
+.tr-band{stroke:var(--gold);stroke-width:2.4px;}
+.tr-thin{stroke:var(--gold);stroke-width:.75px;}
+.tr-hair{stroke:var(--gold);stroke-width:.55px;}
+.tr-deck{stroke:url(#trP);stroke-width:1.3px;}
+.tr-spine{stroke:var(--gold);stroke-width:2.2px;}
+.tr-orb{fill:var(--surface);stroke:var(--gold);stroke-width:2.2px;}
 .tr-logo{stroke:var(--gold);stroke-width:1.4px;stroke-linejoin:miter;}
 .tr-heart{fill:var(--copper);}
-.tr-dot{fill:var(--gold);}
+.tr-dot,.tr-solid{fill:var(--gold);}
 .tr-dot--deck{fill:url(#trP);}
-.tr-ring{stroke:var(--gold);stroke-width:1px;}
 .subtitle{font-size:var(--fs-1);font-weight:400;letter-spacing:var(--track-2);text-transform:uppercase;color:var(--stone);margin-top:10px;}
 
 /* ── PRESET ROW ── */

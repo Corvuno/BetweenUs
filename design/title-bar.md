@@ -7,18 +7,18 @@ overlap.
 
 ## What the owner settled
 
-- It is "unapologetically there", in the spirit of their references: two Art Deco divider sheets, a
-  stepped-glass sconce and a streamline house (`.claude/keeper/references/`, sconce and streamline
-  entries). The weight comes from bundles of lines, steps and solid ends, not from thick strokes:
-  "make the lines a bit less thick. They have room like this."
-- Built, it was "a lot": the owner asked for "a tad less heavy". The bands, the logo's outline and the
-  middle and deck lines sit a step lighter than the round 2 picture; the shape is unchanged.
-- The name stays the strongest thing at the top: "Never as much. More weight is oke".
+- It has today's presence and depth from layers: bold, firm and fine lines together, each with a job, and
+  round shapes against the angular logo. The logo stays the centre and is held by the lines, never floating.
+- The name and the bar share the stage; the name is still the title.
 - The inner pair keeps the colour of the picked deck.
-- The owner chose round 2, option 2, "a full ornament": lines grow out of the diamonds in steps, the
-  nearer the middle the further they reach; the gold bars are solid bands with rounded ends off the
-  diamonds' tips; a fine gold line, the deck-coloured pair, and the middle line reaching furthest;
-  every fine line stops on a dot, the middle line on a ring with a dot. Nothing fades.
+- The drawing: a bold middle line runs from an end dot through three orbs that grow toward the logo (a firm
+  ring, a fine inner ring and a dot; the smallest, at the ends, only a ring and a dot) into the logo's side
+  points. Each side's bold bar runs in above the logo, bends round its point as a crescent and runs out below;
+  a thin line follows the same course a clear step outside it, so the two read as one double line. The bold
+  ends are cut at an angle along the logo's edges, and the thin line ends on the same diagonal. The deck's
+  pair stops just short of the curves and touches no curve. Fine round arcs sit only in the outer stretch,
+  between the orbs, so the middle by the logo stays full. The nearer a line is to the middle, the further it
+  reaches.
 
 ## How it is built
 
@@ -27,4 +27,5 @@ overlap.
   360 by 640 phone still fits without scrolling.
 - Small diamonds stay off the line (they belong to After Dark); the logo is the only diamond in it.
 - The rounds, with the other options (streamline bands, stepped glass, the name standing on the bar),
-  are in `.claude/keeper/agreements/title-bar-r1` and `title-bar-r2`.
+  are in `.claude/keeper/agreements/title-bar-r1` and `title-bar-r2`; the rounds behind today's drawing
+  are in the project files under `divider-depth/`.
