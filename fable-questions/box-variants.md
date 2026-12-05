@@ -44,6 +44,19 @@ So the box is the direction. This job is one round of variations on it, not a ne
   stepped inner frame and two short dashes beside the category. Give it more presence in the
   box's own family (the step, the foil edge, the cut), so the card belongs to the box. Keep the
   question the clearest thing on it, and keep the dressing lighter than the box around it.
+- **Deco dressing for the card and the menu: a bit more presence.** The owner, in their words
+  (input): "Create a deco markup for the card. Like corners and stuff. Also for the menu. It's a
+  bit thin. So restrained is good, just a bit more presence." Give the card and the Deck their own
+  Deco dressing: corners, edge pieces, the ends of rules and section headings. Keep it in one
+  family across card, Deck and box (the same family, not the same object everywhere), restrained,
+  with enough weight to read from across a table.
+  The style reference is the one the divider under the title was built from: the owner's "Lines"
+  moodboard, `.claude/keeper/references/moodboards/1-lines.jpg`, above all its two gold-on-black
+  plates, which carry corner pieces as well as dividers. What the owner takes from it is in
+  `.claude/keeper/references/README.md` ("Lines"): bundles of fine lines that bend round the
+  centre and become the shape that holds it, rings and dots as ends, bold and very fine weights
+  together. Today's divider (`design/title-bar.md`) shows how the app already reads that plate.
+  Take its qualities, not its drawings.
 - **Make the computer version fit.** The box had a computer drawing (`2-c-computer-card.png`)
   where Next card had to break onto two lines to fit its cut. Make the computer version work as
   well as the doorway's did, with the box's depth.
