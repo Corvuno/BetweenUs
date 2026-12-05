@@ -17,9 +17,6 @@ quotes, dates or moods.
   used as lessons, and enough real choice that one weak option didn't sink the round.
 - **Card face.** Given rough sketches on real cards, then asked which parts they liked. Chose from
   pictures of the live app. Why: they could name parts on something real.
-- **The Deck's fill line.** Given a line that filled as far as a group's categories were on. After
-  trying the hollow line that replaced it, the owner called the fill charming and elegant, and said
-  the Keeper should have pushed back. Why: the Keeper dropped a part it believed in without a word.
 - **Weight, middle step.** Given one step firmer small words and metal lines. Kept. More than that
   "lost the elegance". Why: bold only as far as elegance allows.
 - **The You–Us lean.** Given a rail (The Deck's own line with a diamond to slide) and two
@@ -107,11 +104,6 @@ quotes, dates or moods.
   rewording the ban instead of finding the reason, and each correction went to the far end. The
   owner's loved references (the lamp, the gold fan, the card backs' light) broke the sentences, and
   nobody checked them against those.
-- **Examples written in as rules.** Given a design overview that named the menu's unfolding, the
-  lamp's base, the house and the card backs' eye inside its lines, and one centre for everything
-  read from three pictures. Called overcorrecting again. Why: the owner talks in examples; the
-  point behind one (interactions must be clear, the eye needs something to land on) goes into the
-  core, the example stays in the conversation.
 - **Rounds shrank after judging.** Given design rounds where options the Keeper sent back were
   dropped without a replacement, so fewer than three plus an outlier arrived. Called stupid. Why:
   judging was treated as filtering; the owner wants a full choice every round, so a dropped option
