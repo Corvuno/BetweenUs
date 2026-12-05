@@ -769,6 +769,13 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
 
+## Patch v7.50 — Roots 2 (#184)
+
+- **Roots 2, question 230** (rewording)
+  - Old: "Who did you grow up alongside — and what did they teach you about yourself?"
+  - New: "The role you were given among the kids you grew up with, and whether you ever got out of it..."
+  - Why: too light for Roots at band 6; same people, heavier. The owner's first pick was a near-twin of Roots 7, so this one. Owner's pick from three.
+
 ## Patch v7.49 — Past to band 5, Grief to band 6, Roots 3 (#184)
 
 Past moves from Into the Deep (band 6) to Beneath the Surface at band 5, and joins the Balanced preset; it stays hidden in the work preset. Grief moves from band 7 to band 6 beside Roots; Deep, Shadow and Raw stay at 7. Arc borrows from the nearest depth when a depth holds only the category just played, instead of repeating it (owner).

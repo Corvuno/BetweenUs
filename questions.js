@@ -320,7 +320,7 @@ const NEWDECK_CARDS = [
 
   // ─── ROOTS ───
   { id: 229, level: "roots", question: "The emotional weather in the house you grew up in..." },
-  { id: 230, level: "roots", question: "Who did you grow up alongside — and what did they teach you about yourself?" },
+  { id: 230, level: "roots", question: "The role you were given among the kids you grew up with, and whether you ever got out of it..." },
   { id: 231, level: "roots", question: "What did money, or the lack of it, do to the house you grew up in?" },
   { id: 232, level: "roots", question: "The day you finally understood something your parent did..." },
   { id: 508, level: "roots", question: "What was expected of you growing up — and are you still trying to deliver it?" },
