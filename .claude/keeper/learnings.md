@@ -66,8 +66,6 @@ quotes, dates or moods.
 - **Passing thoughts as options.** Given five options that transcribed the owner's own passing
   ideas. Rejected. Why: the owner wants the designer's ideas and the Keeper's judgement, not their
   words played back.
-- **Guesses to correct.** Given a pre-filled "boxed deck" description to fix. Got stuck. Why: a
-  guess to correct is harder than an open question with what the part is for.
 - **Seeded-random placement.** Given designs with marks scattered by a seed. Rejected: never
   random. Why: every mark needs a reason that can be said.
 - **Patches after a no.** Given a recolour, a stub line or a swapped glyph on a criticised design,
@@ -101,10 +99,6 @@ quotes, dates or moods.
 - **Layout details in the vision.** Given vision and taste notes that said where buttons sit.
   Blocked ordinary changes such as moving a menu item. Why: those files give direction; placement
   belongs in `design/`.
-- **Options in loose groups.** Given choices for a new category and a card slot spread over several
-  messages, unnumbered or numbered per group. Asked for every option numbered in one run so they can
-  reply with numbers, and said it would bring them much more joy. Why: answering in prose to loose
-  choices felt like fighting jelly; a single numbered run lets them pick in one line.
 - **Rules piling up.** Given Keeper files full of always/never lines written after misses. The
   owner felt like fighting jelly. Why: later sessions obeyed them to the letter, which narrowed the
   work and caused the next miss.
