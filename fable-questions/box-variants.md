@@ -42,19 +42,26 @@ the field the box sits in), with every line in it there for a reason.
   well. Start from your own files and keep that construction.
 - **Restraint that is still present.** Across the whole round, nothing shouts and nothing is
   missing. Keep that balance.
-- **The Deck of the doorway (option 4) and of the table (option 1).** Their lists are calm: a thin
-  gold outline round the whole, fine section rules, a small ring or dot for what is picked,
-  dotted leaders to a value.
+- **The Deck of the box (option 2) and of the table (option 1).** The owner, in their words
+  (input): "I love both the deck from table and box. Both work really well." The box's Deck is
+  the box with its printed leaf lying in it, the picked deck and chapters carried by their colour.
+  The table's Deck is the box turned over, all on one view, a thin gold outline round the whole,
+  fine section rules, a small ring or dot for what is picked, dotted leaders to a value. Bring
+  both back as they were seen and let them meet in the box's world: the table's Deck becomes part
+  of the box (its back, its leaf, its lid), not a separate object.
+- **The progress marks of both.** The owner called both nice finds: the table's line of small
+  lozenges in the colours of the cards drawn, ending in a ring for the pause, and the box's studs
+  gathered round the main control. Keep them as found; where a cut they sat round goes, they
+  gather round what replaces it.
 - **The computer layout of the doorway.** The card large in the middle, the controls in quiet
   side columns either side of it, Next card low on the right, and a band above it for the deck.
 
 ## What to change
 
-- **The menu looks janky.** This is the box's Deck (`2-b-phone-deck.png`). The likely causes, for
-  you to judge: the filled colour bars behind the picked deck and chapters, the boxed segments for
-  Arc, 5 and Off, and the half-filled bar for a chapter that is partly on. Together they read as a
-  web form laid over the box. Bring the calm of the doorway's and the table's Deck into the box:
-  same box, same lid and lip, with a quieter way of showing what is picked.
+- **The menu looks janky.** The owner said this before calling both Decks good, so it is not the
+  Deck as a whole. Look for what reads as unfinished in the box (the filled bars, the boxed
+  segments for Arc, 5 and Off, the half-filled chapter bar, the odd cut-outs) and calm only that,
+  keeping what the owner loves.
 - **Dress the card a bit more.** In the box the card has the plainest face of the round: a
   stepped inner frame and two short dashes beside the category. Give it more presence in the
   box's own family (the step, the foil edge), so the card belongs to the box. Keep the

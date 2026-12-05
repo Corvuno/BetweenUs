@@ -18,6 +18,12 @@ quotes, dates or moods.
   slightly firmer for what matters). The owner said that is exactly what they see, and that it is
   the light touch. Why: it looked at how the weight is handled instead of how much gold there is,
   which the heavy rounds had missed.
+- **The outside round's finds.** Given an outside designer's round of four whole-screen worlds,
+  each with its own Deck and progress mark. The owner loved the Deck of two of them and both
+  their progress marks, and called the round worth it, while turning down the table as an object. Why:
+  each world was drawn whole, so its parts were made to belong to something; the owner picks
+  parts across worlds when each part carries the world it came from.
+
 ## Went wrong
 
 - **A dropped option.** Given an outside designer's round with one option held back by the
