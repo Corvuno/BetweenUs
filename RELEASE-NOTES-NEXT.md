@@ -15,3 +15,4 @@ Rules:
 -->
 - A new category, Attempts: twelve cards about things you went for and how they went, in every preset.
 - The ornament under the title is redrawn with more depth: rings, a double line and crescents that hold the logo.
+- Past moves to Beneath the Surface and is now part of Balanced, Grief sits a step lighter, and Arc hands no longer repeat a category when a depth runs short. One card reworded.

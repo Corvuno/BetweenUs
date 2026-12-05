@@ -1374,12 +1374,17 @@ window.addEventListener('resize', setWideScale);
 // The card screen's sheet (styles.css "THE CARD SCREEN"): its top edge runs through the title's middle and opens
 // round the title. The title's place follows the grid's rows and its width the font, so both are measured.
 function placeSheet() {
-  const app = document.querySelector('.app'), title = app && app.querySelector('.title');
+  /** @type {HTMLElement|null} */ const app = document.querySelector('.app');
+  /** @type {HTMLElement|null} */ const title = app && app.querySelector('.title');
   if (!title) return;
   const r = document.createRange();
   r.selectNodeContents(title);
   const w = r.getBoundingClientRect().width;
-  const y = el => { let n = 0; for (; el; el = el.offsetParent) n += el.offsetTop; return n; };   // layout place, untouched by the logo's fade-in move
+  const y = el => {   // layout place, untouched by the logo's fade-in move
+    let n = 0;
+    for (; el; el = el.offsetParent) { n += el.offsetTop; }
+    return n;
+  };
   const top = y(title) - y(app) + title.offsetHeight / 2 - parseFloat(getComputedStyle(app).paddingTop);
   app.style.setProperty('--sheet-top', Math.round(top) + 'px');
   app.style.setProperty('--title-gap', Math.round(w / 2 + 14) + 'px');

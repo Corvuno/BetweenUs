@@ -304,20 +304,6 @@ const NEWDECK_CARDS = [
   { id: 227, level: "spirit", question: "A place that's sacred to you..." },
   { id: 228, level: "spirit", question: "The closest thing I have to a ritual is..." },
 
-  // ─── ROOTS ───
-  { id: 229, level: "roots", question: "The emotional weather in the house you grew up in..." },
-  { id: 230, level: "roots", question: "Who did you grow up alongside — and what did they teach you about yourself?" },
-  { id: 231, level: "roots", question: "What did you learn about money in the house you grew up in?" },
-  { id: 232, level: "roots", question: "The day you finally understood something your parent did..." },
-  { id: 508, level: "roots", question: "What was expected of you growing up — and are you still trying to deliver it?" },
-  { id: 234, level: "roots", question: "Look at a photo of young you — what looks back?" },
-  { id: 235, level: "roots", question: "Who from school still decides, a little, how you feel about yourself?" },
-  { id: 236, level: "roots", question: "At home, to be safe, you had to be..." },
-  { id: 237, level: "roots", question: "What comforted you as a kid, and what do you reach for now instead?" },
-  { id: 238, level: "roots", question: "What from your childhood can't you throw away, and why not?" },
-  { id: 239, level: "roots", question: "The moment you realised your normal wasn't — take us back." },
-  { id: 240, level: "roots", question: "Which of your grandparents' choices is still shaping your life?" },
-
   // ─── PAST ───
   { id: 241, level: "past", question: "What's the decision you almost didn't make that changed everything?" },
   { id: 503, level: "past", question: "A risk you took that could have gone either way..." },
@@ -331,6 +317,20 @@ const NEWDECK_CARDS = [
   { id: 250, level: "past", question: "The night everything changed, though you didn't know it yet..." },
   { id: 251, level: "past", question: "Which year of your life simply vanished?" },
   { id: 252, level: "past", question: "Which town or city turned you into a different person, and how?" },
+
+  // ─── ROOTS ───
+  { id: 229, level: "roots", question: "The emotional weather in the house you grew up in..." },
+  { id: 230, level: "roots", question: "Who did you grow up alongside — and what did they teach you about yourself?" },
+  { id: 231, level: "roots", question: "What did money, or the lack of it, do to the house you grew up in?" },
+  { id: 232, level: "roots", question: "The day you finally understood something your parent did..." },
+  { id: 508, level: "roots", question: "What was expected of you growing up — and are you still trying to deliver it?" },
+  { id: 234, level: "roots", question: "Look at a photo of young you — what looks back?" },
+  { id: 235, level: "roots", question: "Who from school still decides, a little, how you feel about yourself?" },
+  { id: 236, level: "roots", question: "At home, to be safe, you had to be..." },
+  { id: 237, level: "roots", question: "What comforted you as a kid, and what do you reach for now instead?" },
+  { id: 238, level: "roots", question: "What from your childhood can't you throw away, and why not?" },
+  { id: 239, level: "roots", question: "The moment you realised your normal wasn't — take us back." },
+  { id: 240, level: "roots", question: "Which of your grandparents' choices is still shaping your life?" },
 
   // ─── GRIEF ───
   { id: 504, level: "grief", question: "The goodbye you got, or the one you didn't..." },
