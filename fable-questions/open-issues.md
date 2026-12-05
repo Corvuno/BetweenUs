@@ -37,7 +37,7 @@ cardboard texture that is there because it is a box, and shading that shows it i
 box. Its main action says **"Select deck"**, echoing Selected deck on the card screen. It still
 shows that its lines can be pressed, and it holds everything The Deck holds today.
 
-**The card screen** keeps its arrangement (the outlier may change it; its elements are open, see below) and gets an Art Deco table feel: the card lies on a Deco
+**The card screen** gets an Art Deco table feel: the card lies on a Deco
 table, in one cohesive family of Deco elements.
 
 **Controls**: what can be pressed must look pressable, but the owner dislikes buttons. Restrained
@@ -61,8 +61,7 @@ fixed; for this job they are open too.
 - The controls: Selected deck, Menu, progress, Spotlight, Next card (a gold word), and on a
   computer Back, Three and Twist.
 - The arrangement: title on top; Selected deck and Menu above the card; progress, Spotlight and
-  Next card below it. In a round the three options keep this arrangement so they can be compared;
-  the outlier may change it freely. Your first read may question it too.
+  Next card below it.
 
 The owner's picks, to change only for a strong reason (and say what it is): the divider under the
 title, and on the card its shape, its metallic top line and the question style. Everything else on

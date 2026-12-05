@@ -72,10 +72,8 @@ the open issues and say where your read agrees with them and where it doesn't.
   how the thing works and feels, not the same idea in another colour or material. The outlier is
   the furthest-out design that still works and is still clearly Deco; never a stripped-down copy
   of today.
-- **Only the outlier may change the layout.** The three options keep today's arrangement, so they
-  can be compared with today and with each other. The outlier may rearrange the screen freely.
-- **Every element may change, in any option.** The title, the fonts, the divider, the card and
-  every control are today's choices, not fixed parts (`fable-questions/open-issues.md`, "Today's choices"). Change
+- **Every element and the layout may change, in any option.** The arrangement, the title, the
+  fonts, the divider, the card and every control are today's choices, not fixed parts (`fable-questions/open-issues.md`, "Today's choices"). Change
   what your idea needs, and say what you changed and why.
 - **Judge before showing.** Check each option against the ask, against today and against
   `DESIGN.md`. An option that doesn't hold gets replaced by a new one, so the round always
