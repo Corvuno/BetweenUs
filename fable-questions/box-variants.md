@@ -17,7 +17,23 @@ Your first round (`fable-out/`, option 2, "the box": `src/2-*.html`, `src/2-box.
 > Make variants that fit better for the box. Keep the depth. Dress the card a bit more. Fix the
 > menu looking janky.
 
+Later, looking at the whole round again, the owner added (input):
+
+> I get the idea for table and it somehow also kind of works. [...] I don't want more tables,
+> though I do like the pattern it creates. So more Deco: box had a thing, though less odd shapes;
+> and table is a no, though I like what it does with the background and cohesion.
+
 So the box is the direction. This job is one round of variations on it, not a new idea.
+
+## The direction in one paragraph
+
+More Deco. The box brings the depth: lid, sunken well, front lip, the card lying in it. Its odd
+shapes give way to Deco's own geometry: steps, straight runs, true arcs, symmetric turns. From the
+table option (option 1) comes what it did to the whole screen, not the table itself: one pattern
+of fine gold lines that fills the background and runs through every part, so the title, the box,
+the card and the controls read as one drawn piece instead of parts placed on black. The world is
+the box; the table's pattern becomes the box's own line work (for example the lining, the lid, or
+the field the box sits in), with every line in it there for a reason.
 
 ## What the owner liked, and should come back as they saw it
 
