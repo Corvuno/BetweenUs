@@ -22,9 +22,8 @@ So the box is the direction. This job is one round of variations on it, not a ne
 ## What the owner liked, and should come back as they saw it
 
 - **The depth.** The box is the only option with real depth: the lid above, the well sunk below
-  it with the card lying in it, the front lip, the cuts in the board where the lining shows
-  through, the shadow that makes the card lie in the well. Start from your own files and keep
-  that construction.
+  it with the card lying in it, the front lip, and the shadow that makes the card lie in the
+  well. Start from your own files and keep that construction.
 - **Restraint that is still present.** Across the whole round, nothing shouts and nothing is
   missing. Keep that balance.
 - **The Deck of the doorway (option 4) and of the table (option 1).** Their lists are calm: a thin
@@ -39,10 +38,10 @@ So the box is the direction. This job is one round of variations on it, not a ne
   you to judge: the filled colour bars behind the picked deck and chapters, the boxed segments for
   Arc, 5 and Off, and the half-filled bar for a chapter that is partly on. Together they read as a
   web form laid over the box. Bring the calm of the doorway's and the table's Deck into the box:
-  same box, same lid, lip and cut for Select deck, with a quieter way of showing what is picked.
+  same box, same lid and lip, with a quieter way of showing what is picked.
 - **Dress the card a bit more.** In the box the card has the plainest face of the round: a
   stepped inner frame and two short dashes beside the category. Give it more presence in the
-  box's own family (the step, the foil edge, the cut), so the card belongs to the box. Keep the
+  box's own family (the step, the foil edge), so the card belongs to the box. Keep the
   question the clearest thing on it, and keep the dressing lighter than the box around it.
 - **Deco dressing for the card and the menu: a bit more presence.** The owner, in their words
   (input): "Create a deco markup for the card. Like corners and stuff. Also for the menu. It's a
@@ -60,6 +59,11 @@ So the box is the direction. This job is one round of variations on it, not a ne
 - **Make the computer version fit.** The box had a computer drawing (`2-c-computer-card.png`)
   where Next card had to break onto two lines to fit its cut. Make the computer version work as
   well as the doorway's did, with the box's depth.
+- **The cut-outs go.** The owner, in their words (input): "The box design has too many random
+  cutouts. Those should go." The half-moon cuts in the lid, the lip and the computer frame read
+  as random. The depth comes from the lid, the well and the lip, not from the cuts. Find another
+  way for a control to show it can be pressed, in the box's own construction. A cut that stays
+  needs a reason you can say, and one cut is not a pattern to repeat.
 
 ## Still open: don't fix these yourself in place
 
