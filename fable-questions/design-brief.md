@@ -32,7 +32,8 @@ judgement. The owner doesn't program and reads on a phone.
 
 1. `.claude/keeper/vision.md`: why the game exists, who plays it, the rules every screen keeps.
    `PRODUCT.md` is the short version.
-2. `DESIGN.md`: the design overview, what Between Us wants from its look, and what is fixed.
+2. `DESIGN.md`: the design overview, what Between Us wants from its look. What it calls fixed is
+   open for this job (`fable-questions/open-issues.md`, "Today's choices").
 3. `fable-questions/open-issues.md`: what we're trying to solve, after your own first read (below).
 4. `.claude/keeper/references/way-of-seeing.md` (its images sit in the same folder) and
    `.claude/keeper/references/moodboards/`: how the owner looks at Deco. Read how things are
@@ -73,6 +74,9 @@ the open issues and say where your read agrees with them and where it doesn't.
   of today.
 - **Only the outlier may change the layout.** The three options keep today's arrangement, so they
   can be compared with today and with each other. The outlier may rearrange the screen freely.
+- **Every element may change, in any option.** The title, the fonts, the divider, the card and
+  every control are today's choices, not fixed parts (`fable-questions/open-issues.md`, "Today's choices"). Change
+  what your idea needs, and say what you changed and why.
 - **Judge before showing.** Check each option against the ask, against today and against
   `DESIGN.md`. An option that doesn't hold gets replaced by a new one, so the round always
   arrives full (3 + 1).

@@ -37,7 +37,7 @@ cardboard texture that is there because it is a box, and shading that shows it i
 box. Its main action says **"Select deck"**, echoing Selected deck on the card screen. It still
 shows that its lines can be pressed, and it holds everything The Deck holds today.
 
-**The card screen** keeps its arrangement (the outlier may change it) and gets an Art Deco table feel: the card lies on a Deco
+**The card screen** keeps its arrangement (the outlier may change it; its elements are open, see below) and gets an Art Deco table feel: the card lies on a Deco
 table, in one cohesive family of Deco elements.
 
 **Controls**: what can be pressed must look pressable, but the owner dislikes buttons. Restrained
@@ -47,15 +47,25 @@ for an outlier only.
 **What reads first**: the card (the title may equal it), then Next card, then Selected deck, then
 Spotlight, Menu and progress, the lightest.
 
-## Settled (keep as it is)
+## Today's choices (you may change them)
 
-- The divider under the title, as the app shows it now: the logo of two overlapping diamonds with
-  gold bars that become crescents, orbs growing inward, and a bold and a hairline double line.
-- The title font (Poiret One), the question font (Bodoni Moda italic), the category word above the
-  question, the card's shape and its metallic top line in the category colour.
-- The card screen's arrangement: title on top; Selected deck and Menu above the card; progress,
-  Spotlight and Next card below it; the computer layout as the app has it. In a round the three
-  options keep it; the outlier may change it freely. Your first read may question it too.
+Every element on the main screen is today's choice, not a fixed part, and any option may change
+any of them when it has a reason. Say what you changed and why. `DESIGN.md` calls some of these
+fixed; for this job they are open too.
+
+- The title "Between Us" in Poiret One, and the tagline under it.
+- The divider under the title: the logo of two overlapping diamonds with gold bars that become
+  crescents, orbs growing inward, and a bold and a hairline double line.
+- The question in Bodoni Moda italic, and the category word above it.
+- The card's shape, its frame and its metallic top line in the category colour.
+- The controls: Selected deck, Menu, progress, Spotlight, Next card (a gold word), and on a
+  computer Back, Three and Twist.
+- The arrangement: title on top; Selected deck and Menu above the card; progress, Spotlight and
+  Next card below it. In a round the three options keep this arrangement so they can be compared;
+  the outlier may change it freely. Your first read may question it too.
+
+The divider and the card's look are recent choices the owner likes. Change them only for a strong
+reason, and say what it is.
 
 ## Open parts
 
