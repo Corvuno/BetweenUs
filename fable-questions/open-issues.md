@@ -64,8 +64,9 @@ fixed; for this job they are open too.
   Next card below it. In a round the three options keep this arrangement so they can be compared;
   the outlier may change it freely. Your first read may question it too.
 
-The divider and the card's look are recent choices the owner likes. Change them only for a strong
-reason, and say what it is.
+The owner's picks, to change only for a strong reason (and say what it is): the divider under the
+title, and on the card its shape, its metallic top line and the question style. Everything else on
+the card (its border and frame, the corners, how the category word is set) is fully open.
 
 ## Open parts
 
