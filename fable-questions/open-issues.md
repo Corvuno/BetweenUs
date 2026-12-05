@@ -41,8 +41,7 @@ shows that its lines can be pressed, and it holds everything The Deck holds toda
 table, in one cohesive family of Deco elements.
 
 **Controls**: what can be pressed must look pressable, but the owner dislikes buttons. Restrained
-words with a few lines suit them; nothing comical. Marking the paper (ticks, stamps, punches) is
-for an outlier only.
+words with a few lines suit them; nothing comical.
 
 **What reads first**: the card (the title may equal it), then Next card, then Selected deck, then
 Spotlight, Menu and progress, the lightest.
@@ -63,9 +62,9 @@ fixed; for this job they are open too.
 - The arrangement: title on top; Selected deck and Menu above the card; progress, Spotlight and
   Next card below it.
 
-The owner's picks, to change only for a strong reason (and say what it is): the divider under the
-title, and on the card its shape, its metallic top line and the question style. Everything else on
-the card (its border and frame, the corners, how the category word is set) is fully open.
+The owner's picks, to change only for a strong reason (and say what it is): the card's shape, its
+metallic top line and the question style. Everything else, on the card and around it, is fully
+open: run wild.
 
 ## Open parts
 

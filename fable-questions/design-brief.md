@@ -57,6 +57,14 @@ turn `backdrop-filter` off for screenshots, and allow for the wider fallback fon
 Screens worth seeing: the card screen mid-hand (draw two cards), The Deck (tap Selected deck),
 the menu, the start card, Spotlight, and the computer layout.
 
+## Run wild
+
+You are free to rethink the screens and everything on them boldly: the layout, the title, the
+divider, the controls, The Deck, how a hand moves. Nothing here is a halfway house to protect.
+Only three things are the owner's picks, and even those may change for a strong reason: the
+card's shape, the metallic line along its top edge, and the question style. Everything else in
+these files is direction and context, not a limit.
+
 ## Start with your own read
 
 Before you open `fable-questions/open-issues.md` or design anything, use the app on a phone size and a computer
@@ -73,7 +81,7 @@ the open issues and say where your read agrees with them and where it doesn't.
   the furthest-out design that still works and is still clearly Deco; never a stripped-down copy
   of today.
 - **Every element and the layout may change, in any option.** The arrangement, the title, the
-  fonts, the divider, the card and every control are today's choices, not fixed parts (`fable-questions/open-issues.md`, "Today's choices"). Change
+  fonts, the divider, the card's frame and every control are today's choices, not fixed parts (`fable-questions/open-issues.md`, "Today's choices"). Change
   what your idea needs, and say what you changed and why.
 - **Judge before showing.** Check each option against the ask, against today and against
   `DESIGN.md`. An option that doesn't hold gets replaced by a new one, so the round always
@@ -82,8 +90,8 @@ the open issues and say where your read agrees with them and where it doesn't.
   whole message, so the owner can answer "2 and 4". Add a short note of what you dropped and why.
 - **Every mark has a reason you can say.** Nothing scattered, nothing seeded-random, nothing
   added because the space felt empty.
-- **No ornament around app chrome.** Don't wrap today's buttons and panels in Deco frames. Start
-  from what each part is and does, and from the world the game lives in.
+- **Start from what each part is and does**, and from the world the game lives in, rather than
+  from today's buttons and panels.
 - **References give qualities, not objects.** How lines bundle, where space is left, how the eye
   is led. Never copy a reference's layout or objects.
 - **A no asks for a new idea**, not a patched version. A liked part comes back exactly as it was
