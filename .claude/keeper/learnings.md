@@ -77,9 +77,6 @@ quotes, dates or moods.
   the two look the same to the owner; one phone per option.
 - **Picks while choosing.** Given the Keeper's pick while comparing versions. Annoyed. Why: the
   choice is theirs; honest critique of their own ideas is what they want.
-- **Liked parts reshaped.** Asked for liked parts combined (card face name, frame, colour; later
-  The Deck's line), given them redesigned to fit or redrawn from memory. "This is not that." Why:
-  a liked part comes back as it was seen, from its own file.
 - **A reference copied.** Given card backs built from a frame's objects, then a tarot box's whole
   layout redrawn in gold. Rejected: no cohesion, then "you just copied it". Why: a reference teaches
   qualities (how lines bundle, cross and leave space), built from this deck's own pieces.
