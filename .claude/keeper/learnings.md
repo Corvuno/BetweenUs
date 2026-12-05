@@ -119,3 +119,8 @@ quotes, dates or moods.
   dropped without a replacement, so fewer than three plus an outlier arrived. Called stupid. Why:
   judging was treated as filtering; the owner wants a full choice every round, so a dropped option
   is replaced with a new one before the round goes out.
+- **Parts locked without asking.** Given a round whose brief kept the title, the divider and the
+  card's styling fixed, carried over from earlier work and never put to the owner as a question, so
+  every option left the main screen's elements as they were. The owner called it a halfway house and stupid. Why: what
+  stays fixed is part of the intent, so it is asked like any other intent question before a round,
+  not assumed from earlier work.
