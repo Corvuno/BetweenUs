@@ -20,6 +20,11 @@ quotes, dates or moods.
   which the heavy rounds had missed.
 ## Went wrong
 
+- **A dropped option.** Given an outside designer's round with one option held back by the
+  Keeper: the open box seen from above, lined in the deck's colour, dropped as a colour blob with
+  button-like cuts. The owner liked it most, as the only option with real depth. Why: the Keeper
+  judged it by the colour and the cuts, an old dislike, instead of by what it adds; depth was what
+  the round had been missing. A dropped option is still shown small, with the reason.
 - **Parts before a whole.** Given a round of card borders, corners, top bars and tap looks, each
   part with its own options and a mixer to combine them, meant as one design language. Rejected
   before choosing: "we are doing elements again". Why: cohesion starts from one overall look and
