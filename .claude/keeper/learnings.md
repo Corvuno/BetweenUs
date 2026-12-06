@@ -67,3 +67,11 @@ quotes, dates or moods.
   outside model meant to work at full strength, which gets the owner's words and the goals only;
   where the Keeper thinks
   the owner is wrong, it says so to the owner first instead of steering the brief.
+- **Question theory laid over design.** Asked to give design its own logic the way the questions
+  have one, the Keeper copied the question side's structure onto design (a judging panel, an arc
+  over the evening, a depth scale) and asked the owner who the judges should be, where power and
+  quiet each belong, and whether design should follow the arc. Called backwards and daft. Why: the
+  question side works because it has good guidelines for what a card is; the panel only checks
+  against them and makes nothing. Design's framework grows from what design is for this product,
+  guidelines first, a way to check after. Holding power and quiet together is the designer's own
+  work, thought through before anything goes to the owner, not a question for them.
