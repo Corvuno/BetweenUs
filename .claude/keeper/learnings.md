@@ -75,3 +75,8 @@ quotes, dates or moods.
   against them and makes nothing. Design's framework grows from what design is for this product,
   guidelines first, a way to check after. Holding power and quiet together is the designer's own
   work, thought through before anything goes to the owner, not a question for them.
+- **The Deck as cards in the box.** Given four hybrids of two outside Decks, one outlier made each
+  chapter a card standing in the box, its metal top line lit as far as the chapter is on, the open
+  chapter lifted over the rest. The owner loved it at once: it's cards. Why: the idea came from the
+  product's own object and its one fixed mark, so the menu stopped being a list in Deco dress and
+  became part of the game, the way in-world menus do.
