@@ -86,16 +86,18 @@ body{
    the logo sits a triple rule (bold gold, the deck's colour, a thin line) that ends on the deck's pair; the lines step
    out from the logo, the nearer the middle the further they reach; fine arcs cascade smaller toward the ends. Weights
    stay fixed when the bar grows on a computer. */
-.tr-band{stroke:var(--gold);stroke-width:2.1px;}
+.tr-svg{--gold-d:color-mix(in oklab,var(--gold) 84%,var(--surface));}   /* the bar's bold gold, a step darker so the deck colour holds its own */
+.tr-band{stroke:var(--gold-d);stroke-width:1.7px;}
 .tr-thin{stroke:var(--gold);stroke-width:.75px;}
 .tr-hair{stroke:var(--gold);stroke-width:.55px;}
 .tr-deck{stroke:url(#trP);stroke-width:1.7px;}
 .tr-deck--arch{stroke-width:1.4px;}
-.tr-spine{stroke:var(--gold);stroke-width:1.9px;}
-.tr-orb{fill:var(--surface);stroke:var(--gold);stroke-width:1.9px;}
+.tr-spine{stroke:var(--gold-d);stroke-width:1.55px;}
+.tr-orb{fill:var(--surface);stroke:var(--gold-d);stroke-width:1.55px;}
 .tr-logo{stroke:var(--gold);stroke-width:1.4px;stroke-linejoin:miter;}
 .tr-heart{fill:var(--copper);}
-.tr-dot,.tr-solid{fill:var(--gold);}
+.tr-dot{fill:var(--gold);}
+.tr-solid{fill:var(--gold-d);}
 .tr-dot--deck{fill:url(#trP);}
 .subtitle{font-size:var(--fs-1);font-weight:400;letter-spacing:var(--track-2);text-transform:uppercase;color:var(--stone);margin-top:10px;}
 
