@@ -87,3 +87,8 @@ quotes, dates or moods.
   chapter lifted over the rest. The owner loved it at once: it's cards. Why: the idea came from the
   product's own object and its one fixed mark, so the menu stopped being a list in Deco dress and
   became part of the game, the way in-world menus do.
+- **Silence read too widely.** Given a proposed core line saying that a proposal the owner leaves
+  out of their reply counts as a yes. The owner narrowed it: inside a list (questions, options,
+  edits), the items they skip while answering others are silent agreement; a message they don't
+  answer at all is no yes, since they may not have looked, may disagree, or may still be thinking.
+  Why: answering part of a list shows they read the whole of it; saying nothing shows nothing.
