@@ -58,3 +58,10 @@ quotes, dates or moods.
   every option left the main screen's elements as they were. The owner called it a halfway house and stupid. Why: what
   stays fixed is part of the intent, so it is asked like any other intent question before a round,
   not assumed from earlier work.
+- **The how filled in.** Given briefs where the Keeper, relaying the owner's asks, added its own
+  ways of getting there (example colours, contrast and light for the question, how one Deck fits
+  another) as plain lines among the owner's words. The owner caught it and thinks it is what
+  cages rounds (locked briefs, a very safe divider round). Why: a guess written into a brief reads
+  as the owner's wish and acts as a wall. The owner's words and the goal go in as they are; the
+  Keeper's own ideas may go in, marked as a suggestion to take or leave; where the Keeper thinks
+  the owner is wrong, it says so to the owner first instead of steering the brief.
