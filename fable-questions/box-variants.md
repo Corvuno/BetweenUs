@@ -48,7 +48,9 @@ the field the box sits in), with every line in it there for a reason.
   The table's Deck is the box turned over, all on one view, a thin gold outline round the whole,
   fine section rules, a small ring or dot for what is picked, dotted leaders to a value. Bring
   both back as they were seen and let them meet in the box's world: the table's Deck becomes part
-  of the box (its back, its leaf, its lid), not a separate object.
+  of the box (its back, its leaf, its lid), not a separate object. The owner asked for a few
+  variations of the Deck: some built on the table's Deck, some on the box's, all at home in the
+  box. These may vary more freely than the card screen around them.
 - **The progress marks of both.** The owner called both nice finds: the table's line of small
   lozenges in the colours of the cards drawn, ending in a ring for the pause, and the box's studs
   gathered round the main control. Keep them as found; where a cut they sat round goes, they
@@ -58,10 +60,11 @@ the field the box sits in), with every line in it there for a reason.
 
 ## What to change
 
-- **The menu looks janky.** The owner said this before calling both Decks good, so it is not the
-  Deck as a whole. Look for what reads as unfinished in the box (the filled bars, the boxed
-  segments for Arc, 5 and Off, the half-filled chapter bar, the odd cut-outs) and calm only that,
-  keeping what the owner loves.
+- **The menu looks janky.** The owner explained (input): it is how the words sit in a cut-out,
+  "I don't get what I'm looking at." Menu, Spotlight, Next card and Select deck sat inside
+  half-moon cuts, so a word read as neither a label nor a part of the box. Each control word should
+  read at once as what it is, standing in the box's own construction with its press sign beside
+  or under it, never set inside a hole.
 - **Dress the card a bit more.** In the box the card has the plainest face of the round: a
   stepped inner frame and two short dashes beside the category. Give it more presence in the
   box's own family (the step, the foil edge), so the card belongs to the box. Keep the
