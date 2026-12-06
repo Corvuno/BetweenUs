@@ -63,5 +63,7 @@ quotes, dates or moods.
   another) as plain lines among the owner's words. The owner caught it and thinks it is what
   cages rounds (locked briefs, a very safe divider round). Why: a guess written into a brief reads
   as the owner's wish and acts as a wall. The owner's words and the goal go in as they are; the
-  Keeper's own ideas may go in, marked as a suggestion to take or leave; where the Keeper thinks
+  Keeper's own ideas may go in, marked as a suggestion to take or leave, except in a brief for an
+  outside model meant to work at full strength, which gets the owner's words and the goals only;
+  where the Keeper thinks
   the owner is wrong, it says so to the owner first instead of steering the brief.
