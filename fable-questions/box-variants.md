@@ -65,6 +65,9 @@ the field the box sits in), with every line in it there for a reason.
   half-moon cuts, so a word read as neither a label nor a part of the box. Each control word should
   read at once as what it is, standing in the box's own construction with its press sign beside
   or under it, never set inside a hole.
+- **The question draws more attention.** The owner (input): on a phone the question can't get
+  bigger, it needs to draw more attention. Do it without size: contrast, light, how the card is
+  framed, and lines that lead the eye to it.
 - **Dress the card a bit more.** In the box the card has the plainest face of the round: a
   stepped inner frame and two short dashes beside the category. Give it more presence in the
   box's own family (the step, the foil edge), so the card belongs to the box. Keep the
@@ -98,11 +101,14 @@ chose and why. Don't treat any of them as fixed, and don't make every variant ch
 way only because the first round did:
 
 - whether the divider under the title (or a part of it beyond the two-diamond logo) lives on in
-  the box;
-- whether the rounded sheet of today's app comes back in some form (the owner picked it
-  recently, and likes round next to straight);
+  the box, and whether the rounded sheet of today's app comes back in some form (the owner picked
+  it recently, and likes round next to straight). The owner would like to know why round 1
+  dropped both: say it in the notes, plainly, whatever you choose now;
 - whether the title steps back while a question is up or stays as strong as the card;
-- whether the lining takes the selected deck's colour or something else;
+- the colour of the box. The owner (input): the deck colour filling the screen made a cohesion
+  nothing else in the round did, and they are not sure of the colour itself. Keep that cohesion,
+  and try a different colour treatment in different variants (for example a darker colour, colour
+  only in the lining, or gold lines on black), so the owner sees what holds it together;
 - whether Menu leaves the top of the screen;
 - whether the card counts beside the ways to start stay.
 
