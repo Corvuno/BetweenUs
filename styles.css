@@ -108,7 +108,7 @@ body{
 .preset-row{display:inline-flex;min-width:100%;justify-content:center;}
 /* Presets, categories, Fixed Sets, Shuffle and Cards share one picked / not-picked
    look, defined once under "THE ONE PICKED LOOK" further down. */
-.mode-btn{--pc:var(--mc,var(--gold));--pick-h:49px;flex:none;}
+.mode-btn{--c:var(--mc,var(--gold));flex:none;}
 /* Per-mode colour, reused from the category colours those modes draw from
    (levelColor in config.js): "Friends" is the Friendship gold-tan, "Dating"
    the Romance rose, and so on. Everything/Balanced get their own hues — an
@@ -127,20 +127,6 @@ body{
 .mode-btn[data-mode="solo"]{--mc:#669bbb;}
 .mode-btn[data-mode="work"]{--mc:#4dbebe;}
 .mode-btn[data-mode="family_p"]{--mc:#ee7a35;}
-
-/* Grouping without extra chrome. Who's-here starts on its own line at every
-   width (flex-basis:100% break), collapsed to zero height so it costs nothing
-   on mobile, and the same element becomes the visible caption once there's
-   room to spare. The line break is the seam, so Strangers takes no extra left
-   gap (it would only push its centred line off-centre and cost room). */
-.mode-group-lbl{display:none;}
-.mode-group-lbl--break{display:block;flex-basis:100%;height:0;overflow:hidden;}
-@media(min-width:768px){
-  .mode-group-lbl{display:block;flex-basis:100%;text-align:center;
-    font-family:'Jost',sans-serif;font-size:var(--fs-1);letter-spacing:var(--track-1);text-transform:uppercase;
-    color:var(--text-helper);padding:6px 0 1px;}
-  .mode-group-lbl--break{height:auto;overflow:visible;}
-}
 
 /* ── CATEGORIES ── */
 .cat-topbar{display:flex;align-items:center;gap:8px;}
@@ -191,7 +177,7 @@ body{
 /* category grid */
 .cat-grid-wrap{display:none;width:100%;padding:2px 0 6px;border-top:1px solid var(--dim);max-height:38vh;overflow-y:auto;}
 .cat-grid-wrap.open{display:block;}
-.toggle-btn{--pc:var(--c);flex:none;}
+.toggle-btn{flex:none;}
 .toggle-btn.hard-locked{opacity:.12;cursor:default;pointer-events:none;}
 
 /* ── CARD ── */
@@ -345,14 +331,14 @@ body.showing-hand-summary :is(.card.mark-full .card-frame,.party-frame.mark-full
   position:absolute;top:calc(27 * var(--u));left:calc(46 * var(--u));right:calc(46 * var(--u));display:flex;align-items:center;gap:calc(11 * var(--u));   /* centred by the flex row, so the swap can still lift it with a transform */
   font-family:'Jost',sans-serif;font-size:var(--name-size);font-weight:600;letter-spacing:.26em;line-height:1;text-transform:uppercase;white-space:nowrap;
   opacity:0;transition:color .5s ease,opacity .35s ease;}
-/* the two pairs of hairline stripes either side of the name, in the name's own colour, fading outward (The Deck's name wears them too).
+/* the two pairs of hairline stripes either side of the name, in the name's own colour, fading outward .
    Drawn as borders, like the frame's lines, and at the frame line's strength, so every coloured line on the card is equally sharp and strong.
    The mask's upper half fades the long stripe outward; its lower half keeps the inner 58% of the short one. */
-:is(.card-level,.cat-sheet-name)::before,:is(.card-level,.cat-sheet-name)::after{content:'';flex:1;height:calc(7 * var(--u));
+.card-level::before,.card-level::after{content:'';flex:1;height:calc(7 * var(--u));
   border:solid color-mix(in srgb,currentColor var(--frame-line),transparent);border-width:1px 0;
   -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 50%;mask-size:100% 50%;-webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%;}
-:is(.card-level,.cat-sheet-name)::before{--stripes:linear-gradient(to right,transparent,#000 50%),linear-gradient(to right,transparent 42%,rgba(0,0,0,.84) 42%,#000 50%);-webkit-mask-image:var(--stripes);mask-image:var(--stripes);}
-:is(.card-level,.cat-sheet-name)::after{margin-left:-.26em;--stripes:linear-gradient(to left,transparent,#000 50%),linear-gradient(to left,transparent 42%,rgba(0,0,0,.84) 42%,#000 50%);-webkit-mask-image:var(--stripes);mask-image:var(--stripes);}   /* the last letter's trailing space */
+.card-level::before{--stripes:linear-gradient(to right,transparent,#000 50%),linear-gradient(to right,transparent 42%,rgba(0,0,0,.84) 42%,#000 50%);-webkit-mask-image:var(--stripes);mask-image:var(--stripes);}
+.card-level::after{margin-left:-.26em;--stripes:linear-gradient(to left,transparent,#000 50%),linear-gradient(to left,transparent 42%,rgba(0,0,0,.84) 42%,#000 50%);-webkit-mask-image:var(--stripes);mask-image:var(--stripes);}   /* the last letter's trailing space */
 .card-level.in{opacity:.95;}
 .card-question{
   font-size:1.38rem;
@@ -1190,9 +1176,9 @@ body.showing-hand-summary #btnSave{display:flex;}
   z-index:290;opacity:0;pointer-events:none;transition:opacity .42s ease-out;}
 .cat-scrim.on{opacity:1;pointer-events:all;transition-duration:.64s;}
 .cat-area{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:295;margin:0;width:auto;height:88dvh;
-  background:var(--surface);
+  background:var(--deck-box);
   transform:translateY(102%);transition:transform .42s var(--ease-out);
-  display:flex;flex-direction:column;opacity:1;padding:0 18px;}
+  display:flex;flex-direction:column;opacity:1;padding:0 16px;}
 .cat-area.in{opacity:1;}
 .cat-area:not(.sheet-open){pointer-events:none;}
 .cat-area.sheet-open{transform:none;transition:transform .64s var(--ease-sheet);}
@@ -1206,8 +1192,13 @@ body.showing-hand-summary #btnSave{display:flex;}
 /* the sheet's own title — playLeadFirst, driven by updateTimeOfDayHeading()
    — sits in this row next to Close. */
 .cat-sheet-head{position:relative;padding:4px 0 16px;flex-shrink:0;}
-.cat-sheet-head-title{text-align:center;color:var(--sand);}
-.cat-sheet-name{--u:1px;display:flex;align-items:center;justify-content:center;gap:13px;font-size:var(--fs-3);font-weight:500;letter-spacing:var(--track-3);padding:6px 44px 8px;}   /* wears the card name's stripes (.card-level) */
+.cat-sheet-head-title{text-align:center;color:var(--sand);font-family:'Bodoni Moda',serif;font-style:italic;font-size:var(--fs-6);font-size-adjust:.4;}
+.cat-sheet-name{display:flex;align-items:center;justify-content:center;gap:8px;font-size:var(--fs-2);font-weight:600;letter-spacing:var(--track-3);padding:6px 44px 8px 44px;color:var(--gold-l);}
+/* a hairline and a small ring either side of the name */
+.cat-sheet-name::before,.cat-sheet-name::after{content:'';flex:none;width:33px;height:5px;
+  background:radial-gradient(circle at 2.5px 50%,transparent 1.7px,rgba(201,168,76,.7) 1.8px 2.5px,transparent 2.6px) no-repeat,
+    linear-gradient(rgba(201,168,76,.55),rgba(201,168,76,.55)) 5px 50%/28px 1px no-repeat;}
+.cat-sheet-name::after{transform:scaleX(-1);}
 /* the metal line on top of The Deck and the menu: 3px of metal and a hairline 3px under it */
 .cat-area::before,.drawer::before{content:'';position:absolute;z-index:3;top:0;left:0;right:0;height:7px;pointer-events:none;
   background:var(--metal) 0 0/100% 3px no-repeat,linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 45%,transparent) 20%,color-mix(in srgb,var(--gold) 45%,transparent) 80%,transparent) 0 6px/100% 1px no-repeat;}
@@ -1232,21 +1223,6 @@ body.showing-hand-summary #btnSave{display:flex;}
   color:var(--gold);opacity:0;pointer-events:none;transition:opacity .3s ease;}
 .end-hint.visible{opacity:.75;}
 
-/* presets (former modes) at the top of the categories drawer, as a wrapped
-   grid — never a scrolling bar. */
-.preset-host{flex-shrink:0;padding:2px 0 4px;border-bottom:1px solid var(--dim);margin-bottom:20px;}
-/* slides open, same max-height technique the trays already use elsewhere
-   (see .tray) — not an instant display toggle */
-/* target close to the real content height (~97px measured), not a big
-   buffer — a much larger target than the actual box made opening reach
-   full height early and then keep "animating" invisibly past it, so open
-   read as a fast snap while closing (which travels the same real
-   distance) read as the properly-paced one. */
-.preset-host .preset-outer{max-height:0;overflow:hidden;width:100%;opacity:1;
-  padding:0 12px;transition:max-height .2s var(--ease-out),padding .2s var(--ease-out);}
-.preset-host.open .preset-outer{max-height:260px;padding:6px 12px 10px;transition-duration:.26s;}
-.preset-host .preset-wrap{overflow:visible;}
-.preset-host .preset-row{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2px;min-width:0;}
 /* Colbert/The 36 aren't chapters, so picking one leaves "What kind of
    evening?" with nothing under it to show — expected, not a bug, but the
    empty space is exactly where a description of what's actually playing
@@ -1255,8 +1231,6 @@ body.showing-hand-summary #btnSave{display:flex;}
   font-size:var(--fs-2);line-height:1.5;color:var(--sand);padding:8px 10px 4px;}
 
 /* suggested: in this room, not yet chosen — the exploration hint */
-
-.mode-btn--list{--pc:var(--list-col);--pick-h:44px;}
 
 /* ── MAIN COLUMN ── */
 .card-wrap{margin-top:20px;}
@@ -1488,10 +1462,6 @@ body.showing-hand-summary #btnSave{display:flex;}
    length, not something the browser will squeeze), so a bare .padding
    here left a permanent ~24px sliver visible even while "closed". */
 
-/* Arc / Random: a plain row of choices, picked like everything else in the sheet. */
-.shuffle-toggle,.limit-row,.three-toggle{display:flex;}
-.shuffle-toggle-opt,.limit-btn,.three-opt{--pc:var(--celadon);--pick-h:44px;flex:none;}
-.cat-area .limit-btn[hidden]{display:none;}   /* All, hidden in Arc */
 
 .pane{display:none;}
 .pane.on{display:block;}
@@ -1503,23 +1473,23 @@ body.showing-hand-summary #btnSave{display:flex;}
 
 /* Shape's sections are different KINDS of decision — text only, no numbering —
    a coloured rule is enough to tell them apart at a glance. */
-.play-sect{border-left:2px solid transparent;padding-left:12px;margin-left:-12px;}
-.play-sect--1{border-left-color:var(--border-strong);}
-.play-sect--2{border-left-color:rgba(101,201,176,.35);}
-.play-sect+.play-sect{margin-top:8px;padding-top:2px;}
-
 /* "start" bar at the foot of the sheet — .cat-area is itself the flex column
    (the panes scroll internally, flex:1), so a plain flex child here just
    sits pinned below them, always visible regardless of scroll position.
    Closes the sheet and draws straight into the first hand, so finishing
    here never dead-ends into "now what?" */
 .cat-go-bar{flex-shrink:0;padding:12px 0 max(14px,env(safe-area-inset-bottom));
-  background:linear-gradient(to top, var(--surface) 60%, transparent);}
-.cat-go-btn{display:block;width:100%;
-  background:linear-gradient(135deg,#c9a84c 0%,#a07830 100%);
-  border:none;color:var(--bg);font-family:'Federo','Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-2);
-  text-transform:uppercase;height:var(--gold-btn-h);padding:0;text-align:center;cursor:pointer;transition:transform .16s var(--ease-out);}
-@media (hover:hover) and (pointer:fine){.cat-go-btn:hover{background:linear-gradient(135deg,#ddb85c,#b08840);}}
+  background:linear-gradient(to top, var(--deck-box) 60%, transparent);}
+.cat-go-btn{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;height:var(--gold-btn-h);padding:0 0 0 .24em;
+  background:none;border:none;font-family:'Jost',sans-serif;font-size:var(--fs-4);font-weight:600;letter-spacing:var(--track-3);
+  text-transform:uppercase;color:var(--gold-l);cursor:pointer;transition:transform .16s var(--ease-out),color .2s;}
+/* a hairline and a ring either side: a dot at the far end, the line, then the ring */
+.cat-go-btn::before,.cat-go-btn::after{content:'';flex:none;width:60px;height:9px;
+  background:radial-gradient(circle at 1.4px 50%,rgba(201,168,76,.7) 1.4px,transparent 1.7px) no-repeat,
+    linear-gradient(rgba(201,168,76,.5),rgba(201,168,76,.5)) 4px 50%/48px 1px no-repeat,
+    radial-gradient(circle at 56px 50%,transparent 2.9px,var(--gold) 3px 4.2px,transparent 4.3px) no-repeat;}
+.cat-go-btn::after{transform:scaleX(-1);}
+@media (hover:hover) and (pointer:fine){.cat-go-btn:hover{color:var(--cream);}}
 .cat-go-btn:active{transform:scale(.98);}
 
 /* ── the menu's rows (.side-drawer) and the names, lines and tap area they share with The Deck's groups ── */
@@ -1543,63 +1513,133 @@ body.showing-hand-summary #btnSave{display:flex;}
 .ch-chev{display:block;transition:transform .22s ease;}
 .ch-fold.open .ch-chev{transform:rotate(180deg);}
 
-/* ── The Deck's groups: eight stations on one metal line (design/deck-chooser.md) ──
-   One double hairline rail runs down the left of all of them and a short gold tick starts each row (12/18/24/30px for
-   Arrive to Into the Deep, then back down). A group that is in fills the stretch of rail beside it, between the two
-   rail lines, with its colour as metal, from the top as far as the share of its categories that are on (--share, set by
-   ui.js); when only some are, the two rail lines of the whole stretch also take its colour, so the fill reads against
-   its full length. The metal is the gilt sweep (--ch-rail,
-   painted by ui.js with giltRailPaint). The count and chevron at the right say there is more inside. */
-.chapters{--rail-x:8px;--rail-w:5px;--rail-inset:36px;--station-pad:15px;--fold-w:44px;--fold-room:var(--fold-w);--ct-gap:7px;--line-gap:4px;
-  --name-lh:calc(1.15*var(--fs-7));display:flex;flex-direction:column;}
-/* on the phone the rows sit closer, so the eight stations take less of the sheet: name and line pulled together, less air above and below */
-html:not(.pc) .chapters{--station-pad:8px;--line-gap:2px;}
-.chapter-group{--ch:var(--gold);--ch-ease:.4s ease-out;--share:0;--tick:12px;position:relative;padding-inline-start:var(--rail-inset);
-  --ch-rail:linear-gradient(in oklab 190deg,var(--rail-d) 0%,var(--rail-m) 34%,var(--rail-l) 50%,var(--rail-m) 66%,var(--rail-d) 100%);}
-.chapter-group:is([data-group="surface"],[data-group="afterdark"]){--tick:18px;}
-.chapter-group:is([data-group="findout"],[data-group="aboutus"]){--tick:24px;}
-.chapter-group[data-group="deeper"]{--tick:30px;}
-.chapter-group::before{content:'';position:absolute;inset-block:0;inset-inline-start:var(--rail-x);width:var(--rail-w);
-  border-inline:1px solid var(--border-strong);pointer-events:none;transition:border-color var(--ch-ease);}
-.chapter-group:has(>.chapter.part)::before{border-color:var(--ch);}
-.chapter-group::after{content:'';position:absolute;inset-block:0;inset-inline-start:calc(var(--rail-x) + 1px);width:calc(var(--rail-w) - 2px);
-  background:var(--ch-rail);transform:scaleY(var(--share));transform-origin:top;transition:transform var(--ch-ease);pointer-events:none;}
+/* ── The Deck: a box with a printed leaf, cards in a well and a plate (design/deck-chooser.md) ──
+   The presets lie on a leaf on top of the box, the chapters stand in the well as cards, the settings rest on a plate
+   in the same frame as the leaf. A card is a shape with a lit line along its top in its own colour, lit as far as the
+   chapter is in (--share) and a faint line in the same colour where it is out. Everything that is not a card
+   (presets, Shuffle, Cards, Three, About) shows its pick with a lit line beneath. Words keep their weight and a solid
+   colour when out (never an opacity), and the hairline faces (Poiret One counts, Bodoni lines) are firmed with a stroke
+   in their own colour, so every text reads at 4.5:1 as drawn. */
+.cat-area{
+  --deck-box:#0f0c0a;--deck-leaf:#17130f;--deck-well:#0a0807;--deck-card-a:#110e0c;--deck-card-b:#0b0908;
+  --firm:.4px;   /* hairline numerals firmed in their own colour, as the title is (--title-stroke) */
+  --frame:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44'><path d='M14.5 0.5H29.5V7.5H36.5V14.5H43.5V29.5H36.5V36.5H29.5V43.5H14.5V36.5H7.5V29.5H0.5V14.5H7.5V7.5H14.5Z' fill='%2317130f'/><path d='M14.5 4.5H29.5V9.5H34.5V14.5H39.5V29.5H34.5V34.5H29.5V39.5H14.5V34.5H9.5V29.5H4.5V14.5H9.5V9.5H14.5Z' fill='none' stroke='%23c9a84c' stroke-opacity='.42' stroke-width='.8'/><circle cx='4.5' cy='4.5' r='1.6' fill='%23c9a84c' fill-opacity='.7'/><circle cx='39.5' cy='4.5' r='1.6' fill='%23c9a84c' fill-opacity='.7'/><circle cx='4.5' cy='39.5' r='1.6' fill='%23c9a84c' fill-opacity='.7'/><circle cx='39.5' cy='39.5' r='1.6' fill='%23c9a84c' fill-opacity='.7'/></svg>");}
+/* every lit line: dark, its colour, light, its colour, dark; and the light that rises from it */
+.cat-area :is(.chapter-group,.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt,.lean-dot){
+  --d:color-mix(in srgb,var(--c) 35%,var(--deck-box));--l:color-mix(in srgb,var(--c) 45%,#fff3d6);
+  --sweep:linear-gradient(90deg,var(--d) 0%,var(--c) 22%,var(--l) 50%,var(--c) 78%,var(--d) 100%);}
+.cat-area .ch-ct,.cat-area .mode-ct{font-family:'Poiret One',cursive;letter-spacing:0;word-spacing:-.1em;-webkit-text-stroke:var(--firm) currentColor;}
+.cat-area :is(.ch-desc,.cat-line,.seg-hint){font-family:'Bodoni Moda',serif;font-style:italic;font-weight:400;font-size-adjust:.4;
+  letter-spacing:0;-webkit-text-stroke:.22px currentColor;}
+/* leaders: the dotted run between a name and its count, kept clear of both */
+.cat-area :is(.ch-title,.ch-fold--row .ch-name)::after,.mode-ld{content:'';flex:1;min-width:0;height:2px;margin:0 10px;transform:translateY(2px);
+  background:radial-gradient(circle at 1px 1px,currentColor .75px,transparent 1px) right center/6px 2px repeat-x;color:var(--stone);opacity:.32;}
+.preset-row .mode-ld{margin:0 6px;}   /* the long names (Close friends) keep their count inside the column */
+
+/* the leaf and the plate: one frame, a sheet a little lighter than the box, corners stepped twice, a fine gold line
+   inset, a gold dot where each right angle would be (nine-sliced, so it takes any size) */
+.preset-host,.seg-row{border:16px solid transparent;border-image:var(--frame) 16 fill/16px;
+  filter:drop-shadow(0 18px 9px rgba(0,0,0,.85));}
+.preset-host{position:relative;z-index:3;flex:none;margin:0;padding:4px 6px 2px;}
+.preset-host .sect-lbl{justify-content:center;gap:12px;margin:0 0 8px;}
+.preset-host .sect-lbl::before,.preset-host .sect-lbl::after{content:'';width:34px;height:1px;background:rgba(201,168,76,.45);}
+.preset-host .preset-outer{width:100%;padding:0;opacity:1;}
+.preset-host .preset-wrap{overflow:visible;}
+.preset-host .preset-row{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;row-gap:2px;min-width:0;}
+.sect-lbl{display:flex;align-items:center;justify-content:space-between;position:relative;color:var(--gold-l);margin:0 0 12px;
+  font-family:'Jost',sans-serif;font-size:var(--fs-1);font-weight:500;letter-spacing:var(--track-3);text-transform:uppercase;}
+
+/* a preset: a diamond in its colour (hollow while out, filled when picked), its name, a leader, its count; picked, a lit
+   line beneath with its light */
+.preset-row .mode-btn{--tc:var(--c);position:relative;display:flex;align-items:center;min-width:0;height:38px;padding:4px 0 0;
+  background:none;border:none;border-radius:0;cursor:pointer;text-align:start;white-space:nowrap;color:var(--stone);}
+.preset-row .mode-btn::before{content:'';flex:none;box-sizing:border-box;width:6px;height:6px;margin-right:8px;transform:rotate(45deg);
+  border:1px solid color-mix(in srgb,var(--c) 80%,transparent);transition:background-color .2s,border-color .2s;}
+.preset-row .mode-btn.active::before{background:var(--c);border-color:var(--c);}
+.preset-row .mode-btn .pick-word{font-size:var(--fs-1);font-weight:500;letter-spacing:var(--track-1);text-transform:uppercase;
+  color:color-mix(in srgb,var(--tc) 40%,var(--muted-l));transition:color .2s;}
+.preset-row .mode-btn.active .pick-word{font-weight:600;color:color-mix(in srgb,var(--tc) 88%,var(--cream));}
+.preset-row .pick-word::after{display:none;}   /* a picked name may grow into its leader */
+.mode-ct{flex:none;font-size:var(--fs-4);color:var(--muted-l);transition:color .2s;}
+.preset-row .mode-btn.active .mode-ct{color:var(--cream);}
+.preset-row .mode-btn::after{content:'';position:absolute;left:0;right:0;bottom:3px;height:2.5px;background:var(--sweep);opacity:0;transition:opacity .2s;}
+.preset-row .mode-btn.active::after{opacity:1;}
+.preset-row .mode-btn.active{background:radial-gradient(ellipse 50% 100% at 50% 100%,color-mix(in srgb,var(--c) 24%,transparent),transparent) no-repeat center bottom 5px/100% 38px;}
+/* a narrow phone: the columns close up, the names tighten to the text tracking and the leaders give way first,
+   so every count stays inside its column */
+@media (max-width:419px){
+  .preset-host{padding-inline:0;}
+  .preset-host .preset-row{column-gap:8px;}
+  .preset-row .mode-btn::before{margin-right:6px;}
+  .preset-row .mode-btn .pick-word{letter-spacing:var(--track-text);}
+  .preset-row .mode-ld{margin:0 3px;}
+}
+@media (max-width:359px){.preset-host .preset-row{grid-template-columns:1fr;}}   /* too narrow for two: one column */
+
+/* the well the cards stand in: the Chapters heading, then the cards */
+.play-sect--1{position:relative;z-index:1;margin:-14px 6px 0;padding:34px 8px 18px;background:var(--deck-well);
+  box-shadow:inset 0 1px 0 rgba(201,168,76,.10),inset 1px 0 0 rgba(201,168,76,.06),inset -1px 0 0 rgba(201,168,76,.06);}
+#chaptersLbl{margin:0 8px 14px;white-space:nowrap;}
+#chaptersLbl>span:first-child{flex:1;display:flex;align-items:center;gap:12px;}
+#chaptersLbl>span:first-child::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.4),rgba(201,168,76,.08));}
+.deselect-btn{font-weight:500;}
+.cat-grid-wrap.chapter-wrap{max-height:none;border-top:none;overflow:visible;padding:0;}
+.chapters{display:flex;flex-direction:column;}
+
+/* a chapter: its lit line along the top (::before of the row), its light below it (::after), the faint line the whole
+   width under both (::after of the card), the fine side edge fading down (::before of the card) */
+.chapter-group{--ch-ease:.4s ease-out;--share:0;--lit:var(--stone);position:relative;display:block;max-height:30rem;border-radius:7px 7px 0 0;
+  background:linear-gradient(180deg,var(--deck-card-a),var(--deck-card-b) 55%);box-shadow:0 -6px 10px -7px rgba(0,0,0,.9);
+  transition:max-height var(--ch-move) var(--ease-out) var(--ch-delay,0s),
+    transform var(--ch-move) var(--ease-out) var(--ch-delay,0s),opacity .22s ease-out calc(var(--ch-delay,0s) + .06s),visibility 0s;}
+.chapter-group[data-group="warmup"]{--lit:#c99a41;}
+.chapter-group[data-group="surface"]{--lit:#55b862;}
+.chapter-group[data-group="findout"]{--lit:#58a7c6;}
+.chapter-group[data-group="deeper"]{--lit:#8a63cf;}
+.chapter-group[data-group="aboutus"]{--lit:#e0608f;}
+.chapter-group[data-group="afterdark"]{--lit:#d4606b;}
+.chapter-group::before{content:'';position:absolute;inset:0;border:1px solid rgba(232,201,122,.14);border-bottom:0;border-radius:7px 7px 0 0;pointer-events:none;
+  -webkit-mask:linear-gradient(180deg,#000,transparent 34px);mask:linear-gradient(180deg,#000,transparent 34px);}
+.chapter-group::after{content:'';position:absolute;left:7px;right:7px;top:0;height:1px;pointer-events:none;
+  background:color-mix(in srgb,var(--c) 42%,var(--deck-box));}
 .chapter-group>:is(.chapter,.ch-fold--row){position:relative;z-index:1;}
-.chapter-group>:is(.chapter,.ch-fold--row)::before{content:'';position:absolute;inset-block-start:0;
-  inset-inline-start:calc(var(--rail-x) - var(--rail-inset));width:var(--tick);border-top:1px solid var(--gold);pointer-events:none;}
-.chapter-group .chapter{display:flex;align-items:flex-start;padding-block:var(--station-pad);}
-.chapter-group .ch-main{padding:0;gap:var(--line-gap);}
-.chapter-group .ch-name{font-family:'Jost',sans-serif;text-transform:uppercase;font-size:var(--fs-7);font-weight:300;letter-spacing:var(--track-2);line-height:var(--name-lh);
-  white-space:normal;color:var(--stone);transition:color var(--ch-ease);}
-.chapter-group .ch-desc{font-family:'Federo','Jost',sans-serif;font-size:var(--fs-3);letter-spacing:var(--track-text);line-height:1.35;
-  color:var(--text-helper);transition:color var(--ch-ease);}
-/* partly on: the name halfway between off and on, so it never reads like off */
-.chapter-group .chapter.part .ch-name{color:color-mix(in srgb, var(--ch) 70%, var(--muted-l));}
-.chapter-group :is(.chapter.on,.ch-fold--row.on,.ch-fold--row[aria-checked="true"]) .ch-name{color:var(--ch);}
+.chapter-group>:is(.chapter,.ch-fold--row)::before{content:'';position:absolute;left:7px;top:0;height:2px;width:calc((100% - 14px)*var(--share));
+  pointer-events:none;background:var(--sweep);transition:width var(--ch-ease);}
+.chapter-group>:is(.chapter,.ch-fold--row)::after{content:'';position:absolute;left:7px;top:2px;height:46px;width:calc((100% - 14px)*var(--share));
+  pointer-events:none;background:radial-gradient(ellipse 50% 100% at 50% 0,color-mix(in srgb,var(--c) 13%,transparent),transparent);
+  transition:width var(--ch-ease);}
+/* the top row of a card: name, leader, count, chevron; its line under it, over the whole width. The name button stretches
+   over the card as one tap target, the fold and the spice mark sit above it. */
+.chapter-group .chapter{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:14px 14px 14px;}
+.chapter-group .ch-main{display:contents;}
+.chapter-group .ch-title{grid-column:1;grid-row:1;display:flex;align-items:center;gap:2px;min-width:0;min-height:22px;white-space:nowrap;}
+.chapter-group .ch-desc{grid-column:1/-1;grid-row:2;margin-top:3px;padding-right:40px;line-height:1.25;
+  font-size:var(--fs-4);color:var(--stone);transition:color var(--ch-ease);}
+.chapter-group .ch-name{font-family:'Jost',sans-serif;font-size:var(--fs-2);font-weight:500;letter-spacing:var(--track-2);text-transform:uppercase;
+  white-space:nowrap;color:var(--stone);transition:color var(--ch-ease);}
+.chapter-group :is(.chapter.on,.chapter.part,.ch-fold--row.on,.ch-fold--row[aria-checked="true"]) .ch-name{color:var(--lit);font-weight:600;}
 .chapter-group :is(.chapter.on,.chapter.part,.ch-fold--row.on,.ch-fold--row[aria-checked="true"]) .ch-desc{color:var(--sand);}
-/* the fold: the count over a celadon chevron at the right of the name row, a 44px-tall target; it takes its own width from the name
-   (--fold-room), since the count needs all of it */
-.chapter-group .chapter .ch-fold{position:relative;z-index:1;flex:none;min-width:var(--fold-w);height:var(--fold-w);
-  margin:calc((var(--name-lh) - var(--fold-w))/2) 0 0 calc(var(--fold-room) - var(--fold-w));display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:var(--ct-gap);background:none;border:none;cursor:pointer;color:var(--celadon);}
-/* the count over the chevron: stone, in the group's colour when only some are on */
-.chapter-group .ch-ct{font-family:'Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-text);white-space:nowrap;
-  color:var(--stone);transition:color var(--ch-ease);}
-.chapter-group .chapter.part .ch-ct{color:var(--ch);}
-/* Wildcards and Fixed Sets: the same name and line, the whole row one button; its state or chevron sits where the fold does */
-.chapter-group .ch-fold--row{display:grid;grid-template-columns:1fr var(--fold-w);row-gap:var(--line-gap);width:100%;text-align:left;
-  padding:var(--station-pad) 0;background:none;border:none;cursor:pointer;color:var(--celadon);}
-.chapter-group .ch-fold--row :is(.ch-name,.ch-desc){grid-column:1;}
-.chapter-group .ch-fold--row :is(.wc-state,.ch-chev){grid-column:2;grid-row:1;place-self:center;}
-.wc-state{font-family:'Jost',sans-serif;font-size:var(--fs-1);letter-spacing:var(--track-2);text-transform:uppercase;
-  color:var(--text-helper);transition:color var(--ch-ease);}
-.ch-fold--row[aria-checked="true"] .wc-state{color:var(--celadon);}
+.chapter-group .spice-glyph--inline{font-size:var(--fs-2);}
+.chapter-group .spice-glyph--inline:not(.on){color:var(--c);}
+/* the fold: the count and a celadon chevron at the right of the name row, a 44px-tall target kept inside the row's height */
+.chapter-group .chapter .ch-fold{position:relative;z-index:1;grid-column:2;grid-row:1;display:flex;align-items:center;gap:11px;
+  min-height:44px;margin-block:-11px;padding-inline:0;background:none;border:none;cursor:pointer;color:var(--celadon);}
+.chapter-group .ch-ct{font-size:var(--fs-4);color:var(--stone);transition:color var(--ch-ease);}
+.chapter-group :is(.chapter.on,.chapter.part) .ch-ct{color:var(--cream);}
+.ch-chev{display:block;width:10px;height:7px;transition:transform .22s ease;}
+.ch-fold.open .ch-chev{transform:rotate(180deg);}
+/* Wildcards and Fixed Sets: the same card, the whole row one button; its state or chevron sits where the fold does */
+.chapter-group .ch-fold--row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;row-gap:3px;width:100%;padding:14px;
+  text-align:start;background:none;border:none;cursor:pointer;color:var(--celadon);}
+.chapter-group .ch-fold--row .ch-name{grid-column:1;display:flex;align-items:center;}
+.chapter-group .ch-fold--row .ch-desc{grid-column:1/-1;grid-row:2;}
+.chapter-group .ch-fold--row :is(.wc-state,.ch-chev){grid-column:2;grid-row:1;}
+.wc-state{font-family:'Jost',sans-serif;font-size:var(--fs-1);font-weight:500;letter-spacing:var(--track-2);text-transform:uppercase;
+  color:var(--stone);margin-inline-end:21px;}
+.ch-fold--row .ch-chev{margin-inline-end:5px;}
 /* a group a preset hides or brings back opens or folds by its real height (setChapterHidden in ui.js), settling
    from just above its place while it fades; rows that change together go one after another from the top (--ch-delay, 40ms
    apart, set by ui.js). Under reduced motion it simply appears or goes. */
-.chapter-group{display:block;max-height:30rem;--ch-move:.28s;
-  transition:max-height var(--ch-move) var(--ease-out) var(--ch-delay,0s),
-    transform var(--ch-move) var(--ease-out) var(--ch-delay,0s),opacity .22s ease-out calc(var(--ch-delay,0s) + .06s),visibility 0s;}
 /* an open chapter is never cut off, whatever its categories and lines add up to */
 .chapter-group.open{max-height:none;}
 /* while it opens or folds, nothing of it shows outside its own height */
@@ -1609,32 +1649,57 @@ html:not(.pc) .chapters{--station-pad:8px;--line-gap:2px;}
   transition:max-height var(--ch-move) var(--ease-out) var(--ch-delay,0s),
     transform var(--ch-move) var(--ease-out) var(--ch-delay,0s),opacity .16s ease-out var(--ch-delay,0s),visibility 0s calc(var(--ch-delay,0s) + var(--ch-move));}
 @media (prefers-reduced-motion:reduce){
-  .chapter-group,.chapter-group::before,.chapter-group::after,.chapter-group.ch-hidden,.chapter-group .ch-name,.chapter-group .ch-desc,.chapter-group .ch-ct,.wc-state{transition:none;}
+  .chapter-group,.chapter-group.ch-hidden,.chapter-group>:is(.chapter,.ch-fold--row)::before,.chapter-group>:is(.chapter,.ch-fold--row)::after,
+  .chapter-group :is(.ch-name,.ch-desc,.ch-ct),.wc-state,.preset-row .mode-btn::before,.preset-row .mode-btn::after,.preset-row .mode-btn .pick-word,.mode-ct{transition:none;}
 }
-/* the unfolded part: the group's categories under its line, indented with the name, each its own tap target */
-.chapter-panel{overflow:hidden;max-height:0;display:flex;flex-wrap:wrap;gap:0 2px;padding:0;}
-.chapter-panel.open{padding:0 0 var(--station-pad);}
+/* the unfolded part: the group's categories on the card's face, two columns, each a name with its line */
+.chapter-panel{position:relative;overflow:hidden;max-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 18px;padding:0 14px;}
+.chapter-panel.open{padding:4px 14px 16px;}
 .chapter-panel .toggle-btn.hard-locked{pointer-events:auto;cursor:pointer;opacity:.75;}
 .chapter-panel .toggle-btn.suggested{opacity:1;}
-.cat-grid-wrap.chapter-wrap{max-height:none;border-top:none;overflow:visible;padding:0 0 6px;}
+/* a category (and Colbert, The 36): a line along its top in its colour, lit while it is on, its name, its line */
+.cat-area :is(.toggle-btn,.fixed-seq-btn){--tc:var(--c);position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:9px 0 0;background:none;border:none;border-radius:0;
+  cursor:pointer;text-align:start;white-space:normal;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.cat-area .fixed-seq-btn{--c:var(--list-col);}
+.cat-area :is(.toggle-btn,.fixed-seq-btn)::before{content:'';position:absolute;left:0;right:12px;top:0;height:1px;
+  background:color-mix(in srgb,var(--c) 42%,var(--deck-box));}
+.cat-area :is(.toggle-btn,.fixed-seq-btn)::after{content:'';position:absolute;left:0;right:12px;top:0;height:2px;background:var(--sweep);
+  opacity:0;transition:opacity var(--pick-ease) ease;}
+.cat-area :is(.toggle-btn.on,.fixed-seq-btn.active)::after{opacity:1;}
+.cat-area :is(.toggle-btn,.fixed-seq-btn) .cat-name{display:block;font-family:'Jost',sans-serif;font-size:var(--fs-1);font-weight:500;
+  letter-spacing:var(--track-1);text-transform:uppercase;color:var(--stone);transition:color var(--pick-ease) ease;}
+.cat-area :is(.toggle-btn.on,.fixed-seq-btn.active) .cat-name{color:var(--tc);font-weight:600;}
+.cat-area :is(.toggle-btn,.fixed-seq-btn) .cat-line{display:block;margin-top:2px;font-size:var(--fs-3);line-height:1.25;color:var(--stone);
+  transition:color var(--pick-ease) ease;}
+.cat-area :is(.toggle-btn.on,.fixed-seq-btn.active) .cat-line{color:var(--sand);}
+:root{--pick-ease:.2s;}   /* how fast a category's state eases */
+@media (prefers-reduced-motion:reduce){
+  .cat-area :is(.toggle-btn,.fixed-seq-btn)::after,.cat-area :is(.toggle-btn,.fixed-seq-btn) :is(.cat-name,.cat-line){transition:none;}
+}
 
-/* section headings shared by Start from / Chapters / Tune / Round — one
-   small-caps label style used everywhere instead of each section
-   inventing its own header treatment. */
-.sect-lbl{display:flex;align-items:center;justify-content:space-between;position:relative;
-  color:var(--gold-l);margin:0 0 12px;}
-/* The plate: Shuffle, Cards and Three in one double frame (outer --border-strong, a gap, inner --border), a row each split by
-   --dim hairlines. The name sits at the left in a fixed column so the choices of every row align. */
-.seg-row{--seg-head-w:5.5rem;--plate-gap:4px;--plate-pad:12px;position:relative;margin:22px 0 8px;white-space:nowrap;
-  padding:calc(var(--plate-gap) + 1px) calc(var(--plate-gap) + 1px + var(--plate-pad));border:1px solid var(--border-strong);}
-.seg-row::before{content:'';position:absolute;inset:var(--plate-gap);border:1px solid var(--border);pointer-events:none;}
-.seg{display:flex;flex-wrap:wrap;align-items:center;padding-block:6px;}
-.seg+.seg{border-top:1px solid var(--dim);}
+/* The plate: Shuffle, Cards, Three and About in the leaf's frame, a row each split by a hairline. The name is at the left in
+   a fixed column so every row's choices align; the hint sits under the choices. */
+.seg-row{--seg-head-w:76px;position:relative;z-index:2;margin:22px 0 0;padding:0 6px;white-space:nowrap;}
+.seg{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;padding:10px 0 12px;}
+.seg+.seg::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--dim);}
 .seg-head{flex:none;width:var(--seg-head-w);}
-.seg-head span{font-family:'Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-1);text-transform:uppercase;color:var(--stone);white-space:nowrap;}
-/* A setting's hint (a HINTS entry): one quiet line under its options, the look of the categories' hint (.cat-hint) */
-.seg-hint{flex:0 0 100%;margin:2px 0 4px;padding-inline-start:var(--seg-head-w);white-space:normal;
-  font-family:'Federo','Jost',sans-serif;font-size:var(--fs-3);letter-spacing:var(--track-text);line-height:1.35;color:var(--muted-l);}
+.seg-head span{font-family:'Jost',sans-serif;font-size:var(--fs-1);font-weight:500;letter-spacing:var(--track-2);text-transform:uppercase;color:var(--stone);white-space:nowrap;}
+/* the choices: a word, the picked one in cream with a lit line beneath */
+.shuffle-toggle,.limit-row,.three-toggle{display:flex;align-items:baseline;}
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt){--c:var(--gold-l);position:relative;display:inline-block;flex:none;margin-right:18px;padding:0 1px 6px;
+  background:none;border:none;border-radius:0;cursor:pointer;font-family:'Jost',sans-serif;font-size:var(--fs-1);font-weight:500;
+  letter-spacing:var(--track-2);text-transform:uppercase;white-space:nowrap;color:var(--stone);transition:color .2s;}
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt)::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--sweep);
+  opacity:0;transition:opacity .2s;}
+.cat-area :is(.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active){color:var(--cream);font-weight:600;}
+.cat-area :is(.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active)::after{opacity:1;}
+/* the word stays small; the finger gets a 44px tall target round it */
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt)::before{content:'';position:absolute;left:-9px;right:-9px;top:50%;height:44px;transform:translateY(-50%);}
+.cat-area .limit-btn[hidden]{display:none;}   /* All, hidden in Arc */
+/* A setting's hint (a HINTS entry): one quiet line under its options */
+.seg-hint{flex:0 0 100%;margin:6px 0 0;padding-inline-start:var(--seg-head-w);white-space:normal;font-size:var(--fs-3);line-height:1.3;color:var(--stone);}
+@media (prefers-reduced-motion:reduce){.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt),.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt)::after{transition:none;}}
+
 /* ── Hints go the same way everywhere (owner: "uniformity") ──
    A hint retires per control once it has worked (HINTS in state.js). It waits while a finger or button is
    down and while a mouse is on its control, then after a short pause it fades, and where it takes room in
@@ -1652,7 +1717,7 @@ html:not(.pc) .chapters{--station-pad:8px;--line-gap:2px;}
    gone, and closes over --hint-fold. Both on --ease-move: a soft start so the eye catches it going, a soft
    landing so what is under it settles instead of snapping. */
 :root{--hint-fade:.6s;--hint-fold:.7s;--hint-fold-at:.3s;}
-:is(.seg-hint,.cat-hint,.menu-hint){interpolate-size:allow-keywords;height:auto;overflow:hidden;
+:is(.seg-hint,.menu-hint){interpolate-size:allow-keywords;height:auto;overflow:hidden;
   transition:opacity var(--hint-fade) var(--ease-move), height var(--hint-fold) var(--ease-move) var(--hint-fold-at),
     margin var(--hint-fold) var(--ease-move) var(--hint-fold-at), padding var(--hint-fold) var(--ease-move) var(--hint-fold-at);}
 .tok-hint{interpolate-size:allow-keywords;display:inline-block;width:auto;white-space:pre;overflow:hidden;vertical-align:bottom;
@@ -1660,7 +1725,7 @@ html:not(.pc) .chapters{--station-pad:8px;--line-gap:2px;}
 :is(#btnWays,#btnParty,#btnSave) .row-hint{transition:opacity var(--hint-fade) var(--ease-move);}
 body.hint-shuffle-taught .seg-hint[data-hint="shuffle"],body.hint-cards-taught .seg-hint[data-hint="cards"],
 body.hint-three-taught .seg-hint[data-hint="three"],body.hint-lean-taught .seg-hint[data-hint="lean"],
-body.hint-lines-taught .cat-hint,body.hint-ways-taught .menu-hint{
+body.hint-ways-taught .menu-hint{
   height:0;margin-block:0;padding-block:0;opacity:0;visibility:hidden;
   transition:opacity var(--hint-fade) var(--ease-move), height var(--hint-fold) var(--ease-move) var(--hint-fold-at),
     margin var(--hint-fold) var(--ease-move) var(--hint-fold-at), padding var(--hint-fold) var(--ease-move) var(--hint-fold-at),
@@ -1670,71 +1735,46 @@ body.tok-taught .tok-hint{width:0;opacity:0;visibility:hidden;
     visibility 0s linear calc(var(--hint-fold-at) + var(--hint-fold));}
 body.hint-ways-word-taught #btnWays .row-hint,body.hint-spot-taught #btnParty .row-hint,body.hint-save-taught #btnSave .row-hint{
   opacity:0;visibility:hidden;transition:opacity var(--hint-fade) var(--ease-move), visibility 0s linear var(--hint-fade);}
-@media (prefers-reduced-motion:reduce){body :is(.seg-hint,.cat-hint,.menu-hint,.tok-hint,.row-hint){transition:none !important;}}
-/* About, the You–Us lean, as "the stops": YOU and US either side of nine dots in the one picked look. The middle
-   one is a small hollow diamond (no lean); the chosen dot is larger and full, with the picked look's underline;
-   the dots between the middle and the chosen one are lit, the rest dim. The word on the side it leans to takes
-   the picked look; both keep the width of a bold YOU, so nothing moves. A native range input lies over the dots
+@media (prefers-reduced-motion:reduce){body :is(.seg-hint,.menu-hint,.tok-hint,.row-hint){transition:none !important;}}
+/* About, the You–Us lean, as "the stops": YOU and US either side of nine dots in the settings' gold. The middle
+   one is a small hollow diamond (no lean); the chosen dot is larger and full, with the lit line beneath it;
+   the dots between the middle and the chosen one are lit, the rest dim. The word on the side it leans to is picked
+   (cream, 600); both keep the width of a bold YOU, so nothing moves. A native range input lies over the dots
    (invisible) for touch, keys and screen readers; its thumb is --lean-k wide, so every dot sits on the thumb's
    path and a tap on a dot picks it. The rail it replaced is in design/shelved-looks.md. */
-.lean{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:48px;padding-inline-start:9px;}
-.lean-word{display:inline-grid;justify-items:center;font-family:'Jost',sans-serif;font-size:var(--fs-2);font-weight:300;
-  letter-spacing:var(--track-1);text-transform:uppercase;white-space:nowrap;
-  color:color-mix(in srgb, var(--celadon) 42%, rgba(240,232,216,.5));transition:color .2s;}
-.lean-word::after{content:'You';font-weight:500;visibility:hidden;height:0;overflow:hidden;}
-.lean-word.on{color:var(--celadon);font-weight:500;}
-.lean-stops{--lean-k:24px;position:relative;flex:1;min-width:0;height:44px;margin-inline:2px;}
-.lean-dot{position:absolute;top:50%;width:5px;height:5px;border-radius:50%;background:var(--celadon);opacity:.35;
+.lean{--c:var(--gold-l);display:flex;align-items:center;align-self:center;gap:10px;flex:1;min-width:0;height:28px;}
+.lean-word{display:inline-grid;justify-items:center;font-family:'Jost',sans-serif;font-size:var(--fs-1);font-weight:500;
+  letter-spacing:var(--track-2);text-transform:uppercase;white-space:nowrap;color:var(--stone);transition:color .2s;}
+.lean-word::after{content:'You';font-weight:600;visibility:hidden;height:0;overflow:hidden;}
+.lean-word.on{color:var(--cream);font-weight:600;}
+.lean-stops{--lean-k:24px;position:relative;flex:1;min-width:0;height:44px;margin:-8px 2px;}
+.lean-dot{position:absolute;top:50%;width:5px;height:5px;border-radius:50%;background:var(--gold-l);opacity:.35;
   transform:translate(-50%,-50%);pointer-events:none;transition:opacity .2s, width .2s, height .2s;}
 .lean-dot.lit{opacity:.8;}
 .lean-dot.zero{width:6px;height:6px;border-radius:0;background:none;opacity:.6;}
-.lean-dot.zero::before{content:'';position:absolute;inset:0;border:1px solid var(--celadon);transform:rotate(45deg);}
+.lean-dot.zero::before{content:'';position:absolute;inset:0;border:1px solid var(--gold-l);transform:rotate(45deg);}
 .lean-dot.on{width:8px;height:8px;opacity:1;}
-.lean-dot.zero.on::before{background:var(--celadon);}
-.lean-dot::after{content:'';position:absolute;left:50%;top:calc(50% + 1em);width:20px;height:1px;background:var(--celadon);
+.lean-dot.zero.on::before{background:var(--gold-l);}
+.lean-dot::after{content:'';position:absolute;left:50%;top:calc(50% + 1em - 2px);width:20px;height:2px;background:var(--sweep);
   transform:translateX(-50%);opacity:0;transition:opacity .2s;}
-.lean-dot.on::after{opacity:.7;}
+.lean-dot.on::after{opacity:1;}
 .lean-stops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;touch-action:pan-y;
   -webkit-appearance:none;appearance:none;background:none;}
 .lean-stops input::-webkit-slider-thumb{-webkit-appearance:none;width:var(--lean-k);height:44px;}
 .lean-stops input::-moz-range-thumb{width:var(--lean-k);height:44px;border:none;}
-.lean-stops:has(input:focus-visible){outline:1px solid var(--celadon);outline-offset:4px;}
+.lean-stops:has(input:focus-visible){outline:1px solid var(--gold-l);outline-offset:4px;}
 @media (prefers-reduced-motion:reduce){.lean-dot,.lean-dot::after,.lean-word{transition:none;}}
 
-/* ── THE ONE PICKED LOOK ──
-   Everything you can pick in The Deck: presets, categories in open chapters, Colbert and The 36,
-   Shuffle and Cards. A small dot, then the word, both in the item's own colour.
-   Not picked = dimmer; picked = full colour, a full dot and a thin underline. No glow, no box.
-   --pc  the item's own colour (dot, underline source). Set per kind above and in config/markup.
-   --tc  the colour of the word. Same as --pc, except where --pc is too dark to read as small
-         text on the sheet: those get a lighter version of their own colour (list below). */
-.cat-area{--pick-size:var(--fs-2);}
-.cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt){
-  --tc:var(--pc);
-  position:relative;display:flex;align-items:center;gap:7px;min-height:var(--pick-h,44px);padding:0 9px;
-  background:none;border:none;border-radius:0;opacity:1;text-shadow:none;cursor:pointer;
-  font-family:'Jost',sans-serif;font-size:var(--pick-size);font-weight:300;letter-spacing:var(--track-1);
-  text-transform:uppercase;white-space:nowrap;
-  color:color-mix(in srgb, var(--tc) 42%, rgba(240,232,216,.5));transition:color .2s;}
-.cat-area :is(.mode-btn,.shuffle-toggle-opt,.limit-btn,.three-opt)::before,
-.cat-area .cat-dot{content:'';flex:none;width:5px;height:5px;border-radius:50%;
-  background:var(--pc);opacity:.5;transition:opacity .2s;}
-.cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt)::after{content:'';position:absolute;
-  inset-inline:9px;top:calc(50% + 1em);height:1px;background:var(--tc);opacity:0;transition:opacity .2s;}
-.cat-area :is(.mode-btn.active,.toggle-btn.on,.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active){color:var(--tc);font-weight:500;}
 /* Words that change never move their neighbours. A pick word (ui.js) is as wide as its bold self whether
    picked or not; a hold word (None/All, Open all/Close all, On/Off) is as wide as its longest label (data-w),
    centred in that room, or at the end where it sits at the right of its row. */
 :is(.pick-word,.hold-word){display:inline-flex;flex-direction:column;}
 :is(.pick-word,.hold-word)::after{content:attr(data-w);height:0;overflow:hidden;visibility:hidden;user-select:none;pointer-events:none;}
-.pick-word::after{font-weight:500;}
+.pick-word::after{font-weight:600;}
 .hold-word{align-items:center;}
 :is(.wc-state,.menu-act) .hold-word{align-items:flex-end;}
-.cat-area :is(.mode-btn.active,.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active)::before,
-.cat-area .toggle-btn.on .cat-dot{opacity:1;}
-.cat-area :is(.mode-btn.active,.toggle-btn.on,.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active)::after{opacity:.7;}
 /* word colours lightened for this sheet only (owner-approved 2026-10-19); the real colours stay in
-   config.js and everywhere else. Each is the least lightening that reaches 4.5:1 on the sheet (#161310). */
+   config.js and everywhere else. Each is the least lightening that reaches 4.5:1 on the sheet. A chapter's own (--lit) are with its card above. */
 .toggle-btn[data-level="world"]{--tc:#3b8c68;}
 .toggle-btn[data-level="roots"]{--tc:#9f7755;}
 .toggle-btn[data-level="deep"]{--tc:#6979c3;}
@@ -1746,54 +1786,6 @@ body.hint-ways-word-taught #btnWays .row-hint,body.hint-spot-taught #btnParty .r
 .toggle-btn[data-level="bare"]{--tc:#dc3b96;}
 .toggle-btn[data-level="kinks"]{--tc:#ce4d9e;}
 .mode-btn[data-mode="latenight"]{--tc:#8875aa;}
-
-/* ── Category lines (issue #85) ──
-   Each category carries its line (.cat-line, the category's own desc). Docked (a computer with a mouse) the lines are
-   always on; on the sheet they are off until a hold on any category switches them on for every chapter
-   (html[data-lines], set in selection.js). Lines on is two columns everywhere, phone and docked panel alike. Off is the sheet as it always was.
-   The line is Jost at --fs-2 like a chapter's line (.ch-desc), in the quiet helper tone, brighter once picked. */
-:root{--pick-ease:.2s;}   /* how fast a category's state eases: the sheet's own .2s with the lines off, .45s once they are on or moving */
-html[data-lines="on"],html.switching{--pick-ease:.45s;}
-.cat-line{display:none;}
-.chapter-panel{position:relative;}
-.cat-area .chapter-panel .toggle-btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
-  transition:color var(--pick-ease) ease,opacity var(--pick-ease) ease,transform .3s ease;}
-.cat-area .chapter-panel .cat-dot{transition:opacity var(--pick-ease) ease;}
-.cat-area .chapter-panel .toggle-btn::after,.chapter-panel .cat-name::after{transition:opacity var(--pick-ease) ease;}
-.cat-area .chapter-panel .cat-line{transition:color var(--pick-ease) ease;}
-html[data-lines="on"] .chapter-panel[data-chapter] .cat-line{display:block;}
-/* lines on: name and dot on one row, the line under the name; the underline sits under the name only */
-html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{
-  display:grid;grid-template-columns:auto 1fr;align-content:center;gap:0 7px;text-align:start;white-space:normal;}
-html[data-lines="on"] .cat-area .chapter-panel[data-chapter] .toggle-btn::after{opacity:0;}
-.chapter-panel .cat-name{position:relative;}
-.chapter-panel .cat-name::after{content:'';position:absolute;inset-inline:0;bottom:-.2em;height:1px;background:var(--tc);opacity:0;}
-html[data-lines="on"] .chapter-panel .toggle-btn.on .cat-name::after{opacity:.7;}
-html[data-lines="on"] .chapter-panel .cat-dot{align-self:center;}
-html[data-lines="on"] .chapter-panel .cat-name{justify-self:start;line-height:1.6;white-space:nowrap;}
-html[data-lines="on"] .chapter-panel .cat-line{grid-column:2;margin-top:.3em;
-  font-family:'Jost',sans-serif;font-size:var(--fs-2);font-weight:400;letter-spacing:var(--track-text);line-height:1.35;
-  text-transform:none;color:var(--text-helper);}
-html[data-lines="on"] .chapter-panel .toggle-btn.on .cat-line{color:var(--sand);}
-@media (hover:hover) and (pointer:fine){
-  html[data-lines="on"] .chapter-panel .toggle-btn:not(.on):hover .cat-name::after{opacity:.35;}
-}
-/* a chapter's categories in two columns, each name with its line under it: the phone sheet and the docked panel alike */
-html[data-lines="on"] .chapter-panel[data-chapter]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px;}
-html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;padding:6px;align-content:start;}
-/* the hold: the category presses in and dims across the hold, as Next Card dims while held at the end of a hand;
-   the dim ends as the lines start to appear, and the category comes back to full strength as they ease in */
-.cat-area .chapter-panel .toggle-btn.holding{opacity:.5;transform:scale(.98);
-  transition:opacity .55s ease-in,transform .16s var(--ease-out),color var(--pick-ease) ease;}
-/* the hint under each chapter opened: .tok-hint's face and size, in the tone it takes on a phone (--muted-l) */
-.chapter-panel .cat-hint{flex:0 0 100%;margin:0;padding:8px 9px 6px;
-  font-family:'Federo','Jost',sans-serif;font-size:var(--fs-3);letter-spacing:var(--track-text);line-height:1.35;color:var(--muted-l);}
-.chapter-panel .cat-hint{animation:catHintIn .45s ease both;}
-@keyframes catHintIn{from{opacity:0}}
-@media (prefers-reduced-motion:reduce){
-  .chapter-panel,.chapter-panel :is(.toggle-btn,.cat-dot,.cat-line),.cat-area .chapter-panel .toggle-btn.holding{transition:none;}
-  .cat-hint{animation:none;}
-}
 
 /* ── THE DECK AS A PANEL (the computer layout, html.pc: see "WIDE SCREENS") ──
    The Deck is a panel from the left edge, under Selected deck, instead of the phone's sheet. Docked
@@ -1821,28 +1813,17 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
   :where(.pc) .cat-sheet-name::before,:where(.pc) .cat-sheet-name::after{display:none;}
   :where(.pc) .cat-sheet-head-title{text-align:left;}
   :where(.pc) .cat-close{top:6px;right:-12px;}
-  /* presets stay at the top and Draw Cards at the foot while the chapters, then Shuffle / Cards / Three, scroll between */
-  :where(.pc) .pane-play.on{display:flex;flex-direction:column;}
-  :where(.pc) .preset-host{position:sticky;top:0;z-index:2;background:var(--surface);padding:4px 0 6px;margin:0;}
-  :where(.pc) .preset-host .sect-lbl{margin:0 0 2px;}
-  :where(.pc) .preset-host.open .preset-outer{max-height:none;padding:0;}
-  :where(.pc) .preset-host .preset-row{justify-content:flex-start;align-items:center;}
-  /* Everything and Balanced on their own line, the "Who's here" caption on the next, then the people presets */
-  :where(.pc) .mode-group-lbl{text-align:left;padding-block:2px 0;}
-  :where(.pc) .cat-area .preset-host .mode-btn{--pick-h:34px;}
-  :where(.pc) .cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt){padding:0 8px;}
-  :where(.pc) .cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt)::after{inset-inline:8px;}
-  :where(.pc) .play-sect--1{flex:1 0 auto;padding-top:2px;}
-  :where(.pc) .sect-lbl{margin-bottom:6px;}
-  :where(.pc) .deselect-btn{padding-block:6px;}
-  :where(.pc) .play-sect--2{border-left:0;margin:0;padding:8px 0 0;border-top:1px solid var(--dim);}
-  :where(.pc) .seg-row{margin:8px 0 0;}   /* each setting keeps its own row, as on the phone */
+  /* the leaf, the well and the plate scroll together between the head and the foot; only Select deck stays fixed */
+  :where(.pc) .pane-play{padding-top:4px;}
   :where(.pc) .cat-go-bar{padding:8px 0 12px;background:none;}
-  /* every pickable thing answers the mouse the same way: its picked colour, lightly underlined */
-  :where(.pc) .cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt):hover{color:var(--tc);}
-  :where(.pc) .cat-area :is(.mode-btn:not(.active),.toggle-btn:not(.on),.shuffle-toggle-opt:not(.active),.limit-btn:not(.active),.three-opt:not(.active)):hover::after{opacity:.35;}
-  :where(.pc) .chapter:hover .ch-name,:where(.pc) .ch-fold--row:hover .ch-name{color:var(--cream);}
-  :where(.pc) .chapter:is(.on,.part):hover .ch-name,:where(.pc) .ch-fold--row:is(.on,[aria-checked="true"]):hover .ch-name{color:var(--ch);}
+  /* every pickable thing answers the mouse the same way: its picked colour */
+  @media (hover:hover) and (pointer:fine){
+    :where(.pc) .preset-row .mode-btn:hover .pick-word{color:var(--tc);}
+    :where(.pc) .cat-area :is(.toggle-btn:not(.on),.fixed-seq-btn:not(.active)):hover .cat-name{color:var(--tc);}
+    :where(.pc) .cat-area :is(.shuffle-toggle-opt:not(.active),.limit-btn:not(.active),.three-opt:not(.active)):hover{color:var(--cream);}
+    :where(.pc) .chapter:hover .ch-name,:where(.pc) .ch-fold--row:hover .ch-name{color:var(--cream);}
+    :where(.pc) .chapter:is(.on,.part):hover .ch-name,:where(.pc) .ch-fold--row:is(.on,[aria-checked="true"]):hover .ch-name{color:var(--lit);}
+  }
   @media(prefers-reduced-motion:reduce){:where(.pc) .cat-area,:where(.pc) .cat-area.sheet-open{transition:none;}}
 
   /* The menu, like The Deck, is a panel from the left, the side both their buttons sit on, instead of the phone drawer:
@@ -1870,11 +1851,6 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
    spaced capitals; hints, section headings, link text and the Three / Full
    screen / Twist row are written normally. */
 .tok-preset .tok-lbl,.tok-hint{text-transform:none;letter-spacing:var(--track-text);font-size:var(--fs-3);}
-.sect-lbl,.sect-lbl span,.cat-sheet-head-title{text-transform:none;letter-spacing:var(--track-text);font-size:var(--fs-4);}
-@media(min-width:1024px){
-  .sect-lbl,.sect-lbl span{font-size:var(--fs-5);}
-  .cat-sheet-head-title{font-size:var(--fs-5);}
-}
 
 /* ── Type: Bodoni Moda for the questions, Federo for the sentence-case labels ──
    font-size-adjust sizes Bodoni by its
@@ -1888,7 +1864,7 @@ html[data-lines="on"] .chapter-panel[data-chapter] .toggle-btn{width:100%;paddin
    as Jost (0.46), so labels keep their size; caps names stay Jost. */
 .card-question,.party-question,.party-picker .pick-opt-q,.card-area .pick-opt-q{
   font-family:'Bodoni Moda','Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size-adjust:0.36;}
-.tok-preset .tok-lbl,.tok-hint,.sect-lbl,.sect-lbl span,.cat-sheet-head-title{
+.tok-preset .tok-lbl,.tok-hint{
   font-family:'Federo','Jost',sans-serif;}
 
 
@@ -2115,11 +2091,6 @@ html:is(.pc-stack,.deck-docked):where(.pc){--pc-side:calc(var(--plane-in) + clam
   :where(.pc) .party-chrome :is(.party-pick,.party-twist,.party-exit) svg{width:calc(var(--k)*20px);height:calc(var(--k)*20px);}
 
 
-/* Chapter rows, where gilt.js uses its intense stops (1024px and up): the sheen's centre is near-white on a 3px line;
-   pulled a pinch back toward the chapter colour, everything else as it was. */
-@media (min-width:1024px){
-  .chapter-group{--ch-rail:linear-gradient(in oklab 190deg,var(--rail-d) 0%,var(--rail-m) 34%,color-mix(in oklab,var(--rail-l) 70%,var(--rail-m)) 50%,var(--rail-m) 66%,var(--rail-d) 100%);}
-}
 
 /* Side rails on wide screens (owner, 2026-10-21): Three and Spotlight's pick-three rails were the phone's 3px beside
    text five times as big. 5px with a vertical sweep, dark ends, the sheen pulled toward the category colour, and one
@@ -2132,13 +2103,6 @@ html:is(.pc-stack,.deck-docked):where(.pc){--pc-side:calc(var(--plane-in) + clam
     background:linear-gradient(90deg,var(--pc-sheen) 0 1px,transparent 1px),
       linear-gradient(in oklab 180deg,var(--pc-dark) 0%,var(--pc-solid) 30%,var(--pc-sheen) 50%,var(--pc-solid) 70%,var(--pc-dark) 100%);}
 
-
-/* The Deck on a mouse (design look-through 2026-10-21): the picks (presets, who's here, categories, dials) keep their
-   44-49px touch height, so the presets alone take a third of the sheet and push the chapters, the point of the sheet,
-   below the fold. A pointer needs less: the same picks at 38px, everything else as it was. */
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){
-  .cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn,.three-opt){--pick-h:38px;}
-}
 
 /* Colour changes ease (~.6s); under reduced motion they are instant. Last in the file so it wins. */
 @media (prefers-reduced-motion:reduce){

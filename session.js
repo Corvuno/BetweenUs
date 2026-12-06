@@ -195,10 +195,12 @@ function setActiveSessionId(id) {
     else localStorage.removeItem('bu-active-session-id');
   } catch { /* storage blocked: only this visit remembers */ }
 }
+// A preset button's name: its words, without the count (or the line) that sits beside them in The Deck.
+const presetButtonName = btn => (btn.querySelector('.pick-word') ?? btn).textContent.trim();
 function presetDisplayName(preset) {
   if (preset === 'colbertmode') return 'Colbert';
   const btn = document.querySelector('.mode-btn[data-mode="' + preset + '"]');
-  return btn ? btn.textContent.trim() : (preset || 'Custom');
+  return btn ? presetButtonName(btn) : (preset || 'Custom');
 }
 // The evening's name: the saved one it is playing, or the name Save for later would give it.
 function eveningName() {

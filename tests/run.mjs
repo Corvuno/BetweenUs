@@ -1642,7 +1642,7 @@ async function run() {
     assert((await bar()).color === 'rgb(201, 168, 76)', 'the word did not go back to gold on the next hand');
   });
 
-  await check('Three is set in The Deck: Off and On words in the settings line at the end of the list, above Draw Cards; it can be set at the start screen', async () => {
+  await check('Three is set in The Deck: Off and On words in the settings line at the end of the list, above Select deck; it can be set at the start screen', async () => {
     await closeCategorySheet();
     await freshHand({ three: false });
     await page.evaluate(() => openCats());
@@ -2685,36 +2685,29 @@ async function run() {
     assert(tops.length === 1, `card top moved between hint states: ${tops.join(', ')}`);
   });
 
-  // ── Category lines in The Deck (issue #85) ──────────────────────────────
-  const linesOn = () => page.evaluate(() => document.documentElement.dataset.lines === 'on');
-  const holdOn = async (selector, ms) => {
-    const box = await page.locator(selector).first().boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down(); await page.waitForTimeout(ms); await page.mouse.up();
-    await page.waitForTimeout(700);   // the switch eases about .45s
-  };
-
-  await check('phone: category lines are off, the hint shows under every open chapter until the first hold, a hold switches the lines (in two columns, remembered) without picking, a tap still picks', async () => {
+  // ── Category lines in The Deck (issue #85, #206) ───────────────────────
+  await check('category lines are always on, phone sheet and computer panel alike: every category in an open chapter shows its own words under its name, two columns, no hold, no hint, a tap still picks', async () => {
     const surface = '.chapter-panel[data-chapter="surface"]';
     const firstCat = `${surface} .toggle-btn:visible`;
     try {
       await openCategorySheet();
-      await page.evaluate(() => { localStorage.removeItem(HINTS.lines.key); localStorage.removeItem('bu.catLines'); document.body.classList.remove(HINTS.lines.cls); document.querySelector('.cat-hint')?.remove(); });
-      if ((await page.locator('#foldAll').textContent()) === 'Close all') { await page.locator('#foldAll').click(); await page.waitForTimeout(450); }
-      await page.evaluate(() => { document.documentElement.dataset.lines = 'off'; });
-      // an earlier check may have left this chapter open on its own: then the tap below would close it
-      if (await page.locator(`${surface}.open`).count()) { await page.locator('.chapter-group[data-group="surface"] .ch-fold').click(); await page.waitForTimeout(450); }
-      await page.locator('.chapter-group[data-group="surface"] .ch-fold').click(); await page.waitForTimeout(500);
-      assert(!(await linesOn()), 'the lines should be off by default on a phone');
-      assert(await page.locator(`${surface} .cat-line`).first().isHidden(), 'a category line shows while the lines are off');
-      assert((await page.locator(`${surface} .cat-hint`).count()) === 1 && (await page.locator(`${surface} .cat-hint`).textContent()) === "Hold a category to see what it's about", 'the hint is missing or misworded in the first chapter opened');
-      assert(await page.locator(`${surface} .cat-hint`).isVisible(), 'the hint is not visible');
-      // a chapter opened later shows it too, and so does every chapter with Open all
-      await page.locator('#foldAll').click(); await page.waitForTimeout(500);
-      const openPanels = await page.locator('.chapter-panel.open[data-chapter]').count();
-      assert(openPanels > 1 && (await page.locator('.chapter-panel.open .cat-hint:visible').count()) === openPanels, 'not every open chapter shows the hint');
-      // (they stay open: the first hold must clear the hint from all of them)
-      // a tap picks as before
+      if ((await page.locator('#foldAll').textContent()) !== 'Close all') { await page.locator('#foldAll').click(); await page.waitForTimeout(500); }
+      const open = await page.evaluate(() => {
+        const btns = [...document.querySelectorAll('.chapter-panel.open[data-chapter] .toggle-btn')].filter(b => b.offsetParent);
+        return { shown: btns.length, hidden: btns.filter(b => getComputedStyle(b.querySelector('.cat-line')).display === 'none').length,
+          words: btns.filter(b => b.querySelector('.cat-line').textContent !== CATEGORY_DESCRIPTIONS[b.dataset.level]).length,
+          hints: document.querySelectorAll('.cat-hint').length, titled: document.querySelectorAll('.toggle-btn[title]').length,
+          lines: document.documentElement.dataset.lines ?? null };
+      });
+      assert(open.shown > 10 && open.hidden === 0 && open.words === 0, `the lines are not all showing in their own words: ${JSON.stringify(open)}`);
+      assert(open.hints === 0 && open.titled === 0 && open.lines === null, `a hold hint, tooltip or lines switch is left: ${JSON.stringify(open)}`);
+      // two columns on the phone, nothing running off the side
+      const cols = await page.evaluate(sel => {
+        const btns = [...document.querySelectorAll(`${sel} .toggle-btn`)].filter(b => b.offsetParent);
+        return { columns: new Set(btns.map(b => Math.round(b.getBoundingClientRect().left))).size, wide: document.documentElement.scrollWidth > innerWidth };
+      }, surface);
+      assert(cols.columns === 2 && !cols.wide, `phone lines are not two columns: ${JSON.stringify(cols)}`);
+      // a tap picks, a second tap restores; a long press picks like any press and the browser's own menu is held back
       const level = await page.locator(firstCat).first().getAttribute('data-level');
       const picked = () => page.evaluate(l => state.activeToggles.has(l), level);
       const before = await picked();
@@ -2722,52 +2715,14 @@ async function run() {
       assert((await picked()) !== before, 'a tap did not pick or unpick the category');
       await page.locator(firstCat).first().click(); await page.waitForTimeout(200);
       assert((await picked()) === before, 'a second tap did not restore the category');
-      // a short press (under the hold) leaves the lines alone
-      await holdOn(firstCat, 200);
-      assert(!(await linesOn()), 'a short press switched the lines on');
-      assert((await picked()) !== before, 'a short press did not pick');
-      await holdOn(firstCat, 200);
-      assert((await picked()) === before, 'the second short press did not unpick');
-      // a hold switches the lines on, never picks, and the browser's own menu is held back
       const menu = await page.evaluate(sel => { const e = new MouseEvent('contextmenu', { bubbles: true, cancelable: true }); document.querySelector(sel).dispatchEvent(e); return e.defaultPrevented; }, `${surface} .toggle-btn`);
       assert(menu, 'the long press can open the browser menu');
-      await holdOn(firstCat, 750);
-      assert(await linesOn(), 'a hold did not switch the lines on');
-      assert((await picked()) === before, 'a hold picked or unpicked the category');
-      assert(await page.locator(`${surface} .cat-line`).first().isVisible(), 'the lines are not showing after the hold');
-      // two columns on the phone, a tappable height each, nothing running off the side
-      const cols = await page.evaluate(sel => {
-        const btns = [...document.querySelectorAll(`${sel} .toggle-btn`)].filter(b => b.offsetParent);
-        return { columns: new Set(btns.map(b => Math.round(b.getBoundingClientRect().left))).size,
-          shortest: Math.min(...btns.map(b => b.getBoundingClientRect().height)), wide: document.documentElement.scrollWidth > innerWidth };
-      }, surface);
-      assert(cols.columns === 2 && cols.shortest >= 44 && !cols.wide, `phone lines are not two usable columns: ${JSON.stringify(cols)}`);
-      await page.mouse.move(1, 1); await page.waitForTimeout(800);   // a hint goes once hands are off, then fades and folds
-      assert(await page.evaluate(() => [...document.querySelectorAll('.cat-hint')].every(h => getComputedStyle(h).visibility === 'hidden' && h.getBoundingClientRect().height < 1) && hintIsTaught('lines')), 'the hint is not gone from every chapter for good after the first hold');
-      await page.reload(); await page.waitForTimeout(600);
-      await openCategorySheet();
-      await page.locator('#foldAll').click(); await page.waitForTimeout(500);
-      assert((await page.locator('.cat-hint').count()) === 0, 'the hint is back after a reload');
-      assert(await page.evaluate(() => localStorage.getItem('bu.catLines')) === '1', 'the choice is not remembered');
-      // the lines are the categories' own words
-      const wrong = await page.evaluate(() => [...document.querySelectorAll('.toggle-btn')].filter(b => b.querySelector('.cat-line').textContent !== CATEGORY_DESCRIPTIONS[b.dataset.level]).map(b => b.dataset.level));
-      assert(wrong.length === 0, `lines differ from the category text: ${wrong}`);
-      // a tap picks with the lines on; a second hold switches them off again
-      await page.locator(firstCat).first().click(); await page.waitForTimeout(200);
-      assert((await picked()) !== before, 'a tap did not pick with the lines on');
-      await page.locator(firstCat).first().click(); await page.waitForTimeout(200);
-      await holdOn(firstCat, 750);
-      assert(!(await linesOn()) && await page.evaluate(() => localStorage.getItem('bu.catLines')) === '0', 'a second hold did not switch the lines off and remember it');
-      // closing and reopening the chapter does not bring the hint back
-      await page.locator('.chapter-group[data-group="surface"] .ch-fold').click(); await page.waitForTimeout(400);
-      await page.locator('.chapter-group[data-group="surface"] .ch-fold').click(); await page.waitForTimeout(400);
-      assert((await page.locator('.cat-hint').count()) === 0, 'the hint came back');
     } finally {
       await closeCategorySheet();
     }
   });
 
-  await check('a chapter that is open and then hidden by a preset eases shut (and back) instead of snapping; a hold released off the button does not swallow the next key press', async () => {
+  await check('a chapter that is open and then hidden by a preset eases shut (and back) instead of snapping', async () => {
     try {
       await openCategorySheet();
       await page.locator('.mode-btn[data-mode="balanced"]').click(); await page.waitForTimeout(500);
@@ -2783,19 +2738,6 @@ async function run() {
       await page.waitForTimeout(500);
       await page.locator('.mode-btn[data-mode="balanced"]').click(); await page.waitForTimeout(700);
       assert((await page.locator(deeper).evaluate(g => g.getBoundingClientRect().height)) > 60, 'the chapter did not come back open');
-      // a hold that ends away from its button leaves no click behind: the next key press must still pick
-      const firstCat = '.chapter-panel[data-chapter="surface"] .toggle-btn';
-      if (!(await page.locator('.chapter-group[data-group="surface"] .chapter-panel.open').count())) { await page.locator('.chapter-group[data-group="surface"] .ch-fold').click(); await page.waitForTimeout(500); }
-      const box = await page.locator(firstCat).first().boundingBox();
-      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-      await page.mouse.down(); await page.waitForTimeout(750);
-      await page.mouse.move(box.x + box.width / 2, box.y - 400); await page.mouse.up();
-      await page.waitForTimeout(300);
-      const level = await page.locator(firstCat).first().getAttribute('data-level');
-      const was = await page.evaluate(l => state.activeToggles.has(l), level);
-      await page.locator(firstCat).first().focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(200);
-      assert((await page.evaluate(l => state.activeToggles.has(l), level)) !== was, 'the key press after a hold released elsewhere was swallowed');
-      if (await linesOn()) await holdOn(firstCat, 750);
     } finally {
       await closeCategorySheet();
     }
@@ -2832,9 +2774,9 @@ async function run() {
         await p.waitForSelector('#card', { state: 'visible' });
         const eases = await p.evaluate(() => {
           const lasts = (el, pseudo) => getComputedStyle(el, pseudo).transitionDuration.split(',').some(d => parseFloat(d) > 0);
-          // the metal beside a group is its ::after; the name and the Wildcards word ease with it
+          // the lit line along a card's top is the row's ::before; the name and the Wildcards word ease with it
           const row = document.querySelector('.chapter[data-chapter="deeper"]'), wc = document.querySelector('#wildcardToggle');
-          const rowMetal = lasts(row.closest('.chapter-group'), '::after'), wcMetal = lasts(wc.closest('.chapter-group'), '::after');
+          const rowMetal = lasts(row, '::before'), wcMetal = lasts(wc, '::before');
           return { chapter: rowMetal && lasts(row.querySelector('.ch-name')), wildcards: wcMetal && lasts(wc.querySelector('.ch-name')),
             wcAny: wcMetal || lasts(wc.querySelector('.ch-name')) || lasts(wc.querySelector('.wc-state')) };
         });
@@ -2846,35 +2788,7 @@ async function run() {
     }
   });
 
-  await check('phone: a touch hold on any category, released after the lines have shifted the layout, picks nothing anywhere (no chapter or category toggled by the release click)', async () => {
-    const cdp = await page.context().newCDPSession(page);
-    const touch = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-    const picks = () => page.evaluate(() => JSON.stringify([...state.activeToggles].sort()));
-    try {
-      await openCategorySheet();
-      if ((await page.locator('#foldAll').textContent()) !== 'Close all') { await page.locator('#foldAll').click(); await page.waitForTimeout(600); }
-      await page.evaluate(() => { document.documentElement.dataset.lines = 'off'; });
-      const levels = await page.evaluate(() => [...document.querySelectorAll('.chapter-panel.open[data-chapter] .toggle-btn')].filter(b => b.offsetParent).map(b => b.dataset.level));
-      assert(levels.length > 10, `expected many categories on show, got ${levels.length}`);
-      const before = await picks();
-      let changedAfter = null;
-      for (const level of levels) {
-        const btn = page.locator(`.toggle-btn[data-level="${level}"]`);
-        await btn.scrollIntoViewIfNeeded();
-        const box = await btn.boundingBox();
-        const x = box.x + box.width / 2, y = box.y + box.height / 2;
-        await touch('touchStart', x, y); await page.waitForTimeout(700); await touch('touchEnd', x, y);
-        await page.waitForTimeout(150);
-        if ((await picks()) !== before) { changedAfter = level; break; }
-        await page.waitForTimeout(500);
-      }
-      assert(changedAfter === null, `a hold released over a shifted layout changed the selection (after ${changedAfter})`);
-    } finally {
-      await closeCategorySheet();
-    }
-  });
-
-  await check('computer panel: every open chapter shows its categories in two columns with their lines, no tooltip, no hint; a hold still picks', async () => {
+  await check('computer panel: every open chapter shows its categories in two columns with their lines, no tooltip, no hint; a long click still picks', async () => {
     const wide = await browser.newContext({ viewport: { width: 1440, height: 900 } });
     const pc = await wide.newPage();
     try {
@@ -2903,7 +2817,6 @@ async function run() {
       const was = await pc.evaluate(l => state.activeToggles.has(l), level);
       const box = await pc.locator(`.toggle-btn[data-level="${level}"]`).boundingBox();
       await pc.mouse.move(box.x + 20, box.y + 10); await pc.mouse.down(); await pc.waitForTimeout(750); await pc.mouse.up(); await pc.waitForTimeout(300);
-      assert(await pc.evaluate(() => document.documentElement.dataset.lines === 'on'), 'a hold on the computer switched the lines');
       assert(await pc.evaluate(l => state.activeToggles.has(l), level) !== was, 'a long click on the computer did not pick as before');
     } finally {
       await wide.close();
@@ -4095,7 +4008,7 @@ async function run() {
     });
   }
 
-  await check('The Deck on a computer: only Draw Cards stays fixed; Shuffle, Cards and Three scroll at the end of the list and show above it, uncovered', async () => {
+  await check('The Deck on a computer: only Select deck stays fixed; Shuffle, Cards and Three scroll at the end of the list and show above it, uncovered', async () => {
     const { ctx, pg } = await freshApp({ viewport: { width: 1366, height: 768 }, hasTouch: false });
     try {
       await pg.evaluate(() => openCats()); await pg.waitForTimeout(900);
@@ -4108,7 +4021,7 @@ async function run() {
         const go = box(document.querySelector('.cat-go-bar')), pane = box(document.getElementById('panePlay'));
         return { rows: rows.map(b => [Math.round(b.top), Math.round(b.bottom)]), goTop: Math.round(go.top), paneBottom: Math.round(pane.bottom), paneH: Math.round(pane.height) };
       });
-      assert(r.rows.every(([t, b]) => t >= 0 && b <= r.goTop + 1) && r.paneBottom <= r.goTop + 1, `at the end of the list the settings are covered by Draw Cards: ${JSON.stringify(r)}`);
+      assert(r.rows.every(([t, b]) => t >= 0 && b <= r.goTop + 1) && r.paneBottom <= r.goTop + 1, `at the end of the list the settings are covered by Select deck: ${JSON.stringify(r)}`);
     } finally { await ctx.close(); }
   });
 

@@ -108,7 +108,10 @@ gold while touched). Custom edition colouring: `design/custom-colours.md`.
 ### Sizes and layout
 | Token | Value | For |
 |---|---|---|
-| `--gold-btn-h` | 34px | the gold button's height (Draw Cards) |
+| `--gold-btn-h` | 34px | the gold button's height (also the height of Select deck's row) |
+| `--deck-box` / `--deck-leaf` / `--deck-well` | #0f0c0a / #17130f / #0a0807 (on `.cat-area`) | The Deck's ground; the leaf and plate; the well the chapter cards stand in |
+| `--deck-card-a` / `--deck-card-b` | #110e0c / #0b0908 (on `.cat-area`) | a chapter card's face, top to bottom (`deck-chooser.md`) |
+| `--firm` | .4px (on `.cat-area`) | the stroke that firms hairline numerals (Poiret One counts) in their own colour in The Deck |
 | `--plane-r`, `--plane-pad` | 28px / 26px on the phone; `clamp(48px,5.5vw,96px)` / 40px * `--k` wide | the card screen's sheet: its corner radius, and the air between the logo and the first row (`card-screen.md`) |
 | `--sheet-in` | 10px on the phone, 6px sideways, `min(--plane-in,16px)` wide (bottom) | the sheet's inset from the screen's edges (`card-screen.md`) |
 | `--frame-line` | 80% | how much of its colour the card frame's inner line keeps (category, After Dark's mark, Wildcard's gold; the same in Spotlight). At the end of a hand `--frame-rest` takes its share of this, not of the full colour (`card-face.md`) |
@@ -157,12 +160,12 @@ the card-closing ring and frame.
 a drawn double frame and stepped corner squares). Containers that hold content (drawers, category sheet, picker) share one
 soft radius.
 
-**The gold button** is one spec: `.btn-draw` (Next Card) and `.cat-go-btn` (Draw Cards). Federo 400,
+**The gold button** is one spec: `.btn-draw` (Next Card). Federo 400,
 `--fs-2` (`.btn-draw` steps up to `--fs-3` from 1024px), `--track-2`, height
 `var(--gold-btn-h)` (34px), padding 0 sideways, square corners; hover
 `linear-gradient(135deg,#ddb85c,#b08840)` (the gradient lightens, never `filter:brightness()`);
-press: `.btn-draw` scales to .97, `.cat-go-btn` to .98. Slim on purpose: under the card the
-question must be the brightest thing. Next card on the main screen is not this bar: it is the same word in gold on the plane, with no fill (`design/card-screen.md`); Draw Cards fills the sheet.
+press: `.btn-draw` scales to .97 (Select deck, `.cat-go-btn`, to .98). Slim on purpose: under the card the
+question must be the brightest thing. Next card on the main screen is not this bar: it is the same word in gold on the plane, with no fill (`design/card-screen.md`); The Deck's foot, Select deck, is a gold word with its ornament and no fill (`design/deck-chooser.md`).
 
 **Motion rules.** Buttons never use `transition: all`: name the properties. Every `:hover` rule sits in
 `@media (hover:hover) and (pointer:fine)` so nothing stays lit after a phone tap; keyboard
@@ -185,7 +188,7 @@ rule: "Text" above), the gold button, the corner rule and the After Dark red map
 - `end-of-hand.md`: end message, Intermezzo back, the flip, Hold/Tap button, hand list.
 - `card-closes.md`: message-to-Intermezzo closing animation.
 - `spotlight.md`: fullscreen Spotlight, its twin rules with the main screen, Twist divider.
-- `deck-chooser.md`: the evening chooser sheet and "the one picked look".
+- `deck-chooser.md`: the evening chooser sheet: the leaf, the cards in the well, the plate.
 - `deck-docked.md`: The Deck docked on a computer.
 - `deck-heading.md`: The Deck sheet heading.
 - `deck-category-lines.md`: category lines in The Deck.

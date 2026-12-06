@@ -17,8 +17,10 @@ what is no longer true is removed. Backlog items are named by number and title.
   category's colour in the inner line. The start card, the Intermezzo and Spotlight wear it too.
 - The deck: every card has a number and a slot, categories sit in pairs. The owner's ear for cards
   is in `taste.md`.
-- The Deck: its groups run down one metal line, settings in a plate. People handed the app pick
-  presets, chapters and categories there without explanation. Shuffle, Cards and Three are all
+- The Deck: a box (#206): presets on a framed leaf, chapters as cards with a lit top line that open
+  to show every category with its description, settings on a plate in the same frame. The owner
+  loves it ("It's cards!"). People handed the app pick presets, chapters and categories there
+  without explanation. Shuffle, Cards and Three are all
   used; Three mostly from the menu.
 - Weight: the middle step is live (small words one step firmer, metal lines on The Deck and the
   menu, the card's coloured line at four fifths).
@@ -52,7 +54,8 @@ settings (#157), the faint names (#168), a design mood board for controls and th
   gold word (`design/card-screen.md`). The owner judges it on their own phone.
 - The You–Us lean (#192) is live as About, the fourth row of The Deck's plate ("the stops"):
   presets set it, the middle plays plain random, and the Arc alone decides depth.
-- The Deck as the line (#183) is live; the owner comes back to its look when they want to.
+- The Deck as a box (#206) is live; the owner judges it on their own phone. Two fallbacks the owner
+  kept, should it prove too much: project files `deck-hybrids/round1/` options 1 and 3.
 - New start card backs (#195) are parked; the open question (title card or card back) is in
   `design/start-back.md`.
 - The app's accent colour in the vision is open.
@@ -61,6 +64,8 @@ settings (#157), the faint names (#168), a design mood board for controls and th
 ## Noticed, not yet raised or settled
 
 - On the phone, Spotlight carries a line of explanation and Menu carries none.
+- "After Dark categories you had on carry over to the next preset" fails when run with the other
+  preset and lean checks (`--only=preset,lean`) and passes on its own.
 - The three swipe-back tests fail when run on their own (`--only=swipe`) and pass in the full run.
 - "Spotlight's place (computer)" sometimes fails in an `--only=computer` run and passes on a rerun.
 - "Menu on a computer" fails now and then: it looks at the panel 120 ms after the click.

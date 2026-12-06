@@ -1,108 +1,99 @@
 # The evening chooser (The Deck sheet)
 
-The sheet "What kind of evening?": Start from (ten presets), a Chapters heading with None and
-Open all, eight stations on one metal line (six groups, Wildcards, Fixed Sets), the plate with
-Shuffle, Cards and Three, Draw Cards fixed. Chapter and category colours stay content colour, set
-from `config.js`. Heading: `deck-heading.md`; docked on a computer: `deck-docked.md`.
+A box with three things in it: a printed leaf lying on top (the presets), the chapters standing in a well as
+cards, and a plate on the floor (the settings). The sheet "What kind of evening?": Start from (ten presets), a
+Chapters heading with None and Open all, eight cards (six groups, Wildcards, Fixed Sets), the plate with Shuffle,
+Cards, Three and About, Select deck fixed at the foot. Chapter and category colours stay content colour, set from
+`config.js` / `categories.js`. Heading: `deck-heading.md`; category lines: `deck-category-lines.md`; docked on a
+computer: `deck-docked.md`. The look is the same on the phone sheet and on the docked panel, at the panel's own width.
 
-## The line (`.chapter-group` x 8 in `#chapters`)
-No row boxes, no tint, no border per row, no dots. One double hairline rail (two 1px
-`--border-strong` lines, 5px apart) runs down the left of all eight stations; each station is one
-`.chapter-group`, indented 36px from the sheet edge, and draws its own stretch of the rail, so
-a group a preset hides takes its stretch with it. A 1px `--gold` tick starts every row at the rail,
-its length by group: 12, 18, 24, 30px for Arrive to Into the Deep, then 24, 18 for Between Us and
-After Dark, 12 for Wildcards and Fixed Sets (`--tick`). Rows are 15px (`--station-pad`) above and below; on the phone 8px, with the line 2px under the name (`--line-gap`, 4px elsewhere), so the closed groups take less of the sheet.
-- **Name**: Jost 300, caps, `--fs-7`, `--track-2`, line height 1.15 (`--name-lh`); wraps to a
-  second line where the room is short (Beneath the Surface at 360px). **Line** under it: Federo,
-  `--fs-3`, `--track-text`. Names and lines are the group's own words.
-- **State is the rail beside the row.** The stretch between its two rail lines fills with the
-  group colour as the gilt sweep (`--ch-rail` from `giltRailPaint`, dark-light-dark) from the top,
-  as far as the share of its reachable categories that are on (`--share`, 0 to 1, set by `ui.js`):
-  a fill bar. Partly on, the two rail lines of the whole stretch also take the group colour (`--ch`),
-  so the fill reads against the full length. Fully on: name `--ch`, line `--sand`. Partly on: name
-  `--ch` 70% into `--muted-l`, line `--sand`. Off: plain rail, name `--stone`, line
-  `--text-helper`. Owner: the fill that grows with the categories is "really elegant"; the coloured
-  full length and the count make partly on clear. Fill and line colour change over `--ch-ease`
-  (.4s ease-out); instant under reduced motion. Tapping the name
-  switches the group (the name button stretches over the row).
-- **Fold** (`.ch-fold`): the count "n / total" (`.ch-ct`, Jost `--fs-2`, `--stone`; the group colour
-  when partly on) over a celadon chevron, 7px apart, at the right of the name row, no hairline, no
-  box. At least 44px (`--fold-w`), its own width taken from the name (`--fold-room`); the chevron
-  turns over when open. The count says there is more inside and how much of it is in (owner: it
-  "needs something to say, there's more here to explore"). It never touches the selection.
-- **Fold timing**: opening or closing a group's categories, and a group a preset hides or brings
-  back, takes `foldMs` (top of `ui.js`): 170ms plus 0.55ms per pixel travelled, at most 560ms,
-  closing at 0.8 of that, so a tall drawer takes longer than a short one (owner: "something taller
-  should take longer").
-- **Open group** (`.chapter-panel`): its categories under its line, indented with the name, no
-  border or tint; the category lines, two columns, the hold and its hint are as in
-  `deck-category-lines.md`; the picked look of a category is unchanged. The group's stretch of rail
-  runs the whole height, open part included.
-- **Wildcards** (`.ch-fold--row` in `.chapter-group--switch`): metal fill in its gold (`levelColor(WILDCARD_LEVEL)`)
-  while on; the On / Off word at the right in celadon (`--text-helper` when off) where the chevron
-  sits; still one switch for the whole row.
-- **Fixed Sets** (`.ch-fold--row` in `.chapter-group--fixed`): pale metal (`FIXED_SETS_COLOR`,
-  cream-gold #d9cfbb, in `ui.js`) only while Colbert or The 36 is picked (`.on` on the row, set in
-  `syncIntentUI`); the whole row is the fold, a chevron at the right. Colbert and The 36 inside are
-  built exactly like category items.
-- **A group a preset hides or brings back** opens or folds by its real height (`setChapterHidden`
-  in `ui.js` pins it, then moves `max-height` over `foldMs` of that height, `--ease-out`), settling from 6px above while it
-  fades; rows that change together go 40ms apart from the top. Instant under reduced motion.
-- **Hover** (mouse only, docked): the name of an off or partly on row goes to cream; an on row keeps
-  its colour.
+**The box.** The sheet's ground is `--deck-box` (#0f0c0a). Named values for the box (`DESIGN-SYSTEM.md`):
+`--deck-leaf` (#17130f, the leaf and plate), `--deck-well` (#0a0807), `--deck-card-a` / `--deck-card-b` (#110e0c to
+#0b0908, a card's face). Sizes and tracking are the named steps: small capitals `--fs-1`, names `--fs-2`, category lines
+and hints `--fs-3`, chapter lines and counts `--fs-4`.
 
-**None and Open all** (`#deselectAll`, `#foldAll`, at the Chapters heading, right): one quiet pair
-in the `.deselect-btn` style (`--stone`, `--fs-1`, caps, hover gold), a faint middle dot (opacity
-.4) between them, the pair's right edge level with the chapter rows. "Open all" reads "Close all"
-once every shown chapter is open. There is no All here.
+## Readability
+Every text measures at least 4.5:1 against its ground, as drawn.
+- **Off is a solid colour, never an opacity.** Not-picked words are `--stone`; a preset's off name is its colour 48%
+  into `--stone`. Picked is cream, sand or the item's own colour, plus the marks (weight 600, a lit line).
+- **Hairline faces are firmed.** The counts (Poiret One) take a `--firm` (.4px) stroke in their own colour, the
+  italics (Bodoni Moda: chapter lines, category lines, hints) .22px, as the title is firmed (`--title-stroke`).
+- **No small capitals under `--fs-1`**; small words are Jost 500.
+- **Leaders** (dotted runs between a name and its count) are at .32 strength with 10px clear of both words, so in a
+  short row they shrink instead of touching the letters.
 
-**The plate** (`.seg-row`): Shuffle, Cards, Three and About in one double frame under the line: outer
-1px `--border-strong`, a 4px gap, inner 1px `--border` (`--plate-gap`), a row (`.seg`) per setting
-split by `--dim` hairlines, 12px inside the inner frame (`--plate-pad`). The name is at the left
-in a fixed 5.5rem column (`.seg-head`: `--fs-2`, `--track-1`, caps, `--stone`; no Federo), the
-choices right of it in the one picked look (48px tall on the phone), so every row's choices
-align. Cards keeps 5, 10, 20 and All (All shows outside Arc); Random and All fit one line on a
-360px phone. On a computer the plate is the same, with the foot scrolling with the list.
+## The leaf (`.preset-host`)
+A frame shared with the plate: a sheet a little lighter than the box (`--deck-leaf`), its corners stepped twice, one fine
+gold line inset (.42), a small gold dot at each corner (nine-sliced SVG as `border-image` in `--frame` on
+`.cat-area`, so it takes any size), and a drop shadow. It lies on top (`z-index:3`) and scrolls with the sheet.
+- **Start from**: caps, `--fs-1`, `--track-3`, `--gold-l`, between two 34px hairlines.
+- **Ten presets, two columns** (`.preset-row`, `column-gap:20px`), in this order: Everything and Balanced on top,
+  then row by row Strangers / Coworkers, Friends / Close friends, Date / Partner, Family / Yourself. A row is 38px.
+  There is no "Who's here" caption.
+- **A preset**: a diamond in its colour (hollow while out, filled when picked), its name (`--fs-1`, `--track-1`, caps),
+  a leader, its count in Poiret One (`--fs-4`; the cards in the categories it switches on, from the deck). Out: the
+  name is its colour 48% into `--stone`, the count `--stone`. Picked (`.active`): the name its colour 78% into
+  `--cream`, weight 600, the count cream, a lit line beneath (2.5px, dark-colour-light-colour-dark) with its light rising from it.
+  Close friends' name uses its lightened tone (`--tc`, #8875aa).
 
-**About** (`#lean`, the You–Us lean, "the stops", chosen by the owner from round 1): YOU at the left
-and US at the right in the pick word's look, the side it leans to in the picked look; both keep the
-width of a bold YOU so nothing moves. Between them nine dots on one line in the one picked look:
-celadon, 5px, dim; the middle one a small hollow diamond (no lean); the chosen one 8px and full
-with the picked underline; the dots between the middle and the chosen one lit. An invisible range
-input over the dots takes touch, a tap on a dot, keys and screen readers. A preset moves it; nothing
-else does. The rail it replaced and the rings are kept in `shelved-looks.md` (owner on the rail: "not
-too much of a graphic, while I like that, it's not what it's supposed to mean").
+## The cards (`.chapter-group` x 8 in `#chapters`)
+The Chapters heading (`#chaptersLbl`): caps `--fs-1` `--gold-l`, a hairline, then None and Open all in the
+`.deselect-btn` style (`--stone`, 500, hover gold) with a faint middle dot between them. "Open all" reads "Close all"
+once every shown chapter is open. The cards sit in the well (`.play-sect--1`).
+- **A card**: radius 7px at the top, a face a breath lighter than the well, a fine side edge fading down, a soft
+  shadow above. Its colour is `--c` (set by `paintStation` in `ui.js` from `CHAPTERS_META`, Wildcards' card colour, Fixed Sets' pale metal).
+- **State is the line along the top.** A lit 2px line in the card's colour (dark, colour, light, colour, dark) runs
+  as far as the share of its reachable categories that are on (`--share`, 0 to 1, set by `ui.js`), with a faint light
+  below it; a faint 1px line in the same colour (42% into the box) runs the whole width under it. Width eases over
+  `--ch-ease` (.4s); instant under reduced motion.
+- **Row**: name (Jost 500, caps, `--fs-2`, `--track-2`), a leader, the count "n / total" (Poiret One, `--fs-4`) and a
+  celadon chevron (10 x 7). Out: name, count and line `--stone`. On or partly on: the name its lightened word colour
+  `--lit` (per chapter, in `styles.css`; Wildcards and Fixed Sets keep `--stone`) at 600, the count cream, the line
+  `--sand`. The line under the row is Bodoni Moda italic `--fs-4`.
+- **Tapping the name** switches the group (the name button stretches over the card); the count and chevron
+  (`.ch-fold`, a 44px-tall target kept inside the row) fold it. Folding never touches the selection. Several can be open at once.
+- **Fold timing**: opening or closing a group's categories, and a group a preset hides or brings back, takes `foldMs`
+  (top of `ui.js`): 170ms plus 0.55ms per pixel travelled, at most 560ms, closing at 0.8 of that.
+- **Open card** (`.chapter-panel`): its categories on the card's face in two columns, each with its own line
+  (`deck-category-lines.md`).
+- **Wildcards** (`.ch-fold--row` in `.chapter-group--switch`): lit as far as it is on (all or nothing); the On / Off
+  word at the right in `--stone`; one switch for the whole row.
+- **Fixed Sets** (`.ch-fold--row` in `.chapter-group--fixed`): lit only while Colbert or The 36 is picked; the whole row
+  is the fold, a chevron at the right; Colbert and The 36 inside are built like categories (name, then the line from `categories.js`).
+- **A group a preset hides or brings back** opens or folds by its real height (`setChapterHidden` in `ui.js`), settling
+  from 6px above while it fades; rows that change together go 40ms apart from the top. Instant under reduced motion.
+- **Hover** (mouse only, docked): the name of an out card goes to cream; a lit one keeps its colour.
 
-**Their hints** (`.seg-hint`, `HINTS` entries `shuffle`, `cards`, `three` and `lean` in `state.js`): one
-text under each setting's choices, aligned with them (`--seg-head-w`), in the look of the
-categories' hint (Federo `--fs-3`, `--muted-l`); phone and computer alike. Words, chosen by the
-owner: under Shuffle "Arc lets the questions go deeper step by step and come back up by the last
-card. Random: any order."; under Cards "how many questions before a pause"; under Three "Each draw
-shows three questions; you pick the one you ask or answer."; under About (the Keeper's words) "Towards
-You: more questions about the one answering. Towards Us: more about the two of you." Each goes for good once its own setting is
-changed (Three wherever it is changed, The Deck, the menu, Spotlight or key 3); "Show hints again"
-brings all back. A row closes up when its hint goes, the way every hint goes (`motion-details.md`, "Hints"): it waits while a finger or
-button is still down and while a mouse is on that setting's row, then after a short pause the words
-fade and the row folds shut over a moment, so the settings below slide up instead of jumping (owner: a sudden jump here is "weird and
-jarring"); Show hints again opens them the same way; instant under reduced motion.
+## The plate (`.seg-row`)
+Shuffle, Cards, Three and About in the leaf's frame, a row each split by a `--dim` hairline. The name is at the left in
+a fixed 76px column (`.seg-head`: `--fs-1`, `--track-2`, caps, `--stone`), the choices right of it, the hint under
+the choices. Cards keeps 5, 10, 20 and All (All shows outside Arc).
+- **A choice** (`.shuffle-toggle-opt`, `.limit-btn`, `.three-opt`): a word in `--fs-1`, `--track-2`, caps, 500, `--stone`;
+  the picked one cream, 600, with a lit line beneath in the plate's gold (`--gold-l`). Words keep their bold width
+  (`.pick-word`), so nothing moves when another is picked.
+- **About** (`#lean`, the You–Us stops): YOU at the left and US at the right (`--stone`; the side it leans to cream,
+  600), nine dots between them in `--gold-l`: dim, the middle one a small hollow diamond (no lean), the chosen one 8px
+  and full with a lit line beneath it, the dots between the middle and the chosen one lit. An invisible range input
+  over the dots takes touch, a tap on a dot, keys and screen readers. A preset moves it; nothing else does.
+- **Their hints** (`.seg-hint`, `HINTS` entries `shuffle`, `cards`, `three` and `lean` in `state.js`): one text under each
+  setting's choices, aligned with them, Bodoni italic `--fs-3` in `--stone`; phone and computer alike. Words, chosen by
+  the owner: under Shuffle "Arc lets the questions go deeper step by step and come back up by the last card.
+  Random: any order."; under Cards "how many questions before a pause"; under Three "Each draw shows three questions;
+  you pick the one you ask or answer."; under About "Towards You: more questions about the one answering. Towards Us:
+  more about the two of you." Each goes for good once its own setting is changed; "Show hints again" brings all back.
+  A row closes up when its hint goes (`motion-details.md`, "Hints"); instant under reduced motion.
 
-## The one picked look
-`.cat-area :is(.mode-btn,.toggle-btn,.shuffle-toggle-opt,.limit-btn)`: presets, categories in open
-chapters, Colbert, The 36, Shuffle and Cards all pick the same way, so there is one look for
-everything pickable. The cream word and hollow ring of the category chip mark are gone.
-- A 5px dot, then the word (`--pick-size` `--fs-2`; Jost 300, `--track-1`, caps), 7px
-  apart, `0 9px` padding. Not picked: word is the item colour mixed 42% into cream .5, dot at .5
-  opacity. Picked: full word colour, dot at full opacity, 1px underline (.7 opacity) 1em under the
-  text centre, inset 9px. No glow, no box, no ring, no outline.
-- Variables per item: `--pc` the item's own colour (dot; `--mc` presets, `--c` categories,
-  `--list-col` fixed sets, `--celadon` Shuffle/Cards), `--tc` the word and underline colour
-  (default `--pc`), `--pick-h` tap height (presets 49px, categories and fixed sets 44px,
-  Shuffle/Cards 48px).
-- **Lightened word colours** (text only, this sheet only, owner-approved). The real colours are too
-  dark to read as small text (below 4.5:1 on the sheet colour #161310), so `--tc` is a lighter
-  version of the same hue: World #3b8c68 (real #2d6a4f), Roots #9f7755 (#866448), Deep #6979c3
-  (#4e60b8), Raw #008b9d (#008495), Shadow #837899 (#615874), Us: Intimate #cd5861 (#a13039), Flesh
-  #c45b81 (#832f4d), Carnal #db4b52 (#8d1c22), Bare #dc3b96 (#b52074), Kink #ce4d9e (#742055), Close
-  friends preset #8875aa (#75609c). The dot, chapter lines, cards and everything outside the sheet
-  keep the real colours; `config.js` is unchanged. The dimmed (not picked) state of these sits at
-  about 4.2 to 4.6:1, by design quieter than picked.
+## The foot
+**Select deck** (`#catGoBtn`): `--gold-l` Jost 600 `--fs-4`, `--track-3`, caps, a dot, a hairline and a ring either
+side, no fill; it closes the sheet and draws. Hover cream, press scales to .98.
+
+## The pick marks, by kind
+- Presets, Shuffle, Cards, Three, About and Colbert / The 36 when off or on show the pick with a lit line beneath the
+  word (or the row); chapters and categories carry it along their top. Off is a faint line in the item's own colour.
+- **Lightened word colours** (text only, this sheet only, owner-approved). The real colours are too dark to read as
+  small text, so `--tc` / `--lit` is a lighter version of the same hue: World #3b8c68 (real #2d6a4f), Roots #9f7755
+  (#866448), Deep #6979c3 (#4e60b8), Raw #008b9d (#008495), Shadow #837899 (#615874), Us: Intimate #cd5861 (#a13039),
+  Flesh #c45b81 (#832f4d), Carnal #db4b52 (#8d1c22), Bare #dc3b96 (#b52074), Kink #ce4d9e (#742055), Close friends
+  preset #8875aa (#75609c); chapters Arrive #c99a41, The Surface #55b862, Beneath the Surface #58a7c6, Into the Deep
+  #8a63cf, Between Us #e0608f, After Dark #d4606b. Lines, cards and everything outside the sheet keep the real
+  colours; `config.js` is unchanged.

@@ -72,7 +72,6 @@ const HINTS = {
   tok:       { key: 'bu.tokTaught',       cls: 'tok-taught',            sel: '#tokHint' },          // "· tap to change"
   spotlight: { key: 'bu.hintSpotTaught',  cls: 'hint-spot-taught',      sel: '#btnParty .row-hint' },    // under Spotlight
   save:      { key: 'bu.hintSaveTaught',  cls: 'hint-save-taught',      sel: '#btnSave .row-hint' },     // under Save (Spotlight's place at the end of a hand)
-  lines:     { key: 'bu.hintLinesTaught', cls: 'hint-lines-taught',     sel: '.cat-hint' },    // "Hold a category…" under each chapter opened (phone)
   ways:      { key: 'bu.hintWaysTaught',  cls: 'hint-ways-taught',      sel: '.menu-hint' },     // under Ways to play (menu)
   waysWord:  { key: 'bu.hintWaysWordTaught', cls: 'hint-ways-word-taught', sel: '#btnWays .row-hint' },  // under Ways to play (Spotlight's place before the first card)
   shuffle:   { key: 'bu.hintShuffleTaught', cls: 'hint-shuffle-taught', sel: '.seg-hint[data-hint="shuffle"]' }, // under Shuffle in The Deck

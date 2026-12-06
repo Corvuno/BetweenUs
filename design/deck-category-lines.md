@@ -1,30 +1,17 @@
 # Category lines in The Deck
 
-Every category in an open chapter carries its own line (`.cat-line`, the category's `desc` from
-`categories.js`, word for word), under its name. Built from existing tokens, no new colour.
-- **Face and tone.** Jost, `--fs-2`, `--track-text`, the chapter line's (`.ch-desc`) size, in
-  `--text-helper`; once the category is picked it takes `--sand`. Never smaller than
-  the chapter line, never muted small print.
-- **The name keeps its look.** Dot and name sit on one row (grid, dot in column 1, line in column
-  2); the picked underline sits under the name only (`.cat-name::after`), not the whole button.
-- **Lines on is one look, phone and computer alike:** a chapter's categories in two equal columns
-  (`gap:0 10px`), each name with its line under it, `padding:6px` per category (so eleven categories
-  fit one phone screen; a one-line category is 54px, above the 44px minimum). One shared rule on
-  `html[data-lines="on"] .chapter-panel[data-chapter]`, not a docked-only one.
-- **Computer** (docked panel, `dockedQuery` in `selection.js`, the same switch as "THE DECK,
-  DOCKED"): lines always on. No hover `title` on a category.
-- **Phone / sheet:** lines off by default; a hold of 550ms on any category
-  switches them on or off for every chapter at once. The choice is remembered (`bu.catLines`).
-  `html[data-lines="on"|"off"]` carries the state; JS sets it (docked = on).
-- **The hold.** The held category presses in (`scale(.98)`, 160ms) and dims to `.5` across the hold;
-  a hold never picks or opens the browser
-  menu. Instant under reduced motion.
-- **The hint** (`.cat-hint`, a `HINTS` entry `lines` in `state.js`, so "Show hints again" brings it
-  back): "Hold a category to see what it's about", Federo `--fs-3` in `--muted-l` (the tone
-  `.tok-hint` takes on a phone), under the categories of the first chapter opened, phone only, gone
-  for good after the first hold.
-- **Motion.** One pace, about `.45s` (`--pick-ease` switches from `.2s` to `.45s` while the lines
-  are on or moving): names and dots glide to their new places, the panel resizes, lines fade in
-  after `180ms` (out first, `250ms`, on the way off). Instant under `prefers-reduced-motion`.
-- **An open chapter is never cut off:** `.chapter-group.open{max-height:none}` (the closed cap of
-  30rem stays for the fade-out of a hidden chapter).
+Every category on an open chapter's face carries its own line (`.cat-line`, the category's `desc` from
+`categories.js`, word for word), under its name. Always shown, phone sheet and docked panel alike: there is no hold,
+no switch and no hint.
+- **A category** (`.toggle-btn`): a line along its top in its own colour (a faint 1px line while it is off; a lit 2px line,
+  dark-colour-light-colour-dark, while it is on, eased over `--pick-ease` .2s), then its name (Jost 500, caps, `--fs-1`,
+  `--track-1`; `--stone` off; its word colour `--tc` and 600 on), then its line (Bodoni Moda italic, `--fs-3`, firmed
+  with a .22px stroke; `--stone` off, `--sand` on). The lit line stops 12px short of the column's edge. Never smaller than the
+  chapter line next to it. Colbert and The 36 under Fixed Sets are built the same way.
+- **Two equal columns** (`.chapter-panel`, `gap:16px 18px`) on every width, the card's own width on the panel. A
+  category is a name over its line, two lines at most on a phone.
+- **No hover `title`** on a category. A long press picks like any press; the browser's own menu is held back on a
+  category (`contextmenu` in `selection.js`).
+- **An open chapter is never cut off:** `.chapter-group.open{max-height:none}` (the closed cap of 30rem stays for the
+  fade-out of a hidden chapter).
+- Instant under `prefers-reduced-motion`.

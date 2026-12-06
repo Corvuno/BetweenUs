@@ -714,7 +714,7 @@ function renderShell() {
     // state.activePreset '' (see syncActivePreset), so no button matches and
     // the deck reads "Custom".
     const label = state.activePreset === 'colbertmode' ? 'Colbert'
-      : (presetBtn ? presetBtn.textContent.trim() : (state.activePreset || 'Custom'));
+      : (presetBtn ? presetButtonName(presetBtn) : (state.activePreset || 'Custom'));
     const cs = presetBtn && getComputedStyle(presetBtn);
     const col = cs && (cs.getPropertyValue('--mc').trim() || cs.getPropertyValue('--list-col').trim());
     vCats.textContent = label;

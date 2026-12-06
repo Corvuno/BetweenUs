@@ -21,7 +21,7 @@
       const cat = CATEGORIES[id];
       if (cat.chapter !== ch) return;
       const desc = (typeof CATEGORY_DESCRIPTIONS !== 'undefined' && CATEGORY_DESCRIPTIONS[id]) || '';
-      html += `<button type="button" class="toggle-btn" data-level="${id}" data-chapter="${ch}" style="--c:${levelColor(id)}"><i class="cat-dot" aria-hidden="true"></i><span class="cat-name"><span class="pick-word" data-w="${esc(cat.label)}">${esc(cat.label)}</span></span><span class="cat-line">${esc(desc)}</span></button>`;
+      html += `<button type="button" class="toggle-btn" data-level="${id}" data-chapter="${ch}" style="--c:${levelColor(id)}"><span class="cat-name"><span class="pick-word" data-w="${esc(cat.label)}">${esc(cat.label)}</span></span><span class="cat-line">${esc(desc)}</span></button>`;
     });
     panel.innerHTML = html;
   });
@@ -602,7 +602,7 @@ function setPickMode(on) {
     if (pickMode) {
       // Turning this on IS the draw — show the next step's three straight
       // away (only from the front of a begun hand, and only if there is a next step).
-      // At the start screen it only sets Three: Draw Cards or Draw starts the hand with three.
+      // At the start screen it only sets Three: Select deck or Draw starts the hand with three.
       // The draw is never swallowed: not by the start card lying over a hand carried on from the last visit
       // (it lifts here, as part of this draw), nor by Next's guard against double taps (the tap was on Three).
       if (state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
@@ -762,9 +762,26 @@ const foldMs = (px, opening) => Math.round(Math.min(FOLD_MAX_MS, FOLD_BASE_MS + 
   /* A picked word turns bold, which is wider; without room kept for that, a row rewraps or its
      neighbours slide when another is picked. Each word keeps its bold width (styles.css, .pick-word);
      the categories get theirs in their markup above. */
-  document.querySelectorAll('.cat-area :is(.mode-btn,.shuffle-toggle-opt,.limit-btn,.three-opt)').forEach(b=>{
+  [...presetHost.querySelectorAll('.mode-btn'),...document.querySelectorAll('.cat-area :is(.mode-btn,.shuffle-toggle-opt,.limit-btn,.three-opt)')].forEach(b=>{
     const w=b.textContent.trim(), s=document.createElement('span');
     s.className='pick-word'; s.dataset.w=w; s.textContent=w; b.replaceChildren(s);
+  });
+  /* each preset's count: the cards in the categories it switches on, after its name on a dotted leader */
+  const cardsIn = {};
+  ALL_CARDS.forEach(c => { cardsIn[c.level] = (cardsIn[c.level] || 0) + 1; });
+  /** @type {NodeListOf<HTMLElement>} */ (presetHost.querySelectorAll('.mode-btn[data-mode]')).forEach(b=>{
+    const preset=PRESETS[b.dataset.mode]; if(!preset) return;
+    const leader=document.createElement('span'), count=document.createElement('span');
+    leader.className='mode-ld'; count.className='mode-ct';
+    count.textContent=String(preset.on.filter(l=>DECK_LEVELS.has(l)).reduce((n,l)=>n+(cardsIn[l]||0),0));
+    b.append(leader,count);
+  });
+  /* Colbert and The 36 are built like a category: a name, then its line */
+  /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.fixed-seq-btn')).forEach(b=>{
+    const name=document.createElement('span'), line=document.createElement('span');
+    name.className='cat-name'; name.append(...b.childNodes);
+    line.className='cat-line'; line.textContent=CATEGORY_DESCRIPTIONS[b.dataset.mode==='aronmode'?'aron':'colbert'];
+    b.append(name,line);
   });
   const topbar=document.querySelector('.cat-area .cat-topbar');
   topbar.before(presetHost);            /* presets first … */
@@ -922,7 +939,7 @@ const foldMs = (px, opening) => Math.round(Math.min(FOLD_MAX_MS, FOLD_BASE_MS + 
     });
   })();
 
-  // "Draw Cards" — closes the sheet and draws straight into the first hand
+  // "Select deck" — closes the sheet and draws straight into the first hand
   // of whatever's now selected (three options first with Three on), the same reshuffle-then-draw the app already
   // does elsewhere (deck.js's end of a hand) — so finishing the sheet
   // never leaves the placeholder card sitting there waiting for one more tap.
@@ -985,17 +1002,11 @@ const foldMs = (px, opening) => Math.round(Math.min(FOLD_MAX_MS, FOLD_BASE_MS + 
     partyWasOpen=isOpen;
   }).observe(party,{attributes:true,attributeFilter:['class']});
 })();
-// The metal beside a group: same gilt.js metal stops as the card accent, painted on each group
-// (--rail-d/-m/-l) off its colour, computed once at boot since a chapter's colour never changes at runtime.
-// styles.css composes the vertical sweep from them (--ch-rail) and runs it along the filled stretch of the line.
-// CHAPTERS_META (categories.js) is the one stored copy of the chapter colours, and the end-of-set screen reads the same
-// object. The name's colour (--ch) goes through labelColor(), which lifts After Dark's near-black lacquer to a readable
-// tone and leaves every other chapter's colour at its base.
+// A group's card draws its lit line and its light from its own colour (--c); CHAPTERS_META (categories.js) is the one
+// stored copy of the chapter colours, and the end-of-set screen reads the same object. The name's lightened word colour
+// (--lit) is in styles.css, beside the other lightened word colours.
 const FIXED_SETS_COLOR = '#d9cfbb';   // Fixed Sets' pale metal (cream-gold), lit while Colbert or The 36 is picked
-function paintStation(group, hex) {
-  giltRailPaint(group, hex);
-  group.style.setProperty('--ch', labelColor(hex));
-}
+const paintStation = (group, hex) => group.style.setProperty('--c', hex);
 document.querySelectorAll('.chapter[data-chapter]').forEach(el => {
   const meta = CHAPTERS_META[el.dataset.chapter];
   if (meta) paintStation(el.parentElement, meta.color);
@@ -1295,7 +1306,6 @@ paintStation(document.querySelector('.chapter-group--fixed'), FIXED_SETS_COLOR);
     btn.classList.toggle('open', open);
     btn.setAttribute('aria-expanded', String(open));
     window.slideFold(panel, open, prefersReducedMotion.matches ? 1 : foldMs(panel.scrollHeight, open));
-    if (open) showCategoryLinesHint(panel);
     if (typeof updateGridScrollHint === 'function') updateGridScrollHint();
   }
 

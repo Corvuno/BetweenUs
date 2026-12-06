@@ -1,12 +1,14 @@
 # The Deck sheet heading
 
-The evening chooser sheet (`#cat-area`, aria-label "The Deck") is named **The Deck**: a
-`.drawer-title` (the same heading every drawer and panel uses: Jost, uppercase, `--track-2`,
-`--gold`, centred; `--fs-1`, `--fs-2` from 1024px, `--fs-3` from 1180px) with `.cat-sheet-name` (6px
-under it, no other value). The time-of-day question (`#playLeadFirst`, "What kind of evening?",
-set by `updateTimeOfDayHeading`) stays as the line directly under it, in its quieter tone (`--sand`,
-Federo, sentence case). Close (x) is unchanged. No new box, line or glow. Reason: the sheet
-needs a name, not only a question.
+The evening chooser sheet (`#cat-area`, aria-label "The Deck") is named **The Deck**: `.cat-sheet-name`, Jost 600,
+caps, `--fs-2`, `--track-3`, `--gold-l`, centred between a hairline and a small ring on each side (the box's
+ornament, in gold). The time-of-day question (`#playLeadFirst`, "What kind of evening?", set by
+`updateTimeOfDayHeading`) is the line directly under it, in Bodoni Moda italic `--fs-6`, `--sand`. Close (x) is
+unchanged. The foot of the sheet is **Select deck** (`deck-chooser.md`, "The foot"). Reason: the sheet needs a name,
+not only a question.
+
+On the docked panel the name and the question share one line, left-aligned, without the ornament
+(`deck-docked.md`).
 
 The card screen's label reads "Selected deck"; the " · tap to change" / "click to change" hint
 stays (`--text-helper` on the phone, `--muted-l` on a computer).
