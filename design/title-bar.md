@@ -17,7 +17,8 @@ overlap.
   the deck's colour, and a thin gold line, all ending on the deck's pair. The deck's pair runs along the
   middle line from the arch out past the second orb. The lines step like the original bar: big, even steps,
   the outermost shortest and each line nearer the middle reaching further; each ends on a dot, the bold
-  bracket on an angled cut along the logo's edge. Fine round arcs between the orbs cascade, the one by the
+  bracket and the outer coloured line on an angled cut along the logo's edge. The bold gold sits a step
+  darker and thinner than the title's gold so the deck's colour is not outshone. Fine round arcs between the orbs cascade, the one by the
   logo almost filling its space and each further out smaller; no arc touches a line's end, and the middle by
   the logo stays full.
 

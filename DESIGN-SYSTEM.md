@@ -71,6 +71,7 @@ with, are `--wide-hint-fs`: the hint step (`--fs-4`), and `--fs-5` from 1600x900
 |---|---|---|
 | `--gold-l` | #e8c97a | light gold: lead lines, "Start from", "Chapters", count numbers, a filled star on the hand list |
 | `--gold` | #c9a84c | the title, draw, borders, hover, drawer titles; the darker gold |
+| `--gold-d` | `--gold` 84% mixed into `--surface` | the bold gold of the bar under the name (bracket, middle line, orbs), a step down so the deck's colour holds its own; set on `.tr-svg` |
 | `--celadon` | #a9c7b6 | everything tappable besides Draw and the quiet words: Change / Save, Close in Spotlight, Twist's line, the chosen option in a choice row |
 | `--celadon-dim` | #819689 | the dim line under a tappable row: the menu's hints and action words, the hints under the words on the start screen, a saved hand's actions, the Twist divider |
 | `--celadon-bright` | #eef7f1 | the flash in `twistLit` / `spotBright`, settling to `--celadon` |
