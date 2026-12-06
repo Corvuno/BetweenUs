@@ -1567,7 +1567,8 @@ body.showing-hand-summary #btnSave{display:flex;}
 .preset-row .mode-btn.active{background:radial-gradient(ellipse 50% 100% at 50% 100%,color-mix(in srgb,var(--c) 24%,transparent),transparent) no-repeat center bottom 5px/100% 38px;}
 /* a narrow phone: the columns close up, the names tighten to the text tracking and the leaders give way first,
    so every count stays inside its column */
-@media (max-width:419px){
+@media (max-width:419px){.preset-host .preset-row{column-gap:14px;}}
+@media (max-width:399px){
   .preset-host{padding-inline:0;}
   .preset-host .preset-row{column-gap:8px;}
   .preset-row .mode-btn::before{margin-right:6px;}
