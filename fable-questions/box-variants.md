@@ -66,8 +66,7 @@ the field the box sits in), with every line in it there for a reason.
   read at once as what it is, standing in the box's own construction with its press sign beside
   or under it, never set inside a hole.
 - **The question draws more attention.** The owner (input): on a phone the question can't get
-  bigger, it needs to draw more attention. Do it without size: contrast, light, how the card is
-  framed, and lines that lead the eye to it.
+  bigger, it needs to draw more attention. How is yours to find.
 - **Dress the card a bit more.** In the box the card has the plainest face of the round: a
   stepped inner frame and two short dashes beside the category. Give it more presence in the
   box's own family (the step, the foil edge), so the card belongs to the box. Keep the
@@ -107,8 +106,8 @@ way only because the first round did:
 - whether the title steps back while a question is up or stays as strong as the card;
 - the colour of the box. The owner (input): the deck colour filling the screen made a cohesion
   nothing else in the round did, and they are not sure of the colour itself. Keep that cohesion,
-  and try a different colour treatment in different variants (for example a darker colour, colour
-  only in the lining, or gold lines on black), so the owner sees what holds it together;
+  and try different colour treatments across the variants, so the owner sees what holds it
+  together;
 - whether Menu leaves the top of the screen;
 - whether the card counts beside the ways to start stay.
 
