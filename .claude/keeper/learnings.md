@@ -75,6 +75,13 @@ quotes, dates or moods.
   against them and makes nothing. Design's framework grows from what design is for this product,
   guidelines first, a way to check after. Holding power and quiet together is the designer's own
   work, thought through before anything goes to the owner, not a question for them.
+- **A proposal after one round.** Asked to create a design logic, the Keeper asked four questions,
+  got rich answers, and came straight back with a finished proposal: three moments, six
+  guidelines and a stance of its own on clarity over prettiness, resting on images and readings
+  the owner never gave (handling the deck, no settings screen, who gets lost with the buttons).
+  The owner called it really wrong. Why: a bias towards making while the picture is still unclear.
+  A complex topic such as design gets time to be thought out, round after round, with every
+  assumption named and checked; once it is clear, making goes ahead without delay.
 - **The Deck as cards in the box.** Given four hybrids of two outside Decks, one outlier made each
   chapter a card standing in the box, its metal top line lit as far as the chapter is on, the open
   chapter lifted over the rest. The owner loved it at once: it's cards. Why: the idea came from the
