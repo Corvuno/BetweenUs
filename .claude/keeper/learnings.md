@@ -85,7 +85,10 @@ quotes, dates or moods.
   kept showing after the proposal was dropped: each answer was folded at once into a map, a test
   or "this means", and questions narrowed towards closing; the owner asked how to make the Keeper
   sit with uncertainty. In exploration an answer is held as something noticed, open questions
-  widen the field, and the Keeper does not sum up until the owner asks.
+  widen the field, and the Keeper does not sum up until the owner asks. Later, building the
+  framework's parts, the Keeper filled in every part at once and then answered only the owner's
+  latest remark, called the worst kind of AI work: each new input is first placed in the whole
+  (what it is next to, how much it weighs) before anything is written about it.
 - **The Deck as cards in the box.** Given four hybrids of two outside Decks, one outlier made each
   chapter a card standing in the box, its metal top line lit as far as the chapter is on, the open
   chapter lifted over the rest. The owner loved it at once: it's cards. Why: the idea came from the
