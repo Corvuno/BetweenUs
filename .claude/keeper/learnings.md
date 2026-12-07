@@ -81,7 +81,11 @@ quotes, dates or moods.
   the owner never gave (handling the deck, no settings screen, who gets lost with the buttons).
   The owner called it really wrong. Why: a bias towards making while the picture is still unclear.
   A complex topic such as design gets time to be thought out, round after round, with every
-  assumption named and checked; once it is clear, making goes ahead without delay.
+  assumption named and checked; once it is clear, making goes ahead without delay. The same pull
+  kept showing after the proposal was dropped: each answer was folded at once into a map, a test
+  or "this means", and questions narrowed towards closing; the owner asked how to make the Keeper
+  sit with uncertainty. In exploration an answer is held as something noticed, open questions
+  widen the field, and the Keeper does not sum up until the owner asks.
 - **The Deck as cards in the box.** Given four hybrids of two outside Decks, one outlier made each
   chapter a card standing in the box, its metal top line lit as far as the chapter is on, the open
   chapter lifted over the rest. The owner loved it at once: it's cards. Why: the idea came from the
