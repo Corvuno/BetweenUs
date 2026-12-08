@@ -49,6 +49,82 @@ readable at once, neither given up for the other. Something going on, something 
 owner's references give qualities (how lines work together, how space is left), built from this
 deck's own pieces; their objects and layouts stay behind.
 
+## What every design upholds
+
+The logic a design is made from and tested against. It is everything you can't see: any look can
+be laid over it, and every decision still holds.
+
+**Purpose.** The game draws out the stories people don't tell. The question holds the space. The
+design invites, points to the question, and then is a card on the table: a person brings the game,
+the design makes people want to look.
+
+**The nine threads.**
+
+1. Show, and let them find out: discovery in steps, with flow, never getting lost.
+2. Alive through change: repetition with change, light that moves, with order underneath.
+3. Tactile: it feels touchable, even where it can't be touched.
+4. Made for real, all the way through: beauty comes from how it's built, not printed on top.
+5. Soft inside strong: power used to carry others; no ego, not meek or sentimental.
+6. One idea all the way, unapologetically itself: courage in the bones, not the costume.
+7. Weight: dense, it holds, it lands; never hollow or rattly.
+8. Levels: something new at each distance; hidden layers serve the whole.
+9. Works so well you only remember that it worked: choices that don't depend on each other never
+   lock each other.
+
+**Character.** Invites, grown-up, power, courage, no ego. The question carries the most contrast.
+
+## The families
+
+Every element belongs to exactly one family. It may live anywhere, as long as it clearly looks
+like its family. Each family says what it does, what it is, and what it is not; the "is not" is
+its border with its neighbours. Which family each part of today's app belongs to is in
+`design/parts.md`.
+
+**Two territories.** Game is whatever shapes the question at the table: what is drawn, or how it
+is met. Application is whatever sits around the evening, such as keeping, going back, starting
+again and learning the app. Both use the same families: the territory says what an element
+serves, the family what kind of thing it is.
+
+1. **Identity.** Does: says the name, and makes it clear at once that this is Between Us. Is: the
+   name and its mark; information may ride on it. Is not: a control, information in itself, or
+   decoration.
+2. **The card.** Does: holds the question; everything else points here. Is: one object with a
+   face (how it looks), states (what it shows at a moment: the question, an outcome of how it was
+   drawn, or what the hand held) and backs (its other side, shown when no question is up). Is
+   not: the place it lives (a screen), the touch that acts on it (a control), or the switch that
+   turns on a way of drawing (a setting).
+3. **Screens.** Does: shows you something, to do something; it is where things happen. Is: every
+   place you look at to play or to take something in. Is not: where things are set, or a state of
+   the card.
+4. **Menus.** Does: gives a list of choices, or paths to them, that influence a screen, the
+   experience or what comes next. Is: every place where things are set. Is not: where things
+   happen.
+5. **Controls.** Does: you touch it and something changes. Is: card interaction (acts on the card
+   in play), deck choices (decide what is in the deck), settings and toggles (switch something on
+   or off, and stay that way), links (take you to another place) and actions (do something once,
+   around the evening). Is not: information, a state of the card, or a hint.
+6. **Information.** Does: tells you how things stand; it can't be changed or clicked. Is: general
+   (how the evening stands, including what was just said and then goes) and deck (what the deck
+   is set to). Is not: a control, or a hint.
+7. **Hints.** Does: teaches how a control works, then leaves for good once it has been used;
+   application territory. Is: words that point to how something works. Fewer is better: each one
+   marks a part that doesn't show itself yet. Is not: information about the game, or a permanent
+   label.
+
+Across everything, on top of the families rather than one of them:
+
+8. **Voice.** Does: gives the app its own words. Is: every word that isn't a card's. Is not: the
+   cards' words.
+9. **Decoration.** Does: gives cohesion, weight and focus, makes things beautiful, and helps the
+   question stand out. Is: anything that is not functional, structural or information in itself.
+   Is not: the identity mark, the card's body, or information; it may carry colour from something
+   else.
+10. **Colour.** Does: comes from one thing and does something to another. Is: a carrier between
+    families. Is not: decoration or information in itself; it lands on them.
+
+How a family acts (a chapter opening, a sheet sliding up, a hint fading) is behaviour, not a
+family.
+
 ## Far and close
 
 From across the table the screen is something to look at: one strong overall shape, sure of
