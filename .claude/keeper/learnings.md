@@ -99,3 +99,10 @@ quotes, dates or moods.
   edits), the items they skip while answering others are silent agreement; a message they don't
   answer at all is no yes, since they may not have looked, may disagree, or may still be thinking.
   Why: answering part of a list shows they read the whole of it; saying nothing shows nothing.
+- **The rulebook in the box.** Building the design framework's families, the owner had sorted
+  game from application (game changes the questions you draw) and could not place Ways to play,
+  asking for help. The Keeper offered its own reading, marked as a suggestion: it is the rulebook
+  in the box, so game is what shapes the question at the table, either what is drawn or how it is
+  met. The owner called it brilliant, exactly what they would say. Why: asked for help, the
+  Keeper took a position instead of another question, and found it in a physical object of the
+  game that widened the owner's own test rather than replacing it.
