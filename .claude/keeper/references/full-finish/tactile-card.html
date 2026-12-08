@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tactile, at full finish</title>
+<meta name="claude:search" content="One finished example of a tactile card for a question card game: heavy cotton paper, letterpressed question, gold foil edge whose glint follows your finger or pointer, and a card that gives under a press. A single object on a dark table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: one object, quiet, made with care
+   IDEA: a heavy letterpress card lying on a dark table, lit by a lamp you move
+   PICTURE: the card itself, fibre in the paper, pressed ink, foil that catches light
+   COLOUR and TYPE: ink-black table, warm cotton white, one gold foil; Cormorant for the question
+   LAYOUT: the card centred, a short note under it */
+:root{color-scheme:dark;--table:#121110;--ink:#e9e4da;--soft:#8d877c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 90% at 50% 35%,#1f1d1a 0%,#121110 55%,#0b0a09 100%);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px;min-height:100vh;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none}
+.stage{position:relative;width:min(78vw,330px);aspect-ratio:5/7}
+.shadow{position:absolute;inset:6% 4% -3% 4%;border-radius:18px;background:rgba(0,0,0,.65);filter:blur(22px);transform:translate(var(--sx,0px),var(--sy,14px));transition:filter .18s ease,transform .18s ease}
+.contact{position:absolute;inset:1.5% .5% -.6% .5%;border-radius:12px;background:rgba(0,0,0,.7);filter:blur(3px)}
+.card{position:absolute;inset:0;border-radius:12px;overflow:hidden;transform:translateZ(0) scale(var(--sc,1));transition:transform .16s cubic-bezier(.3,.7,.3,1)}
+.card svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.q{position:absolute;left:14%;right:14%;top:50%;transform:translateY(-50%);text-align:center;font:500 clamp(22px,6.2vw,27px)/1.22 'Cormorant Garamond',Georgia,serif;color:#2b2722;
+  text-shadow:0 1px 0 rgba(255,255,255,.85),0 -.6px 0 rgba(0,0,0,.35);opacity:.9;text-wrap:balance}
+.cat{position:absolute;left:0;right:0;top:15%;text-align:center;font:600 10px/1 Inter,sans-serif;letter-spacing:.32em;color:#8a6a24;text-shadow:0 1px 0 rgba(255,255,255,.5);mix-blend-mode:multiply}
+.lamp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 55% at var(--lx,30%) var(--ly,15%),rgba(255,248,230,.16),rgba(0,0,0,0) 60%,rgba(20,14,6,.14) 100%);mix-blend-mode:soft-light}
+.note{max-width:34ch;text-align:center;color:var(--soft);margin:0}
+.note b{color:var(--ink);font-weight:600}
+.pressed{--sc:.992}
+.pressed+.x{}
+</style></head><body>
+<div class="stage" id="stage">
+  <div class="shadow" id="sh"></div>
+  <div class="contact"></div>
+  <div class="card" id="card">
+    <svg viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <!-- paper: long cotton fibres plus fine tooth -->
+        <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="4" seed="7" result="fib"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3" result="tooth"/>
+          <feComposite in="fib" in2="tooth" operator="arithmetic" k2="0.35" k3="0.65" result="bump"/>
+          <feColorMatrix in="bump" type="luminanceToAlpha" result="h"/>
+          <feDiffuseLighting in="h" surfaceScale="1.1" diffuseConstant="1" lighting-color="#ffffff" result="lit">
+            <fePointLight id="lp" x="120" y="80" z="420"/>
+          </feDiffuseLighting>
+          <feFlood flood-color="#f1ebdf" result="base"/>
+          <feComposite in="base" in2="lit" operator="arithmetic" k1="0.34" k2="0.7" result="paperlit"/>
+          <feComposite in="paperlit" in2="SourceAlpha" operator="in"/>
+        </filter>
+        <!-- foil: a raised gold band with a moving specular glint -->
+        <filter id="foil" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
+          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="11" result="grain"/>
+          <feComposite in="grain" in2="b" operator="arithmetic" k1="0" k2="0.12" k3="1" result="bm"/>
+          <feSpecularLighting in="bm" surfaceScale="7" specularConstant="1.6" specularExponent="38" lighting-color="#fff4d2" result="spec">
+            <fePointLight id="fp" x="120" y="80" z="120"/>
+          </feSpecularLighting>
+          <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+          <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k2="1" k3="1"/>
+        </filter>
+        <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(0 .5 .5)">
+          <stop offset="0" stop-color="#8f6a22"/><stop offset=".35" stop-color="#c39a43"/><stop offset=".55" stop-color="#7d5b1c"/><stop offset=".8" stop-color="#b48a36"/><stop offset="1" stop-color="#6f5018"/>
+        </linearGradient>
+        <!-- letterpress bite: the blind-debossed ring sits below the paper surface -->
+        <filter id="deboss" x="-5%" y="-5%" width="110%" height="110%">
+          <feOffset dx="0" dy="1.2" in="SourceAlpha" result="o"/>
+          <feGaussianBlur in="o" stdDeviation=".8" result="ob"/>
+          <feComposite in="SourceAlpha" in2="ob" operator="out" result="edge"/>
+          <feFlood flood-color="#000" flood-opacity=".28"/><feComposite in2="edge" operator="in" result="dark"/>
+          <feOffset dx="0" dy="-1" in="SourceAlpha" result="o2"/>
+          <feComposite in="SourceAlpha" in2="o2" operator="out" result="edge2"/>
+          <feFlood flood-color="#fff" flood-opacity=".55"/><feComposite in2="edge2" operator="in" result="light"/>
+          <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/></feMerge>
+        </filter>
+      </defs>
+      <rect width="500" height="700" fill="#fff" filter="url(#paper)"/>
+      <!-- edge darkening, thick stock -->
+      <rect x="1" y="1" width="498" height="698" rx="22" fill="none" stroke="#000" stroke-opacity=".10" stroke-width="3"/>
+      <!-- foil frame: a fine outer line, a firmer inner band -->
+      <g filter="url(#foil)">
+        <rect x="26" y="26" width="448" height="648" rx="12" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+        <rect x="38" y="38" width="424" height="624" rx="8" fill="none" stroke="url(#gold)" stroke-width="5"/>
+        <path d="M250 70 l14 14 l-14 14 l-14 -14 z M250 602 l14 14 l-14 14 l-14 -14 z" fill="url(#gold)"/>
+      </g>
+      <!-- blind deboss: a ring pressed into the paper behind the question -->
+      <g filter="url(#deboss)" fill="#fff"><circle cx="250" cy="350" r="150" fill="none" stroke="#fff" stroke-width="10"/></g>
+    </svg>
+    <div class="lamp" id="lamp"></div>
+    <div class="cat">WHAT YOU CARRY</div>
+    <div class="q" id="q">What did you stop saying out loud, and when?</div>
+  </div>
+</div>
+<p class="note"><b>Tactile, one example at full finish.</b> Move your finger or pointer over it: the light moves across the paper's fibres, the foil catches it, and the pressed ring and letters show their depth. Press, and the card gives a little.</p>
+<script>{
+const stage=document.getElementById('stage'),card=document.getElementById('card'),sh=document.getElementById('sh');
+const lp=document.getElementById('lp'),fp=document.getElementById('fp');
+let tx=130,ty=90,x=tx,y=ty,idle=0,last=performance.now(),raf=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function set(){lp.setAttribute('x',x);lp.setAttribute('y',y);fp.setAttribute('x',x);fp.setAttribute('y',y);
+  const L=document.getElementById('lamp');L.style.setProperty('--lx',(x/5)+'%');L.style.setProperty('--ly',(y/7)+'%');document.getElementById('gold').setAttribute('gradientTransform','rotate('+((x-250)/250*35).toFixed(1)+' .5 .5)');sh.style.setProperty('--sx',((250-x)/250*8).toFixed(1)+'px');sh.style.setProperty('--sy',(10+(350-y)/350*8).toFixed(1)+'px')}
+function tick(t){const dt=Math.min(50,t-last);last=t;
+  if(!reduce&&t-idle>2500){const a=t/4200;tx=250+Math.cos(a)*230;ty=330+Math.sin(a*1.3)*300}
+  x+=(tx-x)*Math.min(1,dt/120);y+=(ty-y)*Math.min(1,dt/120);set();raf=requestAnimationFrame(tick)}
+function point(e){const r=card.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*500;ty=(e.clientY-r.top)/r.height*700;idle=performance.now()}
+addEventListener('pointermove',point);
+stage.addEventListener('pointerdown',e=>{point(e);card.classList.add('pressed');sh.style.filter='blur(14px)'});
+addEventListener('pointerup',()=>{card.classList.remove('pressed');sh.style.filter=''});
+set();if(!reduce)raf=requestAnimationFrame(tick);
+}</script>
+</body></html>

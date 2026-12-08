@@ -14,6 +14,15 @@ not what it is), what they share, and the owner's answers. The way of seeing beh
 skill and `DESIGN.md`. `frames-four-gold-line-on-grey.jpg` came in with that session: four frames
 in one thin gold line on grey, quiet long sides, the life in corners and midpoints.
 
+## Full finish
+
+`full-finish/`: what "full finish" means for a kept design (`DESIGN.md`, Do's and Don'ts). One
+card made to that level: heavy cotton paper whose fibres catch a light that follows the finger,
+a gold foil edge that glints, a ring pressed into the paper, and a card that gives a little under
+a press. Open `tactile-card.html` in a browser to move the light; `tactile-card.png` is a still.
+The owner: a lot better, it feels real. On a phone the paper's texture barely shows, so at phone
+size it has to be stronger.
+
 ## The owner's moodboards
 
 `moodboards/`: four boards the owner made for the app's one design language: `1-lines.jpg`
