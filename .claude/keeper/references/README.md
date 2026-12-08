@@ -148,3 +148,9 @@ that rise from a base; a tall centre, mirrored left to right; many are doors and
 - `card-box-blue-rings.jpg`, `card-back-blue-star.jpg`: a blue box and card back in one colour
   family: one fine pale line over flat tone planes, rhythm of tiny repeats round concentric rings.
   Not Where Should We Begin (whose build the owner loves, not its styling).
+- `wswb-card-embossed-dot-texture.jpg`, `wswb-box-open-cards-and-tray.jpg`,
+  `wswb-box-closed-foil-shapes.jpg`: Where Should We Begin, the owner's own copy, sent to show what
+  they mean by its build. The card face carries a fine raised dot grid over flat matte colour
+  fields that only shows where light skims across it; the box opens on a magnet flap into one
+  colour inside, a moulded tray with a well for each part; outside, flat colour planes with fine
+  pale lines, and gold foil on a few shapes and the name only, worn where hands touch it.
