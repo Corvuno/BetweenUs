@@ -116,3 +116,9 @@ quotes, dates or moods.
   then is away for hours, and wants at least to be asked what they need. Time is cheap while the
   owner is away: work is looked at up close and taken further until it is the thing, not until
   it reads.
+- **Questions in a kept document.** Given the parts list of the app with uncertain placements
+  marked inside it and gathered at its end. The owner: they can't answer and read a document at
+  the same time, and questions in a document that is kept are clutter; this counts for every
+  future document. Why: a document is a keepable object, and a question isn't. Questions,
+  uncertainty and open points go in the thread, written so they can be answered without the
+  document; the document holds only what is settled.
