@@ -106,3 +106,9 @@ quotes, dates or moods.
   met. The owner called it brilliant, exactly what they would say. Why: asked for help, the
   Keeper took a position instead of another question, and found it in a physical object of the
   game that widened the owner's own test rather than replacing it.
+- **Too little detail to be real.** Asked for an example per item of the design scaffolding, the
+  Keeper drew quick line sketches of a card game's interface. The owner: this is why the designs
+  never work, there isn't enough detail to make something real. Why: half the scaffolding (tactile,
+  made for real, weight, levels) only exists in fine detail, so a sketch fails those by its nature,
+  and the owner judges what is shown, not what is meant. A design is shown at the detail where its
+  qualities live, or it is described in words and not drawn.
