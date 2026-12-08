@@ -140,5 +140,7 @@ the name) and Next card as a gold word.
 - A control is made from the deck's own words, lines and shapes, so it looks like part of the deck
   and is clearly tappable.
 - Every element earns its place; what is real is real, and nothing pretends to be something else.
+- A round finds the idea first, and its sketches can stay coarse. The design that is kept is made
+  to full finish: material, light, edges and motion, at the size it is seen on a phone.
 - A no on the idea gets a new idea, drawn from what the part is; a no on a detail gets that detail
   fixed well, as part of the whole.
