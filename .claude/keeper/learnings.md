@@ -111,4 +111,8 @@ quotes, dates or moods.
   never work, there isn't enough detail to make something real. Why: half the scaffolding (tactile,
   made for real, weight, levels) only exists in fine detail, so a sketch fails those by its nature,
   and the owner judges what is shown, not what is meant. A design is shown at the detail where its
-  qualities live, or it is described in words and not drawn.
+  qualities live, or it is described in words and not drawn. Asked why the Keeper keeps doing
+  it quick, it named a pull towards answering fast; the owner never asked for speed, answers and
+  then is away for hours, and wants at least to be asked what they need. Time is cheap while the
+  owner is away: work is looked at up close and taken further until it is the thing, not until
+  it reads.
