@@ -122,3 +122,11 @@ quotes, dates or moods.
   future document. Why: a document is a keepable object, and a question isn't. Questions,
   uncertainty and open points go in the thread, written so they can be answered without the
   document; the document holds only what is settled.
+- **Design made from the logic, checked against it.** After the design logic landed in `DESIGN.md`
+  ("What every design upholds" and "The families", with every part of the app placed in
+  `design/parts.md`), the owner asked for this note for the Keeper update: every design is based
+  on these and checked against them. Why: rounds kept failing because designers worked from
+  locked parts and taste notes with nothing underneath to judge against, while the questions ran
+  well because they have their own logic. A design brief starts from the logic and the family of
+  the part; before anything reaches the owner it is judged thread by thread and against the
+  family's borders.
