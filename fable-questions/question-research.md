@@ -128,8 +128,8 @@ card is written to sit within one step of its category's band.
 ## Open question you may explore: a depth per card
 
 Today depth belongs to the category: all twelve cards share one band, so a hand can't tell its
-deepest card from its neighbours, and a peak can only be as precise as the categories. One idea the
-owner wants explored: give each card its own depth, within one step of its category's band, so a
+deepest card from its neighbours, and a peak can only be as precise as the categories. One idea to
+explore: give each card its own depth, within one step of its category's band, so a
 hand can climb card by card and have a real peak and a chosen landing. If you take it on, propose a
 depth for every card in a category with a one-line reason each, say what it would change in how a
 hand plays, and flag where a category's band itself looks wrong. It is a proposal only; nothing in
