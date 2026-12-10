@@ -329,7 +329,7 @@ const DRAW_TIMING = {
 };
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* Next/Back swap (owner's "B+C", 2026-10-21), Web Animations on transform and opacity only.
+/* Next/Back swap (option B+C), Web Animations on transform and opacity only.
    Out (110ms): the rail flares lighter from the centre, the card tightens a hair, the frame dips, the label
    and question fade out with a small lift. The text changes while invisible. In (230ms): the rail settles, the
    card eases back, the frame returns (in the new card's colour), the new text rises from below. The lift and the rise are shares of the card's width, so they read the same on every

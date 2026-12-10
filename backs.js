@@ -506,7 +506,7 @@
     return { defs, under, over };
   }
 
-  // 5a, from the owner's walnut panels: little runs of ripples across the grain, like the shimmer when light moves over
+  // 5a, from bookmatched walnut panels: little runs of ripples across the grain, like the shimmer when light moves over
   // the wood, and a feather of stacked V's down the joint above and below the door.
   function bookmatchedDepth(phone) {
     const R = seeded(phone ? 5 : 11);
@@ -584,7 +584,7 @@
     return { defs, under, over };
   }
 
-  // Cut areas in purple with glints (#195), the version the owner kept from round 12: the round-12 code in its own
+  // Cut areas in purple with glints (#195), the version kept from round 12: the round-12 code in its own
   // scope. It recolours cut areas into one purple family and lays 2a's glints along the cuts, the bold chevrons and
   // the sunrise arcs (placed from a fixed seed, so the drawing is the same every time).
   const ROUND12 = (() => {

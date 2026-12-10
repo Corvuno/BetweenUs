@@ -65,7 +65,7 @@ let shuffleModeIdx = SHUFFLE_MODES.indexOf(state.randomMode);
 // menu brings them all back. A future hint joins by adding one line here: its
 // storage key, the body class that hides it, and (optionally) its element id
 // for any inline fade. Nothing else needs to know about it. `sel` finds the
-// hint on the page. Every hint goes the same way (owner: "uniformity"): it
+// hint on the page. Every hint goes the same way, so hints read as one thing: it
 // waits until no finger or button is down and a mouse has left its control,
 // then fades and folds (styles.css, "Hints go the same way everywhere").
 const HINTS = {

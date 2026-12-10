@@ -116,7 +116,7 @@ function sliceVisibleDeck(fullDeck, unseen) {
 /* Wildcards (#76): a hand may carry one wildcard card, an extra card on top of the hand size, so the
    Arc's shape and spread (built before this) stay as they were. Never first, never in the fixed sets
    (they return before this runs), never in these presets, never with the switch off. Rare on purpose:
-   about one hand in seven has one (owner, 2026-11-04: "about 1 in 5 to 10 hands, it should be special"). */
+   about one hand in seven has one, so a wildcard stays special. */
 const WILDCARD_SHARE = 1 / 7;
 const NO_WILDCARD_PRESETS = ['work', 'newpeople'];
 const WILDCARD_KEY = 'bu.wildcards';
@@ -138,7 +138,7 @@ function setWildcardSwitch(on) {
 loadWildcardSwitch();
 
 /* Mirrors state.cardLimit onto the limit-button row's active class. All is
-   Wild-only (owner, 2026-10-30): Arc hides it, since an arc needs a set length. */
+   Wild-only: Arc hides it, since an arc needs a set length. */
 function syncLimitButtons() {
   /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.limit-btn')).forEach(b => {
     b.classList.toggle('active', b.dataset.limit === (state.cardLimit === null ? 'all' : String(state.cardLimit)));
@@ -363,7 +363,7 @@ function _sliceDraw(deck, unseen){
   return state.randomMode === 'arc' ? _arcHand(hand) : hand;
 }
 
-/* Arc (owner, 2026-11-17): every Arc hand, 5, 10 or 20, is one arc on the
+/* Arc: every Arc hand, 5, 10 or 20, is one arc on the
    same curve, set in shares of the hand rather than fixed counts, so the
    three sizes always have the same feel. The hand of five is the model: an
    easy climb, a short deep stretch, then a quicker way back down.
@@ -448,7 +448,7 @@ function _arcRuns(ordered, handSize) {
       }
       return at;
     };
-    /* Arc is the base (owner, 2026-10-30): the depth holds; a repeat or a
+    /* Arc is the base: the depth holds; a repeat or a
        third in the run only when that depth has nothing else */
     let at = atDepth(order[0]);
     const fresh = c => c.level !== prev && inRun(c.level) < RUN_CAP;
@@ -459,7 +459,7 @@ function _arcRuns(ordered, handSize) {
       if (hot.some(fresh)) at = hot;
     }
     /* a depth that holds only the category just played borrows from the
-       nearest depth instead of repeating (owner): a repeat is the last resort */
+       nearest depth instead of repeating: a repeat is the last resort */
     const notPrev = c => c.level !== prev;
     const tries = [{ pool: at, ok: fresh }, { pool: at, ok: notPrev },
       ...order.slice(1).flatMap(k => [{ pool: atDepth(k), ok: fresh }, { pool: atDepth(k), ok: notPrev }]),
@@ -814,7 +814,7 @@ function buildPickOptions(step, replacing = null) {
   const full = c => runLevels.filter(level => level === c.level).length >= RUN_CAP || sides.includes(c.level);
   const picked = [];
   if (isArc) {
-    /* Arc is the base (owner, 2026-10-30): the options sit at the planned
+    /* Arc is the base: the options sit at the planned
        card's depth, or the nearest depth there is, before anything else.
        Within that depth: unseen before seen, then the variety preferences. */
     const pool = tiers.flatMap((tier, ti) => {
