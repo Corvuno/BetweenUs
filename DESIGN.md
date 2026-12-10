@@ -116,6 +116,24 @@ any look.
    through a set of choices is dull. Busy is fine when a thing has one clear job; what can't be
    afforded is something read twice. Looking twice is fine when it doesn't stop you.
 
+## Layers and line weights
+
+These hold whatever the look is: any style is built with them.
+
+**Layers.** Depth comes from stacking: a ground, something faint behind, and the clear thing in
+front. Each layer has its own job, and the eye reads them in order, from what is clear to what is
+faint. Depth built from layers and tone stays crisp at any size. Light belongs where a material
+would carry it, as a sheen or an edge that catches it; it makes a surface real. Glow is not depth:
+it covers for something that should be solved another way (attention, colour, punch, softness), so
+when a part seems to want it, solve what it is after.
+
+**Line weights.** A few weights, each with a job: the finest for flow and air, a firmer one for
+what should read first, a bold line or band where something needs a spine or an edge. The steps
+between the weights are what make the order read. Presence comes from lines gathering where it
+matters, and from giving the line that matters more weight, not from making everything thicker.
+The weights are chosen once and kept as things grow or shrink, so every part stays one family;
+lengths and counts change first.
+
 ## How things behave
 
 How things move, open, close and answer a touch is design as much as how they look.
@@ -259,10 +277,8 @@ category, then the rest.
 it is a card in the middle. Nothing floats: the card is tied into the screen around it, and keeps
 its shape and its top line in the category colour.
 
-**Depth and light.** Tones in layers, something faint behind something clear. Light comes the way
-a material carries it, as a sheen on gold or the shine in the card backs. There is no glow: glow
-covers for something that should be solved another way (attention, more colour, extra punch,
-softness), so when a part seems to want it, solve what it is after.
+**Depth and light.** Tones in layers, with light as a sheen on gold or the shine in the card
+backs.
 
 **Parts.** A title with the logo under it: two overlapping diamonds, meaning "between us", at the
 centre of the line under the name. A way to choose a chapter. The card. Next card, as a gold word.
