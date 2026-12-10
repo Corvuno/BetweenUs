@@ -1,6 +1,6 @@
 # Every part of the app, by family
 
-Which family each part of today's app belongs to, by the families in `DESIGN.md` ("The families").
+Which family each part of today's app belongs to, by the families in `DESIGN.md` ("The families"; the centre is the card).
 This list changes with the app; the families don't. G = game territory, A = application territory.
 
 ## 1. Identity

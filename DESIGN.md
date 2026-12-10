@@ -18,191 +18,254 @@ typography:
     textTransform: uppercase
 ---
 
-# Between Us: the design overview
+# Between Us: design
 
-How Between Us is designed: the logic every design is made from and checked against, then the
-style it wears today. The logic holds whatever the style; the style can change. How Art Deco is
-built (line work, gold, layers, rhythm, colour) is the `art-deco` skill. Today's named values are
-in `DESIGN-SYSTEM.md`.
+How Between Us is designed. The first part is the design logic: how design works on people and
+what makes it good, for any product. The second part is what that logic becomes in Between Us, and
+the look it wears today.
 
-## Overview
+The logic is everything you can't see. Any look can be laid over it and every decision still
+holds. The look can change; the logic is what a new look is checked against. How Art Deco is built
+is the `art-deco` skill, today's named values are in `DESIGN-SYSTEM.md`, and which family each part
+of the app belongs to is in `design/parts.md`.
 
-An elegant, desirable Art Deco question card game that brings people together. It is a good way
-to start an evening, at a table at night, at lunch or in the morning: a space of luxury Art Deco
-saloon nights, with depth and ease.
+# Part 1: The design logic
 
-The question comes across first, and then it is pretty: clear and beautiful at once, neither given
-up for the other.
+## How design works on people
 
-The app reads as one thing. The same few shapes, lines, headings and tap signals return on every
-screen, on phone and computer alike.
+**Design serves something other than itself.** Every product has a thing people come for, and
+design is there to bring them to it and keep them with it. Attention is what design works with. It
+is limited, it goes first to whatever has the most contrast, and whatever takes it takes it from
+something else. So the thing people come for carries the most contrast, and everything else is
+everything else.
 
-A design is judged whole, on the screen and at the moment it is used. A part works because of what
-sits around it, and something turned down in one place can be right in another. There is something
-going on, and something to discover. References lend qualities (how lines work together, how space
-is left); the design is built from this deck's own pieces, and their objects and layouts stay
-behind.
+**It draws people in before it serves them.** Something has to catch the eye and make people want
+to look closer, touch it, find out more. That pull is not a layer on top of use: it is what makes
+people start. Once they are with the thing they came for, the design steps back. It doesn't fade
+or hide to do so; it is set up so that the eye has no reason to leave the centre.
 
-## What every design upholds
+**It doesn't do the product's work.** Design doesn't explain, persuade or perform. The experience
+comes from the thing itself and from the people using it, and a design that tries to make the
+experience happen takes it over. Design makes room for it.
 
-The logic a design is made from and tested against. It is everything you can't see: any look can
-be laid over it, and every decision still holds.
+**People find out for themselves.** Being told what you are looking at takes the finding away,
+and the finding is where understanding and attachment come from. Good design shows: what a thing
+is and does reads from how it is made, from its shape, its place and how it answers a touch.
+Instructions, labels that explain a control, and hints are what a design needs where it doesn't
+show itself yet.
 
-**Purpose.** The game draws out the stories people don't tell. The question holds the space. The
-design invites, points to the question, and then is a card on the table: a person brings the game,
-the design makes people want to look.
+**Finding out has a measure.** A little resistance makes discovery worth something. Too much turns
+it into a puzzle, and people stop to work it out instead of moving on. People find out, then they
+understand, and they never have to stop and keep notes. Not knowing where to go is never
+discovery; it is being lost.
 
-**The nine threads.**
+**Words are design too.** Every word the product says in its own voice speaks in the voice of the
+thing it serves. It invites; it never orders.
 
-1. Show, and let them find out: discovery in steps, with flow, never getting lost.
-2. Alive through change: repetition with change, light that moves, with order underneath.
-3. Tactile: it feels touchable, even where it can't be touched.
-4. Made for real, all the way through: beauty comes from how it's built, not printed on top.
-5. Soft inside strong: power used to carry others; no ego, not meek or sentimental.
-6. One idea all the way, unapologetically itself: courage in the bones, not the costume.
-7. Weight: dense, it holds, it lands; never hollow or rattly.
-8. Levels: something new at each distance; hidden layers serve the whole.
-9. Works so well you only remember that it worked: choices that don't depend on each other never
-   lock each other.
+## The qualities
 
-**Character.** Invites, grown-up, power, courage, no ego. The question carries the most contrast.
+What good design has, in any product. Each one is about how something is built, so it holds under
+any look.
+
+1. **Show, and let them find out.** Discovery comes in steps: each step opens a little more, and
+   the next one can be seen from the one before. It flows, so people move forward without
+   stopping to think where to go. What people do themselves comes alive for them, so the design
+   lets them do it rather than doing it for them.
+
+2. **Alive through change.** What never changes goes dead. Light that moves across a surface,
+   repetition that varies and surprises, something that answers when you come near: these make a
+   thing feel alive. Change needs order underneath, a structure you can feel, so that it reads as
+   life rather than noise. Texture is change that never exactly repeats; a pattern is visible
+   repetition and works when it stays subtle; a pattern forced on a surface, or a solid block with
+   nothing going on, goes flat.
+
+3. **Tactile.** It feels touchable, even where it can't be touched. On glass that comes from
+   behaving like a material: light that sits on a surface the way it would on paper, metal or
+   cloth, edges that catch it, depth between layers, and a response to touch that gives a little
+   and settles. Between hard and soft there is a range, and things feel real when they sit
+   somewhere in it on purpose.
+
+4. **Made for real, all the way through.** Beauty comes from how a thing is built, not from what is
+   printed on top. Every layer is finished, including the ones people only find later. Things are
+   what they are: a new thing doesn't dress as an old one, a surface doesn't pretend to be a
+   material it isn't, and nothing is tacked on afterwards. A design is shown at the level of
+   detail where its qualities live; drawn more coarsely, they aren't there.
+
+5. **Soft inside strong.** Power is standing for something, and using strength to carry something
+   else, the way a dance partner's strength serves the other's movement. Inside that strength there
+   is softness: delicate and sturdy at once, sensitive without being meek. Softness pushed in the
+   face (everything gentle, symbols underlined) turns sentimental. There is no ego: a part may
+   celebrate and point to the thing it serves, never take its place.
+
+6. **One idea, all the way.** A design is a world with its own rules, held everywhere, down to the
+   smallest part. It doesn't play safe. Its courage is in the bones (the structure, how it works,
+   where things live), not in a costume laid over the usual structure. It isn't afraid to look like
+   nothing else or to leave the default behind. A borrowed device can belong, as long as it is
+   owned completely.
+
+7. **Weight.** It is dense, it holds, it lands. Things close firmly and settle; nothing rattles or
+   feels hollow. Weight follows importance: what matters moves slower and fuller, small things are
+   light and quick, and the difference tells people what matters without a word.
+
+8. **Levels.** Something new at every distance. From far, a strong shape worth looking at; at arm's
+   length, a clear order; up close, fine work with room around it. Layers found later serve the
+   whole: they add to what was already seen and never contradict it.
+
+9. **Works so well it's forgotten.** People remember that it worked, not how. Choices that don't
+   depend on each other never lock each other; only a real dependency may, and a fixed path
+   through a set of choices is dull. Busy is fine when a thing has one clear job; what can't be
+   afforded is something read twice. Looking twice is fine when it doesn't stop you.
+
+## How things behave
+
+How things move, open, close and answer a touch is design as much as how they look.
+
+- **Weight follows importance.** The moments that matter take more time and more space than the
+  ones that don't.
+- **It holds.** What is set stays set, what is closed is closed, and a state can be read at a
+  glance.
+- **Attention never waits.** Nothing makes people wait for the design. A touch during a movement
+  takes over the movement and sends it where it now needs to go.
+- **Everything has a place.** People always know where they are and how they got there. Things come
+  from somewhere and go somewhere; nothing appears from nowhere or vanishes into nothing.
+
+## What misses
+
+The common ways design goes wrong, each with what it costs.
+
+- **The usual bones in a new costume.** Tile grids, rows of switches and stacks of buttons, dressed
+  in a new look. The look changes, but it is still every other product, and the courage of the
+  design is only on the surface.
+- **Borrowed beauty.** Pictures and ornament pasted in from elsewhere. They aren't made from the
+  product's own things, so they never belong to it.
+- **Everything at the same weight.** With no centre, the eye has nowhere to go and nothing reads
+  first.
+- **A separate place that stops the experience.** Changing something means leaving the thing people
+  came for, and coming back feels like starting over.
+- **Disguise.** A thing pretending to be something it isn't. People feel it even when they can't
+  say why, and trust drops.
+- **Tacked on.** Parts added after the whole was thought out, which sit on top instead of growing
+  from it.
+- **Print instead of material.** A surface with a picture of texture on it, flat however it is lit.
+- **Over-designed.** So much going on that it has to be read twice, taking the space of the thing
+  it serves.
+- **Splendour.** Attention for its own sake. It is the ego that the second quality leaves out.
+- **Telling.** Labels, instructions and hints doing the work that the design itself should do.
 
 ## The families
 
 Every element belongs to exactly one family. It may live anywhere, as long as it clearly looks
 like its family. Each family says what it does, what it is, and what it is not; the "is not" is
-its border with its neighbours. Which family each part of today's app belongs to is in
-`design/parts.md`.
+its border with its neighbours.
 
-**Two territories.** Game is whatever shapes the question at the table: what is drawn, or how it
-is met. Application is whatever sits around the evening, such as keeping, going back, starting
-again and learning the app. Both use the same families: the territory says what an element
-serves, the family what kind of thing it is.
+**Two territories.** The core is whatever shapes the thing people come for. Around it is whatever
+serves people around that: keeping, going back, starting again, learning the product. Both use the
+same families: the territory says what an element serves, the family what kind of thing it is.
 
-1. **Identity.** Does: says the name, and makes it clear at once that this is Between Us. Is: the
+1. **Identity.** Does: says the name, and makes it clear at once which product this is. Is: the
    name and its mark; information may ride on it. Is not: a control, information in itself, or
    decoration.
-2. **The card.** Does: holds the question; everything else points here. Is: one object with a
-   face (how it looks), states (what it shows at a moment: the question, an outcome of how it was
-   drawn, or what the hand held) and backs (its other side, shown when no question is up). Is
-   not: the place it lives (a screen), the touch that acts on it (a control), or the switch that
-   turns on a way of drawing (a setting).
+2. **The centre.** Does: holds the thing people come for; everything else points here. Is: one
+   object, with its states (what it shows at a moment). Is not: the place it lives (a screen), the
+   touch that acts on it (a control), or the switch that changes how it comes (a setting).
 3. **Screens.** Does: shows you something, to do something; it is where things happen. Is: every
-   place you look at to play or to take something in. Is not: where things are set, or a state of
-   the card.
+   place you look at to use the product or to take something in. Is not: where things are set, or
+   a state of the centre.
 4. **Menus.** Does: gives a list of choices, or paths to them, that influence a screen, the
    experience or what comes next. Is: every place where things are set. Is not: where things
    happen.
-5. **Controls.** Does: you touch it and something changes. Is: card interaction (acts on the card
-   in play), deck choices (decide what is in the deck), settings and toggles (switch something on
-   or off, and stay that way), links (take you to another place) and actions (do something once,
-   around the evening). Is not: information, a state of the card, or a hint.
-6. **Information.** Does: tells you how things stand; it can't be changed or clicked. Is: general
-   (how the evening stands, including what was just said and then goes) and deck (what the deck
-   is set to). Is not: a control, or a hint.
-7. **Hints.** Does: teaches how a control works, then leaves for good once it has been used;
-   application territory. Is: words that point to how something works. Fewer is better: each one
-   marks a part that doesn't show itself yet. Is not: information about the game, or a permanent
-   label.
+5. **Controls.** Does: you touch it and something changes. Is: what acts on the centre, choices
+   about what it holds, settings and toggles (switch something on or off, and stay that way), links
+   (take you to another place) and actions (do something once). Is not: information, a state of
+   the centre, or a hint.
+6. **Information.** Does: tells you how things stand; it can't be changed or tapped. Is: lasting
+   (how things stand now) and temporary (what just happened, said once and then gone). Is not: a
+   control, or a hint.
+7. **Hints.** Does: teaches how a control works, then leaves for good once it has been used. It
+   belongs to the territory around. Is: words that point to how something works. Fewer is better:
+   each one marks a part that doesn't show itself yet. Is not: information, or a permanent label.
 
 Across everything, on top of the families rather than one of them:
 
-8. **Voice.** Does: gives the app its own words. Is: every word that isn't a card's. Is not: the
-   cards' words.
+8. **Voice.** Does: gives the product its own words. Is: every word it says itself. Is not: the
+   words of the thing it serves.
 9. **Decoration.** Does: gives cohesion, weight and focus, makes things beautiful, and helps the
-   question stand out. Is: anything that is not functional, structural or information in itself.
-   Is not: the identity mark, the card's body, or information; it may carry colour from something
-   else.
+   centre stand out. Is: anything that is not functional, structural or information in itself.
+   Is not: the identity mark, the centre's body, or information. It may carry colour from
+   something else.
 10. **Colour.** Does: comes from one thing and does something to another. Is: a carrier between
     families. Is not: decoration or information in itself; it lands on them.
 
-How a family acts (a chapter opening, a sheet sliding up, a hint fading) is behaviour, not a
-family.
+How a family acts (opening, sliding up, fading) is behaviour, not a family.
 
-## Far and close
+## How a design is made and judged
 
-From across the table the screen is something to look at: one strong overall shape, sure of
-itself, with a clear order that tells the eye where to go. Up close it has a lot of air, so each
-part is its own and nothing smothers. The design references (`.claude/keeper/references/`) work
-this way.
+A design is made from this logic and checked against it, family by family, before it is shown. It
+is judged whole, on the screen and at the moment it is used: a part works because of what sits
+around it, and something turned down in one place can be right in another.
 
-The light touch: what matters is what is done with the gold, not how much of it there is. Strength
-comes from the overall shape, from where gold and fine work gather, and from the dark around them,
-not from thickness. A thin, even screen where everything is equally quiet has no order and is not
-the light touch either.
+A round finds the idea first, and its sketches can stay coarse. The design that is kept is made to
+full finish: material, light, edges and motion, at the size it is seen on a phone. What that level
+looks like: `.claude/keeper/references/full-finish/`. A no on the idea gets a new idea, drawn from
+what the part is; a no on a detail gets that detail fixed well, as part of the whole.
 
-There is always something for the eye to focus on, and clear lines that lead it there: a
-hierarchy, which need not be a centre. The overall shape matters as much as the detail; a good
-piece carries itself through geometry and silhouette alone. Rhythm and repetition make it
-sparkle, and layers give it depth.
+References lend qualities, such as how lines work together or how space is left. The design is
+built from the product's own pieces; a reference's objects and layouts stay behind.
 
-## Colors
+# Part 2: Between Us
 
-Gold and grey, from dark golds to light golds, with cream for the lettering.
+## What the logic becomes here
 
-Accent colours come from what the player picked. They belong to the categories and chapters, and
-two of them fill two colour spots, so the screen never holds many colours: two distinct ones that
-show what is active. They change while you play, which keeps the game alive.
+**Purpose.** Between Us is a question card game. It draws out the stories people don't tell, and
+the question holds the space for them. The question is the thing people come for: it carries the
+most contrast, and everything else is everything else.
 
-The card face may carry a colour of its own. Colour runs in one family.
+**A person brings the game.** Someone introduces it at the table; the design makes people want to
+look. Once a question is up, the phone is a card on the table: an object with a question on it,
+which asks nothing else. A card never switches off, so the phone shouldn't either.
 
-## Typography
+**The centre is the card.** One object with a face (how it looks), states (the question, an
+outcome of how it was drawn, or what the hand held) and backs (its other side, shown when no
+question is up).
 
-The title is Poiret One, the question Bodoni Moda, and the category header sits above the
-question. The other fonts are Federo and Jost.
+**The territories.** The game is whatever shapes the question at the table: what is drawn, or how
+it is met. The application is whatever sits around the evening.
 
-Order of size: the title, then the question, then the category, then the rest. There are a few
-headings.
+**Voice.** The app's own words speak in the cards' voice: they invite, the way a question does.
 
-## Layout
+**Character.** Inviting, grown-up, with power and courage, and no ego.
 
-Centre composed, with a clear hierarchy around the question. On a computer the card is the largest
-thing; on a phone it is a card in the middle.
+**One product.** The same few shapes, lines, headings and tap signals return on every screen, on
+phone and computer alike, so the app reads as one thing.
 
-Centre and symmetry are the basis of a composition. Nothing floats: the card is tied into the
-screen around it. The card keeps its shape and its top line in the category colour.
+## The look today
 
-## Elevation & Depth
+The look can change; this is what it is now. How its Art Deco is built (weight, gold, line,
+layers, rhythm, contrast) is in the `art-deco` skill.
 
-Like the back of a card: recognisable from far and pretty up close. Tones in layers give the depth,
-something faint behind something clear. Light comes in the way material carries it, as the sheen on
-gold or the shine in the card backs. There is no glow. Glow covers for something that should be
-solved another way (attention, more colour, extra punch, softness); when a part seems to want it,
-find which of those it is after and solve that.
+**Feel.** Art Deco saloon nights: luxury, depth and ease, at a table at night, at lunch or in the
+morning. The question comes across first, and then it is pretty.
 
-## Shapes
+**Colour.** Gold and grey, from dark golds to light, with cream for the lettering. Accent colours
+come from the categories and chapters in play; two of them fill two colour spots, so the screen
+shows two distinct colours for what is active, and they change as the game goes on. The card face
+may carry a colour of its own.
 
-Art Deco shapes: graphic straight lines and bent lines, round next to straight. Round shapes and
-geometric curves are preferred over free ones. What makes a piece work is contrast: round living
-inside straight, ornament set against a plain shape.
+**Type.** The title is Poiret One, the question Bodoni Moda, and the category header sits above
+the question. The other fonts are Federo and Jost. In order of size: the title, the question, the
+category, then the rest.
 
-Lines have a job and a direction and lead the eye somewhere. Every mark is there for a reason that
-can be said and really adds to the design; regular or irregular, anything that does belongs.
+**Layout.** Composed around the question. On a computer the card is the largest thing; on a phone
+it is a card in the middle. Nothing floats: the card is tied into the screen around it, and keeps
+its shape and its top line in the category colour.
 
-## Components
+**Depth and light.** Tones in layers, something faint behind something clear. Light comes the way
+a material carries it, as a sheen on gold or the shine in the card backs. There is no glow: glow
+covers for something that should be solved another way (attention, more colour, extra punch,
+softness), so when a part seems to want it, solve what it is after.
 
-The app has a title with a graphic under it, a way to choose a chapter, the card, a way to draw the
-next card, ways into the menu and Spotlight, and the menu. In the menu, the deck holds the presets
-that draw a number of cards, the chapters that hold categories that hold cards, and how it
-shuffles.
-
-A control is as elaborate as what it does and is found without thinking: attention belongs to the
-people at the table.
-
-Parts travel: what is good on its own comes back, layered or smaller, elsewhere in the app.
-
-The logo is two overlapping diamonds, meaning "between us", at the centre of the line under the
-name. Next card is a gold word.
-
-## Do's and Don'ts
-
-- Original: every element is made for this deck, and nothing looks like stock or AI design.
-- Depth from layers and tone, with light as a sheen on real material.
-- A control is made from the deck's own words, lines and shapes, so it looks like part of the deck
-  and is clearly tappable.
-- Every element earns its place; what is real is real, and nothing pretends to be something else.
-- A round finds the idea first, and its sketches can stay coarse. The design that is kept is made
-  to full finish: material, light, edges and motion, at the size it is seen on a phone. What that
-  level looks like: `.claude/keeper/references/full-finish/`.
-- A no on the idea gets a new idea, drawn from what the part is; a no on a detail gets that detail
-  fixed well, as part of the whole.
+**Parts.** A title with the logo under it: two overlapping diamonds, meaning "between us", at the
+centre of the line under the name. A way to choose a chapter. The card. Next card, as a gold word.
+Ways into the menu and Spotlight. The menu, where the deck holds the presets that draw a number of
+cards, the chapters that hold categories that hold cards, and how it shuffles. A part that is good
+on its own comes back, layered or smaller, elsewhere in the app.
