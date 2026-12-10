@@ -1,4 +1,4 @@
-# Tidies up the branches Claude Code sessions leave behind (owner, 2026-10-21).
+# Tidies up the branches Claude Code sessions leave behind.
 #
 # Every session works on its own branch and lands its work on main, so after a while
 # the branch list fills up with branches that hold nothing new. This job removes them.

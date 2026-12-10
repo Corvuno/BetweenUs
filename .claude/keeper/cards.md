@@ -1,7 +1,7 @@
 # Cards — how card work goes
 
-Read before proposing, judging or changing a card, with `taste.md` (what makes a card right for the
-owner). `CLAUDE.md`'s card lines come first. `panel.md` describes the card panel, which gives
+Read before proposing, judging or changing a card, with `taste.md` (what makes a good
+card). `CLAUDE.md`'s card lines come first. `panel.md` describes the card panel, which gives
 feedback only. The two build orders below are fixed (`baseline.md`); the notes under them are craft.
 
 ## How a card is built
@@ -19,7 +19,7 @@ Craft notes:
 - A card draws a concrete memory, not a theory about oneself. Open, position-inviting cards are a
   separate, wanted type.
 - The three alternatives differ in substance (a different object, act, person or frame) and spread
-  over two or three lines of thought. An owner's example shows tone and form, not the subject.
+  over two or three lines of thought. An example card shows tone and form, not the subject.
 - Each slot has at least one alternative that isn't a question: an open sentence, a statement with
   a short ask, a scene, now and then "Name…" or "Quote…". "Tell about…" is rare.
 - Borrowed devices miss: dating-app prompts, "if you ruled the world", desert island, superpowers.
@@ -30,7 +30,7 @@ Craft notes:
   grandparents, words and habits from home, not a sharp childhood scene.
 - Each card sits within one depth step of its category's `band`. A band, a chapter and a category's
   borders are where things stood when they were set: moving them is as open as changing a card, and
-  the owner decides.
+  the user decides.
 - After Dark is grown-up questions about sex that start a real conversation, Bare included. Its
   categories split by how far the answer goes and the kind of answer, not by subject.
 
@@ -45,11 +45,11 @@ Craft notes:
 App lines across the app vary in shape and trick. A preset tagline speaks to the people at the
 table and to the cards. The line and brief live in the deck notes.
 
-## Reading the owner's answers
+## Reading the user's answers
 
 - A no to a proposed card, or no answer to it, retires its subject; "I like the subject, not the
-  question" keeps the subject. A rejected idea comes back only when the owner asks for a rephrase.
-- A comment on one card changes that card only. A category the owner called good gets no rework
+  question" keeps the subject. A rejected idea comes back only when the user asks for a rephrase.
+- A comment on one card changes that card only. A category the user called good gets no rework
   proposal without a concrete break.
 - Silence on a list of cards to change is agreement. A message with no card answers means not
   looked at yet.
@@ -61,7 +61,7 @@ table and to the cards. The line and brief live in the deck notes.
   question number, old text, new text, why, rewording or replacement).
 - A rewording keeps the question number; a replacement gets the next free number and the old card
   moves to `RETIRED_CARDS`. Numbers are never reused.
-- A displaced card is removed, not benched, unless the owner says "bench it".
+- A displaced card is removed, not benched, unless the user says "bench it".
 - `questions/between-us-deck.md` holds retired category names, the bench, house style, writer
   briefs and the change log.
 - The report cites every changed card in full, old and new.

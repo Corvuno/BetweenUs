@@ -1,19 +1,19 @@
-// Keeps the owner's GitHub board and the backlog labels on the issues in step (owner,
-// 2026-10-31; the owner made the board from GitHub's Kanban template on 2026-11-02). The labels
-// are what sessions change; the board is what the owner looks at.
+// Keeps the user's GitHub board and the backlog labels on the issues in step. The board is made
+// from GitHub's Kanban template. The labels are what sessions change; the board is what the user
+// looks at.
 //
 //  - A label change (or closing/reopening) moves the card straight away (run on the issue event).
-//  - A card the owner dragged changes the labels on the next check (every 15 minutes).
+//  - A card the user dragged changes the labels on the next check (every 15 minutes).
 //  - When both changed since they last matched, the newer change wins.
 //  - The 15-minute check also puts the Ready column in queue order: Top first, Fill last,
 //    otherwise oldest first (project.md, "Order of Next").
 //
 // The board's own columns are used as they are, never renamed:
-//   Backlog = an open issue with no status label (the owner's new wish) or Parked
+//   Backlog = an open issue with no status label (a new wish) or Parked
 //   Refinement = Refine, Ready = Next, In progress = Building now, Done = closed as completed.
 // Closed as not planned = taken off the board (archived).
 //
-// Needs BOARD_TOKEN (a key the owner made, allowed to change projects) and GITHUB_TOKEN.
+// Needs BOARD_TOKEN (a key the user made, allowed to change projects) and GITHUB_TOKEN.
 // See .claude/keeper/project.md, "The backlog".
 
 const OWNER = 'Corvuno';
@@ -62,7 +62,7 @@ async function rest(method, path, data) {
 // ---- the board -------------------------------------------------------------
 
 async function ensureBoard() {
-  // The owner's board: one of their projects whose Status column has all five columns.
+  // The user's board: one of their projects whose Status column has all five columns.
   const d = await gql(`query($o:String!){ user(login:$o){ projectsV2(first:50){ nodes{ id title url closed
     field(name:"Status"){ ... on ProjectV2SingleSelectField{ id options{ id name } } } } } } }`, { o: OWNER });
   const fits = d.user.projectsV2.nodes.filter(n => !n.closed && n.field &&
@@ -138,7 +138,7 @@ async function archiveCard(board, itemId) {
     { p: board.id, i: itemId });
 }
 
-// The owner dragged a card: make the labels and open/closed say the same.
+// The user dragged a card: make the labels and open/closed say the same.
 async function applyColumnToIssue(i, column) {
   const names = i.labels.nodes.map(l => l.name);
   // Backlog keeps Parked if the item was parked; otherwise it means "not sorted yet": no status label.

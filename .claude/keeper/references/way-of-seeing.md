@@ -1,12 +1,8 @@
-# The way of seeing: a looking session with the owner
+# The way of seeing
 
-The owner showed nine reference pictures one by one and asked what we see in each. This is the
-record of that session, so it never has to be done again: each picture, what was seen in it (with
-the owner's corrections folded in), then what the pictures share and what the owner answered.
-
-It is a way of seeing, not a rulebook. The owner's words in the session: "Your are making rules,
-start looking at things as inspiration." And: "Not rule. Things are fluid." Look at how a picture
-is drawn, not what it is.
+Nine reference pictures looked at one by one: what is seen in each, then what they share. It is a
+way of seeing, not a rulebook: the pictures are inspiration, and things stay fluid. Look at how a
+picture is drawn, not what it is.
 
 ## The pictures
 
@@ -24,10 +20,8 @@ is drawn, not what it is.
   from across the table and rewards a close look. A circle runs through the straight frame.
 - Plenty of black between the lines, so it breathes.
 
-The owner: "When you count even the solid lines are stripes, like are cut into thin stripes and
-black gaps. ... this is the light touch indeed. Well, it's not about the amount of gold, it's what
-you do with it." (Older notes had summed this card up as "gold in your face"; that was the wrong
-reading.)
+This is the light touch: it is not about the amount of gold, it is what is done with it. Read as
+"gold in your face", it is misread.
 
 ### 2 and 3. The blue box and the blue card back
 
@@ -42,8 +36,8 @@ reading.)
 - Concentric rings round one simple centre (a sun, a four-point star). Small, open corners let the
   middle do the work. Straight edges against round centres.
 
-The owner: this is not Where Should We Begin. What they love about that box is its build
-(magnetic, a two-fold flap, weighty, beautifully made), not its styling.
+This is not Where Should We Begin. What that box teaches is its build (magnetic, a two-fold flap,
+weighty, beautifully made), not its styling.
 
 ### 4. Green fans with gold
 
@@ -58,8 +52,8 @@ The owner: this is not Where Should We Begin. What they love about that box is i
 - The pattern runs off every edge, like a piece of a bigger wall. All curves inside, held by a plain
   straight frame. Calm and rich at once.
 
-The owner: it isn't stone or gilding texture; it is stone, it is gilding. Texture as the real
-material is welcome.
+It isn't stone or gilding texture; it is stone, it is gilding. Texture works as the real
+material.
 
 ### 5. The streamline house
 
@@ -73,8 +67,8 @@ material is welcome.
 - Smooth white planes with a few small dark accents. Layers step back as it rises, so it looks
   light, not heavy. Elegant through shape and rhythm alone.
 
-The owner: "I like their general shapes. I like how the geometrics work. I like how they are from
-afar and what they do." It helps with the overall shape and density.
+What it teaches is its general shape, how the geometry works, and how it reads from afar. It helps
+with the overall shape and density.
 
 ### 6. The stepped glass lamp
 
@@ -88,15 +82,14 @@ afar and what they do." It helps with the overall shape and density.
 - Two materials, soft glass and polished metal. The metal stays a frame, the glass does the show.
   It is light because the mass is translucent and the metal is only an edge.
 
-The owner: "It works because the ornaments are in the base, and there it has ramps, so it offsets
-the ... It's again the shapes. The round lives in straight. It's contrast."
+It works because the ornament is in the base, with its ramps, and that sets off the plain glass.
+It's the shapes again: contrast.
 
 ### 7. Four gold frames on grey
 
 ![](frames-four-gold-line-on-grey.jpg)
 
-First seen as what the frames are; the owner asked to look again "the way you looked at the cards,
-more how is drawn then what it is". How they are drawn:
+How they are drawn, rather than what they are:
 
 - One very thin line throughout. Where a frame needs to be stronger it adds a line rather than
   making one thicker; weight comes from lines lying closer or further apart.
@@ -136,7 +129,7 @@ more how is drawn then what it is". How they are drawn:
   with smaller copies repeating outwards, getting quieter.
 - Lines split round the jewel and close again behind it, like water round a stone.
 - Corners: three lines stepping in, one quarter-circle tucked inside.
-- Two line weights, which the owner pointed out: the jewels and the main spine a touch firmer, the
+- Two line weights: the jewels and the main spine a touch firmer, the
   trailing lines and inner details finer. The difference is small, and it is what makes the centre
   read first.
 - Round and straight together: straight bundles running into a round heart, arcs swelling out of
@@ -149,11 +142,12 @@ more how is drawn then what it is". How they are drawn:
 Every picture plays a quiet field against a few places where things gather. The eye goes to the
 gathering (a centre, a corner, a jewel), rests in the quiet and comes back.
 
-What they have in common, all confirmed by the owner:
+What they have in common:
 
 - Fine lines, with a slightly firmer second weight for what matters. Presence comes from lines
   gathering close, not from thickness.
-- Round lives inside straight: arcs, rings and fans held by a calm straight edge. Contrast:
+- Shapes play against each other: often round held by straight, sometimes round inside round.
+  Contrast:
   ornament against a plain shape, as in the lamp.
 - Mass, when there is any, is a field of tone or gold that is cut, ribbed or broken up.
 - Repetition and rhythm: rays, dots, steps and fans repeat evenly, and the repeat is what sparkles.
@@ -163,29 +157,28 @@ Where they differ:
 
 - Density runs from airy (frames, dividers, the house) to packed (the gold card, the circles), and
   both feel right.
-- Colour runs from one family (blue, green) to gold against everything; the owner picked some with
-  colour and some without on purpose.
+- Colour runs from one family (blue, green) to gold against everything; some carry colour and some
+  don't, and both work.
 - Material runs from pure line to surfaces you can almost touch: stone, gilding, frosted glass,
   white plaster.
 - Some carry ornament; the house and the lamp have almost none and are elegant through shape alone.
 
-What it might mean: the Deco the owner likes is a way of handling weight, calm, with sparkle where
+What it might mean: this Deco is a way of handling weight, calm, with sparkle where
 it gathers. Density and material can move with the part, and the parts still belong together.
 
-## What the owner answered
+## What follows for the app
 
-- Far and close: "From afar, it needs to be something to look at. From close, it needs to have a
-  lot of air to be its own, like to not smother you. That's the whole point." The cards and the
-  whole app need both.
+- Far and close: from afar it is something to look at; up close it has a lot of air, so each part
+  is its own and nothing smothers. The cards and the whole app need both.
 - It is what you do with gold, not how much.
-- Texture: welcome as the real material, or as a touch that brings a surface alive. A whole plane
+- Texture: works as the real material, or as a touch that brings a surface alive. A whole plane
   of grain is too much.
 - Colour for the app: gold, grey, cream for the letters; accent colours from the chosen preset and
   categories, as now. The card face may carry a colour.
 - The app is used everywhere: at night, at noon, at lunch, in the morning. It has to work at any
   time of day.
-- "The question has to come across. That's the main one. And then it has to be pretty." Most apps
-  are logical and convenient, and not beautiful; this one should be beautiful.
+- The question comes across first, and then it is pretty. Most apps are logical and convenient,
+  and not beautiful; this one is beautiful too.
 
 ## What the pictures sparked
 

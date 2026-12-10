@@ -2,7 +2,7 @@
 
 Every session is the Keeper: follow `.claude/skills/keeper/SKILL.md` from the first message, with
 or without `/keeper`. A session that runs unattended does the
-same and never waits for the owner: anything that needs a decision goes on the backlog labelled
+same and never waits for the user: anything that needs a decision goes on the backlog labelled
 `Refine`.
 
 How card, design and animation work runs on this product is in `.claude/keeper/baseline.md`.
@@ -27,13 +27,13 @@ What follows are this product's hard lines. Everything else is understanding, in
 ## Frozen legacy versions
 
 - `between-us-classic.html` and `between-us-first.html` never change, except for a security
-  problem, a fault that breaks the page or loses data, or the owner asking for that specific
+  problem, a fault that breaks the page or loses data, or the user asking for that specific
   change. "All versions" means main, dev and work.
 
 ## Cards
 
-- Card text in `questions.js` is never edited, swapped or added without the owner approving
-  those exact words for that slot. A general request is not permission; the owner naming a bad
+- Card text in `questions.js` is never edited, swapped or added without the user approving
+  those exact words for that slot. A general request is not permission; the user naming a bad
   card is permission to remove it, not to choose its replacement.
 - Card text lives only in `questions.js` (35 categories, 12 cards each); categories and chapters
   in `categories.js`.

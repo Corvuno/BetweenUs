@@ -8,7 +8,7 @@
 //   (default: between-us.html, every check)
 //   --smoke         a handful of core checks: the app loads, draws, plays a hand, opens Spotlight and the menu
 //   --only=a,b      only the checks whose name holds one of the words (case-insensitive)
-// A build runs what its change can reach plus --smoke (owner, 2026-11-04); GitHub runs everything on main.
+// A build runs what its change can reach plus --smoke; GitHub runs everything on main.
 
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';

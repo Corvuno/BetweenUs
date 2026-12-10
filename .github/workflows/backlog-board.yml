@@ -1,6 +1,6 @@
 name: Backlog board
 
-# Keeps the board "Between Us backlog" in step with the backlog labels (owner, 2026-10-31).
+# Keeps the board "Between Us backlog" in step with the backlog labels.
 # A label change moves the card at once; a card dragged on the board changes the labels on the
 # next 15-minute check. Script and rules: scripts/backlog-board.mjs.
 on:
@@ -25,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The owner's comment on a backlog item gets the label "Owner comment", so every session sees
+  # The user's comment on a backlog item gets the label "Owner comment", so every session sees
   # it at the start (project.md, "The backlog"). Claude's own comments end with the Claude Code
   # footer and are skipped.
   owner-comment:

@@ -9,7 +9,7 @@ This is a way of looking, not a checklist. It explains how Art Deco handles weig
 shape, colour and space, and why it works, so you can design and judge a case it never mentions.
 Where a sentence sounds like a rule, it is a tendency with a reason; when the reason doesn't hold
 for the piece in front of you, follow the reason. What a particular product needs from the style
-(what must read first, its colours, its owner's taste) comes from that product's own design
+(what must read first, its colours, what it is meant to feel like) comes from that product's own design
 brief, not from here.
 
 ## What the ornament is for
@@ -64,9 +64,11 @@ is what makes it read as made rather than poured.
 
 Deco gets its life from opposites set right next to each other.
 
-- **Round inside straight.** Arcs, rings, fans and quarter circles held by a calm straight edge: a
-  big circle running through a rectangular frame, a quarter circle inside a right-angled corner, a
-  hexagon held between rings.
+- **Shape against shape.** Round held by straight (a circle running through a rectangular frame, a
+  quarter circle inside a right-angled corner), round inside round (rings in rings, nested arches,
+  overlapping circles cutting a surface into pieces), straight against straight (steps, chevrons,
+  crossing bundles). What makes it work is that the shapes read apart and lift each other, not
+  which shapes they are.
 - **Ornament against plain shape.** A French frosted-glass wall lamp shows it best: the glass fan is
   clean stepped geometry with no decoration at all, and the ornament lives only in the brass base.
   Each makes the other read. Ornament everywhere cancels itself out; put it where it has a plain

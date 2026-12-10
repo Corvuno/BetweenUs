@@ -1,6 +1,6 @@
 # Vision — Between Us
 
-Agreed with the owner. When it changes, the changed part is rewritten.
+What Between Us is for and where it is going. When it changes, the changed part is rewritten.
 
 ## Why it exists
 
@@ -85,9 +85,9 @@ of stock design. The accent colour is still open.
 
 ## Where it's going
 
-Its own website, free, in English, shared by the owner and posted wherever people gather to find
+Its own website, free, in English, posted wherever people gather to find
 good things (Reddit, XDA and the like). The deck, the looks and the app move forward side by side;
-the owner starts the conversations on each.
+each moves when a conversation about it starts.
 
 - **Deck:** every card earns its slot, nothing repeats, and every category is wide enough to stay
   fun. The weakest cards are the first work.

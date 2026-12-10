@@ -1,13 +1,8 @@
-# Taste — what the owner looks for
+# What makes a good card
 
-Input to design and write from, not rules. It says what the owner looks for and why, so a proposal
-can be weighed the way they would weigh it. The examples show what a point means; they are not a
-list to avoid or to copy. What the owner says about one design or one card belongs to that topic;
-it comes here only when they say it holds beyond it. Tastes move: newer words win.
-
-## Looks
-
-What the owner wants from the look is in `DESIGN.md`, the design overview.
+What a Between Us card is after, and why, so a card can be weighed on what it does at the table.
+The examples show what a point means; they are not a list to avoid or to copy. What holds for one
+card or one design belongs to that topic. How the app looks is in `DESIGN.md`.
 
 ## Cards and words
 

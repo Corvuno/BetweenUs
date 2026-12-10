@@ -1,51 +1,48 @@
 # Art Deco references
 
-The owner's own reference images (owner, 2026-11-05: "If I do add them somewhere you can forever find
-them"). Every looks round reads this folder first and names which references it drew from.
+Reference images for the look. Every looks round reads this folder first and names which
+references it drew from and the quality it took from each. A reference lends qualities; its
+objects and layouts stay behind.
 
-How images get here: the owner sends them in any session; that session saves each one here
-(a short descriptive file name, e.g. `facade-stepped-tiers.jpg`) and adds one line below on what the
-owner said about it. The owner may also add files directly on GitHub.
+New images get a short descriptive file name (e.g. `facade-stepped-tiers.jpg`) and one line below
+on what they show and what quality they carry.
 
-## The looking session
+## The way of seeing
 
-`way-of-seeing.md`: nine of these pictures looked at one by one with the owner (how each is drawn,
-not what it is), what they share, and the owner's answers. The way of seeing behind the Art Deco
-skill and `DESIGN.md`. `frames-four-gold-line-on-grey.jpg` came in with that session: four frames
-in one thin gold line on grey, quiet long sides, the life in corners and midpoints.
+`way-of-seeing.md`: nine of these pictures looked at one by one (how each is drawn, not what it
+is) and what they share. `frames-four-gold-line-on-grey.jpg` belongs to it: four frames in one thin
+gold line on grey, quiet long sides, the life in corners and midpoints.
 
 ## Full finish
 
-`full-finish/`: what "full finish" means for a kept design (`DESIGN.md`, Do's and Don'ts). One
-card made to that level: heavy cotton paper whose fibres catch a light that follows the finger,
-a gold foil edge that glints, a ring pressed into the paper, and a card that gives a little under
-a press. Open `tactile-card.html` in a browser to move the light; `tactile-card.png` is a still.
-The owner: a lot better, it feels real. On a phone the paper's texture barely shows, so at phone
-size it has to be stronger.
+`full-finish/`: what "full finish" means for a kept design (`DESIGN.md`, "How a design is made and
+judged"). One card made to that level: heavy cotton paper whose fibres catch a light that follows
+the finger, a gold foil edge that glints, a ring pressed into the paper, and a card that gives a
+little under a press. Open `tactile-card.html` in a browser to move the light; `tactile-card.png`
+is a still. On a phone the paper's texture barely shows, so at phone size it has to be stronger.
 
-## The owner's moodboards
+## Moodboards
 
-`moodboards/`: four boards the owner made for the app's one design language: `1-lines.jpg`
-(divider sets), `2-things.jpg` (fan scales, a stepped-glass sconce, a streamline house, layered
-fans), `3-card-frames.jpg` and `4-card-backs.jpg`. They show what the owner likes within Deco.
+`moodboards/`: four boards for the app's one design language: `1-lines.jpg` (divider sets),
+`2-things.jpg` (fan scales, a stepped-glass sconce, a streamline house, layered fans),
+`3-card-frames.jpg` and `4-card-backs.jpg`.
 
 - **Lines**: bundles of fine lines that bend round the centre and become the shape that holds it,
   so line and emblem are one woven thing; rings, capsules, hexagons and dots as ends and centres.
-  The owner: the top bar should be rounder and come from the two divider plates; dividers are a
-  slim and a very slim version of it, an element that returns.
-- **Things**: the house is bold and subdued in one piece; the lamp is low weight. The owner likes
-  their overall shapes and how the geometry works from afar; the lamp works by contrast, its
-  stepped base setting off the clean glass fan.
-- **Card frames**: the top black frame and the bottom row are the owner's favourites; wanted is a
-  card back's richness (elements inside elements) with Deco frames.
+  The top bar can be rounder and come from the two divider plates; dividers are a slim and a very
+  slim version of it, an element that returns.
+- **Things**: the house is bold and subdued in one piece; the lamp is low weight. Their overall
+  shapes and how the geometry works from afar carry them; the lamp works by contrast, its stepped
+  base setting off the clean glass fan.
+- **Card frames**: the top black frame and the bottom row carry it best: a card back's richness
+  (elements inside elements) with Deco frames.
 - **Card backs**: three colour layers (grey, black, gold) give depth; a strong shape from afar,
   then the words, then tiny details up close. Two of the four are not Deco; the board is about
   card backs. The gold winged back is the light touch: even its solid gold is cut into thin
-  stripes with black gaps ("it's not about the amount of gold, it's what you do with it").
+  stripes with black gaps, so what matters is what is done with the gold, not how much.
 
 ## Index
-Sent by the owner on 2026-11-06 as "some deco art" (no comment per image). Several are stock previews
-with watermarks: for reference only, never copied into the app.
+A set of Deco art. Several are stock previews with watermarks: for reference only, never copied into the app.
 
 - `dividers-gold-on-slate-two-columns.jpg`: two columns of horizontal dividers: parallel lines, a centre
   diamond or chevron, hard stepped ends.
@@ -64,11 +61,8 @@ with watermarks: for reference only, never copied into the app.
 - `card-frame-gold-lines.jpg`: a portrait card frame of nested gold lines, diamonds and circles around an
   empty centre.
 
-Sent by the owner with the card back round 3, about a tarot deck's boxes: "This is a design I like
-very much as well. (Not deco, I know). Just to help a bit. These cards and (inner) box art I think
-are awesome!" What makes them awesome, in their words: "The balance of lines and black. The little
-flurishes that emerge, the cut of areas that get their own design. The lines that lead your eye."
-Product photos of someone else's deck: for reference only, never copied into the app.
+A tarot deck's boxes, not Deco. What they carry: the balance of lines and black, little flourishes
+that emerge, areas cut out that get their own design, and lines that lead the eye. Product photos of someone else's deck: for reference only, never copied into the app.
 
 - `medallion-deck-box-teal.jpg`: a box back: a central medallion in a ring of ticks, a star of filled
   petals, rays of varied length with diamonds and dots along them, arched end panels in a filled
@@ -79,10 +73,8 @@ Product photos of someone else's deck: for reference only, never copied into the
   arched corner panels; one with a four-petal medallion in rings of dots, scallops and a zigzag
   border.
 
-Sent by the owner during the card back rounds: "Some other cards that I like. Just use them as
-inspiration. And make something deco and fitting of it. Deco and Egyptian are close. Those can be
-mixed." Then: "Look at what all have in common. Look at the lines, how it works together."
-Product photos of other decks: inspiration only, never redrawn.
+Other decks, Deco and Egyptian (the two are close and mix well). What they carry is what they
+have in common: the lines, and how they work together. Product photos of other decks: inspiration only, never redrawn.
 
 - `egyptian-gold-winged-figure-corner.jpg`: close-up of a black card: a gold winged figure, a frame
   of double lines with a woven border and a fan in the corner, fine dark hatching behind.
@@ -103,13 +95,11 @@ Product photos of other decks: inspiration only, never redrawn.
 - `dense-geometric-star-black-white.jpg`: a black and white back packed edge to edge with geometry:
   a star of triangles around rings, every area filled with its own small pattern.
 
-Sent by the owner for the start card's streams (#195), after a board of flowing deco line work:
-"Here is what I found and liked. I think the short version is: Im more into geometric lines then
-curve. I think this is enough of a sample size to go with. (Keeping the cards I send in mind as
-well.)" Mostly stock images and product photos: for reference only, never copied into the app.
-The `owner-*` photos are the owner's own pieces.
+Geometric line work, gathered for the start card's streams (#195): geometric lines over free
+curves. Mostly stock images and product photos: for reference only, never copied into the app.
+The `piece-*` photos are real pieces of furniture and lamps.
 
-What they share, as the Keeper reads it (to be confirmed by the owner on #195): lines in bundles
+What they share: lines in bundles
 of parallels; curves only as compass arcs and nested arches, never free swirls; fans and sunrises
 that rise from a base; a tall centre, mirrored left to right; many are doors and gates.
 
@@ -134,8 +124,8 @@ that rise from a base; a tall centre, mirrored left to right; many are doors and
   `streamline-house-white-curved-corners.jpg`, `streamline-house-blue-bands.jpg`,
   `streamline-maritime-museum.jpg`, `streamline-stepped-curves-concrete.jpg` (stacked curved steps).
 - Glass and wood: `sconce-stepped-glass-1.webp`, `-2`, `-lit`, `-pair`, `-brass` (frosted glass
-  in stepped fans); `owner-sconces-stepped-glass.jpg`, `owner-sideboard-burr-walnut.jpg`,
-  `owner-cabinet-mirrored-grain.jpg` (burr veneer laid as a mirror image about the centre).
+  in stepped fans); `piece-sconces-stepped-glass.jpg`, `piece-sideboard-burr-walnut.jpg`,
+  `piece-cabinet-mirrored-grain.jpg` (burr veneer laid as a mirror image about the centre).
 - Dividers and frames: `dividers-sunrise-and-rings-on-navy.jpg`, `dividers-thin-on-dark-green.jpg`,
   `dividers-and-corners-gold-on-black.jpg`, `frames-and-dividers-gold-on-slate.jpg`,
   `dividers-black-on-white.jpg`, `dividers-diamonds-on-petrol.jpg`, `dividers-many-gold-on-black.jpg`,
@@ -143,14 +133,13 @@ that rise from a base; a tall centre, mirrored left to right; many are doors and
 - Mood: `underwater-city-hall-green.jpg` (a deco hall under water, all in green),
   `staircase-railing-scrolls.jpeg`.
 
-- `card-back-gold-winged-pair.png`: the gold winged card back, twice. The owner's light touch: solid
+- `card-back-gold-winged-pair.png`: the gold winged card back, twice. The light touch: solid
   gold cut into stripes and gaps, fine frame work, three layers, one mirrored shape round an eye.
 - `card-box-blue-rings.jpg`, `card-back-blue-star.jpg`: a blue box and card back in one colour
   family: one fine pale line over flat tone planes, rhythm of tiny repeats round concentric rings.
-  Not Where Should We Begin (whose build the owner loves, not its styling).
+  Not Where Should We Begin (whose build is the reference there, not its styling).
 - `wswb-card-embossed-dot-texture.jpg`, `wswb-box-open-cards-and-tray.jpg`,
-  `wswb-box-closed-foil-shapes.jpg`: Where Should We Begin, the owner's own copy. The point is the
-  box as the thing and the quality of its materials, not its graphic design (not the owner's
-  taste): heavy rigid board, a magnet flap that closes with a pull, a moulded tray with a place
+  `wswb-box-closed-foil-shapes.jpg`: Where Should We Begin. The point is the
+  box as the thing and the quality of its materials, not its graphic design: heavy rigid board, a magnet flap that closes with a pull, a moulded tray with a place
   for each part, thick card stock with a fine pressed texture that shows when light skims it,
   real foil.

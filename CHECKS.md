@@ -14,9 +14,8 @@ pull requests (`.github/workflows/checks.yml`).
 
 ## Which checks a build runs
 
-Owner, 2026-11-04: "If git runs it, leave it out for everything. Then its only waste.. do the 7
-checks and run the check on the new addition let git do the rest." (Earlier the same evening:
-"Don't run full tests every time. Run what's hit and a small smoke test check.")
+Running by hand what GitHub runs anyway is only waste, so a build runs what its change can reach
+and a small smoke run, and GitHub does the rest.
 
 GitHub runs the full browser suite (about 100 checks, 15 minutes) and the type check + lint on
 every push to main. A build never runs those by hand. Locally it runs only:
@@ -35,8 +34,7 @@ The push lock below still runs the type check + lint by itself on every push to 
 seconds, nobody has to start it): faults it finds never reach the live site.
 
 **After landing:** `main` is live on the website at once, and GitHub's run takes about 15
-minutes. **Small changes don't wait** (owner, 2026-11-05: "Can small changes go around the wait
-on GitHub?" / "Sounds good."): a commit labelled `Change: small`, or one with no app change
+minutes. **Small changes don't wait**: a commit labelled `Change: small`, or one with no app change
 (docs, notes, tests), lands and reports straight away. **Every session starts with GitHub's last
 result on main** (`.claude/hooks/keeper-main-checks.sh`, run by the SessionStart hook, prints it):
 red is fixed before any other work. Medium and large changes still wait: the build looks once

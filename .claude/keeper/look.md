@@ -1,6 +1,6 @@
 # How Between Us looks, moves and reads
 
-What the product is like today and what the owner has settled about it. Read with `vision.md`
+What the product is like today and what is settled about it. Read with `vision.md`
 ("The screen, on every device", "How it looks") and `DESIGN.md`. Where a screen has
 its own file in `design/`, that file holds its details.
 
@@ -9,11 +9,11 @@ its own file in `design/`, that file holds its details.
 - The line under the title and the logo are the source: gold line work in stepped bundles where
   every line ends on something, layered diamonds, symmetry about a
   centre (`design/title-bar.md`). New elements are family of these, or simply pretty.
-- References in `.claude/keeper/references/` give qualities the owner names in them, built from
+- References in `.claude/keeper/references/` give qualities, built from
   this deck's own pieces (`DESIGN.md`, "Overview").
-- Settled by the owner: the logo and its emblem stay as they are unless they ask; the small diamond
+- Settled: the logo and its emblem stay as they are unless the user asks; the small diamond
   belongs to After Dark and elsewhere lives only inside a control, never on a dividing line;
-  chapter and category colours, tints included, change only when they say so.
+  chapter and category colours, tints included, change only when the user says so.
 
 ## The card and the question
 
@@ -42,7 +42,7 @@ its own file in `design/`, that file holds its details.
   for distance.
 - When something grows, line weights stay as chosen so it stays one family; lengths and icons
   grow a little.
-- The owner tests on an Android phone with rotation lock off.
+- Testing is on an Android phone with rotation lock off.
 
 ## Motion
 
@@ -64,8 +64,8 @@ its own file in `design/`, that file holds its details.
 
 ## Showing a design
 
-What has helped the owner judge a round: pictures from current `main` with the live app's own
+What helps a round be judged: pictures from current `main` with the live app's own
 words; today's version first, same crop, card and moment; one phone per option; each picture
-opening in a viewer on a page they can open on their phone; a round after a pick starting from the
+opening in a viewer on a page that opens on a phone; a round after a pick starting from the
 picked picture's own file, shown beside it. Check a long question, an After Dark card and the
 default hand at a real phone browser's height.

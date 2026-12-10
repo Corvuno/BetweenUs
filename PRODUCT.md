@@ -32,7 +32,7 @@ play) is there to discover once you're curious. Phone and computer, often passed
 - Everything else is hidden or layered.
 - No card other than the current one is on screen (Three's three cards are the exception).
 - An element exists on phone, computer and Spotlight alike, or not at all.
-- Card text lives in `questions.js` and is never changed without the owner approving the exact words.
+- Card text lives in `questions.js` and is never changed without the user approving the exact words.
 
 ## Brand Commitments
 

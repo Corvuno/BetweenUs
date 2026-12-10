@@ -2,7 +2,7 @@
 
 A panel of player characters that read proposed cards and say how each lands for them. It gives
 feedback only: it never approves a card, never proposes card text, and every card still goes to the
-owner word for word. Run it in batches of about 20 cards, or one agent per character, so the voices
+user word for word. Run it in batches of about 20 cards, or one agent per character, so the voices
 don't wear down.
 
 ## The characters
