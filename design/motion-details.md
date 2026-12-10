@@ -78,13 +78,13 @@ Draw's gold (`--bd-a/--bd-b`) moves in .2s like the rest of the button; only the
 (`.hold-mode`) eases in .6s.
 
 ## Hints
-Every hint in the app goes the same way (owner: "uniformity"; a hint vanishing at once made what
-was under it jump, "weird and jarring"). A hint retires once its control has worked
+Every hint in the app goes the same way, so hints read as one thing; a hint vanishing at once
+makes what was under it jump. A hint retires once its control has worked
 (`hintRetire`, `state.js`), then waits while any finger or button is down and while a mouse is
 on its control; 0.4s after hands are off, its words fade (.6s) and, where it takes room in a
 list, it folds shut (.7s, starting .3s in, while the words are half gone), so what is under it
 slides up; about a second in all, on `--ease-move`. It is timed to be seen leaving, not to be
-quick (owner: a .18s fade was "way too short to work"): it goes once per device and nobody waits
+quick (a .18s fade is too short to be seen): it goes once per device and nobody waits
 on it. The three values are `--hint-fade`, `--hint-fold`, `--hint-fold-at` in `styles.css`. "· tap to change" folds sideways. The hints under the words beside the card (Ways to
 play, Spotlight, Save) only fade: they keep their room so the card never moves. Show hints again
 brings them back the same way. Folding uses `interpolate-size`; where a browser lacks it the

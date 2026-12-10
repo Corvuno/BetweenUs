@@ -5,7 +5,7 @@ look in `styles.css`, "The bar under the name"). It is where the app's look come
 is the logo: the two overlapping diamonds, which are "between us", with the copper diamond where they
 overlap.
 
-## What the owner settled
+## Settled
 
 - It has today's presence and depth from layers: bold, firm and fine lines together, each with a job, and
   round shapes against the angular logo. The logo stays the centre and is held by the lines, never floating.

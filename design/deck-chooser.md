@@ -76,8 +76,7 @@ the choices. Cards keeps 5, 10, 20 and All (All shows outside Arc).
   and full with a lit line beneath it, the dots between the middle and the chosen one lit. An invisible range input
   over the dots takes touch, a tap on a dot, keys and screen readers. A preset moves it; nothing else does.
 - **Their hints** (`.seg-hint`, `HINTS` entries `shuffle`, `cards`, `three` and `lean` in `state.js`): one text under each
-  setting's choices, aligned with them, Bodoni italic `--fs-3` in `--stone`; phone and computer alike. Words, chosen by
-  the owner: under Shuffle "Arc lets the questions go deeper step by step and come back up by the last card.
+  setting's choices, aligned with them, Bodoni italic `--fs-3` in `--stone`; phone and computer alike. Words: under Shuffle "Arc lets the questions go deeper step by step and come back up by the last card.
   Random: any order."; under Cards "how many questions before a pause"; under Three "Each draw shows three questions;
   you pick the one you ask or answer."; under About "Towards You: more questions about the one answering. Towards Us:
   more about the two of you." Each goes for good once its own setting is changed; "Show hints again" brings all back.
@@ -90,7 +89,7 @@ side, no fill; it closes the sheet and draws. Hover cream, press scales to .98.
 ## The pick marks, by kind
 - Presets, Shuffle, Cards, Three, About and Colbert / The 36 when off or on show the pick with a lit line beneath the
   word (or the row); chapters and categories carry it along their top. Off is a faint line in the item's own colour.
-- **Lightened word colours** (text only, this sheet only, owner-approved). The real colours are too dark to read as
+- **Lightened word colours** (text only, this sheet only). The real colours are too dark to read as
   small text, so `--tc` / `--lit` is a lighter version of the same hue: World #3b8c68 (real #2d6a4f), Roots #9f7755
   (#866448), Deep #6979c3 (#4e60b8), Raw #008b9d (#008495), Shadow #837899 (#615874), Us: Intimate #cd5861 (#a13039),
   Flesh #c45b81 (#832f4d), Carnal #db4b52 (#8d1c22), Bare #dc3b96 (#b52074), Kink #ce4d9e (#742055), Close friends

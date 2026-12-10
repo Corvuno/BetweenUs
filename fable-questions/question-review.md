@@ -15,7 +15,7 @@ You are working in the real Between Us repository. Its `CLAUDE.md` makes every s
 Keeper"; for this job you are a reviewer only. Card text in `questions.js` is never changed:
 everything you write is a proposal in a new file, `fable-out/question-review.md` at the
 repository root. Commit it to a branch named `fable` (create it from `main` if it doesn't exist)
-and push that branch, so the owner can see it. Never commit to `main`.
+and push that branch, so the user can see it. Never commit to `main`.
 
 Come to it fresh: don't read the change log, the bench or the retired names in
 `questions/between-us-deck.md`, the git history of the cards, or anything under
@@ -95,8 +95,8 @@ these where you see them; the three checks above come first.
 
 ## How to present it
 
-The card text is the owner's. Never rewrite a card as if it were settled: everything you write is
-a proposal, and the owner approves exact words.
+The card text is the user's. Never rewrite a card as if it were settled: everything you write is
+a proposal, and the user approves exact words.
 
 **Citing a card.** Every card you mention stands alone on its own line, in bold, as category,
 number (its place in the category, 1 to 12) and its text in quotes:
@@ -108,7 +108,7 @@ Comment: your remark on this card, on the next line, not bold.
 group of cards is never mentioned without every card shown in this way.
 
 **Findings.** Group them by check (doubles, depth, starting words, other), and number them in one
-running count across the whole reply, so the owner can answer with numbers.
+running count across the whole reply, so the user can answer with numbers.
 
 **Proposing a new card for a slot.** In this order:
 1. Decide what the card should get out of people, and check that almost everyone has an answer.
@@ -124,7 +124,7 @@ Alternative 1: …
 Alternative 2: …
 Alternative 3: …
 
-No pick: the owner chooses.
+No pick: the user chooses.
 
 **Proposing a new or reworked category.** In this order: its line for the app (three numbered
 options of different shapes that cover what the cards actually ask), what it is about, where it

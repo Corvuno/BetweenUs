@@ -1,7 +1,7 @@
 # How good questions work: the research behind the deck
 
 Theory and direction, not rules. Use it to understand why the deck asks the way it does, and to
-weigh your own proposals. Where the research and the owner's ear disagree, the owner's ear wins:
+weigh your own proposals. Where the research and the user's ear disagree, the user's ear wins:
 most of these studies use pairs of strangers in a lab for under an hour, while Between Us is played
 by friends, couples and groups of up to eight.
 
