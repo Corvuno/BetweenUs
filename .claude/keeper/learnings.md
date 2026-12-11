@@ -23,6 +23,12 @@ quotes, dates or moods.
   their progress marks, and called the round worth it, while turning down the table as an object. Why:
   each world was drawn whole, so its parts were made to belong to something; the user picks
   parts across worlds when each part carries the world it came from.
+- **The user file kept personal.** Given the Keeper rewritten around the user as a role, with the
+  user file still holding this user's habits (reading on a phone, numbered questions) without a
+  name, and the Keeper's note that this is what makes it fit. Agreed, and the user added that
+  filling in those habits should be a step offered when the Keeper is installed in a product.
+  Why: the habits are what make the Keeper fit one person, so a new user needs a way to give
+  theirs from the start instead of inheriting someone else's.
 
 ## Went wrong
 
