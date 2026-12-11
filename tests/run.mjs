@@ -3667,10 +3667,9 @@ async function run() {
         assert(n.visible && n.text === 'Saved as a file' && !n.undo, `${name}: Save note: ${JSON.stringify(n)}`);
         assert(n.box.l >= 0 && n.box.r <= vp.width && n.box.t >= 0 && n.box.b <= vp.height, `${name}: the note is off screen: ${JSON.stringify(n.box)}`);
         assert(n.box.t >= asked.bottom || n.box.b <= asked.top || n.box.r <= asked.left || n.box.l >= asked.right, `${name}: the note covers the question: ${JSON.stringify([n.box, asked])}`);
-        if (name === 'computer') {   // the title stands at the top there: the note stands over the hand's count under the card
-          const t = await pg.evaluate(() => { const r = document.getElementById('ticker').getBoundingClientRect(); return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; });
-          assert(Math.abs((n.box.l + n.box.r) / 2 - t.x) < 2 && Math.abs((n.box.t + n.box.b) / 2 - t.y) < 2, `${name}: the note is not on the ticker: ${JSON.stringify([n.box, t])}`);
-        } else assert(n.box.b < vp.height / 3, `${name}: the note is not at the top of the screen: ${JSON.stringify(n.box)}`);
+        // on every layout the note stands over the hand's count, centred on the ticker
+        const t = await pg.evaluate(() => { const r = document.getElementById('ticker').getBoundingClientRect(); return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; });
+        assert(Math.abs((n.box.l + n.box.r) / 2 - t.x) < 2 && Math.abs((n.box.t + n.box.b) / 2 - t.y) < 2, `${name}: the note is not on the ticker: ${JSON.stringify([n.box, t])}`);
         assert((await noteOver(pg)).length === 0, `${name}: the note sits over ${await noteOver(pg)}`);
         await noteGone(pg, 4000);
         await tapSaveForLater(pg); await pg.waitForTimeout(500);
@@ -4690,9 +4689,9 @@ async function run() {
     } finally { await pc.ctx.close(); }
   });
 
-  await check('note on a computer: Start over\'s note stands clear of the title and the card, between Back and Next card', async () => {
-    for (const vp of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }]) {
-      const { ctx, pg } = await freshApp({ viewport: vp, hasTouch: false });
+  await check('note on every layout: Start over\'s note stands clear of the title, the card and every control, on phones upright and sideways and on computers', async () => {
+    for (const vp of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }, { width: 360, height: 640 }, { width: 412, height: 915 }, { width: 844, height: 390 }, { width: 640, height: 360 }]) {
+      const { ctx, pg } = await freshApp({ viewport: vp, hasTouch: vp.width < 900 });
       try {
         await pg.locator('#btn-next').click(); await pg.waitForTimeout(1600);
         await pg.locator('#btn-menu').click(); await pg.waitForTimeout(900);
@@ -4700,9 +4699,10 @@ async function run() {
         const r = await pg.evaluate(() => {
           const box = s => document.querySelector(s).getBoundingClientRect();
           const n = box('#note'), hit = o => o.left < n.right && o.right > n.left && o.top < n.bottom && o.bottom > n.top;
-          return { visible: document.getElementById('note').classList.contains('visible'), title: hit(box('.title')), sub: hit(box('.subtitle')), card: hit(box('#card')), back: hit(box('#btn-prev')), next: hit(box('#btn-next')) };
+          const controls = [...document.querySelectorAll('button, a[href], input')].filter(el => !el.closest('#note') && el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && hit(el.getBoundingClientRect())).map(el => el.id || el.className);
+          return { visible: document.getElementById('note').classList.contains('visible'), title: hit(box('.title')), sub: hit(box('.subtitle')), card: hit(box('#card')), controls, inside: n.left >= 0 && n.right <= innerWidth && n.top >= 0 && n.bottom <= innerHeight };
         });
-        assert(r.visible && !r.title && !r.sub && !r.card && !r.back && !r.next, `${vp.width}x${vp.height}: ${JSON.stringify(r)}`);
+        assert(r.visible && r.inside && !r.title && !r.sub && !r.card && !r.controls.length, `${vp.width}x${vp.height}: ${JSON.stringify(r)}`);
       } finally { await ctx.close(); }
     }
   });

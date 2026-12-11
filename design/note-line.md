@@ -26,18 +26,19 @@ A note shows only when the action did something: Save with an empty list says no
 ## Place
 - `position:fixed`, one element in the page, `z-index` 1000: above the dimming overlay, every sheet and the
   full-screen Spotlight.
-- Phone: horizontally centred, at the top: 16px or the notch's inset plus 8px, whichever is more. That
-  is the band above the title, where no control sits: it never covers Next card, Spotlight, Menu, Back
-  or a sheet's buttons, so a tap meant for them cannot land on Undo. It never reaches the question.
-- Computer: the title stands at the top of the screen, and the band under it is too narrow on a laptop,
-  so the note stands over the hand's count, centred on the ticker under the card, between Back and
-  Next card (`placeNote` in `ui.js` sets `--note-x` and `--note-top`). It covers neither the name, the
-  card nor a control, and says what just happened to the evening where the evening's count is.
-- Known: on a phone held sideways the card fills the middle from the top, so the note covers the
-  card's top frame (not its words); on a 360x640 phone it covers the title.
-  Checked on 360x640, 412x915 and 1440x900, with no sheet open and with Played open (the checks assert
-  that its box overlaps no visible button, link or field, and not the question). With the computer's
-  side panel open the note's edge can touch the panel's edge, never its buttons.
+- Over the hand's count, centred on the ticker (`placeNote` in `ui.js` sets `--note-x`, `--note-top` and
+  `--note-max`), on every layout. It is the one place that is free of the name, the card and every control on
+  a phone upright (between the card and the bottom row), a phone sideways (the head of the strip beside the
+  card) and a computer (between Back and Next card), and it says what just happened to the evening where
+  the evening's count is. Sideways the note keeps to the strip's width and wraps there rather than reach
+  over the card; Undo keeps its 48px.
+- While a phone sheet is open (the menu, Played, Favourites, Ways to play, The Deck) the sheet covers the
+  count, so the note stands at the top of the screen instead, centred, 16px or the notch's inset plus 8px
+  down, over the dimmed screen above the sheet. A computer's panels open from the side and leave the count
+  in view.
+- So a tap meant for a control can never land on Undo, and the note never reaches the question. The checks
+  assert that its box overlaps no visible button, link or field, nor the title, the card or the question,
+  on 360x640, 412x915, 844x390, 640x360, 1024x768, 1280x720 and 1440x900, and with Played open.
 
 ## Timings
 - Appears and leaves with opacity and a 6px drop (from above), 250ms `--ease-out`. Under reduced motion: opacity

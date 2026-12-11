@@ -1086,20 +1086,24 @@ body.showing-hand-summary #btnSave{display:flex;}
 
 /* ── THE NOTE — one short line that says what just happened (design/note-line.md) ── */
 .note{
-  position:fixed;left:var(--note-x,50%);top:var(--note-top,max(16px,calc(env(safe-area-inset-top) + 8px)));z-index:1000;   /* --note-x, --note-top: ui.js placeNote (a computer) */
-  display:flex;align-items:center;gap:18px;width:max-content;max-width:calc(100vw - 32px);text-align:center;
-  transform:translateX(-50%) translateY(-6px);opacity:0;pointer-events:none;
+  position:fixed;left:var(--note-x,50%);top:var(--note-top,50%);z-index:1000;   /* centred on the hand's count: --note-x, --note-top, --note-max from ui.js placeNote */
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 18px;width:max-content;max-width:var(--note-max,calc(100vw - 32px));text-align:center;
+  transform:translate(-50%,calc(-50% - 6px));opacity:0;pointer-events:none;
   background:var(--card-bg);border:1px solid rgba(201,168,76,.5);box-shadow:0 4px 24px rgba(0,0,0,.5);
   padding:0 24px;min-height:48px;
   font-family:'Jost',sans-serif;font-size:var(--fs-1);letter-spacing:var(--track-1);text-transform:uppercase;color:var(--gold-l);
   transition:opacity .25s var(--ease-out),transform .25s var(--ease-out);
 }
-.note.visible{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0);}
+.note.visible{opacity:1;pointer-events:auto;transform:translate(-50%,-50%);}
 #noteText:empty{display:none;}
 .note button{white-space:nowrap;background:none;border:none;padding:15px 0;font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--gold);cursor:pointer;
   text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;}
 @media (hover:hover) and (pointer:fine){.note button:hover{color:var(--cream);}}
-@media (prefers-reduced-motion:reduce){.note,.note.visible{transform:translateX(-50%);transition:opacity .25s linear;}}
+/* a phone sheet (the menu, Played, The Deck…) covers the count: while one is open the note stands at the top of the screen, above the sheet */
+:root:not(.pc) body:has([id$="Drawer"].open,#cat-area.sheet-open) .note{left:50%;top:max(16px,calc(env(safe-area-inset-top) + 8px));max-width:calc(100vw - 32px);transform:translate(-50%,-6px);}
+:root:not(.pc) body:has([id$="Drawer"].open,#cat-area.sheet-open) .note.visible{transform:translate(-50%,0);}
+@media (prefers-reduced-motion:reduce){.note,.note.visible{transform:translate(-50%,-50%);transition:opacity .25s linear;}
+  :root:not(.pc) body:has([id$="Drawer"].open,#cat-area.sheet-open) :is(.note,.note.visible){transform:translateX(-50%);}}
 
 /* hide spice glyph when SPICE_AVAILABLE=false */
 .spice-hidden{display:none!important;}

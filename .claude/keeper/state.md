@@ -66,6 +66,5 @@ settings (#157), the faint names (#168), a design mood board for controls and th
 - The three swipe-back tests fail when run on their own (`--only=swipe`) and pass in the full run.
 - "Spotlight's place (computer)" sometimes fails in an `--only=computer` run and passes on a rerun.
 - "Menu on a computer" fails now and then: it looks at the panel 120 ms after the click.
-- On a phone held sideways the note covers the card's top frame, and on a 360x640 phone it covers the title: the top band is free only on taller phones.
 - Seven design connectors fail at the start of every session, and the five design-skill plugins
   named in the settings do not load in cloud sessions.

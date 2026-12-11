@@ -1400,19 +1400,27 @@ function placeSheet() {
   app.style.setProperty('--title-gap', Math.round(w / 2 + 14) + 'px');
   placeNote(y);
 }
-/* The note (design/note-line.md) stands in the empty band above the title. On a computer the title stands at the top of the
-   screen and the band under it can be too narrow for the note, so there it stands over the hand's count, centred on the
-   ticker under the card: never on the name, the card or a control, and it says what just happened to the evening where the
-   evening's count is. */
+/* The note (design/note-line.md) stands over the hand's count, centred on the ticker, on every layout: the one place that is
+   free of the name, the card and every control on a phone upright, a phone sideways and a computer, and it says what just
+   happened to the evening where the evening's count is. Sideways the ticker heads the strip beside the card, so the note
+   keeps to the strip's width (and wraps there) instead of reaching over the card. */
 /** @param {(el: HTMLElement) => number} y the layout place, untouched by the fade-in moves */
 function placeNote(y) {
-  const note = document.getElementById('note'), ticker = document.getElementById('ticker');
-  if (!note) return;
-  if (!ticker || !document.documentElement.classList.contains('pc')) { note.style.removeProperty('--note-top'); note.style.removeProperty('--note-x'); return; }
-  let x = 0;
-  for (let el = /** @type {HTMLElement|null} */ (ticker); el; el = /** @type {HTMLElement|null} */ (el.offsetParent)) x += el.offsetLeft;
-  note.style.setProperty('--note-top', Math.round(y(ticker) + (ticker.offsetHeight - note.offsetHeight) / 2) + 'px');
-  note.style.setProperty('--note-x', Math.round(x + ticker.offsetWidth / 2) + 'px');
+  const note = document.getElementById('note'), ticker = document.getElementById('ticker'), card = document.getElementById('card');
+  if (!note || !ticker || !card) return;
+  const x = /** @param {HTMLElement|null} el */ el => {   // layout place across, as y is down
+    let n = 0;
+    for (; el; el = /** @type {HTMLElement|null} */ (el.offsetParent)) { n += el.offsetLeft; }
+    return n;
+  };
+  const tx = x(ticker), ty = y(ticker), cx = x(card), cy = y(card);
+  const mid = tx + ticker.offsetWidth / 2, edge = 16;
+  const sideBySide = cy < ty + ticker.offsetHeight && cy + card.offsetHeight > ty;   // the card shares the ticker's height
+  const left = sideBySide && cx + card.offsetWidth <= tx ? cx + card.offsetWidth + edge / 2 : edge;
+  const right = sideBySide && cx >= tx + ticker.offsetWidth ? cx - edge / 2 : innerWidth - edge;
+  note.style.setProperty('--note-x', Math.round(mid) + 'px');
+  note.style.setProperty('--note-top', Math.round(ty + ticker.offsetHeight / 2) + 'px');
+  note.style.setProperty('--note-max', Math.floor(2 * Math.min(mid - left, right - mid)) + 'px');
 }
 placeSheet();
 if (document.fonts) document.fonts.ready.then(placeSheet);
