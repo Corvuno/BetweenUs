@@ -44,11 +44,3 @@ quotes, dates or moods.
 - **Layout details in the vision.** Given vision and taste notes that said where buttons sit.
   Blocked ordinary changes such as moving a menu item. Why: those files give direction; placement
   belongs in `design/`.
-- **Old records kept beside the live files.** After the files were rewritten about the product,
-  about a hundred round records and agreements were left that still quoted the user and said who
-  decided what. The user: a record whose decisions the live files already hold can go, and a record
-  that guides a new build becomes a guide without quotes; this note is for the Keeper's clean-up.
-  Why: the Keeper writes a record per round and never retires it, so quotes and "who asked" pile up
-  in the repo after the decision has moved into the code, `design/` and the backlog. A round ends
-  by moving what it settled into the live files; what is left of it is only drawings or code a
-  live file still builds from, described as what it is.
