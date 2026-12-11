@@ -1,6 +1,6 @@
 // Keeps the rule files lean: they say how things work now, never how they got there.
 // Fails on a date or a history marker in a rule file. Size is not limited, only signalled.
-// Records belong in .claude/keeper/agreements/ or .claude/keeper/history/ (not checked).
+// Drawings and code kept for later builds live in .claude/keeper/agreements/ (not checked).
 //   node scripts/check-rules.mjs
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -52,7 +52,7 @@ for (const file of files) {
 if (problems.length) {
   console.error('Rule files must say how things work now, without history (CLAUDE.md, "Rule files stay lean"):');
   for (const p of problems) console.error(`  ${p}`);
-  console.error('Rewrite the rule as it is now; history lives in git, records in .claude/keeper/history/.');
+  console.error('Rewrite the rule as it is now; history lives in git.');
   process.exit(1);
 }
 console.log(`Keeper files: ${files.length} files, ${total} bytes, no history.`);

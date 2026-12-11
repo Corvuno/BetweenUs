@@ -1,5 +1,5 @@
 // Round 7: four directions, each built on a different principle. Field 1640 x 1000 fills the frame's inner line.
-// All follow what the user's references share: nothing floats, one figure edge to edge, lines echo
+// All follow what the design references share: nothing floats, one figure edge to edge, lines echo
 // the shape beside them, three weights, each area its own fill, the window is the shape the design leaves.
 const W = 1640, H = 1000, CX = 820, CY = 500;
 const GOLD = '#c9a84c';

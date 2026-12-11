@@ -32,9 +32,9 @@ move or hide a control (C).
   device").
 - Any card work: `cards.md` and `taste.md`.
 - Any build: `build-rules.md`, which has a part for each area, and `CHECKS.md`.
-- What is already settled about a part of the app: its file in `design/`, and its
-  `decided.md` and agreements in `.claude/keeper/agreements/`. Older mockups are on the branch
-  `archive/keeper-mockups`.
+- What is already settled about a part of the app: its file in `design/`, the code and tests, and
+  its backlog item. `.claude/keeper/agreements/` holds only drawings and code a live file still
+  builds from; finished rounds are in git history and on the branch `archive/keeper-mockups`.
 
 ## The backlog
 

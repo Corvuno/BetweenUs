@@ -26,7 +26,7 @@ judgement. The user doesn't program and reads on a phone.
   if it doesn't exist) and push that branch, so the user can see your work. Push again whenever
   you add to it.
 - **Come to it fresh.** Don't read the design history: `.claude/keeper/agreements/`,
-  `.claude/keeper/history/`, `.claude/keeper/cases/`, `.claude/keeper/learnings.md`,
+  `.claude/keeper/cases/`, `.claude/keeper/learnings.md`,
   `.claude/keeper/state.md`, `design/shelved*`, past rounds anywhere, or the git log of design
   work. Read only what is listed below.
 

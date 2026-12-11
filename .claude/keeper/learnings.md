@@ -139,3 +139,11 @@ quotes, dates or moods.
   the product. A wish becomes what the app is, said plainly; an idea stays specific only where
   making it generic would weaken it. The Keeper speaks of "the user" as a generic role, never of
   a named person and never of "the owner". Taste lives only as references.
+- **Old records kept beside the live files.** After the files were rewritten about the product,
+  about a hundred round records and agreements were left that still quoted the user and said who
+  decided what. The user: a record whose decisions the live files already hold can go, and a record
+  that guides a new build becomes a guide without quotes; this note is for the Keeper's clean-up.
+  Why: the Keeper writes a record per round and never retires it, so quotes and "who asked" pile up
+  in the repo after the decision has moved into the code, `design/` and the backlog. A round ends
+  by moving what it settled into the live files; what is left of it is only drawings or code a
+  live file still builds from, described as what it is.
