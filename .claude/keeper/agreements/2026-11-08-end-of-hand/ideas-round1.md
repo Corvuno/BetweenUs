@@ -12,6 +12,6 @@ C. The evening keeps itself.
 No save button at the pause or anywhere a player has to remember: the app keeps the evening as you play, so closing the browser loses nothing, and it is waiting in Played next time. Taking it out as a file stays in Played. The first time a kept evening is waiting, one line says so.
 Why it is good: zero taps, nothing to learn, and it fits evenings that end at a random moment. Cost: it changes how saving works, not only the looks.
 
-In all three, Change leaves the end of a hand (Keeper proposal, named to the owner): The Deck stays one tap away through "Selected deck" above the card.
+In all three, Change leaves the end of a hand (Keeper proposal, named to the user): The Deck stays one tap away through "Selected deck" above the card.
 
 Gate: PASS (2026-11-08, fresh gate, these three files only).

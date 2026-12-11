@@ -1,6 +1,6 @@
 # The bar under the mark breathes along — agreement, 2026-10-18
 
-Owner: "if the bar underneath it breathed along with it, it becomes a reflection instead of a
+The user: "if the bar underneath it breathed along with it, it becomes a reflection instead of a
 random bar." Area: B) looks only.
 
 - The bar under the card-back mark (`.cb-rule`) breathes in exact step with the mark's centre

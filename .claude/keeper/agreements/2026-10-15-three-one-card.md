@@ -1,12 +1,12 @@
 # Three becomes one card — 2026-10-15
 
-Owner's wish: the Three screen (pick one of three, normal screen) is "too much" — three
+The wish: the Three screen (pick one of three, normal screen) is "too much" — three
 boxed, shadowed, stepped cards. It should be one card split three ways, taking the card
 from an earlier mockup and the category lines from Full screen, without the numbers (no
 hierarchy between the three). Area: B (looks). A (deck) and C (how picking works) don't
 change.
 
-Round 1: https://claude.ai/artifact/BCxyHQUfp5BTPyGNgFeMMc — owner chose option C.
+Round 1: https://claude.ai/artifact/BCxyHQUfp5BTPyGNgFeMMc — the user chose option C.
 Exact CSS of the chosen option: the mockup's option-C.css (copied into the builder brief).
 
 What changes (normal screen, phone and desktop):

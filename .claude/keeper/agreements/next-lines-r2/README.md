@@ -1,8 +1,8 @@
 # The lines beside Next card — round 2
 
-Page shown to the owner: https://claude.ai/artifact/TjKX23GW7TqWXpHj9qRjn5
+Page shown to the user: https://claude.ai/artifact/TjKX23GW7TqWXpHj9qRjn5
 
-The owner on round 1: "That's not exactly what the other one had. Take that design remove the colour
+The user on round 1: "That's not exactly what the other one had. Take that design remove the colour
 and show me how that would look." "The other one" is the bar's round 2 option 3, streamline bands
 (`agreements/title-bar-r2`).
 

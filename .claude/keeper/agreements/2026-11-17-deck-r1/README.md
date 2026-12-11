@@ -1,7 +1,7 @@
 # The Deck, round 1: three directions as sketches (#183)
 
-Owner: "Got better plans for it?" and, after the Keeper had argued the item closed, "I was
-waiting for a new menu design". No complaint about The Deck: curiosity. What the owner does
+The user: "Got better plans for it?" and, after the Keeper had argued the item closed, "I was
+waiting for a new menu design". No complaint about The Deck: curiosity. What the user does
 there: change chapters and categories; Shuffle sometimes, Cards for group size, Three mostly from
 the menu. People handed the app pick presets, chapters and categories without explanation.
 
@@ -18,7 +18,7 @@ phone:
    at the top shows place and what is in. Costs: changing categories in several levels means
    several swipes; Beneath the Surface only just fits.
 
-The Keeper's own pick: 1, with 2 as the one to draw further if the owner wants a new picture.
+The Keeper's own pick: 1, with 2 as the one to draw further if the user wants a new picture.
 
 `sketches.html` holds the three sketches; `render.mjs` takes the pictures and the live sheet.
 Page sent: https://claude.ai/artifact/A5W7AS56hYFtD7Zdoi6pBS

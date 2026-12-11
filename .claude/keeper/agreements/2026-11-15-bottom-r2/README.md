@@ -1,8 +1,8 @@
 # The phone's bottom, round 2: the bar drawn (#160)
 
-Owner on round 1: "Do you think these designs are better?" The Keeper's answer: they work better
+The user on round 1: "Do you think these designs are better?" The Keeper's answer: they work better
 and do not look better; the bar was a strip cut in three boxes, close to the row of buttons turned
-down before, and an outline sketch cannot be judged for looks. The owner gave no pick between the
+down before, and an outline sketch cannot be judged for looks. The user gave no pick between the
 two arrangements; the Keeper went on with its own pick (the hand on the bar).
 
 One design, laid over the live app beside today's screen on a small, an ordinary and a tall phone,

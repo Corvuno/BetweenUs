@@ -4,7 +4,7 @@ Shown: https://claude.ai/artifact/RGmM6SMRw7iaHcvdyKmapW (the live start card on
 drawing from `backs.js` laid over it, still and arriving, beside today's back). Round 1 (five options
 drawn from the notes before the read) was turned down in full: https://claude.ai/artifact/DqydEB2Mxdiso83tENSQs2
 
-Owner before this round: "Im more into geometric lines then curve." The back stays wide, centred and
+The user before this round: "Im more into geometric lines then curve." The back stays wide, centred and
 mirrored: "Its a card not a graphic. Also: look at the egyptian cards, they do this well." The eye is
 "a tad to much iluminati for this game", so something between the circles and a door. "When doing
 different colours together: DONT MIX THEM. one area one colour." "I do like the colours green and

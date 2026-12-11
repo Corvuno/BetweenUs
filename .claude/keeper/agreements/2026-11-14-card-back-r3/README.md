@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/EDr6bYaachLsdJbsnMDh5v (the live start card with the drawing from
 `backs.js` laid over it and the name added under the logo, phone and computer, beside today's back).
 
-Owner on round 2: the name and logo on the back, "Is about what happens in the card this is
+The user on round 2: the name and logo on the back, "Is about what happens in the card this is
 decoration, flurish." "2 it was a better direction. I didn't like it fully. These are a waste of
 effort.. Look at the back of the card i said i like and look at your work. What do you notice.
 What's different?" "It's still background. It should hold its more subtle lines, else it will be

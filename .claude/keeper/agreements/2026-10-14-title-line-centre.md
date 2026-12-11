@@ -1,6 +1,6 @@
 # The line under the title takes the logo's centre — 2026-10-14
 
-Approved by the owner on 2026-10-14, after mockup round 3
+Approved by the user on 2026-10-14, after mockup round 3
 (https://claude.ai/artifact/PdChQUyAyQBEH7QQohioTu, option "B, lines centred").
 Earlier rounds in this session were quick sketches sent as images.
 
@@ -8,7 +8,7 @@ Earlier rounds in this session were quick sketches sent as images.
 
 The logo and the line under the title were meant to be family, but their centres looked
 very different: the logo's two diamonds overlap deeply around a big filled centre, the
-line's only touched around a small chip. The owner: the line is "a flourish, an ornament,
+line's only touched around a small chip. The user: the line is "a flourish, an ornament,
 else it becomes a thing" — it echoes the logo, it doesn't compete with it. That is also why
 the extra-line version (more bands, closest to the logo's structure) was turned down: liked,
 but too much.

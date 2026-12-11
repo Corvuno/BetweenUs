@@ -1,6 +1,6 @@
 # Hand size, dials, Arc, and the missing category title — 2026-10-14
 
-Owner's bug report: picking 5 drew 4/3/1 and sometimes 5; picking All drew 7, then 4,
+The bug report: picking 5 drew 4/3/1 and sometimes 5; picking All drew 7, then 4,
 then something else; the category title vanished from the card "when mucking about with
 Twist and fullscreen". Agreed in the session of 2026-10-14. Area: C (how the app works).
 A (deck) and B (looks) don't change.

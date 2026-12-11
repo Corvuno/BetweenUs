@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/QCM1RmhgfUKDA6Lb1VS8jW (the live start card with each drawing from
 `backs.js` laid over it, phone and computer, beside today's back).
 
-Reference: `card-frame-gold-lines.jpg`. Owner before this round, on what pulls in it: "It feels like
+Reference: `card-frame-gold-lines.jpg`. The user before this round, on what pulls in it: "It feels like
 the ultimate clash of deco elements. I like that." On today's back: "It's not wrong. This is nicer to
 look at." "Lattice may go." The double frame stays as the outer edge "if that works. Yes if it
 interferes it goes."

@@ -240,7 +240,7 @@ body{
 
 /* ── START CARD ── the back of the card, shown before the first draw
    (card.js setStartBack toggles .is-start on #card).
-   Owner's "B · Lattice" back, redrawn to sit on the card itself: the lattice
+   The user's "B · Lattice" back, redrawn to sit on the card itself: the lattice
    runs out to the card edge and a calm window in the card's own ground colour
    is cut out of it, with a double line (one outer, one thin inner). No corner brackets — those belong to the front. Sizes scale off
    the card's height (cqh); the lattice tile steps up with the card so the
@@ -317,7 +317,7 @@ body{
 body.showing-hand-summary .card-question{
   user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;
 }
-/* Phones: the card is a real playing card laid on its side (the owner's reference
+/* Phones: the card is a real playing card laid on its side (the user's reference
    card, 556×360) and never grows. Text is sized
    so every normal card fits; anything longer (The 36) scrolls inside the
    card instead of stretching it. overflow:hidden on .card is what stops
@@ -507,7 +507,7 @@ body.showing-hand-summary .card-question{
 }
 .cb-fermata .dm,.im-wrap .dm{fill:var(--im-color);stroke:none;}
 .card.is-intermezzo .cb-rule{background:linear-gradient(90deg,transparent,var(--im-color),transparent);}
-/* The card closes (message to Intermezzo; deck.js endMessageToIntermezzo, owner 2026-10-28, mockup version 4).
+/* The card closes (message to Intermezzo; deck.js endMessageToIntermezzo, the user 2026-10-28, mockup version 4).
    The message fades; the back's own lattice grows in as a ring thickening inward from the card's edges and its
    double frame draws round from the top centre; the finished back holds with an empty window; then the pause mark
    draws (--lead pushes its drawing back to that moment) and the word INTERMEZZO fades in after the back is up.
@@ -1556,7 +1556,7 @@ body.tok-taught .tok-hint{display:none;}
 .cat-area :is(.mode-btn.active,.shuffle-toggle-opt.active,.limit-btn.active)::before,
 .cat-area .toggle-btn.on .cat-dot{opacity:1;}
 .cat-area :is(.mode-btn.active,.toggle-btn.on,.shuffle-toggle-opt.active,.limit-btn.active)::after{opacity:.7;}
-/* word colours lightened for this sheet only (owner-approved 2026-10-19); the real colours stay in
+/* word colours lightened for this sheet only (approved 2026-10-19); the real colours stay in
    config.js and everywhere else. Each is the least lightening that reaches 4.5:1 on the sheet (#161310). */
 .toggle-btn[data-level="world"]{--tc:#3b8c68;}
 .toggle-btn[data-level="roots"]{--tc:#9f7755;}
@@ -1570,7 +1570,7 @@ body.tok-taught .tok-hint{display:none;}
 .toggle-btn[data-level="kinks"]{--tc:#ce4d9e;}
 .mode-btn[data-mode="latenight"]{--tc:#8875aa;}
 
-/* ── THE DECK, DOCKED (a computer with a mouse, owner 2026-10-29: "the panel beside the card") ──
+/* ── THE DECK, DOCKED (a computer with a mouse, the user 2026-10-29: "the panel beside the card") ──
    On a wide window with a mouse The Deck is a panel docked to the right edge instead of a window
    over the card. No scrim: the card stays in view and the main screen makes room: the body's right
    padding grows by the panel's width and the app (width: 100% of that room, --pcW) eases left with the
@@ -1771,7 +1771,7 @@ body.hint-save-taught #btnSave .row-hint{visibility:hidden;}
     display:flex;align-items:center;justify-content:center;}
   .card-area{width:min(100cqw, calc(100cqh * 556 / 360));aspect-ratio:556/360;flex:none;}
   .card{width:100%;height:100%;aspect-ratio:auto;max-width:none;margin:0;container-type:inline-size;overflow:hidden;}
-  /* the card's details on a big card (owner's option C, 2026-10-21): a heavier top line with a sharp glint at the sheen's
+  /* the card's details on a big card (the user's option C, 2026-10-21): a heavier top line with a sharp glint at the sheen's
      peak and ends fading over a fixed run, 1.5px corner marks with longer arms, a slightly bigger star */
   .c-accent{height:clamp(5px,.48cqw,6px);
     -webkit-mask:linear-gradient(to right,transparent 0,#000 clamp(56px,6cqw,80px) calc(100% - clamp(56px,6cqw,80px)),transparent 100%);
@@ -1842,7 +1842,7 @@ body.hint-save-taught #btnSave .row-hint{visibility:hidden;}
   .chapter{--ch-rail:linear-gradient(in oklab 190deg,var(--rail-d) 0%,var(--rail-m) 34%,color-mix(in oklab,var(--rail-l) 70%,var(--rail-m)) 50%,var(--rail-m) 66%,var(--rail-d) 100%);}
 }
 
-/* Side rails on wide screens (owner, 2026-10-21): Three and Spotlight's pick-three rails were the phone's 3px beside
+/* Side rails on wide screens (the user, 2026-10-21): Three and Spotlight's pick-three rails were the phone's 3px beside
    text five times as big. 5px with a vertical sweep, dark ends, the sheen pulled toward the category colour, and one
    crisp 1px lit edge: metal, no glow. Same ends fade as on the phone. */
 @media (min-width:900px) and (min-height:560px) and (min-aspect-ratio:5/4){

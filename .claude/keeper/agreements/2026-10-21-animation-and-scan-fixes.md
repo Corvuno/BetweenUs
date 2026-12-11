@@ -2,7 +2,7 @@
 
 Came from two read-only scans in the same thread: a design scan (emil-design-eng, mobile-native,
 apple-design, design-critique, accessibility-review) and an animation audit (review-animations
-standards). Owner's call, in their words: "Animations: fix them, and show mockups for 2.
+standards). The user's call, in their words: "Animations: fix them, and show mockups for 2.
 Issues of design: fix 3 and 4. 1 I want to see, mock it up. 2 I don't feel this issue.
 6 fix it. 7 leave it. 8 fix the button animations in code."
 
@@ -36,7 +36,7 @@ What does not change: the normal card swap (it gets its mockup round first); any
 size, placement or wording; the dim helper text (it gets its mockup round first); everything
 the vision and the hard rules fix.
 
-## Mockup rounds (looks-builder, nothing built until the owner picks)
+## Mockup rounds (looks-builder, nothing built until the user picks)
 
 - **Card swap, direction 2 "the card breathes":** the card itself takes part in the swap (a brief
   breath of the card and its gold line) while the text changes out of sight, in one short beat.
@@ -48,7 +48,7 @@ the vision and the hard rules fix.
 
 ## Not taken up
 
-Design item 2 (PC trio looks off before the first draw): owner doesn't feel it. Item 7 (iPhone
+Design item 2 (PC trio looks off before the first draw): the user doesn't feel it. Item 7 (iPhone
 zoom on the custom-card dropdown): left. Item 5 (empty lower third on phones): not raised; stays
 a possible later conversation.
 
@@ -60,25 +60,25 @@ the code; the two mockup rounds are published, each on its own link.
 
 ---
 
-## Owner's picks, 2026-10-21 (later the same day)
+## The user's picks, 2026-10-21 (later the same day)
 
 **Helper text (build now, looks-builder):**
 - Hint lines under Three / Spotlight / Twist: look B — tone `--celadon-hint` step (#6f8579, scoped to these hints only:
-  the main menu's sub-lines that share the token stay as they are, the owner hasn't seen them change) and the hints a
+  the main menu's sub-lines that share the token stay as they are, the user hasn't seen them change) and the hints a
   touch larger (14 → 15px), phone layout only (PC hints unchanged).
-- "Selected deck · tap to change": stays as it is (owner: the hint must keep its difference from "Selected deck", and
+- "Selected deck · tap to change": stays as it is (the user: the hint must keep its difference from "Selected deck", and
   it reads fine today).
 - The Deck sheet's "Start from" and "Chapters": look B (new `--text-helper`, #8c8071).
 - Title subtitle ("Just enough edge."): look C (`--muted-l`), weight unchanged.
-- Context from the owner: the hints exist because people didn't know what Three / Spotlight / Twist do; they
+- Context from the user: the hints exist because people didn't know what Three / Spotlight / Twist do; they
   disappear after each control is used once. They stay.
 
-**Card swap:** A and D are too flashy. Owner likes B and C and asks whether they can be combined. Next: a mockup of
+**Card swap:** A and D are too flashy. The user likes B and C and asks whether they can be combined. Next: a mockup of
 B+C next to B and C, side by side, before anything is built.
 
 ## Card swap decided, 2026-10-21
 
-Owner: "we are doing B+C" (round 2, https://claude.ai/artifact/77EFUumvT28VWTEiCPxpFn, mockup in
+The user: "we are doing B+C" (round 2, https://claude.ai/artifact/77EFUumvT28VWTEiCPxpFn, mockup in
 `2026-10-21-card-swap-round2-sbs/`, take `railanswer` in its shared/swap.js).
 - Build B+C exactly as the mockup: one beat of about 350ms. Out: the rail flares lighter from the centre
   as the text leaves, the frame tightens a hair. In: the rail settles, the frame eases back, the new text
@@ -95,7 +95,7 @@ Owner: "we are doing B+C" (round 2, https://claude.ai/artifact/77EFUumvT28VWTEiC
 
 ## Tempo, 2026-10-27
 
-Owner found everything too quick ("the draw is over before it starts"; menus and the card flip "almost
+The user found everything too quick ("the draw is over before it starts"; menus and the card flip "almost
 imperceptible"). Picked from the tempo page (https://claude.ai/artifact/EqKn8x42fDmjHpiRaFjZrE,
 `2026-10-24-tempo-sbs/`):
 - Menu: 2× slower (open and close). The Deck sheet, the sub-drawer, desktop modals and their backdrops follow

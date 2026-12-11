@@ -1,6 +1,6 @@
-# The Deck, round 5: the round-two line, with only the owner's changes (#183)
+# The Deck, round 5: the round-two line, with only the user's changes (#183)
 
-The owner's pick is round 2's third look, "The line" (`../2026-11-17-deck-r2/`, `c1`/`c2`), not
+The user's pick is round 2's third look, "The line" (`../2026-11-17-deck-r2/`, `c1`/`c2`), not
 round 3's reshaped line: "I meant version 3, the line, from the same round as the door. This is
 not that." Round 3 moved Between Us and After Dark off the line, set the names in metal and put
 a state word under every level; none of that was asked.

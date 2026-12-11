@@ -1,8 +1,8 @@
 # The phone's bottom, sketch round 1 (#160)
 
-Shown to the owner: https://claude.ai/artifact/6G7uzvZzaaNGbeRBsbBHfR
+Shown to the user: https://claude.ai/artifact/6G7uzvZzaaNGbeRBsbBHfR
 
-Owner before the round, on the Keeper's picture in words (the hand as tappable ticks, open space on
+The user before the round, on the Keeper's picture in words (the hand as tappable ticks, open space on
 purpose, one gold bar low on the screen with Spotlight and Menu as its ends):
 - The ticks as a way back to a card: "Real, I like the thought, seems like a good plan."
 - The bar with two ends: "As long as symeritty stay's im fine. It might look a bit emtpy with just

@@ -2,10 +2,10 @@
 
 Shown: https://claude.ai/artifact/Gh1FVw6xXp9mb3xoLsYuf5 (now and three options, one switch).
 
-Round 1: `../2026-11-14-text-sets-r1/`. Nothing in this round is chosen except what the owner
+Round 1: `../2026-11-14-text-sets-r1/`. Nothing in this round is chosen except what the user
 said about round 1.
 
-Owner on round 1: "I'm on board with loose." "What if federo becomes the default. So mostly
+The user on round 1: "I'm on board with loose." "What if federo becomes the default. So mostly
 everything goes federo except the once that don't (Would need to find out which those are.
 Thinking catagories and subtitles (just enough...)). Would need to see options on what would and
 would not work.. I like both fonts. I just think 'selected' looks so much better in federo."

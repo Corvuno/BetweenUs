@@ -27,7 +27,7 @@ them: the selected deck and Menu top left, Spotlight top right, and under the ca
 bar with the progress ticks and count beside it on the card's edges (no Back, as on the phone).
 At the end of a hand Save stands in the top right where Spotlight was, the corner a mouse already
 goes to for "what else can I do with this card". The list side works the same.
-Why it is good: PC returns to a layout the owner already chose for a desk and a mouse; nothing
+Why it is good: PC returns to a layout the user already chose for a desk and a mouse; nothing
 drawn for a phone is stretched to fit a monitor.
 
 Asked separately, not part of the options (Keeper proposals):

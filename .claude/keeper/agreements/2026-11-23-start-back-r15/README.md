@@ -1,7 +1,7 @@
 # Start card back, rounds 13 to 15 (#195), parked
 
 Round 13 (fresh designer from a brief): "pretty pictures, not brilliant card backs".
-Study of the owner's folder (103 images, sorted into Cards, Art deco lines, Art Deco things): the six
+Study of the user's folder (103 images, sorted into Cards, Art deco lines, Art Deco things): the six
 properties now in `design/start-back.md`.
 Round 14, https://claude.ai/artifact/XncwTin3n3j9pokdnrJGyT (stepped doorway, sunburst, arches,
 lattice, two halves): "Roulette table much?"

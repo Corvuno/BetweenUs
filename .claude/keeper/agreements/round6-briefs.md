@@ -1,6 +1,6 @@
 # Round 6 — After Dark: Carnal and Bare (+ Flesh 9, Romance 9), agreed 2026-10-28
 
-Owner: the definitions as proposed 2026-10-27 are good, with these calls:
+The user: the definitions as proposed 2026-10-27 are good, with these calls:
 - Depth: cards may sit below 3; only the category band can't. (Arc doesn't start in After Dark if it
   has other options.) So Bare cards may be 2–4, Carnal 3–5.
 - Bare app line stays: "Direct to a fault — the questions your friends ask three drinks in ✦"
@@ -27,7 +27,7 @@ it's been.
 **Where it stops:** + what you're into, taboos included, is Kink's.
 **Guardrail:** never juvenile; if a card could appear in a drunk party game, it doesn't belong.
 
-## Owner comments 2026-10-28 (stay/go)
+## The user comments 2026-10-28 (stay/go)
 - Flesh 9 goes, to the bench. Flesh gets a full look in this round, with Carnal and Bare; Kink too ("Kink is good I think").
 - Carnal 4 goes; Carnal needs a "what are you good at, and why" card.
 - Carnal 3 "I find this hard to answer" (Keeper reads: goes — to confirm).
@@ -38,11 +38,11 @@ it's been.
 - Bare 9 moves to Romance 9 (replacing the wedding-speech card). Bare 9 slot opens.
 - Open to confirm: Carnal 7, 9, 12 going; the rest of Carnal and Bare staying.
 
-## Owner comments 2026-10-28, second pass
+## The user comments 2026-10-28, second pass
 - Silent = agreed: Carnal 3, 7, 9, 12 go; the rest of Carnal and Bare stay; one-touch-card rule for Flesh agreed.
 - Flesh 7 goes (too close to Flesh 1); new card.
 - Flesh 9 → "When did sex last feel like play — and what made it that way?" (off the bench). Hands card to the bench.
-- Flesh 4 and 6: owner doesn't feel the "me" problem ("a me that's not a person") and "us" feels weird. Options without either to show.
+- Flesh 4 and 6: the user doesn't feel the "me" problem ("a me that's not a person") and "us" feels weird. Options without either to show.
 - Kink 5: Keeper treats it as a single-question rework (its comment said the first half is the card).
 
 ## Picks 2026-10-29
@@ -61,9 +61,9 @@ it's been.
 ## Picks 2026-10-29, second pass
 - Carnal 7 → "What makes sex feel wrong, even when nothing is technically wrong?"
 - Flesh 7 → "A hotel room, far from home: what comes out in you that stays hidden at home?"
-- Carnal 12 → "Compare sex from your first years with sex this year: what's changed the most?" (owner: weak; find other angles — kept as fallback)
+- Carnal 12 → "Compare sex from your first years with sex this year: what's changed the most?" (the user: weak; find other angles — kept as fallback)
 - Carnal 3: alt 1 direction (fine vs great sex) as a story; wording to settle.
-- Carnal 4: not about technique "in bed" — the broader quality as a lover (owner: "I am sensitive to the wants of the other person").
+- Carnal 4: not about technique "in bed" — the broader quality as a lover (the user: "I am sensitive to the wants of the other person").
 - Carnal 3 → "Think of the best sex you've had and some you've forgotten. What separated them?"
 - Carnal 4: alt 2 ("strength as a lover") as an open "…" card; exact words to approve.
 - Carnal 12: new angles not felt yet; fallback stands, more angles asked.

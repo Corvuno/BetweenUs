@@ -1,9 +1,9 @@
 # Card face, round 3 (#159)
 
-Three variants shown to the owner: https://claude.ai/artifact/VSkhxZ2Pku3gRhVrRDhmJD
+Three variants shown to the user: https://claude.ai/artifact/VSkhxZ2Pku3gRhVrRDhmJD
 Round 2 (turned down): https://claude.ai/artifact/CSVVS4WtQ6m2Vd4DPKvFdZ, code in the r2 folder.
 
-Owner on round 2: "I think that's a wrong direction; The letters still sit in a tab, just a
+The user on round 2: "I think that's a wrong direction; The letters still sit in a tab, just a
 cutout. The glow is too much contrived. I liked the stripes of 1 and lines of three. And I liked
 the colours of 2." "Three cards are more then enough."
 

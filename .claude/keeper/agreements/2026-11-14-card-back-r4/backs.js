@@ -1,4 +1,4 @@
-// Round 4: a medallion back after the owner's tarot-box references, in this deck's gold and deco geometry.
+// Round 4: a medallion back after the user's tarot-box references, in this deck's gold and deco geometry.
 // Zones: arched end panels with their own design; a dark field of rays; a ringed medallion for the name.
 // Field 1640 x 1000 fills the frame's inner line.
 const W = 1640, H = 1000, CX = 820, CY = 500, RX = 430, RY = 290;

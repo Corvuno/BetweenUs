@@ -214,7 +214,7 @@ function layers(phone) {
   return svg(b, defs);
 }
 
-// 5 · Bookmatched (the outlier), from the owner's cabinet. Grain rings spread out from the door with an
+// 5 · Bookmatched (the outlier), from the user's cabinet. Grain rings spread out from the door with an
 // uneven rhythm and bend round four knots, mirrored like veneer laid from one log; each quarter is its
 // own colour, petrol and amethyst crosswise. The door is the innermost ring.
 function bookmatched(phone) {

@@ -1,6 +1,6 @@
 # The Deck, round 4: the foot (#183)
 
-Owner on round 3: the line is chosen ("It fits the look better"). Wildcards and the fixed sets
+The user on round 3: the line is chosen ("It fits the look better"). Wildcards and the fixed sets
 are line items, not selectors: they do different things; metal look too. Shuffle, Cards (and
 Three) stay in The Deck: usability first. Asked for a few looks for those settings that work with
 the line. Only the foot is drawn, from Into the Deep down, with the app's own words.

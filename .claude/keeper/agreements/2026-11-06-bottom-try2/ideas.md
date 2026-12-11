@@ -19,11 +19,11 @@ C. **Rethink: the table is the button.** There is no button: the whole empty spa
 ## Gate verdict on the first three: BLOCK (2026-11-06)
 A and B were the same four parts at different volume and place; C was called a rethink without
 saying part by part what changes, and a button with no edge is not "shown". Twist-out and
-colour-out were Keeper choices carried through every option. Not shown to the owner.
+colour-out were Keeper choices carried through every option. Not shown to the user.
 
 # Round 1, second try: models in words
 
-Fixed by the owner only: Three goes to The Deck, Back goes, the card is for reading only.
+Fixed by the user only: Three goes to The Deck, Back goes, the card is for reading only.
 
 D. **One door.** Under the card the player finds only drawing and one door: Next card and Menu.
    Behind the door: Spotlight (as the first thing in it), and the hand's progress, which becomes
@@ -53,19 +53,19 @@ F. **Rethink: the phone's position does the work.** Holding the phone upright is
 D put Spotlight behind the Menu, against the vision line "Three and Full screen belong right next to
 the draw", and called Played a replacement for progress (it can't show how far). E kept the controls as
 they are and invented a Twist feature. F made Spotlight an invisible gesture (rotation lock, car holder,
-reading sideways). All three kept Next card and Menu with no owner words. Not shown to the owner.
-Two blocked sets: per the two-miss rule, back to the owner with questions of fact and taste before a third.
+reading sideways). All three kept Next card and Menu with no the user words. Not shown to the user.
+Two blocked sets: per the two-miss rule, back to the user with questions of fact and taste before a third.
 
-# Round 1, third try (after the owner's answers): models in words
+# Round 1, third try (after the user's answers): models in words
 
-Fixed by the owner: Three to The Deck, Back gone, card for reading only, Spotlight on the card screen
+Fixed by the user: Three to The Deck, Back gone, card for reading only, Spotlight on the card screen
 and reachable, the coloured ticks stay, Twist off the screen (Keeper picked: into the Menu, as the
-owner allowed).
+the user allowed).
 
 G. **Two places, by what they change.** What changes the evening lives together where the chosen deck
    already is: The Deck and the Menu, side by side above the card. What acts on this card lives under
    it: Next card, Spotlight, and the coloured ticks as the hand's line.
-   Why: the owner opens The Deck more than the Menu, and both change the evening, not the card; under
+   Why: the user opens The Deck more than the Menu, and both change the evening, not the card; under
    the card the player only meets what this card needs. Hint: Spotlight keeps its existing one,
    "the question takes the stage".
 
@@ -82,15 +82,15 @@ H. **Rethink: everything the thumb touches, in one place.** The top of the scree
    a phone held in one hand reaches the bottom, not the title.
 
 ## Gate verdict on G, H: BLOCK (2026-11-06)
-After the owner's answers the parts left are Next card, Spotlight, the ticks, The Deck and the Menu; G and
-H only regroup them ("remove stuff and rearrange"); H's rethink is a relocation. Not shown to the owner.
+After the user's answers the parts left are Next card, Spotlight, the ticks, The Deck and the Menu; G and
+H only regroup them ("remove stuff and rearrange"); H's rethink is a relocation. Not shown to the user.
 Keeper's reading: with Three, Back and Twist gone, what the player does is mostly settled; the remaining
-problem is the owner's diagnosis itself (no shared look, no hierarchy), which is a looks round. Asking the
-owner to confirm that before a fourth try.
+problem is the user's diagnosis itself (no shared look, no hierarchy), which is a looks round. Asking the
+the user to confirm that before a fourth try.
 
 # Round 2: designs on the agreed structure (looks), ideas in words before pictures
 
-Structure (owner agreed): under the card the coloured ticks with the count, Next card as the only strong
+Structure (the user agreed): under the card the coloured ticks with the count, Next card as the only strong
 control, Spotlight and Menu quiet; The Deck stays above the card; the ticks are the only colour under the
 card. Each design is one visual idea that gives the area one look and a clear order. All three: one
 typeface family for the controls, gold only for Next card, no glow, no small diamonds, no outline around a
@@ -111,14 +111,14 @@ corners-and-elements-sheet (the long bevelled bar, the stepped towers).
 3. **Plain and pretty.** No ornament at all: order comes from type alone. Next card is set in large spaced
    gold capitals over one fine rule, not a filled block; Spotlight and Menu are small, calm words; the
    ticks are the only shape. Why: nothing under the card is a filled block any more, so the question stays
-   the brightest thing on screen (the assessment found the gold block outshines it); the owner allowed
+   the brightest thing on screen (the assessment found the gold block outshines it); the user allowed
    "just pretty".
 
 ## Gate verdict on Round 2 (Bookend, Setback, Plain and pretty): BLOCK (2026-11-06)
 Bookend: unclear whether the title has parallel hairlines, bevelled ends split the one gold-button spec,
 no reason for the far-end places. Setback: the plinth joined to the card (turned down 2026-11-05) and its
 steps draw the wrong order. Plain and pretty: type-set controls (turned down 2026-11-05), Next not visibly
-tappable. Not shown to the owner.
+tappable. Not shown to the user.
 
 # Round 2, second try
 
@@ -142,14 +142,14 @@ controls in all three.
 3. **Plain and pretty (revised).** No line work at all: empty space is the design. Under the ticks only a
    slim filled gold Next card (a real button, so it reads as tappable) and, well below it, the two words
    Spotlight and Menu side by side in the controls' one typeface. Why: the fewest shapes possible under the
-   card; the order comes from one filled gold shape against empty dark, which the owner allowed ("It may
+   card; the order comes from one filled gold shape against empty dark, which the user allowed ("It may
    also just be pretty").
 
 ## Gate verdict on Round 2, second try (2026-11-06): Bookend PASS, Plain and pretty PASS, Fan BLOCK
 Fan is a variation of Bookend (lines out from Next card, words at their ends). Round goes out with two.
-Named to the owner: Next card slimmer changes the one gold-button spec, so Draw Cards follows.
+Named to the user: Next card slimmer changes the one gold-button spec, so Draw Cards follows.
 
-## Owner on round 2 (2026-11-06)
+## The user on round 2 (2026-11-06)
 "you are supposed to give me 3 to 5 options with atleast one rethink. :-). Add a few more options (and not
 varaitions, options. Like different thoughts." Round 2 (two ways of one design) stays as it was seen
 (https://claude.ai/artifact/4VfgyFjRYwAMparARnkjoo). Round 3 keeps those two as options A and B and adds three.
@@ -195,7 +195,7 @@ A. **Title echo** (passed). Source: the title. Its parallel hairlines run out fr
 B. **The hand is the ornament.** Source: the hand itself. No gold ornament at all; the coloured ticks are
    drawn larger and stepped like a deco skyline (the current card's tick tallest, stepping down to each
    side), so the colours of the evening are the decoration and Next card stays plain beneath them.
-   Thought: the flourish the owner likes ("coloured flusish") does the deco work, gold does only the action.
+   Thought: the flourish the user likes ("coloured flusish") does the deco work, gold does only the action.
 C. **Card echo.** Source: the card. The card's own open corner brackets (top-left, bottom-right) are
    repeated at the corners of the control group, at the same weight, with the same gap the card keeps to
    its text. Thought: the controls belong to the card they act on, a smaller second layer of its world,
@@ -223,14 +223,14 @@ lines, icons and boxes.
 
 # Round 3, third try: a third option and a rethink
 
-C. **Emblems.** Source: the owner's references (emblems-twelve-fan-shapes, corners-and-elements-sheet).
+C. **Emblems.** Source: the user's references (emblems-twelve-fan-shapes, corners-and-elements-sheet).
    The generic icons were part of the mess; here Spotlight and Menu each get a small emblem drawn for this
    deck in gold line: a half sunburst for Spotlight (the stage light), three stepped bars for Menu (a
    stack of pages), each with its word under it. Next card plain filled gold. No lines between them.
    Thought: the bottom speaks in made-for-this-deck symbols, the vision's "original ornament in place of
    stock design", instead of in lines (A) or in the hand's colours (B).
 E. **Rethink: the title opens the menu.** The Menu control leaves the bottom: tapping the title
-   "Between Us" opens the menu, which is the thing it rarely needs to be (owner: "Almost never, its opend
+   "Between Us" opens the menu, which is the thing it rarely needs to be (the user: "Almost never, its opend
    seldom"). Under the card only the ticks with the count, Next card, and Spotlight centred beneath it.
    Part by part: ticks and count stay; Next card stays; Spotlight stays, now alone and centred; the Menu
    control is gone from the bottom, its job taken by the title; a first-visit hint under the title says
@@ -238,12 +238,12 @@ E. **Rethink: the title opens the menu.** The Menu control leaves the bottom: ta
    Used differently: the player reaches the menu through the game's name, not a control; the bottom has
    one action and one view, nothing else.
    Departure named: the agreed structure had Menu quiet under the card; this option moves it, which only
-   the owner can accept.
+   the user can accept.
 
 ## Gate verdict, third try (2026-11-06): A, B, E PASS (E the rethink); C Emblems BLOCK (same icons, new varnish).
 Round 3 goes out as A Title echo, B The hand is the ornament, C Rethink: the title opens the menu.
 
-# Round 4: variations on A (owner chose A), each from a line example in the references
+# Round 4: variations on A (the user chose A), each from a line example in the references
 
 Common: the agreed structure, A's idea (the bottom answers the title's lines), ticks the only colour,
 gold lines only (no preset colour in them, Keeper's choice), no small diamonds, words not boxed.
@@ -258,14 +258,14 @@ V2. **Drop to the word** (thin-gold-on-black and stepped-bars-and-dots: dot ends
 V3. **Sunburst on rails** (sunburst-circles-on-navy, top row: a half sunburst seated on two long lines).
     A low half sunburst rises behind Next card from the rails; the words sit between the rails as in V1.
 (Chevrons dropped before drawing: with words level with Next card, SPOTLIGHT is twice as wide as MENU and
-the chevron runs come out lopsided, against the owner's "centre and balance".)
+the chevron runs come out lopsided, against the user's "centre and balance".)
 
 ## Gate on round 4 (2026-11-06): V2 PASS; V1 BLOCK (mis-tap, rails close words in: now stated as risks);
 V3 Sunburst BLOCK (crowds the count) → replaced by V3 Converge (bow-shaped dividers). V2 made symmetric.
 Further gate blocks (2026-11-06): ring ends (V1 with a curve), gathered under the action (under the thumb, words
 too close). Round 4 goes out as A + V1 Drop to the word + V2 Converge.
 
-## Owner on round 4 (2026-11-06)
+## The user on round 4 (2026-11-06)
 "These are not new variations on a theme based on the art deco resources I gave. Use your design skills to make
 something truly interesting and not ham handed trying to force a stupid idea." (lesson added)
 
@@ -275,12 +275,12 @@ something truly interesting and not ham handed trying to force a stupid idea." (
 3 Bow (stepped-bars-and-dots): double-outlined bow wings either side of Next card, lines through to dot ends.
 4 Setback (corners sheet, stepped towers): doubled stepped lines fall from Next card like a tower's setbacks; words on the lowest steps.
 
-## Owner (2026-11-06): "What is you take cartouche and put the menu and spotlight in the spaces of the lines?
-Would that work? Or to much? Don't just do. Think and talk" → Keeper's take given; owner: "Can you make a few options?"
+## The user (2026-11-06): "What is you take cartouche and put the menu and spotlight in the spaces of the lines?
+Would that work? Or to much? Don't just do. Think and talk" → Keeper's take given; the user: "Can you make a few options?"
 # Round 6: the cartouche with the words in its lines, three ways
 1 In the middle line (top/bottom lines full, middle line gives way to the word). 2 In the border (frame's lower
 edge breaks for each word). 3 Lower band (taller frame; lines above, words beneath, inside the frame).
 
-# Round 7 (owner picked round 6 #1; "more room, bigger Next card… try some things… play around with this and
+# Round 7 (the user picked round 6 #1; "more room, bigger Next card… try some things… play around with this and
 the old design"; diamond back; count gone): 1 nameplate roomier, 2 ticks as the crown (octagon plate),
 3 open ends (A's lines with double points), 4 stepped plate (raised centre).

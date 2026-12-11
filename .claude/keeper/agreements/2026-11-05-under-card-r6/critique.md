@@ -1,6 +1,6 @@
 # Under the card: critique before round 6 (#113)
 
-Owner, 2026-11-05: "It looks out of place. It does not match the rest of the aesthetic. Rearranging
+The user, 2026-11-05: "It looks out of place. It does not match the rest of the aesthetic. Rearranging
 what is there is not going to change that. It's the fundamentals… something not Art Deco enough.
 Everything feels like it belongs, this does not. It's an afterthought." "Controls are situational,
 not universal." Back: "Remove it, might not miss it at all." Three and Twist: "somewhere not that
@@ -38,16 +38,16 @@ Picture: now-start-and-end.png (start card, last card of a hand).
   language.
 - One clear main action (Draw), and symmetry as the basis (agreement 2026-10-13).
 - Hints exist because players didn't know what the controls do (2026-10-13); they stay in some form.
-- Celadon as the one accent for controls was the owner's choice (2026-10-14).
+- Celadon as the one accent for controls was the user's choice (2026-10-14).
 
-## Proposed brief for round 6 (for the owner to confirm, not yet agreed)
+## Proposed brief for round 6 (for the user to confirm, not yet agreed)
 - Draw the controls in the logo's own vocabulary (line, steps, nested frames, one axis), not as
   interface parts.
 - Show only what the moment needs (start card, a card, Three's options, end of hand).
 - Fewer type voices.
 - Every element's place and every word argued.
 
-## Owner's answers (2026-11-05)
+## The user's answers (2026-11-05)
 - The diagnosis "mostly fits".
 - Situational controls: "that might actually be better, as long as it does not give empty spots and
   keeps the symmetry balance."

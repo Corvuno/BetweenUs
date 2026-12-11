@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/4LtBom5T6n8FFvhn3noq3s (the live start card with each drawing laid
 over it, phone and computer, beside today's back).
 
-Owner on round 7: "I like both 3, its almost an eye... Looking at you there... and 4." "What would
+The user on round 7: "I like both 3, its almost an eye... Looking at you there... and 4." "What would
 happen if you add a accennt colour? Purple (dark Amethyst coloured), and/or petrol green?" "a variant
 on 3 thats less an Eye... It might be a bit much. I just love the crossing lines and whe shapes it
 creates." Asked for three: 3 and 4 with colour, and a variant of 3 "thats less eye and more the

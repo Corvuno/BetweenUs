@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/2fFWVY74HZ4UvnqZs1vZJr (the live start card with the drawing from
 `backs.js` laid over it and the name under the logo, phone and computer, beside today's back).
 
-Owner on round 3, sending the tarot boxes now in the references (`medallion-*.jpg`): "Your versions
+The user on round 3, sending the tarot boxes now in the references (`medallion-*.jpg`): "Your versions
 stay way to clean. They dont grasp what makes the image awesome; The balance of lines and black. The
 little flurishes that emerge, the cut of areas that get their own design. The lines that lead your
 eye. Your design is predictable, safe, and has to little playfullness. It misses a lot of marks in

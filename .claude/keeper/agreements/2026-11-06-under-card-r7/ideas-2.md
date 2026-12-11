@@ -2,7 +2,7 @@
 
 Decided and holding: Spotlight stays under the card; Three's setting is in The Deck; Twist leaves this
 space (its home is a separate round); nothing on the card; the card keeps its shape; centre and
-balance; controls only when usable, no gaps. The owner allows one or two options with the hand as card
+balance; controls only when usable, no gaps. The user allows one or two options with the hand as card
 backs; the rest must be different ideas. Back, Menu's handle and hints are open: each idea places them
 with its own reason.
 

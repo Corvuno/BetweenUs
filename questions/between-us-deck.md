@@ -13,63 +13,63 @@ The card text itself lives only in `questions.js` — that is the single source 
 - **Blunt** — "Direct to a fault — the questions your friends ask three drinks in" (renamed to Bare)
 - **Desire** — "Wanting, and being wanted"
 - **Lens** — "How you perceive — what you notice, what you miss"
-- **Abyss** — "The far room. For the ones who go further than most. Aftercare included." (retired 2026-10-18; owner: no fun, no place; three of its cards moved to Kink and Bare)
+- **Abyss** — "The far room. For the ones who go further than most. Aftercare included." (retired 2026-10-18: it had no fun and no place of its own in the deck; three of its cards moved to Kink and Bare)
 
 ## BENCH — cards parked for later
 *Cut but worth keeping — available if a slot ever opens.*
-*2026-10-24 clean-up (owner): 71 cards removed that were benched automatically under the old "bench every displaced card" rule (patches v6.68–v7.03) with no sign the owner wanted them kept, plus 7 the owner reviewed and tossed as stale or weak. They stay in git history (commit before this note).*
-- **Work** — "Which colleague taught you the most without ever meaning to?" (independently approved for Work 1 in a different session while this branch was still open; owner resolved the collision by keeping this session's "office drama" card instead — see the merge note in the change log)
-- **Spirit** — "Who are you overdue to thank — and what for?" (displaced from Spirit 7 in v6.86, owner's own rewrite)
-- **Warm** — "What do you love that you'd never have found on your own?" (the positive-technology angle, though it reads as discovery rather than tech; owner likes the framing for Warm)
+*2026-10-24 clean-up: 71 cards removed that were benched automatically under the old "bench every displaced card" rule (patches v6.68–v7.03) with no sign they were worth keeping, plus 7 reviewed and tossed as stale or weak. They stay in git history (commit before this note).*
+- **Work** — "Which colleague taught you the most without ever meaning to?" (independently approved for Work 1 in a different session while this branch was still open; the collision was resolved by keeping this session's "office drama" card instead — see the merge note in the change log)
+- **Spirit** — "Who are you overdue to thank — and what for?" (displaced from Spirit 7 in v6.86)
+- **Warm** — "What do you love that you'd never have found on your own?" (the positive-technology angle, though it reads as discovery rather than tech; the framing suits Warm)
 - **Deep** — "Quote the sentence that has kept you company for years."
 - **Grief** — "Which grief do you carry that isn't yours?"
 - **Life** — "Does your life feel like it's heading somewhere, or just happening?" (written for Wish 7, reads more like a Life card — flagged for a future Life slot rather than used here)
 - **Romance** — "Is there a version of 'cheating' you don't actually think counts?" (approved, no slot yet — Romance is the likely home, already runs relationship rules and patterns)
-- **Life** — "What's a small luxury that's become completely non-negotiable for you?" (an alternative the owner liked for Life 8 in v6.74; kept 2026-10-24 when the card it was noted under was tossed)
-- **Connect** — "Who has gotten closer to you than you were actually comfortable with — and how did you let it happen?" (boundaries angle; first parked pending a softer take because it read as consent territory. Owner, 2026-10-24: keep it as it is)
-- **Life** — "What happens on your daily commute that nobody else would notice?" (an alternative for Life 10 in the 2026-10-16 Life rework; owner liked it — "it's also fun" — but chose the public-transport card for the slot)
-- **Flesh** — "Who have you had the most fun with in bed?" (written 2026-10-18 alongside the play card; the owner dropped the "not the best sex, the most fun" contrast from the draft — "the fun can be the best". Fulfils a need; no slot yet.)
-- **Bare** — "How old were you the first time — and did it feel early, late, or right on time?" (written 2026-10-18 for Bare 10; owner: "the first first-time question that makes sense" — kept for a later slot.)
-- **Culture** — "Which cover version is better than the original?" (owner asked to bench, round 2 2026-10-20)
-- **Culture** — "Which video online have you watched more times than you'd admit?" (owner asked to bench, round 2 2026-10-20)
-- **Work** — "Who was the best boss you ever had — and what did they do that others didn't?" (owner asked to bench, round 2 2026-10-20)
-- **Friendship** — "What happened when friends from different parts of your life finally met?" (owner asked to bench, round 3 2026-10-23)
-- **Connect** — "Who left your life better than they found it?" (from Deep 4, below Deep's band; owner liked it, benched for Connect, round 5 2026-10-27)
-- **Shadow** — "Name someone you used, and what you got out of it." (alternative for Shadow 9; owner asked to bench, round 5 2026-10-27)
-- **Carnal** — "What's a sound someone's made in bed that you still think about?" (from Carnal 6; owner asked to bench, round 6 2026-10-29)
-- **Flesh** — "Your hands on someone's body — where do they go first, and where do they linger?" (from Flesh 9; owner asked to bench, round 6 2026-10-29)
-- **Bare** — "Name the ex you'd go back to for one night." (alternative for Bare 9; owner asked to bench, round 6 2026-10-29)
-- **Quick** — "What do you always forget to buy?" (alternative for Quick 11; owner asked to bench, round 7 2026-10-30)
-- **Us: Friends** — "Describe me to someone who's never met me." (alternative for Us: Friends 10; owner asked to bench, round 8 2026-10-31)
-- **Us: Friends** — "Name the moment I surprised you most." (alternative for Us: Friends 10; owner asked to bench, round 8 2026-10-31)
-- **Roots** — "What did school teach you about your place that you're still unlearning?" (alternative for Roots 7; owner asked to bench, global check 2026-11-02)
-- **Roots** — "What did your grandparents live through that your family still carries?" (alternative for Roots 12; owner asked to bench, global check 2026-11-02)
-- **Attract** — "What do you find attractive that most people wouldn't put on a list?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "What's the most intimate thing someone can do that has nothing to do with sex?" (from an old version; owner asked to bench, 2026-11-02)
-- **Kink** — "What would surprise people most about what actually does it for you?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "What's the most spontaneous sexual experience you've ever had?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "Have you ever fallen for someone you were only supposed to sleep with?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "Is there a sexual experience you wish you could have again?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "The sexual experience that made you laugh the most — what happened?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "What's something you did sexually that was entirely out of character?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "What are the biggest differences between sex with love and sex purely from desire — for you?" (from an old version; owner asked to bench, 2026-11-02)
-- **Carnal** — "What are you like the morning after?" (from an old version; owner asked to bench, 2026-11-02)
-- **Flesh** — "Describe the most sexually charged moment of your life — what made it that?" (from an old version; owner asked to bench, 2026-11-02)
-- **Kink** — "In bed — are you where you want to be, or just where you always end up?" (from an old version; owner asked to bench, 2026-11-02)
-- **Kink** — "What turns you on that you don't fully understand?" (from an old version; owner asked to bench, 2026-11-02)
-- **Us: Intimate** — "Where's the best place we've ever had sex, and why there?" (alternative for Us: Intimate 1; owner asked to bench, 2026-11-02)
-- **Us: Intimate** — "What do you love about how we've changed in bed since the beginning?" (alternative for Us: Intimate 1; owner asked to bench, 2026-11-02)
-- **Bare** — "What's the most unlikely place you've met someone you ended up sleeping with?" (alternative for Bare 10; owner asked to bench, long-cards round 2026-11-08)
-- **Attract** — "Name the trait in someone's character that gets you every time, even when it shouldn't." (alternative for Attract 4; owner asked to bench, audit round 1 (#184))
-- **Self** — "Take away the one thing people know you for. Who's left?" (alternative for Self 11; owner asked to bench, audit round 1 (#184))
-- **Culture** — "Name the most beautiful thing people ever built that you've stood in front of." (alternative for Culture 5; owner asked to bench, audit round 1 (#184))
-- **Unwind** — "Which building or square near you do you go out of your way to walk past?" (written for Culture 5; owner: a good Unwind card; owner asked to bench, audit round 1 (#184))
-- **Work** — "The dream about work that keeps coming back..." (alternative for Work 2; owner asked to bench, audit round 1 (#184))
-- **Roots** — "The fight your parents never finished, and the part of it you're still carrying..." (alternative for Roots 5; owner asked to bench, audit round 1 (#184))
+- **Life** — "What's a small luxury that's become completely non-negotiable for you?" (a strong alternative for Life 8 in v6.74; kept 2026-10-24 when the card it was noted under was tossed)
+- **Connect** — "Who has gotten closer to you than you were actually comfortable with — and how did you let it happen?" (boundaries angle; first parked pending a softer take because it read as consent territory; kept as it is, 2026-10-24)
+- **Life** — "What happens on your daily commute that nobody else would notice?" (an alternative for Life 10 in the 2026-10-16 Life rework; fun too, but the public-transport card took the slot)
+- **Flesh** — "Who have you had the most fun with in bed?" (written 2026-10-18 alongside the play card; the "not the best sex, the most fun" contrast was dropped from the draft, because the fun can be the best. Fulfils a need; no slot yet.)
+- **Bare** — "How old were you the first time — and did it feel early, late, or right on time?" (written 2026-10-18 for Bare 10; the first first-time question that makes sense, kept for a later slot.)
+- **Culture** — "Which cover version is better than the original?" (benched, round 2 2026-10-20)
+- **Culture** — "Which video online have you watched more times than you'd admit?" (benched, round 2 2026-10-20)
+- **Work** — "Who was the best boss you ever had — and what did they do that others didn't?" (benched, round 2 2026-10-20)
+- **Friendship** — "What happened when friends from different parts of your life finally met?" (benched, round 3 2026-10-23)
+- **Connect** — "Who left your life better than they found it?" (from Deep 4, below Deep's band; benched for Connect, round 5 2026-10-27)
+- **Shadow** — "Name someone you used, and what you got out of it." (alternative for Shadow 9; benched, round 5 2026-10-27)
+- **Carnal** — "What's a sound someone's made in bed that you still think about?" (from Carnal 6; benched, round 6 2026-10-29)
+- **Flesh** — "Your hands on someone's body — where do they go first, and where do they linger?" (from Flesh 9; benched, round 6 2026-10-29)
+- **Bare** — "Name the ex you'd go back to for one night." (alternative for Bare 9; benched, round 6 2026-10-29)
+- **Quick** — "What do you always forget to buy?" (alternative for Quick 11; benched, round 7 2026-10-30)
+- **Us: Friends** — "Describe me to someone who's never met me." (alternative for Us: Friends 10; benched, round 8 2026-10-31)
+- **Us: Friends** — "Name the moment I surprised you most." (alternative for Us: Friends 10; benched, round 8 2026-10-31)
+- **Roots** — "What did school teach you about your place that you're still unlearning?" (alternative for Roots 7; benched, global check 2026-11-02)
+- **Roots** — "What did your grandparents live through that your family still carries?" (alternative for Roots 12; benched, global check 2026-11-02)
+- **Attract** — "What do you find attractive that most people wouldn't put on a list?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "What's the most intimate thing someone can do that has nothing to do with sex?" (from an old version; benched, 2026-11-02)
+- **Kink** — "What would surprise people most about what actually does it for you?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "What's the most spontaneous sexual experience you've ever had?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "Have you ever fallen for someone you were only supposed to sleep with?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "Is there a sexual experience you wish you could have again?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "The sexual experience that made you laugh the most — what happened?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "What's something you did sexually that was entirely out of character?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "What are the biggest differences between sex with love and sex purely from desire — for you?" (from an old version; benched, 2026-11-02)
+- **Carnal** — "What are you like the morning after?" (from an old version; benched, 2026-11-02)
+- **Flesh** — "Describe the most sexually charged moment of your life — what made it that?" (from an old version; benched, 2026-11-02)
+- **Kink** — "In bed — are you where you want to be, or just where you always end up?" (from an old version; benched, 2026-11-02)
+- **Kink** — "What turns you on that you don't fully understand?" (from an old version; benched, 2026-11-02)
+- **Us: Intimate** — "Where's the best place we've ever had sex, and why there?" (alternative for Us: Intimate 1; benched, 2026-11-02)
+- **Us: Intimate** — "What do you love about how we've changed in bed since the beginning?" (alternative for Us: Intimate 1; benched, 2026-11-02)
+- **Bare** — "What's the most unlikely place you've met someone you ended up sleeping with?" (alternative for Bare 10; benched, long-cards round 2026-11-08)
+- **Attract** — "Name the trait in someone's character that gets you every time, even when it shouldn't." (alternative for Attract 4; benched, audit round 1 (#184))
+- **Self** — "Take away the one thing people know you for. Who's left?" (alternative for Self 11; benched, audit round 1 (#184))
+- **Culture** — "Name the most beautiful thing people ever built that you've stood in front of." (alternative for Culture 5; benched, audit round 1 (#184))
+- **Unwind** — "Which building or square near you do you go out of your way to walk past?" (written for Culture 5; a good Unwind card; benched, audit round 1 (#184))
+- **Work** — "The dream about work that keeps coming back..." (alternative for Work 2; benched, audit round 1 (#184))
+- **Roots** — "The fight your parents never finished, and the part of it you're still carrying..." (alternative for Roots 5; benched, audit round 1 (#184))
 
 ## WRITER BRIEFS — what each category is about
 
-*Agreed with the owner, 2026-10-13 to 2026-10-18. Every category gets two descriptions: the
+*Agreed 2026-10-13 to 2026-10-18. Every category gets two descriptions: the
 short app line (in config.js) and this brief for whoever writes cards. The app line alone always
 ends up too narrow and makes cards drift toward sameness; the brief keeps the category wide.*
 
@@ -589,7 +589,7 @@ Between Us'.
 **App line:** About this relationship, directly
 **About:** Your relationship, asked straight to your partner: what you give each other, what you
 miss, what you avoid, what you've decided, and how love shows between you. Band 5 (one deeper than
-the other Us categories, owner 2026-10-30).
+the other Us categories, so its deepest cards stay within one step of the band).
 **Lines of thought:** what you'd miss most · what you've stopped asking for · what you're avoiding ·
 falling again · how you know you're loved · what was decided before · a version you miss · what
 you'd change · what's still a mystery · the fight you should have · feeling yourself · deciding they
@@ -606,7 +606,7 @@ living together or marriage.
 **About:** Your working relationship, asked straight to the colleague across from you, at the level
 of The And's Coworkers edition: what you've noticed about each other at work, how you work together,
 what you'd learn from each other, the person behind the role, and "we" cards about the two of you as
-a pair. Band 4. New category, added 2026-11-01 (owner).
+a pair. Band 4. New category, added 2026-11-01.
 **Lines of thought:** first impressions at work, and what you got wrong · what you'd steal from how
 the other works · a day you'll never forget together · what the other is secretly great at · what
 drives the other · what the other is afraid of at work · something the other handled that you
@@ -617,7 +617,7 @@ what you never talk about · what you still have to figure out together.
 **Where it stops:** work in general is Work's · a colleague who's become a close friend is Us:
 Friends' · what any two people see in each other is Between Us'.
 **Guardrail:** only about the two of you; no gossip about colleagues who aren't there; no pay or
-reviews. A manager may play too (owner: "they can join").
+reviews. A manager may play too.
 
 ## NOTE — decks living in the app, not in this file
 Colbert Questionnaire · Priya Parker's questions · the 36 Questions to Fall in Love · Magical Questions (School of Life). These are separate sets held in the app.
@@ -635,11 +635,11 @@ The subject matter is not what makes a card recognisable — every deck asks abo
 ## Rules
 
 1. **Anchor story cards on the pivot, not the topic.** A memorable story turns on one moment — the realisation, the surprise, the thing that changed. A card that names the topic gets an anecdote; a card that names the pivot gets the anecdote *and* the reason it stuck.
-2. **One question per card.** A second question doesn't deepen the first, it replaces it — players answer the louder one and the first goes unanswered. **Two sides of one question is still one question** (owner's call, 2026-10-11): a card may light the same subject from both ends — hide and show, difficult and beautiful, hold back and let through — because the player answers one thing, their relationship with it, from two angles. What rule 2 rules out is a second, different question that competes with the first. Don't flag or split a card just for having two halves; check whether the halves are one subject (fine) or two subjects (not).
+2. **One question per card.** A second question doesn't deepen the first, it replaces it — players answer the louder one and the first goes unanswered. **Two sides of one question is still one question**: a card may light the same subject from both ends — hide and show, difficult and beautiful, hold back and let through — because the player answers one thing, their relationship with it, from two angles. What rule 2 rules out is a second, different question that competes with the first. Don't flag or split a card just for having two halves; check whether the halves are one subject (fine) or two subjects (not).
 3. **A second clause earns its place only if it changes the answer.** *"— and did you let it go?"* changes it. *"— and how does that feel?"* does not.
 4. **Don't hand the player the category.** Listing the kind of answer you expect narrows the answer to your list. Name the moment and let them bring the category.
 5. **Every card must be answerable by someone who has no story.** A card that only works if you've lived the specific thing is a dead card for half the table.
-6. **Twelve per category, always.** There is no adding a card, only swapping one. A new card names the card it displaces, and the displaced card goes to the BENCH rather than being deleted.
+6. **Twelve per category, always.** There is no adding a card, only swapping one. A new card names the card it displaces. The displaced card is removed; it goes to the BENCH only when it is worth keeping for a later slot and the user asks for that.
 7. **Spaced em dash — like this.** House punctuation throughout.
 8. **Concrete over abstract, always — with one exception.** A card names one specific
    real thing — a moment, a body part, a text message, a mishap, an object, a fantasy —
@@ -669,25 +669,25 @@ The subject matter is not what makes a card recognisable — every deck asks abo
     register. Unwind isn't just relaxation, it's holidays, free time, hobbies, fun. Name
     the category's actual outer edge before writing toward it, not the first association
     the category name brings to mind.
-12. **"Me", "I" and "us".** No rule against "me" any more (owner, 2026-11-02: "rule me is out"),
+12. **"Me", "I" and "us".** A "me" is allowed,
     but new cards are written without a "me": the card is pulled from the player, *"Tell about
     the moment..."*. Cards that already have one keep it. An "I" works in an open "…" card the
     player finishes in their own voice: *"The closest thing I have to a ritual is..."*. "Us"
     ("take us there") speaks to the table and stays. The Us categories ask the person across
     from you, so their "me" is always right.
 13. **Vary how a card asks.** About four in five cards start with a question word; the aim is six
-    in twelve per category, eight at most (owner, 2026-11-22). Mix in an open "…" sentence, a
+    in twelve per category, eight at most, so the deck doesn't read as a questionnaire. Mix in an open "…" sentence, a
     statement with a short ask, a scene, "Quote…", "Name…" or "Point to…". A card invites, it
     doesn't order: "Tell about…" became the stock way out of "What", and most such cards read better
-    with the words taken out (owner, 2026-11-28). Every proposal
+    with the words taken out. Every proposal
     slot offers at least one alternative that isn't a question, and a category never loses its
-    non-question cards to a rework (owner, 2026-10-27).
-    The open sentence comes first among these (owner, 2026-11-01): a card can simply start with
+    non-question cards to a rework.
+    The open sentence comes first among these: a card can simply start with
     "The…" or "A…" and trail off — *"The time you went gloriously too far…"* works without any
     command. Mix those and the other devices so no one shape takes over.
 14. **Write for the band.** Every category has a depth band (1–7, in `categories.js`). A new card
     sits within one step of it. Read the category's About and its band before writing, and check
-    each alternative against it before proposing (owner, 2026-11-01).
+    each alternative against it before proposing.
 
 ## Lenses
 
@@ -774,20 +774,20 @@ Entry format: each card's entry names its slot and question number (for example 
 - **Roots 2, question 230** (rewording)
   - Old: "Who did you grow up alongside — and what did they teach you about yourself?"
   - New: "The role you were given among the kids you grew up with, and whether you ever got out of it..."
-  - Why: too light for Roots at band 6; same people, heavier. The owner's first pick was a near-twin of Roots 7, so this one. Owner's pick from three.
+  - Why: too light for Roots at band 6; same people, heavier. The first choice was a near-twin of Roots 7, so this one. Picked from three.
 
 ## Patch v7.49 — Past to band 5, Grief to band 6, Roots 3 (#184)
 
-Past moves from Into the Deep (band 6) to Beneath the Surface at band 5, and joins the Balanced preset; it stays hidden in the work preset. Grief moves from band 7 to band 6 beside Roots; Deep, Shadow and Raw stay at 7. Arc borrows from the nearest depth when a depth holds only the category just played, instead of repeating it (owner).
+Past moves from Into the Deep (band 6) to Beneath the Surface at band 5, and joins the Balanced preset; it stays hidden in the work preset. Grief moves from band 7 to band 6 beside Roots; Deep, Shadow and Raw stay at 7. Arc borrows from the nearest depth when a depth holds only the category just played, instead of repeating it (the user).
 
 - **Roots 3, question 231** (rewording)
   - Old: "What did you learn about money in the house you grew up in?"
   - New: "What did money, or the lack of it, do to the house you grew up in?"
-  - Why: too light for Roots at band 6; same subject, heavier. Owner's pick from three.
+  - Why: too light for Roots at band 6; same subject, heavier. Picked from three.
 
 ## Patch v7.48 — new category Attempts (#198)
 
-A trial light category in Beneath the Surface, band 3: anything you went for, and how it went. The owner's picks from 42 options; the last three chosen for real fun.
+A trial light category in Beneath the Surface, band 3: anything you went for, and how it went. The user's picks from 42 options; the last three chosen for real fun.
 
 - **Attempts 1, question 511** (new)
   - New: "What were you surprisingly good at the very first time you tried it?"
@@ -819,75 +819,75 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Romance 9, question 213** (rewording)
   - Old: "Which age difference would stop you, for your own reasons — not anyone else's?"
   - New: "Which age difference would stop you, and why?"
-  - Why: it invited a bare number; the owner added "why", and chose the shorter wording over keeping "for your own reasons" beside it.
+  - Why: it invited a bare number; "why" added, and the shorter wording chosen over keeping "for your own reasons" beside it.
 
 ## Patch v7.46 — Values 3 (#197)
 
 - **Values 3, question 510** (replacement; question 159 retired)
   - Old: "If you had to guess, how much of your life is choice and how much is circumstance?"
   - New: "Who did you once stand up for, and how did it turn out?"
-  - Why: unclear, and not about principles; the owner wanted a card that shows someone's inner compass, on the lighter side. Owner's pick from five.
+  - Why: unclear, and not about principles; the slot wants a card that shows someone's inner compass, on the lighter side. Picked from five.
 
 ## Patch v7.45 — Kink 5 (#197)
 
 - **Kink 5, question 389** (rewording)
   - Old: "Which kink once felt too far that's now just a Tuesday — and what still gives you pause on a Saturday night?"
   - New: "Which kink once felt too far that's now just a Tuesday?"
-  - Why: two questions in one; the owner dropped the Saturday half.
+  - Why: two questions in one; the Saturday half dropped.
 
 ## Patch v7.44 — Body 12 (#184)
 
 - **Body 12, question 509** (replacement; question 144 retired)
   - Old: "When did your body last let you down?"
   - New: "One scar you're secretly proud of..."
-  - Why: the body as a being that lets you down; the owner wanted scars back in Body, as something you're proud of. Owner's wording, from three alternatives.
+  - Why: the body as a being that lets you down; scars belong in Body, as something you're proud of. Reworded from three alternatives.
 
 ## Patch v7.43 — audit round 1, part 5: ten reworded, one new (#184)
 
 - **Home 6, question 42** (rewording)
   - Old: "Which move was the hardest — and what didn't make it into the boxes?"
   - New: "Packing up a whole house: what did you find that you'd forgotten you had?"
-  - Why: the same move as Past 12; the owner split them, Home gets the packing. Owner's pick from three.
+  - Why: the same move as Past 12; split them: Home gets the packing. Picked from three.
 - **Past 12, question 252** (rewording)
   - Old: "The move to a new place that changed who you were..."
   - New: "Which town or city turned you into a different person, and how?"
-  - Why: the same move as Home 6; the owner split them, Past gets the place that changed you. Owner's pick from three.
+  - Why: the same move as Home 6; split them: Past gets the place that changed you. Picked from three.
 - **Unwind 7, question 67** (rewording)
   - Old: "What does travel give you that staying home never could?"
   - New: "The thing you go looking for when you travel, and the trip where you found it..."
-  - Why: why you travel, reached through a real trip, without a question word. Owner's pick from three.
+  - Why: why you travel, reached through a real trip, without a question word. Picked from three.
 - **Flesh 10, question 358** (rewording)
   - Old: "What's something trust unlocks in bed that nothing else can?"
   - New: "Something you only do in bed once you trust someone, and the first time you did..."
-  - Why: the idea and the story behind it in one card; "first" is the owner's call. Owner's pick from three.
+  - Why: the idea and the story behind it in one card; "first" keeps it to one moment. Picked from three.
 - **Mind 2, question 122** (rewording)
   - Old: "What do you consistently resist — and when does that break down?"
   - New: "You give something up, stick to it for weeks, then binge on it. Tell about your cycle."
-  - Why: the owner's example: holding out, then caving in completely. Owner's pick from three.
+  - Why: the example: holding out, then caving in completely. Picked from three.
 - **Life 3, question 27** (rewording)
   - Old: "Who would know it was you from just one small habit, without ever seeing your face?"
   - New: "Name the little habit that's so you, people would know you by it without seeing your face."
-  - Why: the habit is the answer, not the person who'd recognise it. Owner's pick, with the owner's addition.
+  - Why: the habit is the answer, not the person who'd recognise it. Picked, with an addition.
 - **Unwind 1, question 495** (rewording)
   - Old: "Tell about the holiday that went wrong and became the one you still talk about."
   - New: "The holiday that went wrong and became the one you still talk about..."
-  - Why: "Tell about" taken out on the owner's word.
+  - Why: "Tell about" taken out.
 - **Body 6, question 499** (rewording)
   - Old: "Tell about the boldest thing you've ever done to the way you look."
   - New: "The boldest thing you've ever done to the way you look..."
-  - Why: "Tell about" taken out on the owner's word.
+  - Why: "Tell about" taken out.
 - **Body 10, question 142** (rewording)
   - Old: "Tell about a time food was comfort, and a time it was a battle."
   - New: "The time food was comfort, and the time it was a battle..."
-  - Why: "Tell about" taken out on the owner's word.
+  - Why: "Tell about" taken out.
 - **Past 2, question 503** (rewording)
   - Old: "Tell about a risk you took that could have gone either way."
   - New: "A risk you took that could have gone either way..."
-  - Why: "Tell about" taken out on the owner's word.
+  - Why: "Tell about" taken out.
 - **Roots 5, question 508** (replacement; question 233 retired)
   - Old: "What did family holidays show you about your parents that home didn't?"
   - New: "What was expected of you growing up — and are you still trying to deliver it?"
-  - Why: too light for Roots; the owner asked for heavier. Owner's pick from three.
+  - Why: too light for Roots; it needed heavier. Picked from three.
 - Bench: one added (Roots).
 
 ## Patch v7.42 — audit round 1, part 4: ten reworded, two new (#184)
@@ -895,51 +895,51 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Work 5, question 53** (rewording)
   - Old: "When did you first ask for a raise — and how did it go?"
   - New: "The first time you asked for a raise, and how it went..."
-  - Why: a clause for those who never asked was offered; the owner chose the open sentence. Owner's pick from three.
+  - Why: a clause for those who never asked was offered; the open sentence was chosen. Picked from three.
 - **Family 7, question 187** (rewording)
   - Old: "Your parents are getting old. What is that doing to you?"
   - New: "The moment you first saw one of your parents as old..."
-  - Why: less hurtful for someone who has lost a parent; works in the past tense. Owner's pick, with "Tell about" taken out on the owner's word.
+  - Why: less hurtful for someone who has lost a parent; works in the past tense. Picked, with "Tell about" taken out.
 - **Body 1, question 133** (rewording)
   - Old: "When did your body surprise you with what it could do?"
   - New: "The physical thing you did once and still can't believe you managed..."
-  - Why: the body as something that acts on its own. Owner's pick from three.
+  - Why: the body as something that acts on its own. Picked from three.
 - **Body 2, question 134** (rewording)
   - Old: "When did you keep going long after your body wanted to stop?"
   - New: "When were you running on empty, and still didn't stop?"
-  - Why: the body as something that wants on its own. Owner's pick from three.
+  - Why: the body as something that wants on its own. Picked from three.
 - **Body 11, question 143** (rewording)
   - Old: "Your body asks for something you routinely deny it..."
   - New: "The signal you ignored until it knocked you flat..."
-  - Why: "your body asks": a body doesn't want, you do. Owner's pick, with "Tell about" taken out on the owner's word.
+  - Why: "your body asks": a body doesn't want, you do. Picked, with "Tell about" taken out.
 - **Home 3, question 39** (rewording)
   - Old: "What object in your house has survived the most versions of you?"
   - New: "The object in your home that has outlasted every phase you've been through..."
-  - Why: "version of you" used in many cards. Owner's pick from three.
+  - Why: "version of you" used in many cards. Picked from three.
 - **Past 7, question 247** (rewording)
   - Old: "Which version of yourself was hardest to let go of?"
   - New: "A phase of your life you didn't want to end..."
-  - Why: "version of yourself" used in many cards. Owner's pick, with "Tell about" taken out on the owner's word ("for 99%").
+  - Why: "version of yourself" used in many cards. Picked, with "Tell about" taken out (it reads better without in nearly every card).
 - **Unwind 11, question 71** (rewording)
   - Old: "What's the smallest thing that makes a day better — and where do you find it?"
   - New: "What's the smallest thing that makes a day better?"
-  - Why: the second half added nothing; the owner's own cut.
+  - Why: the second half added nothing; cut.
 - **Romance 9, question 213** (rewording)
   - Old: "In a relationship, what age difference makes you hesitate, whatever anyone else thinks?"
   - New: "Which age difference would stop you, for your own reasons — not anyone else's?"
-  - Why: the owner's point: an age gap you have a problem with yourself, not because others do. Owner's pick from three.
+  - Why: an age gap you have a problem with yourself, not because others do. Picked from three.
 - **Kink 3, question 387** (rewording)
   - Old: "What's a specific time pain, given or taken, brought pleasure along with it?"
   - New: "The pain, given or taken, that turned into pleasure..."
-  - Why: "What's a specific time" is not how people talk. Owner's pick, in the owner's words.
+  - Why: "What's a specific time" is not how people talk. Picked, in plainer words.
 - **Shadow 6, question 506** (replacement; question 282 retired)
   - Old: "Tell about hurting someone without meaning to."
   - New: "Who did you hurt and let believe it was an accident?"
-  - Why: too light for Shadow; the owner asked for heavier. Owner's pick from three.
+  - Why: too light for Shadow; it needed heavier. Picked from three.
 - **Wish 8, question 507** (replacement; question 152 retired)
   - Old: "What's something you own or do mainly because you once thought you'd want it?"
   - New: "The thing you'd learn if time were no object at all..."
-  - Why: sat between Wish 2 and Wish 12; a new subject. Owner's pick from three.
+  - Why: sat between Wish 2 and Wish 12; a new subject. Picked from three.
 - Shadow has one non-question card fewer until the rewording round gives one back.
 
 ## Patch v7.41 — audit round 1, part 3: seven reworded, eight new (#184)
@@ -947,63 +947,63 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Self 8, question 104** (rewording)
   - Old: "What do you keep expecting the mirror to show you?"
   - New: "Catch yourself in a shop window. What do you notice first?"
-  - Why: too cryptic; the mirror stays as the subject. Owner's pick from three.
+  - Why: too cryptic; the mirror stays as the subject. Picked from three.
 - **Self 11, question 107** (rewording)
   - Old: "Losing the part of your image you need the most would..."
   - New: "The part of your image you'd be lost without..."
-  - Why: same subject, without a question word. Owner's pick from three.
+  - Why: same subject, without a question word. Picked from three.
 - **Shadow 4, question 280** (rewording)
   - Old: "People believe your presentation. What does that let you do?"
   - New: "The thing nobody suspects you of, because of how you come across..."
-  - Why: same idea, plainer words than "presentation". Owner's pick from three.
+  - Why: same idea, plainer words than "presentation". Picked from three.
 - **Values 9, question 165** (rewording)
   - Old: "What are the outer limits of your compassion?"
   - New: "Someone was suffering and you felt nothing. Who, and why?"
-  - Why: the limit of your compassion, reached through a moment. Owner's pick from three.
+  - Why: the limit of your compassion, reached through a moment. Picked from three.
 - **Kink 1, question 385** (rewording)
   - Old: "What's it feel like to be completely at someone's mercy — or to have them at yours?"
   - New: "In control or at their mercy: which one gets you, and when did you first know?"
-  - Why: the owner's subject: sub or dom, what it does for you, and a story. Owner's pick from three.
+  - Why: the subject: sub or dom, what it does for you, and a story. Picked from three.
 - **Culture 5, question 77** (rewording)
   - Old: "What place, open to everyone, would you take someone to impress them without saying a word?"
   - New: "The street, square or building you'd walk a stranger to, just to show it off..."
-  - Why: places people built that you'd show off, so no mountains; "without saying a word" dropped. Owner's pick from three.
+  - Why: places people built that you'd show off, so no mountains; "without saying a word" dropped. Picked from three.
 - **Bare 9, question 381** (rewording)
   - Old: "What's a health conversation you've avoided having, right when you should have had it?"
   - New: "The condom conversation: who usually starts it, and has it ever not happened?"
-  - Why: blunter, the way Bare talks; works with one partner too. Owner's pick from three.
+  - Why: blunter, the way Bare talks; works with one partner too. Picked from three.
 - **Work 2, question 498** (replacement; question 50 retired)
   - Old: "What would you do for a living if money and status played no role at all?"
   - New: "When you stop working for good, what will you gladly never do again?"
-  - Why: a stock question with a stock answer. Owner's pick from three.
+  - Why: a stock question with a stock answer. Picked from three.
 - **Body 6, question 499** (replacement; question 138 retired)
   - Old: "Which scar still carries the best story?"
   - New: "Tell about the boldest thing you've ever done to the way you look."
-  - Why: the owner wanted Body 6 changed; scars may come back in another Body card. Owner's pick from three.
+  - Why: Body 6 needed changing; scars may come back in another Body card. Picked from three.
 - **Warm 7, question 500** (replacement; question 19 retired)
   - Old: "What's the best trouble you ever got into?"
   - New: "A word you said wrong for years, and who finally told you..."
-  - Why: same ground as Warm 11, which stays. Owner's pick from three.
+  - Why: same ground as Warm 11, which stays. Picked from three.
 - **Life 11, question 501** (replacement; question 35 retired)
   - Old: "How many unread messages are you sitting on right now — and which one are you avoiding?"
   - New: "The last thing you do before you fall asleep, every single night..."
-  - Why: Life 11 and 12 were both about putting things off; Life 12 stays. Owner's pick from three.
+  - Why: Life 11 and 12 were both about putting things off; Life 12 stays. Picked from three.
 - **Wish 5, question 502** (replacement; question 149 retired)
   - Old: "Something on your someday list nobody would guess..."
   - New: "The deadline you've set yourself, and how close you are to it..."
-  - Why: the same card as Wish 11, which stays. Owner's pick from three.
+  - Why: the same card as Wish 11, which stays. Picked from three.
 - **Past 2, question 503** (replacement; question 242 retired)
   - Old: "Which chance meeting sent your life in a direction you'd never have picked?"
   - New: "Tell about a risk you took that could have gone either way."
-  - Why: Past 1, 2 and 10 were all turning points; Past 1 stays. Owner's pick from three.
+  - Why: Past 1, 2 and 10 were all turning points; Past 1 stays. Picked from three.
 - **Grief 1, question 504** (replacement; question 253 retired)
   - Old: "One loss you're still not finished with..."
   - New: "The goodbye you got, or the one you didn't..."
-  - Why: the same card as Grief 10, which stays. Owner's pick from three.
+  - Why: the same card as Grief 10, which stays. Picked from three.
 - **Family 1, question 505** (replacement; question 181 retired)
   - Old: "At every family get-together, you become..."
   - New: "The story your family tells at every gathering, and how true it actually is..."
-  - Why: the same ground as Family 4, which stays. Owner's pick from three.
+  - Why: the same ground as Family 4, which stays. Picked from three.
 - Bench: four added (Self, Culture, Unwind, Work).
 
 ## Patch v7.40 — audit round 1, part 2: nine cards reworded (#184)
@@ -1011,39 +1011,39 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Bare 8, question 380** (rewording)
   - Old: "What is something considered 'taboo' by society that you actually find quite appealing?"
   - New: "Society calls it wrong, and it turns you on anyway. What is it?"
-  - Why: same point (what you like in sex that society finds hard to swallow), in plainer words. Owner's pick from three.
+  - Why: same point (what you like in sex that society finds hard to swallow), in plainer words. Picked from three.
 - **Body 10, question 142** (rewording)
   - Old: "What's your actual relationship with food?"
   - New: "Tell about a time food was comfort, and a time it was a battle."
-  - Why: same subject, as something that happened instead of a theory about yourself. Owner's pick from three.
+  - Why: same subject, as something that happened instead of a theory about yourself. Picked from three.
 - **Us: Friends 5, question 317** (rewording)
   - Old: "How has this friendship changed you?"
   - New: "What have you dared because of me that you'd never have done alone?"
-  - Why: same subject, pointed at something concrete. Owner's pick from three.
+  - Why: same subject, pointed at something concrete. Picked from three.
 - **Connect 7, question 115** (rewording)
   - Old: "Do you tend to over-explain or under-explain — and what does that cost you?"
   - New: "Too much or too little: what do people say about how you talk, and are they right?"
-  - Why: same subject (talking too much or too little), said so people recognise it. Owner's pick from three.
+  - Why: same subject (talking too much or too little), said so people recognise it. Picked from three.
 - **Kink 6, question 390** (rewording)
   - Old: "Is there a kink or fantasy you have that you've never fully acted on?"
   - New: "Name a fantasy you've kept to yourself — and what it would take to try it."
-  - Why: so the card can't end on a yes. Owner's pick from three.
+  - Why: so the card can't end on a yes. Picked from three.
 - **Work 9, question 57** (rewording)
   - Old: "You're genuinely talented at something you'd never turn into a profession..."
   - New: "Name the thing you're seriously good at that you'd never let anyone pay you for."
-  - Why: same subject, new words. Owner's pick from three.
+  - Why: same subject, new words. Picked from three.
 - **Wish 3, question 147** (rewording)
   - Old: "What have you been postponing that isn't really about time?"
   - New: "Something you really want to do keeps sliding to next year. What's in the way, honestly?"
-  - Why: same subject (something you want to do and keep pushing back, and why). Owner's pick from three.
+  - Why: same subject (something you want to do and keep pushing back, and why). Picked from three.
 - **Attract 4, question 196** (rewording)
   - Old: "You tell yourself you have a type — do the people you end up with actually have those traits?"
   - New: "Looks aside, what kind of person do you fall for — and does that match who you pick?"
-  - Why: about character, not looks; the claimed type against who you pick stays. Owner's pick from three.
+  - Why: about character, not looks; the claimed type against who you pick stays. Picked from three.
 - **Family 4, question 184** (rewording)
   - Old: "Where does your family still see an old version of you?"
   - New: "The old you that your family can't quite let go of..."
-  - Why: the "Where" read oddly; same subject. Owner's pick from three.
+  - Why: the "Where" read oddly; same subject. Picked from three.
 - Bench: one added (Attract).
 
 ## Patch v7.39 — audit round 1: Unwind 1, Spirit 3, Carnal 3, Flesh 8 (#184)
@@ -1051,34 +1051,34 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Unwind 1, question 495** (replacement; question 61 retired)
   - Old: "What have you built, cooked, or fixed that you're still a little proud of?"
   - New: "Tell about the holiday that went wrong and became the one you still talk about."
-  - Why: overlapped Quick 1 and Warm 9 and listed the answers for the player. Owner's pick from three.
+  - Why: overlapped Quick 1 and Warm 9 and listed the answers for the player. Picked from three.
 - **Spirit 3, question 496** (replacement; question 219 retired)
   - Old: "If you could ask one question about what happens after we die, what would it be?"
   - New: "Do you call yourself lucky — and what's your evidence?"
-  - Why: an "if you could" device that asked for a clever question instead of the person. Owner's pick from three.
+  - Why: an "if you could" device that asked for a clever question instead of the person. Picked from three.
 - **Carnal 3, question 497** (replacement; question 363 retired)
   - Old: "Think of the best sex you've had and some you've forgotten. What separated them?"
   - New: "How has the way you have sex changed since you started?"
-  - Why: same subject as Carnal 2, which stays (owner: "more fun"). Owner's pick from three; checked that no card asks it yet. Carnal has one non-question card fewer until the rewording round gives one back.
+  - Why: same subject as Carnal 2, which stays (the more fun of the two). Picked from three; checked that no card asks it yet. Carnal has one non-question card fewer until the rewording round gives one back.
 - **Flesh 8, question 356** (rewording)
   - Old: "How much affection with a partner are you comfortable showing in front of people?"
   - New: "Affection in public — where is your line, for yourself and for the couple next to you?"
-  - Why: same subject (how much public affection you agree with); the answer was an amount. Owner's pick from three.
+  - Why: same subject (how much public affection you agree with); the answer was an amount. Picked from three.
 
 ## Patch v7.38 — cards that ask in more ways, first three (#184)
 
 - **Quick 4, question 4** (rewording)
   - Old: "Which drawer in your house is the disgrace?"
   - New: "The drawer in your house that's a disgrace..."
-  - Why: the deck leans on question words (about seven cards in ten open with one); same subject as an open sentence. Owner's pick from three.
+  - Why: the deck leans on question words (about seven cards in ten open with one); same subject as an open sentence. Picked from three.
 - **Work 4, question 52** (rewording)
   - Old: "What's the strangest job you've ever had?"
   - New: "The strangest job you've ever had..."
-  - Why: one of four "What's the strangest…" cards; same subject as an open sentence. Owner's pick from three.
+  - Why: one of four "What's the strangest…" cards; same subject as an open sentence. Picked from three.
 - **Self 12, question 108** (rewording)
   - Old: "Which ordinary thing scares you more than it should?"
   - New: "Something perfectly ordinary scares you more than it should. What?"
-  - Why: same subject as a statement with a short ask. Owner's pick from three.
+  - Why: same subject as a statement with a short ask. Picked from three.
 
 ## Patch v7.20 — category scope rework round 3: Connect, Friendship, Romance, Family
 
@@ -1143,7 +1143,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
   - New: "What help from your family have you turned down, and why?"
   - Why: Family was heavy and leaned into Roots' past; round 3 makes it lighter and about the family as it is now. The old card is removed, not benched.
 
-- Bench: Friendship "What happened when friends from different parts of your life finally met?" added (owner asked to bench, round 3 2026-10-23).
+- Bench: Friendship "What happened when friends from different parts of your life finally met?" added (benched, round 3 2026-10-23).
 - Writer briefs added for Connect, Friendship, Romance and Family (WRITER BRIEFS).
 
 ## Patch v7.37 — the long cards shortened, part 3: Kink 5 (#122)
@@ -1151,7 +1151,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Kink 5**
   - Old: "What once felt too far in bed that's now just a Tuesday — and what still gives you pause on a Saturday night?"
   - New: "Which kink once felt too far that's now just a Tuesday — and what still gives you pause on a Saturday night?"
-  - Why: owner: "it's about the contrast and does not have to be about in bed". Owner's own wording, 108 characters. Kept over 95 on purpose (owner, 2026-11-08: "Then it stays over 95"): the Saturday-night half is the contrast.
+  - Why: it's about the contrast and doesn't have to be about in bed. 108 characters, kept over 95 on purpose: the Saturday-night half is the contrast.
 - All 15 cards over 95 are settled; Kink 5 is the one card allowed over 95.
 
 ## Patch v7.36 — the long cards shortened, part 2 (#122)
@@ -1159,11 +1159,11 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Kink 4**
   - Old: "Who in your normal life knows about the kinky side of you — do they understand, and who will never find out?"
   - New: "Who outside the bedroom knows about your kinky side — and do they understand?"
-  - Why: over 95 characters (108). Owner's pick (alternative 3) with their addition "and do they understand?", 77 characters.
+  - Why: over 95 characters (108). Picked (alternative 3) with their addition "and do they understand?", 77 characters.
 - **World 5**
   - Old: "Which law or decision from above landed right in your own life — and did you understand why it is there?"
   - New: "Which law has touched your own life the most — and did you get why it's there?"
-  - Why: over 95 characters (104). Owner's pick (alternative 3) with the understand-why half put back at their request, 78 characters.
+  - Why: over 95 characters (104). Picked (alternative 3) with the understand-why half put back at their request, 78 characters.
 - Still open: Kink 5.
 
 ## Patch v7.35 — the long cards shortened, part 1 (#122)
@@ -1171,73 +1171,73 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Body 7**
   - Old: "Which part of your body do you like keeping to yourself, and which part is happily on display for the general public?"
   - New: "Which part of your body do you keep to yourself, and which is happily on display for everyone?"
-  - Why: over 95 characters (117); owner: questions should be quick to read. Owner's pick, 94 characters.
+  - Why: over 95 characters (117); a question should be quick to read. Picked, 94 characters.
 - **Attract 4**
   - Old: "You tell yourself you have a type — does that correspond with the traits you see in the person you end up with?"
   - New: "You tell yourself you have a type — do the people you end up with actually have those traits?"
-  - Why: over 95 characters (111); owner: questions should be quick to read. Owner's pick, 93 characters.
+  - Why: over 95 characters (111); a question should be quick to read. Picked, 93 characters.
 - **Carnal 5**
   - Old: "When did you last do something in bed on pure instinct, without thinking it through — and how did it turn out?"
   - New: "What did you last do in bed on pure instinct?"
-  - Why: over 95 characters (110); owner: questions should be quick to read. Owner's pick, 45 characters.
+  - Why: over 95 characters (110); a question should be quick to read. Picked, 45 characters.
 - **Connect 2**
   - Old: "Where were you when a conversation with someone you'd just met went far deeper than either of you planned?"
   - New: "When did a talk with someone you'd just met go far deeper than either of you planned?"
-  - Why: over 95 characters (106); owner: questions should be quick to read. Owner's pick, 85 characters.
+  - Why: over 95 characters (106); a question should be quick to read. Picked, 85 characters.
 - **Culture 5**
   - Old: "What's a place, open to everyone, you'd take someone if you wanted to impress them without saying a word?"
   - New: "What place, open to everyone, would you take someone to impress them without saying a word?"
-  - Why: over 95 characters (105); owner: questions should be quick to read. Owner's pick, 91 characters.
+  - Why: over 95 characters (105); a question should be quick to read. Picked, 91 characters.
 - **Attract 1**
   - Old: "Tell about the moment you realised someone was flirting with you — how long did it take you to notice?"
   - New: "What finally made the penny drop that someone was flirting with you?"
-  - Why: over 95 characters (102); owner: questions should be quick to read. Owner's pick, 68 characters.
+  - Why: over 95 characters (102); a question should be quick to read. Picked, 68 characters.
 - **Attract 6**
   - Old: "Which outfit on someone else has never failed on you — and is it the outfit, or the person wearing it?"
   - New: "Which outfit on someone else never fails on you?"
-  - Why: over 95 characters (102); owner: questions should be quick to read. Owner's pick, 48 characters.
+  - Why: over 95 characters (102); a question should be quick to read. Picked, 48 characters.
 - **Values 12**
   - Old: "Where in your life do you let someone have power over you that you never actually agreed to give them?"
   - New: "Who has power over you that you never agreed to?"
-  - Why: over 95 characters (102); owner: questions should be quick to read. Owner's pick, 48 characters.
+  - Why: over 95 characters (102); a question should be quick to read. Picked, 48 characters.
 - **Bare 10**
   - Old: "Where do you actually meet the people you end up sleeping with — and has that changed over the years?"
   - New: "Where do you actually meet the people you end up sleeping with — and has that changed?"
-  - Why: over 95 characters (101); owner: questions should be quick to read. Owner's pick, 86 characters.
+  - Why: over 95 characters (101); a question should be quick to read. Picked, 86 characters.
 - **Romance 9**
   - Old: "In a relationship, what age difference makes you hesitate, no matter what anyone else would think?"
   - New: "In a relationship, what age difference makes you hesitate, whatever anyone else thinks?"
-  - Why: over 95 characters (98); owner: questions should be quick to read. Owner's pick, 87 characters.
+  - Why: over 95 characters (98); a question should be quick to read. Picked, 87 characters.
 - **Values 3**
   - Old: "If you had to guess, what percentage of your life is choice, and what percentage is circumstance?"
   - New: "If you had to guess, how much of your life is choice and how much is circumstance?"
-  - Why: over 95 characters (97); owner: questions should be quick to read. Owner's pick, 82 characters.
+  - Why: over 95 characters (97); a question should be quick to read. Picked, 82 characters.
 - **Bare 11**
   - Old: "Where has sex taken you that was breathtaking — or completely absurd — and how did you get there?"
   - New: "Where's the most breathtaking or absurd place you've had sex?"
-  - Why: over 95 characters (97); owner: questions should be quick to read. Owner's pick, 61 characters.
-- Still open: Kink 4 and World 5 (owner's edits to confirm) and Kink 5 (owner rejected all three: it's about the contrast, not only in bed).
+  - Why: over 95 characters (97); a question should be quick to read. Picked, 61 characters.
+- Still open: Kink 4 and World 5 (the user's edits to confirm) and Kink 5 (the user rejected all three: it's about the contrast, not only in bed).
 
 ## Patch v7.34 — Flesh 8 shortened (#107)
 
 - **Flesh 8**
   - Old: "How much affection with a partner are you comfortable showing in front of people — and what's the furthest you actually went?"
   - New: "How much affection with a partner are you comfortable showing in front of people?"
-  - Why: owner: the second half isn't needed.
+  - Why: the second half isn't needed.
 
 ## Patch v7.33 — Wildcards (#76)
 
 - **Wildcard** (a new kind of card: no category, no chapter, not counted in the deck; lives in `WILDCARD_QUESTIONS` in `categories.js`, not in `questions.js`)
   - New: "Ask anyone here the question you've been saving."
   - New: "Ask someone at the table what you really want to know."
-  - Why: owner's decision. A card that tells the player to ask their own question. About every second normal hand carries at most one, never first; none in Coworkers, New people or the fixed sets; a switch in The Deck turns them off.
+  - Why: a card that tells the player to ask their own question. About every second normal hand carries at most one, never first; none in Coworkers, New people or the fixed sets; a switch in The Deck turns them off.
 
 ## Patch v7.32 — Unwind 6 (#77, two cards asking the same thing)
 
 - **Unwind 6**
   - Old: "Is there a place or moment you feel free enough to actually dance, even badly?"
   - New: "Where's the best place you've ever danced, and who was there?"
-  - Why: it assumed you'd feel awkward, and sat on the same subject as Body 3; owner kept a dance card in Unwind as a story.
+  - Why: it assumed you'd feel awkward, and sat on the same subject as Body 3; a dance card stays in Unwind as a story.
 - The overlap check is complete: four of the six old overlaps were already gone, two fixed here.
 
 ## Patch v7.31 — Us: Intimate 1 (#77, two cards asking the same thing)
@@ -1245,19 +1245,19 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Us: Intimate 1**
   - Old: "What do you think I want from you that I haven't asked for?"
   - New: "What did you learn about me in bed that surprised you?"
-  - Why: the same question as Us: Intimate 10, from the other side; owner kept 10.
-- Bench: two Us: Intimate alternatives, on the owner's word.
+  - Why: the same question as Us: Intimate 10, from the other side; 10 stays.
+- Bench: two Us: Intimate alternatives, on the user's word.
 
 ## Patch v7.30 — global check, part 3: Body 3 and 5 (#67)
 
 - **Body 3**
   - Old: "When did you last move purely for the joy of it — no goal, no fitness?"
   - New: "I move just for the joy of it when..."
-  - Why: Below Body's band; owner's own wording, a story about you, not "your body".
+  - Why: Below Body's band; now a story about you, not "your body".
 - **Body 5**
   - Old: "Point to where you carry your tension right now."
   - New: "The moment I first felt proud of how I look..."
-  - Why: Weak (owner); owner's own wording, a story about how you see yourself.
+  - Why: Weak; now a story about how you see yourself.
 - The global check is complete.
 
 ## Patch v7.29 — global check, part 2: Self 11, Romance 12, Mind 12, Kink 7, World 11 (#67)
@@ -1265,11 +1265,11 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Self 11**
   - Old: "If you couldn't mention what you do all day, how would you introduce yourself?"
   - New: "Losing the part of your image you need the most would..."
-  - Why: Below Self's band; owner's direction: what you blow up into your identity. Owner's own wording.
+  - Why: Below Self's band; new direction: what you blow up into your identity.
 - **Romance 12**
   - Old: "What's the most romantic thing you've attempted that failed completely?"
   - New: "The one that got away, and whether they really did..."
-  - Why: Below Romance's new band 4; owner asked for a fully different direction.
+  - Why: Below Romance's new band 4; a fully different direction.
 - **Mind 12**
   - Old: "What are you like at three in the morning?"
   - New: "The version of you that shows up at three in the morning..."
@@ -1277,11 +1277,11 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Kink 7**
   - Old: "What kind of words instantly turn you on?"
   - New: "Quote the words that turned you on instantly."
-  - Why: Kink had no card that isn't a question; owner: invite the player to quote them, in the past.
+  - Why: Kink had no card that isn't a question; it invites the player to quote them, in the past.
 - **World 11**
   - Old: "What fact about the universe or nature still blows your mind?"
   - New: "The fact about nature that still blows your mind..."
-  - Why: World had no card that isn't a question; owner narrowed it to nature.
+  - Why: World had no card that isn't a question; narrowed to nature.
 
 ## Patch v7.28 — global check, part 1: Family, Roots, Us: Friends, Wish (#67)
 
@@ -1296,11 +1296,11 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Roots 5**
   - Old: "Where did your family go on holiday — and what always went wrong?"
   - New: "What did family holidays show you about your parents that home didn't?"
-  - Why: Roots made deeper: "a deep version of Past" (owner, global check).
+  - Why: Roots made deeper: a deep version of Past (global check).
 - **Roots 7**
   - Old: "Who from school could still make you feel like a kid again if you ran into them today?"
   - New: "Who from school still decides, a little, how you feel about yourself?"
-  - Why: Roots made deeper. One alternative benched on the owner's word.
+  - Why: Roots made deeper. One alternative benched.
 - **Roots 9**
   - Old: "What did you play with until it fell apart?"
   - New: "What comforted you as a kid, and what do you reach for now instead?"
@@ -1312,7 +1312,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Roots 12**
   - Old: "Which of your grandparents' lives would make a good film?"
   - New: "Which of your grandparents' choices is still shaping your life?"
-  - Why: Roots made deeper. One alternative benched on the owner's word.
+  - Why: Roots made deeper. One alternative benched.
 - **Us: Friends 6**
   - Old: "What's your favourite story about us that you tell other people?"
   - New: "The story about us you love telling other people..."
@@ -1322,16 +1322,16 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
   - New: "Something on your someday list nobody would guess..."
   - Why: Wish had no card that isn't a question (house style 13).
 - House style 12 softened: "me" only where it works better; "us" is fine.
-- Bench: two Roots alternatives, on the owner's word.
+- Bench: two Roots alternatives, on the user's word.
 
 ## Patch v7.27 — depth bands: Body, Romance and Family 5 → 4 (global check, #67)
 
-- Their cards had become lighter and more concrete in the rounds; the owner moved the bands instead of the cards. Family 7 sitting above the new band is accepted.
+- Their cards had become lighter and more concrete in the rounds; the user moved the bands instead of the cards. Family 7 sitting above the new band is accepted.
 
 ## Patch v7.26 — round 8, part 2: new category Us: Colleagues
 
-- New category **Us: Colleagues** in the Between Us chapter: line "About working together, directly", colour periwinkle #9fb0d6 (owner picked from two mockup rounds), band 4. On in Coworkers and Everything, available in Balanced.
-- Its twelve cards, each picked by the owner in these exact words:
+- New category **Us: Colleagues** in the Between Us chapter: line "About working together, directly", colour periwinkle #9fb0d6 (the user picked from two mockup rounds), band 4. On in Coworkers and Everything, available in Balanced.
+- Its twelve cards, each picked by the user in these exact words:
   1. "Which day at work will we both never forget?"
   2. "What would you steal from the way I work?"
   3. "Which habit of mine at work makes you smile?"
@@ -1359,11 +1359,11 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Us: Friends 10**
   - Old: "When have I made you laugh hardest?"
   - New: "What's our running joke, and where did it start?"
-  - Why: Below the band. Two alternatives benched on the owner's word.
+  - Why: Below the band. Two alternatives benched.
 - Between Us app line: "About this specific moment, between the two of you" → "About each other, directly".
-- Us: Love depth band 4 → 5 (owner), so its deepest cards stay within one step.
+- Us: Love depth band 4 → 5 (the user), so its deepest cards stay within one step.
 - Writer briefs added for Between Us, Us: Friends and Us: Love.
-- Bench: two Us: Friends alternatives, on the owner's word.
+- Bench: two Us: Friends alternatives, on the user's word.
 - Us: Colleagues (new category) follows in part 2.
 
 ## Patch v7.24 — category scope rework round 7: Arrive (Quick, Warm) and Unwind 5
@@ -1371,20 +1371,20 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Quick 3**
   - Old: "What's your greatest extravagance?"
   - New: "Which thing you own cost far too much, and you'd buy it again tomorrow?"
-  - Why: Lifted from the Proust Questionnaire; the owner wanted the same kind of answer (the car, the boots, the shiny things).
+  - Why: Lifted from the Proust Questionnaire; it should draw the same kind of answer (the car, the boots, the shiny things).
 - **Quick 11**
   - Old: "Which season fits you best — and how does it show?"
   - New: "Which season fits you best?"
-  - Why: The second half made you stop and think; owner: drop it.
+  - Why: The second half made you stop and think; dropped.
 - **Warm 7**
   - Old: "Is there something you're genuinely bad at that you still refuse to stop doing?"
   - New: "What's the best trouble you ever got into?"
-  - Why: Merged with Unwind 5 (owner). New card comes off the bench.
+  - Why: Merged with Unwind 5. New card comes off the bench.
 - **Unwind 5**
   - Old: "What's something you practice that you'll probably never master — and keep doing anyway?"
   - New: "What do you keep doing for the joy of it, knowing you'll never be any good?"
-  - Why: Merged with Warm 7, keeping the best of both (owner).
-- App lines unchanged (Warm's alliteration kept by the owner).
+  - Why: Merged with Warm 7, keeping the best of both.
+- App lines unchanged (Warm's alliteration kept by the user).
 - Writer briefs added for Quick and Warm.
 - Bench: one added (Quick), one taken into the deck (Warm 7).
 
@@ -1393,15 +1393,15 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Carnal 3**
   - Old: "What's a moment in bed you felt truly desired — not just touched?"
   - New: "Think of the best sex you've had and some you've forgotten. What separated them?"
-  - Why: Owner found it hard to answer; Carnal is about sex itself, good, bad and between.
+  - Why: Hard to answer; Carnal is about sex itself, good, bad and between.
 - **Carnal 4**
   - Old: "What's your sexual superpower — and the night it proved you right?"
   - New: "Ask anyone you've slept with, and they'd say your strength as a lover is..."
-  - Why: "Superpower" is a borrowed device; owner wanted a quality as a lover, not a technique.
+  - Why: "Superpower" is a borrowed device; the card asks for a quality as a lover, not a technique.
 - **Carnal 6**
   - Old: "What's a sound someone's made in bed that you still think about?"
   - New: "Which moment in bed replays in your head more than any other?"
-  - Why: Broadened at the owner's request (not everyone makes sounds). Old card benched.
+  - Why: Broadened (not everyone makes sounds). Old card benched.
 - **Carnal 7**
   - Old: "What's something a partner's done in bed that turned you on in a way you didn't expect — and how did you respond?"
   - New: "What makes sex feel wrong, even when nothing is technically wrong?"
@@ -1417,33 +1417,33 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Bare 3**
   - Old: "When has your body not done what you wanted in bed — and what did you do?"
   - New: "Tell about a time in bed when you just couldn't, and how the other person took it."
-  - Why: Owner: Bare needs a "we're only human" card.
+  - Why: Bare needs a "we're only human" card.
 - **Bare 9**
   - Old: "In a relationship, what age difference makes you hesitate, no matter what anyone else would think?"
   - New: "What's a health conversation you've avoided having, right when you should have had it?"
-  - Why: The age-gap card moves to Romance 9 (owner). New card comes off the bench.
+  - Why: The age-gap card moves to Romance 9. New card comes off the bench.
 - **Romance 9**
   - Old: "What's the best wedding speech you've ever heard, or the worst?"
   - New: "In a relationship, what age difference makes you hesitate, no matter what anyone else would think?"
-  - Why: Far below Romance's band and not about your own love life; owner moved the age-gap card here from Bare 9.
+  - Why: Far below Romance's band and not about your own love life; the age-gap card moves here from Bare 9.
 - **Flesh 4**
   - Old: "Walk me through undressing someone — the order, the pace, what you notice."
   - New: "Describe undressing someone — the order, the pace, what you notice."
-  - Why: Without "me" (owner).
+  - Why: Without "me".
 - **Flesh 6**
   - Old: "A kiss you can still feel when you think of it — take me there."
   - New: "A kiss you can still feel when you think of it..."
-  - Why: Without "take me there" (owner).
+  - Why: Without "take me there".
 - **Flesh 7**
   - Old: "Still fully dressed, nothing removed yet — what's the most charged that moment has ever gotten for you?"
   - New: "A hotel room, far from home: what comes out in you that stays hidden at home?"
-  - Why: Too close to Flesh 1 (owner).
+  - Why: Too close to Flesh 1.
 - **Flesh 9**
   - Old: "Your hands on someone's body — where do they go first, and where do they linger?"
   - New: "When did sex last feel like play — and what made it that way?"
   - Why: Second pure touch card next to Flesh 1. Old card benched; new card comes off the bench.
 - Writer briefs updated: Carnal loses "the training wheels come off" and gains four lines; Bare is "facts, figures and confessions", loses the party-game lines, gains six; a taboo can be a Bare confession; at most one Flesh card about touch.
-- Bench: three added on the owner's word (Carnal, Flesh, Bare), two taken into the deck (Flesh 9, Bare 9).
+- Bench: three added on the user's word (Carnal, Flesh, Bare), two taken into the deck (Flesh 9, Bare 9).
 - Other replaced cards are removed, not benched.
 
 ## Patch v7.22 — category scope rework round 5: Past, Deep, Raw, Shadow, Grief (plus Self 8, Body 6)
@@ -1451,7 +1451,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Self 8**
   - Old: "How old do you expect the face in the mirror to be?"
   - New: "What do you keep expecting the mirror to show you?"
-  - Why: Owner: reach what the gap means (self-image), not just the age.
+  - Why: Reach what the gap means (self-image), not just the age.
 - **Body 6**
   - Old: "What did pain teach you that you couldn't have learned any other way?"
   - New: "Which scar still carries the best story?"
@@ -1463,11 +1463,11 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Past 9**
   - Old: "What's the best trouble you ever got into?"
   - New: "Which bridge did you burn on purpose, and do you regret it?"
-  - Why: Below Past's band. Old card benched for Warm (owner).
+  - Why: Below Past's band. Old card benched for Warm.
 - **Past 10**
   - Old: "Which scar still carries the best story?"
   - New: "The night everything changed, though you didn't know it yet..."
-  - Why: Moves to Body 6 (owner).
+  - Why: Moves to Body 6.
 - **Past 12**
   - Old: "If your younger self could see your life right now, what would surprise them most?"
   - New: "The move to a new place that changed who you were..."
@@ -1479,7 +1479,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Deep 4**
   - Old: "Who left your life better than they found it?"
   - New: "Name the person who changed your life just by believing in you."
-  - Why: Below Deep's band; owner wanted it deeper. Old card benched for Connect.
+  - Why: Below Deep's band; it needed to go deeper. Old card benched for Connect.
 - **Deep 6**
   - Old: "If you could rerun one conversation from your life, which one?"
   - New: "When did you last let someone see you struggling?"
@@ -1511,7 +1511,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Shadow 5**
   - Old: "Which emotion do you fake best?"
   - New: "What feeling do you cover so well that even the people closest to you have never seen it?"
-  - Why: Owner: subtler, reaching what's underneath that you don't want to show.
+  - Why: Subtler, reaching what's underneath that you don't want to show.
 - **Shadow 9**
   - Old: "What would make you safeword out of life, if life had one?"
   - New: "When did you win in a way you're not proud of?"
@@ -1519,7 +1519,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Grief 6**
   - Old: "What did grief change about what you find important?"
   - New: "Tell about something a loss finally pushed you to do."
-  - Why: A summary rather than a moment; keeps the owner's premise of what you changed after grief.
+  - Why: A summary rather than a moment; keeps the premise of what you changed after grief.
 - **Grief 7**
   - Old: "What do you do with grief — do you move through it, around it, or does it move through you?"
   - New: "Who did you lose while they were still alive?"
@@ -1573,18 +1573,18 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Self 8**
   - Old: "A time you completely lost your footing — what held, and what did you rebuild first?"
   - New: "How old do you expect the face in the mirror to be?"
-  - Why: A turning point, which is Past's ground, and it doubled Past 3. The new card is the owner's own idea: most people feel younger than they look. The old card is removed, not benched.
+  - Why: A turning point, which is Past's ground, and it doubled Past 3. The new card's idea: most people feel younger than they look. The old card is removed, not benched.
 
 ## Patch v7.19 — Bare 1, Kink 4, Body 2
 
 - **Bare 1**
   - Old: "Who in your normal life knows about this side of you — do they understand, and who will never find out?"
   - New: "How many toys do you own — and which one actually gets used?"
-  - Why: "this side of you" lost its meaning when Abyss retired, so the card moved to Kink in the owner's wording ("the kinky side of you"); toys return to Bare as a facts card.
+  - Why: "this side of you" lost its meaning when Abyss retired, so the card moved to Kink as "the kinky side of you"; toys return to Bare as a facts card.
 - **Kink 4**
   - Old: "Alone or with someone — what does a toy give you that you otherwise wouldn't get?"
   - New: "Who in your normal life knows about the kinky side of you — do they understand, and who will never find out?"
-  - Why: the toy card was a feeling rather than a confession; the old Bare 1 card moves here in the owner's wording. The old card is removed, not benched.
+  - Why: the toy card was a feeling rather than a confession; the old Bare 1 card moves here, reworded. The old card is removed, not benched.
 - **Body 2**
   - Old: "When did you last trust your body completely — what were you doing?"
   - New: "When did you keep going long after your body wanted to stop?"
@@ -1676,8 +1676,8 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
   - Old: "What is your body better at now than it has ever been?"
   - New: "What's the best physical feeling you know that's not sexual?"
   - Why: category scope rework round 2; the old card was off-scope, abstract or repeated a theme.
-- Body 2 unchanged (owner has not picked yet; small follow-up).
-- Bench: two Culture cards and one Work card added (owner asked to bench). Replaced cards are removed, not benched.
+- Body 2 unchanged (the user has not picked yet; small follow-up).
+- Bench: two Culture cards and one Work card added (the user asked to bench). Replaced cards are removed, not benched.
 - Writer briefs added for Culture, Roots, Wish, Work, Spirit, Body and Unwind.
 
 ## Patch v7.17 — Abyss retired; its three cards move to Kink and Bare; writer briefs added
@@ -1685,7 +1685,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Kink 5**
   - Old: "What do you still keep quiet about in bed, and what makes you keep it that way?"
   - New: "What once felt too far in bed that's now just a Tuesday — and what still gives you pause on a Saturday night?" (was Abyss 1)
-  - Why: Abyss is retired (owner: no fun, no place); its strongest cards move into the categories that fit.
+  - Why: Abyss is retired (no fun, no place of its own); its strongest cards move into the categories that fit.
 - **Bare 1**
   - Old: "Where does sex actually land on the list of things that matter to you?"
   - New: "Who in your normal life knows about this side of you — do they understand, and who will never find out?" (was Abyss 11)
@@ -1702,7 +1702,7 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Bare 10**
   - Old: "Tell the story of the most outrageous sexual situation you've found yourself in."
   - New: "Where do you actually meet the people you end up sleeping with — and has that changed over the years?"
-  - Why: grown-up Bare — where you meet people, not how many (kept clear of Bare 6, the count). The old "outrageous situation" card was the one the owner wanted gone. The first-time alternative ("How old were you the first time — and did it feel early, late, or right on time?") went to the bench at the owner's request.
+  - Why: grown-up Bare — where you meet people, not how many (kept clear of Bare 6, the count). The old "outrageous situation" card was the weakest. The first-time alternative ("How old were you the first time — and did it feel early, late, or right on time?") went to the bench.
 
 ## Patch v7.15 — Carnal 8 and Bare 11 replaced
 
@@ -1730,10 +1730,10 @@ A trial light category in Beneath the Surface, band 3: anything you went for, an
 - **Life 12**
   - Old: "If you stopped explaining why you can't, what would change about how you live?"
   - New: "Which piece of admin have you been putting off the longest — and what's actually stopping you?"
-- Life rework done — Life 1, 3, 5, 8, 9 kept (Life 1 reworded), seven new cards; owner sees Life 7 (forms, queues, phone calls — things to get through) and Life 12 (paperwork you put off) as different subjects.
+- Life rework done — Life 1, 3, 5, 8, 9 kept (Life 1 reworded), seven new cards; the user sees Life 7 (forms, queues, phone calls — things to get through) and Life 12 (paperwork you put off) as different subjects.
 
 ## Patch v7.12 — Life rework: five new cards
-Removed cards are not benched, by owner decision (one exception: see the BENCH entry for the commute card).
+Removed cards are not benched, by decision (one exception: see the BENCH entry for the commute card).
 
 - **Life 4**
   - Old: "If you had to name what's getting the least of you lately, what would it be?"
@@ -1757,37 +1757,37 @@ Removed cards are not benched, by owner decision (one exception: see the BENCH e
 - **Life 1**
   - Old: "What do you let people assume about your life that isn't quite accurate?"
   - New: "People assume something about your life that's not true..."
-  - Owner's own wording. First card of the Life rework: Life is now ordinary daily life, everything that has to be done. Life 1, 3, 5, 8, 9 stay; the other seven get new cards.
+  - The user's own wording. First card of the Life rework: Life is now ordinary daily life, everything that has to be done. Life 1, 3, 5, 8, 9 stay; the other seven get new cards.
 
 ## Patch v7.10 — World 5 made systemic
 
 - **World 5**
   - Old: "Which law or decision from above landed right in your own life — and what would you have done instead?"
   - New: "Which law or decision from above landed right in your own life — and did you understand why it is there?"
-  - Owner's own wording — more neutral and about the system, not about bashing the decision-makers.
+  - The user's own wording — more neutral and about the system, not about bashing the decision-makers.
 
 ## Patch v7.09 — Attract 5 widened to the person; World 5 on power and politics
-Removed cards are not benched, by owner decision.
+Removed cards are not benched, by decision.
 
 - **Attract 5**
   - Old: "Whose look stopped you mid-sentence — and what exactly about what they had on did it?"
   - New: "Whose look stopped you mid-sentence — and what was it about them in that moment?"
-  - Now covers the person, the moment and their vibe, leaving clothes to Attract 6 (the outfit card stays — owner: Attract's job is light and fun).
+  - Now covers the person, the moment and their vibe, leaving clothes to Attract 6 (the outfit card stays — the user: Attract's job is light and fun).
 - **World 5**
   - Old: "Which political position of yours is genuinely hard to defend to people who disagree?"
   - New: "Which law or decision from above landed right in your own life — and what would you have done instead?"
   - Covers power and politics, grounded in the player's own life.
 
 ## Patch v7.08 — Attract 4 made clear it is about character
-Removed cards are not benched, by owner decision.
+Removed cards are not benched, by decision.
 
 - **Attract 4**
   - Old: "You tell yourself you have a type — does that correspond with who you actually keep ending up with?"
   - New: "You tell yourself you have a type — does that correspond with the traits you see in the person you end up with?"
-  - Owner's own wording; "type" here means a set of character traits, while Attract 8 keeps "type" for looks.
+  - The user's own wording; "type" here means a set of character traits, while Attract 8 keeps "type" for looks.
 
 ## Patch v7.07 — World 8 and Home 5 placeholders replaced
-Removed cards are not benched, by owner decision.
+Removed cards are not benched, by decision.
 
 - **World 8**
   - Old: "Which foreign custom have you quietly adopted as your own — and where did you pick it up?"
@@ -1796,10 +1796,10 @@ Removed cards are not benched, by owner decision.
   - Old: "Which spot in your town has the most of your life in it?"
   - New: "When did you last discover a hidden place in your own town — and how did you find it?"
 
-The v7.06 placeholders (marked weak) are replaced by the owner's chosen cards.
+The v7.06 placeholders (marked weak) are replaced by the user's chosen cards.
 
 ## Patch v7.06 — category scope rework, batch 1 continued (3 cards)
-Removed cards are not benched, by owner decision.
+Removed cards are not benched, by decision.
 
 - **Attract 5**
   - Old: "What does a barely covered body do that a naked one doesn't?"
@@ -1812,11 +1812,11 @@ Removed cards are not benched, by owner decision.
   - New: "Which spot in your town has the most of your life in it?"
 
 Notes:
-- World 8 and Home 5 are placeholders: the owner marked them WEAK and replacements are being written.
+- World 8 and Home 5 are placeholders: the user marked them WEAK and replacements are being written.
 - Attract 6 ("Which outfit on someone else has never failed on you…") will go once its replacement is approved, because the new Attract 5 covers the same ground.
 
 ## Patch v7.05 — first batch of the category scope rework (15 cards)
-The categories Attract (becoming Desire), World and Home are being widened under new writer briefs; replaced cards are removed, not benched, by owner decision.
+The categories Attract (becoming Desire), World and Home are being widened under new writer briefs; replaced cards are removed, not benched, by decision.
 
 - **Attract 9**
   - Old: "How much does a voice do for you?"
@@ -1874,7 +1874,7 @@ and order.
 ## Patch v7.03 — Flesh 8 replaced
 - **Flesh 8** → *"How much affection with a partner are you comfortable showing in front of
   people — and what's the furthest you actually went?"* Replaces "How far do you go in
-  public — what are you okay with people seeing?" Owner's own wording, refined over
+  public — what are you okay with people seeing?" The user's own wording, refined over
   several rounds: "people" on purpose, to include everyone known and unknown; "went"
   on purpose, so the second half asks for a story and not a lifetime tally; "furthest"
   is left open so it covers anything from affection up to sex without naming either.
@@ -1886,8 +1886,8 @@ and order.
 - **Body 7** → *"Which part of your body do you like keeping to yourself, and which part is
   happily on display for the general public?"* Replaces "Point to the part of your body
   you have the most difficult relationship with — then the one you'd defend as beautiful."
-  Owner picked this alternative over two others; the "general public" wording is the
-  owner's own, from their first hide/show draft. Two sides of one subject (covered and
+  The user picked this alternative over two others; the "general public" wording is the
+  the user's own, from their first hide/show draft. Two sides of one subject (covered and
   shown), which house style rule 2 now allows. Reason: players answered Flesh 8
   ("How far do you go in public — what are you okay with people seeing?") as if it were
   the body card, and the hide/show framing separates the two. The old Dutch line was
@@ -1959,7 +1959,7 @@ representation.
 - **Kink 9** → *"Is there a situation where a material did more for you than just dress
   yourself or someone else?"* Settles the wording from v6.93's swap — the first version
   ("Is there a material... that just does something to you?") invited a category answer
-  rather than a memory; "situation" anchors it to a specific instance. Owner's own
+  rather than a memory; "situation" anchors it to a specific instance. The user's own
   phrasing, chosen over drafted alternatives.
 
 ## Patch v6.94 — Flesh 1 replaced
@@ -2013,14 +2013,14 @@ ownership, structure, choices, and the specific, ordinary texture of being this 
 - **Life 10** → *"Out of everything filling your days right now, what actually matters to
   you?"* Replaces "What's something completely ordinary in your life right now that you'd
   genuinely miss if it vanished tomorrow?" — routine-description; new target is signal vs.
-  noise inside the ordinary shape of a life. Owner cut the original alternative's
+  noise inside the ordinary shape of a life. The user cut the original alternative's
   em-dash clause ("— and what's just noise?") as unneeded. Life 3 still open.
 
 ## Patch v6.89 — Life redesign begins: slots 1 and 4 settled
 Life was drifting into "describe an ordinary day" (four cards) instead of its real
 register — ownership, structure, choices, what it's like to actually be this specific
 person. Two of the four open slots settled so far (3 and 10 still open, see BENCH-style
-note below — first-pass targets rejected by the owner as still too close to kept cards or
+note below — first-pass targets rejected by the user as still too close to kept cards or
 to each other):
 
 - **Life 1** → *"What do you let people assume about your life that isn't quite
@@ -2039,21 +2039,21 @@ shows its original text pending the same.
 ## Patch v6.88 — Warm 1 ← Life 3 (chore card relocated)
 - **Warm 1** → *"Which chore do you secretly not mind?"* Replaces "Some small thing you
   do properly, though nobody would ever check..." — both were the same "quiet care
-  nobody checks on" idea; owner moved the Life 3 version in as the stronger fit for
+  nobody checks on" idea; the user moved the Life 3 version in as the stronger fit for
   Warm, freeing Life 3 for a genuine Life-register replacement (redesign in progress,
   see next patch).
 
 ## Patch v6.87 — Work 1, boring premise swapped for a fun one
 - **Work 1** → *"What's the best piece of office drama you've ever witnessed, whatever your
   part in it was?"* Replaces "If you had to train your replacement for exactly one day,
-  what would you make sure they knew that's not in any manual?" — owner: the premise
+  what would you make sure they knew that's not in any manual?" — the user: the premise
   itself (inside info/tacit training knowledge) is dry regardless of phrasing, not
   something people enjoy telling. First rewrite attempt just simplified the same premise
   and was rejected for the same reason; this version targets a genuinely fun work story
   instead.
 
 ## Patch v6.86 — Unwind redesign (five slots) plus one Culture swap
-Owner called Unwind too narrow — built as "everything that makes life worthwhile," but
+The user called Unwind too narrow — built as "everything that makes life worthwhile," but
 nine of its twelve cards had drifted into pure rest/decompression, several converging on
 the same "where were you" shape. Five slots redone one at a time, each through several
 rejected directions before landing:
@@ -2069,14 +2069,14 @@ rejected directions before landing:
   badly?"* Replaces "There was a moment you felt completely free. Where were you?" A music
   angle was tried and rejected twice: first as guilty-pleasure trope (too close to
   Culture's own "embarrassed to admit you liked" card), then as a taste/surprise angle
-  that owner judged as still Culture's lane — Culture owns the *what* (media, something
+  that the user judged as still Culture's lane — Culture owns the *what* (media, something
   tangible); Unwind owns the *why*, the experience. Dancing kept the experiential framing
-  the owner asked for.
+  the user asked for.
 - **Unwind 9** → *"Which game would you drop everything for, even now?"* Replaces
   "Describe a moment recently when life felt uncomplicated." The card with the most
   rejected drafts this patch: vague "uncomplicated" framing, then a media/rewatch angle
   (crossed into Culture's "haven't finished it" card), then a physical-challenge angle
-  (owner: people don't choose challenges, things just turn out harder than expected —
+  (the user: people don't choose challenges, things just turn out harder than expected —
   benched below for Body instead), then games-as-competitive-seriousness and
   games-as-skill-satisfaction (both still about difficulty, not leisure). Landed on games
   as leisure for its own sake — no money, no productive purpose, happiness only.
@@ -2088,7 +2088,7 @@ rejected directions before landing:
 
 Also, **Culture 7** → *"Is there an artist or song you can't explain loving — it just
 doesn't fit, and you don't care?"* Replaces "What's something about yourself you were
-embarrassed to admit you liked, before you felt allowed to?" — owner flagged the original
+embarrassed to admit you liked, before you felt allowed to?" — the user flagged the original
 as reading like guilty-pleasure rather than its intended self-permission/self-discovery
 angle; this was the music-taste-mismatch card benched during the Unwind 6 search above,
 redirected here instead since it's genuinely Culture's register (the *what* — a specific
@@ -2098,35 +2098,35 @@ song/artist), not Unwind's.
 session while this branch was still open, and are merged in here chronologically —
 renumbered from that session's own v6.86–v6.90 to avoid colliding with the numbers above.
 Only real conflict: that session's own Work 1 swap, resolved in this branch's favour (see
-v6.92 and the Work bench entry above) at the owner's explicit call.*
+v6.92 and the Work bench entry above) at the user's explicit call.*
 
 ## Patch v6.92 — Work 1 swap (superseded), Bare 4 trim
-- **Work 1** → *"Which colleague taught you the most without ever meaning to?"* Replaces *"If you had to train your replacement for exactly one day, what would you make sure they knew that's not in any manual?"* — owner asked for a replacement; it was also the longest normal card, overflowing the new fixed-size phone card. Dutch left as is for now. Owner picked this alternative over two others. **Superseded**: this collided at merge time with this branch's own Work 1 swap (v6.87 above, approved independently in this session before the two branches were reconciled); owner kept this branch's "office drama" version and benched this one instead.
-- **Bare 4** → *"The most sexually bold text you've sent that landed exactly right — care to repeat it?"* Replaces *"What's a sexually bold text you've sent and gotten exactly the response you wanted — care to repeat it, word for word?"* — trimmed to fit the new fixed-size phone card. Owner picked this alternative over two others.
+- **Work 1** → *"Which colleague taught you the most without ever meaning to?"* Replaces *"If you had to train your replacement for exactly one day, what would you make sure they knew that's not in any manual?"* — the user asked for a replacement; it was also the longest normal card, overflowing the new fixed-size phone card. Dutch left as is for now. The user picked this alternative over two others. **Superseded**: this collided at merge time with this branch's own Work 1 swap (v6.87 above, approved independently in this session before the two branches were reconciled); the user kept this branch's "office drama" version and benched this one instead.
+- **Bare 4** → *"The most sexually bold text you've sent that landed exactly right — care to repeat it?"* Replaces *"What's a sexually bold text you've sent and gotten exactly the response you wanted — care to repeat it, word for word?"* — trimmed to fit the new fixed-size phone card. The user picked this alternative over two others.
 
 ## Patch v6.93 — Friends 9, Flesh 11 trims
-- **Friends 9** → *"Do you trust by default and sometimes get burned, or trust slowly and rarely get surprised?"* Replaces *"Do you trust people by default and get burned occasionally, or trust slowly and rarely get surprised — which one are you?"* — tied longest normal card, capping card text size; the either/or already asks it; owner picked this alternative over two others. Dutch left as is for now.
-- **Flesh 11** → *"First night with someone: do you want to take your time, or have them right then and there?"* Replaces *"The first time you sleep with someone, do you want to take your time with them, or do you want them right then and there?"* — tied longest normal card, capping card text size; "do you want" appeared twice; owner picked this alternative over two others.
+- **Friends 9** → *"Do you trust by default and sometimes get burned, or trust slowly and rarely get surprised?"* Replaces *"Do you trust people by default and get burned occasionally, or trust slowly and rarely get surprised — which one are you?"* — tied longest normal card, capping card text size; the either/or already asks it; the user picked this alternative over two others. Dutch left as is for now.
+- **Flesh 11** → *"First night with someone: do you want to take your time, or have them right then and there?"* Replaces *"The first time you sleep with someone, do you want to take your time with them, or do you want them right then and there?"* — tied longest normal card, capping card text size; "do you want" appeared twice; the user picked this alternative over two others.
 
 ## Patch v6.94 — Abyss 1 trim
-- **Abyss 1** → *"What once felt too far in bed that's now just a Tuesday — and what still gives you pause on a Saturday night?"* Replaces *"What did you once think was too extreme, sexually, that's now just a Tuesday, and what still gives you pause on a Saturday night?"* — the longest normal card, capping how large card text can be; trimmed keeping the Tuesday / Saturday-night line, owner picked this alternative over two others.
+- **Abyss 1** → *"What once felt too far in bed that's now just a Tuesday — and what still gives you pause on a Saturday night?"* Replaces *"What did you once think was too extreme, sexually, that's now just a Tuesday, and what still gives you pause on a Saturday night?"* — the longest normal card, capping how large card text can be; trimmed keeping the Tuesday / Saturday-night line, the user picked this alternative over two others.
 
 ## Patch v6.95 — Mind 4 swap, Mind 5 trim (from the depth-scoring pilot)
 - **Mind 4** → *"Which of your memories do you suspect you've quietly rewritten over the
   years?"* Replaces *"When has a gut feeling known more than you did?"* — flagged as a
-  stock "trust your gut" line with no angle specific to Mind; owner picked this
+  stock "trust your gut" line with no angle specific to Mind; the user picked this
   alternative over two others.
 - **Mind 5** → *"Silence, nothing to do — how long before you actually start enjoying
-  it?"* Drops "no phone," at the owner's request.
+  it?"* Drops "no phone," at the user's request.
 
-## Patch v6.96 — six owner-decided swaps from the wording-refinement pass
+## Patch v6.96 — six decided swaps from the wording-refinement pass
 - **Spirit 7** → *"Who did something special for you in your recent past that you did not
   properly thank them for yet."* Replaces *"Who are you overdue to thank — and what
-  for?"* — owner's own rewrite.
+  for?"* — the user's own rewrite.
 - **Self 7** → *"What's something that used to take courage that's now just routine for
   you?"* Replaces *"What's something you used to associate with being 'old' that you now
   just call Tuesday?"* — near-duplicate of Life 9, and the negative "avoid old age"
-  framing undersold it; positive-spin alternative picked by the owner.
+  framing undersold it; positive-spin alternative picked by the user.
 - **Values 8** → *"What can having money make disappear that not having it can't?"*
   Replaces *"What does money let you avoid — a conversation, a choice, a person?"* — the
   emdash list narrowed the answer to three named categories before the player got there.
@@ -2139,7 +2139,7 @@ v6.92 and the Work bench entry above) at the owner's explicit call.*
   breath, fasting, dance, stillness?"* — same emdash-list narrowing problem as Values 8.
 - **Flesh 11** → *"What's something you've learned about a person just from the way they
   touch you?"* Replaces *"In the moment, how do you make what you want known — words,
-  hands, or just taking it?"* — owner wanted Flesh 11 to lead with insight into a person,
+  hands, or just taking it?"* — the user wanted Flesh 11 to lead with insight into a person,
   a story, or a theory, not a mechanics-of-communication question. The pickup-line
   alternative from the same round was kept on the bench for a future slot rather than
   used here.
@@ -2150,14 +2150,14 @@ Culture 12 and Spirit 10 above came out of that pass; Culture, 12's sibling issu
 ("book, show, song") and Flesh 11 were addressed the same round. Carnal 12's list
 ("written, told, or visual") was judged to be doing real scope-setting rather than
 narrowing, and Bare 6's list ("relationships, flings, one-night stands") is definitional
-rather than narrowing — both left as-is, owner-confirmed.
+rather than narrowing — both left as-is, confirmed.
 
-## Patch v6.85 — third batch from the "version one" review: eight owner-approved swaps
-Owner picked donor slots for eight of the Tier-1 candidates from the ranked list, each
+## Patch v6.85 — third batch from the "version one" review: eight approved swaps
+The user picked donor slots for eight of the Tier-1 candidates from the ranked list, each
 naming the exact card to remove:
 
 - **Body 2** → *"When did you last trust your body completely — what were you doing?"*
-  Owner's own alternative pick, replacing "When does your body feel like it belongs to
+  The user's own alternative pick, replacing "When does your body feel like it belongs to
   you?" — flagged the previous patch as too abstract to answer from a concrete memory.
 - **Shadow 11** → *"What do you despise in others that you quietly recognize in
   yourself?"* Replaces "What are you doing right up until someone walks in?" — the pure
@@ -2170,7 +2170,7 @@ naming the exact card to remove:
   the meta-communication turn nothing else in the category does.
 - **Family 10** → *"How much do you choose your family — and how much do you just endure
   them?"* Replaces "What role do you play in your family — and is it one you chose?" —
-  the two were flagged as close in territory; the owner resolved the near-duplicate by
+  the two were flagged as close in territory; the user resolved the near-duplicate by
   swapping the older card out rather than running both.
 - **Romance 5** → *"What has a relationship given you that you didn't know you needed?"*
   Replaces "A flirt of yours gets shot down — describe the next sixty seconds inside
@@ -2179,11 +2179,11 @@ naming the exact card to remove:
   light/romantic register; this swap thins the heavy cluster by one.
 - **Connect 7** → *"Do you tend to over-explain or under-explain — and what does that
   cost you?"* Replaces "Are you listening, or waiting for your turn?" — both were
-  communication-style/self-awareness cards sitting close together; the owner kept the
+  communication-style/self-awareness cards sitting close together; the user kept the
   dichotomy version.
 - **Connect 8** → *"What's the one thing someone could do that would make you feel
   instantly safe with them?"* Replaces "Have you ever worried about someone's
-  relationship with a substance — or had someone worry about yours?" — owner's call: the
+  relationship with a substance — or had someone worry about yours?" — the user's call: the
   substance-worry card didn't fit Connect's register, too heavy for the category.
 
 A second Connect candidate from the same batch, *"What's the most intimate thing someone
@@ -2193,9 +2193,9 @@ is still unplaced — no donor slot chosen yet.
 Roughly 24 candidates remain from the original 55, still to be ranked and matched to
 slots.
 
-## Patch v6.84 — second batch from the "version one" review: three owner-approved swaps
+## Patch v6.84 — second batch from the "version one" review: three approved swaps
 Continuing the same review. These three came out of a collision pass — each candidate
-had been flagged as overlapping an existing card, and the owner judged the candidate the
+had been flagged as overlapping an existing card, and the user judged the candidate the
 stronger version rather than a true duplicate:
 
 - **Mind 10** → *"What do you keep understanding differently each time you think you've
@@ -2203,11 +2203,11 @@ stronger version rather than a true duplicate:
   which had also been flagged as heavy/abstract in an earlier pass — the new card resolves
   both the collision and that older complaint at once.
 - **Deep 7** → *"What did failing teach you that success couldn't have?"* Replaces "What
-  skill did you build out of damage control that now feels effortless?" — the owner's
+  skill did you build out of damage control that now feels effortless?" — the user's
   call: the new one is broader.
 - **Wish 3** → *"What have you been postponing that isn't really about time?"* Replaces
   "If I were braver, I would already have..." — flagged as a possible collision with the
-  new card, but the owner judged them distinct enough that either could stand; picked the
+  new card, but the user judged them distinct enough that either could stand; picked the
   new one on preference.
 
 Also from this pass: **Grief, 3, "Who do you still talk to that can no longer answer?"**
@@ -2217,7 +2217,7 @@ sharper — the candidate is not entered. **Connect, 1, "How do you show someone
 to you — the actual method?"** was compared against two submitted candidates recategorised
 from Raw ("What's the one thing someone could do that would make you feel instantly safe
 with them?" / "What's the most intimate thing someone can do that has nothing to do with
-sex?") and judged the stronger card, though the owner liked both candidates enough that
+sex?") and judged the stronger card, though the user liked both candidates enough that
 they're still in play for other Connect slots. **Deep, 11, "Which conversation do you keep
 having — in different rooms, with different people?"** is flagged as difficult to answer
 in practice — no replacement chosen yet. **Deep, 1** was singled out as the most telling
@@ -2226,14 +2226,14 @@ card in its category — no change.
 Roughly 32 candidates remain from the original 55, still to be ranked and matched to
 slots.
 
-## Patch v6.83 — first batch from the "version one" review: four owner-approved swaps
-Owner went through 55 candidate cards surfaced from an earlier version of the app, each
+## Patch v6.83 — first batch from the "version one" review: four approved swaps
+The user went through 55 candidate cards surfaced from an earlier version of the app, each
 tagged with the category it came from (some retired: Lens, Playful, Move, Ground, Make).
 Before anything was proposed, every candidate was checked against the current deck —
 twelve turned out to duplicate or closely overlap a card already in play (see the audit
 below) and were excluded outright. Four of the survivors were resolved this patch:
 
-- **Culture 9** → *"Does great art excuse a terrible artist — got an example?"* The owner
+- **Culture 9** → *"Does great art excuse a terrible artist — got an example?"* The user
   defended the original's dichotomy explicitly but liked the specificity a "version one"
   candidate about a loved artist/hated person offered — rather than replace one with the
   other, added a clause asking for a concrete example, keeping the abstract question and
@@ -2246,7 +2246,7 @@ below) and were excluded outright. Four of the survivors were resolved this patc
   actually keep ending up with?"* Tightened from two sentences to one question with a turn,
   keeping the original's "you tell yourself" opening.
 - **Self 12** → *"What do you come back to after everything else falls away?"* Replaces the
-  v6.82 card, which only lived at Self 12 for one patch — the owner reconsidered in favour
+  v6.82 card, which only lived at Self 12 for one patch — the user reconsidered in favour
   of this "version one" phrasing of the same territory (what holds up when everything else
   doesn't) once it was flagged as close to the card v6.82 had just retired.
 
@@ -2284,29 +2284,29 @@ Roughly 35 candidates remain from the original 55, still to be ranked and matche
 slots — see the open items below rather than the change log, since none of them are
 resolved yet.
 
-## Patch v6.82 — Self 12, a positive-register card, combined from two owner-picked alternatives
+## Patch v6.82 — Self 12, a positive-register card, combined from two picked alternatives
 **Self 12** → *"What's a strength of yours that most people still miss — including, until
-recently, you?"* Replaces "What holds you up that isn't a person?" Owner asked for the
+recently, you?"* Replaces "What holds you up that isn't a person?" The user asked for the
 category's positive side (where Self is *well*, not just where it cracks) and, of three
 alternatives offered, picked two — "a quiet strength most people miss" and "something that's
 only recently clicked into place" — and asked for them combined. This is that combination:
 the strength was invisible to other people *and* to the person themselves until recently,
-which is the turn the owner specifically wanted preserved.
+which is the turn the user specifically wanted preserved.
 
-## Patch v6.81 — Self 10, owner's own wording, resolved for good
+## Patch v6.81 — Self 10, the user's own wording, resolved for good
 **Self 10** → *"What's a part of your character you hope never changes — even if it makes
-life just a bit harder?"* Owner's exact text, given verbatim rather than picked from
+life just a bit harder?"* The user's exact text, given verbatim rather than picked from
 alternatives. Resolves the Self 8/10 collision open since v6.75 — this asks what you'd
 protect in your own character, a different mechanism from Self 8's "what held you up
 during a collapse." Deliberately keeps a turn in the text ("even if it makes life just a
-bit harder") rather than the fully clause-free version drafted first — the owner's call,
+bit harder") rather than the fully clause-free version drafted first — the user's call,
 after weighing that Twist can already add a turn to any card on demand, and choosing to
 keep one written into this specific card anyway.
 
 ## Patch v6.80 — Self 10 reverted to its original text; process failure corrected
 The v6.79 replacement was pushed the same way the v6.78 one was — picked and shipped
-without the owner ever seeing the actual text first. Owner: *"DONT EVER PUSH A QUESTION
-WITHOUT CONSULTING ME. NEVER. EVER."* The "owner names a card and says what's wrong = sign
+without the user ever seeing the actual text first. The user: *"DONT EVER PUSH A QUESTION
+WITHOUT CONSULTING ME. NEVER. EVER."* The "user names a card and says what's wrong = sign
 -off to fix it directly" exception this was operating under (recorded in CLAUDE.md after
 the Self 10/Values 6/Connect 5 corrections) is revoked — naming a bad card is permission to
 remove it, never permission to also pick and ship what replaces it.
@@ -2314,7 +2314,7 @@ remove it, never permission to also pick and ship what replaces it.
 **Self 10** reverted to *"Strip away the job, the roles, the routines — what's left
 standing?"* — its text before any of this started. It still collides with Self 8 in
 mechanism; that trade-off is accepted for now rather than guessing a fourth time. The slot
-stays open for a genuine owner-approved replacement whenever one exists — see house rules
+stays open for a genuine approved replacement whenever one exists — see house rules
 for the process that now applies to it, no exceptions.
 
 ## Patch v6.79 — Self 10, third attempt; and a correction to how "debate-style" cards get judged
@@ -2327,7 +2327,7 @@ device and the performed-self card.
 
 **Also recorded, not a card change:** open, position-inviting questions that read like a
 debate ("is a maker connected to their art or not," "what relationship rule do you question
-more than you admit") are not a flaw to be edited out. The owner: *"debating is cool, it
+more than you admit") are not a flaw to be edited out. The user: *"debating is cool, it
 lets people take a position, a well constructed open question does more than a thousand
 specific ones... they are there to change the monotone feeling of questions."* Romance 6
 was proposed as a light-pass swap on exactly this reasoning and is withdrawn — the category
@@ -2336,8 +2336,8 @@ for a position, not only cards that ask for a story. Future light-pass proposals
 "reads like a debate" as a reason for change on its own.
 
 ## Patch v6.78 — World 6 corrected again; Self 10 cut for being a borrowed device
-Two immediate corrections to v6.77/v6.75, both owner-driven, both entered directly rather
-than raised as issue cards — a standing change to how this process runs: when the owner
+Two immediate corrections to v6.77/v6.75, both driven by the user, both entered directly rather
+than raised as issue cards — a standing change to how this process runs: when the user
 names a specific card and what's wrong with it, that's the sign-off for that card; it gets
 fixed, not re-proposed with alternatives.
 
@@ -2347,18 +2347,18 @@ than World's. World runs globalism, politics, how the world actually works; this
 that directly, through identity and misunderstanding rather than debate.
 
 **Self 10** → *"What do you perform even when you're completely alone?"* The warning-label
-card from v6.75 turned out to be a device the owner had seen on a dating-app profile, not
+card from v6.75 turned out to be a device the user had seen on a dating-app profile, not
 original to this deck. Replaced with a genuinely fresh contradiction-lens card — the
 performed self persisting even with no audience — keeping the register the collision-fix
 was chasing without borrowing the format.
 
 ## Patch v6.77 — Values' power-struggle card, both Culture victims, and a fresh World 6
-Four owner-approved swaps, closing out the last of the open issue cards from the v6.73
+Four approved swaps, closing out the last of the open issue cards from the v6.73
 light pass:
-- **Values 12** → *"Where in your life do you let someone have power over you that you never actually agreed to give them?"* Replaces the competition/ugliness card. Owner picked slot 12, not the 3 originally proposed — restores the power/authority ground Values lost when 6 changed in v6.74.
+- **Values 12** → *"Where in your life do you let someone have power over you that you never actually agreed to give them?"* Replaces the competition/ugliness card. The user picked slot 12, not the 3 originally proposed — restores the power/authority ground Values lost when 6 changed in v6.74.
 - **Culture 4** → *"What's something you used to think was sophisticated that now makes you laugh?"* Replaces the changed-your-mind card.
 - **Culture 7** → *"What's something about yourself you were embarrassed to admit you liked, before you felt allowed to?"* Replaces the taste-you-have-or-build card.
-- **World 6** → *"What's a place you've never been that you already feel oddly connected to?"* Replaces the class-awareness card, resolving the overlap with World 3 flagged in v6.75. Owner declined the three alternatives offered there and asked for a genuinely fun, wonder-at-scale question instead — "the world is big, vast and interesting, there's more to ask here" — rather than another angle on fairness or privilege.
+- **World 6** → *"What's a place you've never been that you already feel oddly connected to?"* Replaces the class-awareness card, resolving the overlap with World 3 flagged in v6.75. The user declined the three alternatives offered there and asked for a genuinely fun, wonder-at-scale question instead — "the world is big, vast and interesting, there's more to ask here" — rather than another angle on fairness or privilege.
 
 An automated audit of `between-us-deck.md` against the `NEWDECK_CARDS` array in the app
 confirmed all 34 categories, 408 cards, matched exactly before this patch — no drift
@@ -2366,7 +2366,7 @@ between the deck source and the app.
 
 ## Patch v6.76 — Twist redesigned: relocated, recoloured, cut from ten modifiers to four
 The v6.73 shape of Twist — a pill on the card face, ten modifiers, coloured to match the
-category — didn't survive contact with the owner. Three separate problems, fixed together:
+category — didn't survive contact with the user. Three separate problems, fixed together:
 
 **Placement.** The on-card pill read as clutter on a card that's otherwise fully composed —
 a rounded, foreign shape sitting in the middle of a rectilinear, hairline-bordered system,
@@ -2401,35 +2401,35 @@ shipped:
 - What would you say if there were no consequences at all?
 
 ## Patch v6.73 — Twist shipped as an app-layer mechanic; no cards touched
-Owner feedback asked for the deck's own modifier idea (comparing an answer against an earlier self, arguing the other side, guessing what someone close to you would say) to live as a mechanic layered on top of any card by the app itself, not as bespoke wording written into individual cards. Shipped as **Twist**: a small always-available control under whichever question is showing. A tap lays one of ten generic modifier templates on top of the current card ("How would you have answered this five years ago?", "What's the strongest argument against your own answer?", "What would someone who knows you well say?"...), a second tap rerolls it, and it never survives the next draw. The set lives in `MODIFIERS` in the app's script, works in both the normal and fullscreen views, is bilingual, and is documented for players in the help drawer under "Play." Deliberately not attached to specific cards — the whole point is that it stays a layer over *any* card rather than more editorial content to maintain per category.
+Feedback asked for the deck's own modifier idea (comparing an answer against an earlier self, arguing the other side, guessing what someone close to you would say) to live as a mechanic layered on top of any card by the app itself, not as bespoke wording written into individual cards. Shipped as **Twist**: a small always-available control under whichever question is showing. A tap lays one of ten generic modifier templates on top of the current card ("How would you have answered this five years ago?", "What's the strongest argument against your own answer?", "What would someone who knows you well say?"...), a second tap rerolls it, and it never survives the next draw. The set lives in `MODIFIERS` in the app's script, works in both the normal and fullscreen views, is bilingual, and is documented for players in the help drawer under "Play." Deliberately not attached to specific cards — the whole point is that it stays a layer over *any* card rather than more editorial content to maintain per category.
 
-No card text changed in this patch. A separate light-content pass was drafted (nine candidate swaps) but **not entered** — card swaps now require the owner's explicit sign-off per slot before anything is written here; see the issue cards raised for review instead of a change log entry.
+No card text changed in this patch. A separate light-content pass was drafted (nine candidate swaps) but **not entered** — card swaps now require the user's explicit sign-off per slot before anything is written here; see the issue cards raised for review instead of a change log entry.
 
-## Patch v6.74 — three owner-approved swaps from the light-pass issue cards
-Owner reviewed the nine issue cards raised in v6.73 and approved three, each picking a specific alternative rather than a card of ours:
+## Patch v6.74 — three approved swaps from the light-pass issue cards
+The user reviewed the nine issue cards raised in v6.73 and approved three, each picking a specific alternative rather than a card of ours:
 - **Life 8** → *"What's a rule you've quietly made for yourself that nobody else knows about?"* Replaces the regret/procrastination card — same "ordinary life" territory, without the guilt trigger.
 - **Connect 5** → *"Who do you let interrupt you without ever getting annoyed?"* Replaces the withdrawing card, which blurred with Connect 6.
-- **Values 6** → *"What's something you pretend to have a strong opinion about, but actually don't care about at all?"* Replaces the authority card. Owner notes Values now needs a fresh card for the power-struggle/authority ground this one leaves empty — see open issue below.
+- **Values 6** → *"What's something you pretend to have a strong opinion about, but actually don't care about at all?"* Replaces the authority card. The user notes Values now needs a fresh card for the power-struggle/authority ground this one leaves empty — see open issue below.
 
 The other six issue cards (Quick 11, Warm 9, Culture 9, Self 9, Friendship 6, World 6) are still under discussion — none of those three are settled and none were touched.
 
-**Resolved in v6.77** (see below): Values' power-struggle card, both Culture victims, and World 6. **Settled, no further action:** Self 9 stays as written (owner: "that's the point of Self, who are you").
+**Resolved in v6.77** (see below): Values' power-struggle card, both Culture victims, and World 6. **Settled, no further action:** Self 9 stays as written (the user: "that's the point of Self, who are you").
 
 ## Patch v6.75 — Self 10 reworded to resolve the Self 8/10 collision
 **Self 10** → *"The headline on your warning label. What does the fine print actually say?"* Replaces the strip-away-the-job card, which was close enough to Self 8 ("what held, what did you rebuild") to be the same "what's left standing" mechanism twice in one category. The new card keeps Self's identity register but runs the contradiction lens instead — public reputation vs. private truth.
 
 ## Patch v6.72 — Deep 1 confirmed, World 8 frees up travel for Unwind 7
-**Deep 1** → *"What's something you'd tell someone if they asked the right question — but you'd never bring up yourself?"* Owner confirmed this stands as originally proposed; the referenced flag was never resolved but the owner is proceeding anyway.
+**Deep 1** → *"What's something you'd tell someone if they asked the right question — but you'd never bring up yourself?"* The user confirmed this stands as originally proposed; the referenced flag was never resolved but the user is proceeding anyway.
 **World 8** → *"Is there a topic you've just stopped following entirely, because the news stopped doing you any good?"* Moves World off travel entirely, resolving the block from v6.71.
 **Unwind 7** → *"What does travel give you that staying home never could?"* Now clear to enter since World 8 no longer holds the travel subject. Note: this puts two travel-flavoured cards in Unwind (7 and 8, "the most unexpected beauty a trip ever handed you") — different enough mechanisms (general reflection vs. a specific story) that it's not a hard duplicate, but flagging the thematic density for awareness.
 
 ## Patch v6.71 — Roots 7 revised, Unwind 7/9 collision still open
-**Roots 7** → *"Who from school could still make you feel like a kid again if you ran into them today?"* Replaces the v6.70 "whose opinion mattered too much" card, owner's second pass at the slot.
+**Roots 7** → *"Who from school could still make you feel like a kid again if you ran into them today?"* Replaces the v6.70 "whose opinion mattered too much" card, the user's second pass at the slot.
 
-**Unwind 7 held.** Owner proposed *"What does travel give you that staying home never could?"* to resolve the Unwind 7/9 collision (see v6.70), reviving it from what they believed was a freed-up World 8 slot. But World 8 in this file was never changed — it's still *"What has travel actually taught you — beyond the stories?"* — so the proposed Unwind 7 would create a new collision with World 8 instead of fixing the old one. Not entered. Waiting on the owner: either change World 8 too, or pick different wording for Unwind 7 that isn't about travel.
+**Unwind 7 held.** The user proposed *"What does travel give you that staying home never could?"* to resolve the Unwind 7/9 collision (see v6.70), reviving it from what they believed was a freed-up World 8 slot. But World 8 in this file was never changed — it's still *"What has travel actually taught you — beyond the stories?"* — so the proposed Unwind 7 would create a new collision with World 8 instead of fixing the old one. Not entered. Waiting on the user: either change World 8 too, or pick different wording for Unwind 7 that isn't about travel.
 
 ## Patch v6.70 — remaining six v6.68 collisions resolved with fresh wording, plus revisions
-Owner sent 12 cards resolving the last of the collisions held since v6.68/v6.69. Deep 1 is still open — the flag it references has never been shown to me. Deep 2 was resubmitted with identical wording to what's already live — no-op.
+The user sent 12 cards resolving the last of the collisions held since v6.68/v6.69. Deep 1 is still open — the flag it references has never been shown to me. Deep 2 was resubmitted with identical wording to what's already live — no-op.
 
 **Collisions resolved (fresh wording, not the previously-held text):**
 - **Culture 5** → *"What's a place, open to everyone, you'd take someone if you wanted to impress them without saying a word?"* No longer overlaps Culture 10.
@@ -2439,7 +2439,7 @@ Owner sent 12 cards resolving the last of the collisions held since v6.68/v6.69.
 - **Values 8** → *"What does money let you avoid — a conversation, a choice, a person?"* No longer overlaps Quick 3.
 - **Friendship 8** → *"Who's a friend you've never had a real conflict with — and do you think that's healthy, or just luck?"* No longer overlaps Friendship 1.
 
-**Revisions of cards applied in the last two patches**, owner chose to take another pass:
+**Revisions of cards applied in the last two patches**, the user chose to take another pass:
 - **Connect 10** → *"Do you apologize first even when you're not sure you're wrong, just to end it?"* Replaces the v6.69 "goes quiet or won't stop talking" card.
 - **Deep 9** → *"Has anyone ever forgiven you in a way that changed how you treat people now?"* Replaces the v6.68 "good person" card.
 - **Wish 9** → *"What's a skill or trait you're actively working on right now that nobody's asked you to?"* Replaces the v6.69 "compliment you'd love to earn" card.
@@ -2448,8 +2448,8 @@ Owner sent 12 cards resolving the last of the collisions held since v6.68/v6.69.
 **Held — new collision found in this batch:**
 - **Unwind 9** ("do something just because it was fun, with zero other reason") is a near-twin of **Unwind 7** ("purely for pleasure that has absolutely no productive value") — same category, same premise. Not entered.
 
-## Patch v6.69 — large owner-approved batch, three of the v6.68 collisions resolved, six new ones held
-Owner sent a 29-card batch. Five were already applied in v6.68 (Deep 4, Deep 9, Raw 7, Unwind 3, Unwind 9) — no-ops here. Culture 9 unchanged by owner's own note. Deep 1 held pending clarification on a referenced flag that wasn't visible in the batch. The rest split into clean entries and new collisions, checked against the full deck before anything was written.
+## Patch v6.69 — large approved batch, three of the v6.68 collisions resolved, six new ones held
+The user sent a 29-card batch. Five were already applied in v6.68 (Deep 4, Deep 9, Raw 7, Unwind 3, Unwind 9) — no-ops here. Culture 9 unchanged by the user's own note. Deep 1 held pending clarification on a referenced flag that wasn't visible in the batch. The rest split into clean entries and new collisions, checked against the full deck before anything was written.
 
 **Entered — Connect 8/10, Culture 3/4/8, Deep 2, Friendship 9, Life 7/10, Mind 5/8, Self 6, Unwind 2/5, Values 3, Warm 8, Wish 8/9, Work 1/4/6/11.** Full text in the categories above; displaced cards moved to BENCH.
 
@@ -2466,10 +2466,10 @@ Three collisions held in v6.68 are resolved by this batch:
 - **Values 8** ("most money spent on something impractical") vs **Quick 3** ("greatest extravagance") — same concept.
 - **Friendship 8** ("part of your personality shaped by your friends") vs **Friendship 1** ("what did your best friendship teach you") — unresolved from v6.68, Friendship 1 untouched in this batch too.
 
-None of these six are entered. Waiting on the owner.
+None of these six are entered. Waiting on the user.
 
-## Patch v6.68 — six owner-approved swaps, five held for collision
-Owner reviewed a batch of eleven proposed swaps and approved wording for all eleven; six are entered here, five are held back because they'd create a twin with another card (either an existing one or another card in the same batch) and need a resolution first.
+## Patch v6.68 — six approved swaps, five held for collision
+The user reviewed a batch of eleven proposed swaps and approved wording for all eleven; six are entered here, five are held back because they'd create a twin with another card (either an existing one or another card in the same batch) and need a resolution first.
 
 **Entered:**
 - **Raw 7** → *"Whose way of living makes you question your own choices?"* Replaces "What have you already decided about someone here?" — keeps Raw's uncomfortable honesty while producing insight instead of social poker.
@@ -2485,7 +2485,7 @@ Owner reviewed a batch of eleven proposed swaps and approved wording for all ele
 - **Life 10** ("Who do you know that's built a life you secretly admire?") and **Wish 8** ("What's a life you've seen from the outside and thought: 'how did they end up there?'") duplicate each other — both proposed in the same batch, different categories, same mechanism.
 - **Friends 8** ("What part of your personality was shaped by your friends?") duplicates Friends 1's "What did your best friendship teach you that no romance did?" in the same category.
 
-None of these four are entered. Waiting on the owner to pick which side of each collision survives.
+None of these four are entered. Waiting on the user to pick which side of each collision survives.
 
 ## Patch v6.67 — worked examples corrected and properly polished
 The World answer was misattributed to card 7 in v6.66; it's the answer to **World 10** ("Is progress real?"), not card 7. Fixed. All four answers (Attract 8, World 10, Home 8, Flesh 12) rewritten as proper prose rather than lightly tidied transcription — same point, logic and viewpoint throughout, with the Attract 8 answer specifically de-crudened for general readability.
@@ -2523,7 +2523,7 @@ Straight trade, both categories stay at twelve.
 **Wish 8** → *"Which part of someone else's life do you envy enough to think about more than you'd admit?"* Replaces the flaw-or-engine riddle, which rewarded a clever answer over an honest one. Envy of a specific life, not an abstract question about wanting in general.
 **World 3** → *"What's something you benefit from that you know isn't fair?"* Off lawmaking entirely — the old card was a debate-club prompt with no personal cost. Personal fairness and privilege is untouched ground in a category about "power, fairness, and the world you're actually living in."
 
-## Patch v6.58 — owner sign-off batch: Mind, Kink, Deep, Raw, World, Between Us, Home, Flesh, Past, Romance, Attract, Values, Carnal
+## Patch v6.58 — the user sign-off batch: Mind, Kink, Deep, Raw, World, Between Us, Home, Flesh, Past, Romance, Attract, Values, Carnal
 **Mind 2** → *"What do you consistently resist — and when does that break down?"* Keeps the restraint-as-skill idea, restores the original's own second clause instead of a new one.
 **Kink 10** → *"When did 'yes' turn into 'actually, no' while it was already happening?"* Clarifies the mid-scene change-of-mind the old wording gestured at without naming.
 **Deep 7** → *"What skill did you build out of damage control that now feels effortless?"* Deep 7 was a soft duplicate of Self 7 (hidden struggle). Pivots to a struggle that became a strength — Deep's register, not Self's ground.
@@ -2539,7 +2539,7 @@ Straight trade, both categories stay at twelve.
 **Values 12** loses its tail. *"When did competition make you ugly?"* — cheating-to-win was a second question competing with the first; kept the sharper half.
 **Carnal 1** → *"What pulls you out of your body during sex, when it happens?"* Tightened off the three-way menu plus "what causes this."
 
-## Patch v6.57 — owner sign-off batch: Body, Family, Grief, Abyss, Values, closing line
+## Patch v6.57 — the user sign-off batch: Body, Family, Grief, Abyss, Values, closing line
 **Body 8** → *"Which version of your body do you still compare this one to?"* Resolves the belongs-to-you twin with Body 2 — comparing against a past self, a photo, or someone else's body is a different mechanism than the in-the-moment ownership Body 2 already covers.
 **Body 6** → *"What did pain teach you that you couldn't have learned any other way?"* The old wording ("comfort never could") stated its own conclusion; the player just supplied an example instead of discovering one.
 **Body 12** loses its tail. *"When did your body last let you down?"* — "how did you take it" was already implied in any honest answer.
@@ -2553,14 +2553,14 @@ Straight trade, both categories stay at twelve.
 **Attract 6** → *"Which outfit on someone else has never failed on you — and is it the outfit, or the person wearing it?"* The added clause turns a preference list into a real question — whether the pull is to a look or to whoever's in it — rather than just cataloguing outfits. Reviewer wording, converted to house em dash.
 
 ## Patch v6.52 — Romance 10 reverted
-**Romance 10** back to the retell-love-story card. The surprise card from v6.50 is withdrawn; it never had the owner's sign-off for that slot specifically. Bench for now.
+**Romance 10** back to the retell-love-story card. The surprise card from v6.50 is withdrawn; it never had the user's sign-off for that slot specifically. Bench for now.
 
 ## Patch v6.55 — Carnal 7, and Flesh 5 flagged wrong
 **Carnal 7** → *"Do you enjoy giving pleasure more, receiving it more, or does the split not matter to you?"* The chase/let-happen/hold-off framing was dropped entirely rather than trimmed again — it was never the interesting question, and the orgasm's importance is already Carnal 9's ground. Giving versus receiving isn't asked anywhere else in the deck. The rough/slow pace alternative was rejected on the grounds that most people experience both within a single encounter, so it isn't a trait a card can usefully ask for.
-**Flesh 5 is wrong and known to be wrong.** v6.54 moved the safety card to 10 and refilled 5 with the displaced temperature card, on the assumption it was a straight two-way swap — it wasn't; 5 needed a genuinely new card, not the card 10 no longer wanted. Left as temperature for now, flagged, pending the owner's pick.
+**Flesh 5 is wrong and known to be wrong.** v6.54 moved the safety card to 10 and refilled 5 with the displaced temperature card, on the assumption it was a straight two-way swap — it wasn't; 5 needed a genuinely new card, not the card 10 no longer wanted. Left as temperature for now, flagged, pending the user's pick.
 
 ## Patch v6.54 — the internal key follows, and the safety card moves to 10
-**Internal key renamed too.** v6.53 kept the key as `skin` to avoid touching custom cards saved in a player's browser. The owner asked for the full rename anyway — every place in the app that keys off level, class, colour and safe-mode gating now reads `flesh`. No live saved sessions existed to protect against; the caution was correct to raise but not needed here.
+**Internal key renamed too.** v6.53 kept the key as `skin` to avoid touching custom cards saved in a player's browser. The user asked for the full rename anyway — every place in the app that keys off level, class, colour and safe-mode gating now reads `flesh`. No live saved sessions existed to protect against; the caution was correct to raise but not needed here.
 **Flesh 5 and Flesh 10 swap back.** The safety card belongs at 10, not 5 — the temperature card is the one that's too easy to answer, not the hands card's replacement. Flesh 5 is temperature; Flesh 10 is *"What makes you feel completely safe with someone sexually?"*
 **Carnal 4** → *"What's your sexual superpower — and the night it proved you right?"* Combines the two directions on the table: the superpower card draws a story, the *"what kind of lover are you"* alternative draws a reflection. This keeps the story-generating opener and adds the receipt.
 
@@ -2577,10 +2577,10 @@ Straight trade, both categories stay at twelve.
 **Romance 10** → *"What is something love made you do that surprised even you?"* Behaviour with the surprise as the pivot, replacing the retold-love-story card, which asked for a performance the player had already rehearsed. Dutch written for it.
 
 ## Patch v6.49 — reverts, and Romance 9
-**Attract 9** back to the voice card. Swapped in v6.48 without the owner's sign-off; the chemistry card is unhomed again and stays out until it has an approved slot.
-**Skin 4** back to the undressing card. The permission card is withdrawn at the owner's call and the slot is open again — the undressing card holds it rather than leaving the category at eleven.
+**Attract 9** back to the voice card. Swapped in v6.48 without the user's sign-off; the chemistry card is unhomed again and stays out until it has an approved slot.
+**Skin 4** back to the undressing card. The permission card is withdrawn at the user's call and the slot is open again — the undressing card holds it rather than leaving the category at eleven.
 **Romance 9** → *"Do you make the first move, or make sure you get chosen?"* Initiation was missing from the whole deck, and the second half is the card: being chosen is also a strategy. Replaces the age-gap card, which asked players to argue a position rather than say something about themselves. Dutch carried over.
-**Standing rule from here:** no card changes without the owner's explicit approval, one card at a time. Proposals go in a message, not in a commit.
+**Standing rule from here:** no card changes without the user's explicit approval, one card at a time. Proposals go in a message, not in a commit.
 
 ## Patch v6.48 — Skin opened up, chemistry, the public/private card
 **Skin 2, 3, 4** replaced. The category was twelve cards of *which touch does something to you* plus two memory cards, and every one of them was polite. **2** → *"What's something you thought you'd never enjoy until you actually experienced it?"* — discovery rather than preference. **3** → *"Teeth, nails, grip, hair — what do you want left behind?"* — force and the mark it leaves, which Kink 3 does not cover: that card is pain, this one is the trace. **4** → *"What did you finally give yourself permission to enjoy?"* — the permission lens, unused anywhere in the deck until now.
@@ -2615,7 +2615,7 @@ Straight trade, both categories stay at twelve.
 ## Patch v6.43 — clusters closed
 **Bare 11** absorbs 12. The beautiful-place and strangest-place cards were one card an adjective apart and drew the same story; merged, the player picks which they have. Bare 12 is open pending a replacement.
 **Mind 5** → the three-hours card, replacing the mind-wanders card. Attention as something that holds you, not where you drift.
-**Mind 12** → *"What are you like at three in the morning?"* — sleep placed in Mind rather than Body at the owner's call, since what happens at three is mental. Replaces the idea-that-changed-you card, which duplicated Culture 12; Culture keeps it as the easier of the two to answer.
+**Mind 12** → *"What are you like at three in the morning?"* — sleep placed in Mind rather than Body at the user's call, since what happens at three is mental. Replaces the idea-that-changed-you card, which duplicated Culture 12; Culture keeps it as the easier of the two to answer.
 **Home 2** absorbs 10. Both asked about belonging; the merged card names the feeling the old one only implied. **Home 10** → the where-would-you-live card, opening the future of home in a category that only looked backward and inward.
 **Self 5** → *"Who decided they didn't like you — and did you let it go?"* The explaining card asked for a quantity and produced a number; being disliked produces a person and a decision. First card in the deck on being on the wrong end of someone's judgement.
 
@@ -2648,11 +2648,11 @@ v6.37 is reverted. Removing the Magical set was the wrong trade: the questions h
 ## Patch v6.36 — Unwind 9 · Self 12
 **Unwind 9** → the first-thing-you-find card. Unwind already held three travel cards, so this swaps the abstract one for a concrete one rather than adding a fourth: water, a market, a bookshop and the highest point are four different people.
 **Self 12** → what holds you up that isn't a person. The ground card was structurally predictable — it named a role most people can fill with exactly one obvious occupant, and the follow-up clause almost always drew a soft yes. Ruling out people entirely opens routine, work, an animal, water and faith, and keeps the Ground function Self absorbed in v6.15.
-Neither card carries Dutch; translations are the owner's.
+Neither card carries Dutch; translations are the user's.
 
 ## Patch v6.35 — Culture 5
 Culture was nine parts consumption — art, music, story, media — with no civic or built environment anywhere. **Culture 5** → the public-space card, which opens architecture, streets, stations, churches, libraries and parks. It replaces the artist-changed-your-attention card, the weaker half of a soft pair with the last-thing-that-changed-how-you-think card at 12, so the swap also thins that overlap. The reflective framing was chosen over a preference version deliberately: what a place taught you is harder to reach without the card than what you enjoy.
-No Dutch on this card — translations are the owner's from here on, and a missing one is safer than a wrong one.
+No Dutch on this card — translations are the user's from here on, and a missing one is safer than a wrong one.
 
 ## Patch v6.34 — Culture 9 translation
 The Dutch on the great-art card was not a translation of the English but a different question. The English asks whether the work absolves the person, a moral question; the Dutch asked whether you can still enjoy something beautiful made by a "rotmens", which is a taste question anyone can wave away, in a register far below the card's weight. Now *"Pleit grote kunst een slecht mens vrij?"* — vrijpleiten carries the same judicial and moral sense as "excuse".
@@ -2672,7 +2672,7 @@ Roots held a three-way overlap: the general emotional climate at 1, permitted fe
 **Home 12** → who you have shared a home with, resolving the what-makes-a-space-yours twin with 6 and putting people into a category that was otherwise objects and feelings.
 **Us: Intimate 8** → the mismatched-wanting card, resolving the relive-a-moment twin with 2. Desire that does not line up is the most common thing long couples navigate and the deck did not touch it.
 **Friendship 7** → making friends as an adult, replacing the category's one abstract card.
-**Romance.** 3 → how you end things, filling the category's largest hole: twelve cards on falling in love and none on leaving or being left. 11 → what you are like single. Both replace the weaker half of a three-card cluster on self-knowledge-through-partners. The age-gap card stays at the owner's call.
+**Romance.** 3 → how you end things, filling the category's largest hole: twelve cards on falling in love and none on leaving or being left. 11 → what you are like single. Both replace the weaker half of a three-card cluster on self-knowledge-through-partners. The age-gap card stays at the user's call.
 
 ## Patch v6.30 — Mind 11 corrected
 The head-space card introduced in v6.29 recreated the problem v6.18 removed: it asks what you are going through rather than how you think, so the honest answer is usually a worry, which is the rumination cluster coming back through the side door. Replaced with the bad-at-learning card, which sits on the learning territory Mind was rebuilt for and cannot collapse into a worry. The present-tense thread does not need Mind — it already lives in Life 11, Unwind 3 and Past 2.
@@ -2696,17 +2696,17 @@ Category description updated to match the rebuild: "Right now, in this room — 
 ## Patch v6.25 — Raw rebuilt
 Raw was described by manner rather than subject — "unfiltered, no softening" says how to answer, not what about — so the cards reached for the same device twelve times over. Seven of twelve asked you to name something you were withholding.
 The subject Raw actually owns, and the only thing separating it from Deep and Shadow, is **time and place**: it is the one category anchored to this room, tonight. Rebuilt across four territories — state (3, 4, 5), the room (6, 7, 8), the live recent (9, 10), and impulse (2) — with the withholding move kept as a signature at 1 and 12 rather than as the whole category.
-Cut: the edited-story card (about your life, not now — a Past card in Raw clothing), the carrying-tonight and real-reason cards (third and fourth versions of the censored card at 1), the truest-thing card (no handle on it), and the no-consequence card, whose conditional removes the cost that makes Raw work. The faked-emotion card is kept at the owner's request and benched pending a home.
+Cut: the edited-story card (about your life, not now — a Past card in Raw clothing), the carrying-tonight and real-reason cards (third and fourth versions of the censored card at 1), the truest-thing card (no handle on it), and the no-consequence card, whose conditional removes the cost that makes Raw work. The faked-emotion card is kept at the user's request and benched pending a home.
 
 ## Patch v6.24 — Spirit 10
 **Spirit 10** → the practice card. Spirit 4 covers borrowed teachings, but nothing covered what people actually *do* — meditation, breathwork, fasting, dance, tantra. Naming the practices rather than a tradition keeps it open to people who belong to none, and the body framing keeps it clear of the presence card at 9. Replaces the coincidence card, which was a belief-without-evidence card in disguise and twinned the belief territory the category already holds.
 
 ## Patch v6.23 — Attract 11
-**Attract 11** → the self-in-attraction card. Attract had twelve cards about what you find attractive and none about being the object of it. The second clause turns a guess into a live exchange, which is what the category was missing. Replaces the look-you-can-still-feel card, which arrived from the After Dark dedup branch rather than the owner sweep.
+**Attract 11** → the self-in-attraction card. Attract had twelve cards about what you find attractive and none about being the object of it. The second clause turns a guess into a live exchange, which is what the category was missing. Replaces the look-you-can-still-feel card, which arrived from the After Dark dedup branch rather than the user sweep.
 
 ## Patch v6.22 — Culture 1 · Family 2 and 10 · Past 1 and 12
 **Culture 1** → the still-does-something card. The old wording judged how long the work lasted rather than asking what it does to you, which is the feeling the card was after. Kept as a lasting relationship with a work rather than a single encounter, so it does not twin Culture 10.
-**Family 2 and 10** to the owner's wording, held over from an earlier round.
+**Family 2 and 10** to the user's wording, held over from an earlier round.
 **Past 1** → the almost-didn't-make-it card, which adds the tension the hinge card lacked. **Past 12** → the younger-self card, warmer than the approval card it replaces, which asked the table to pass judgement on itself. Both were originally proposed for Deep; they are biographical, so Past is where they belong.
 
 ## Patch v6.21 — Spirit rebuilt · Warm and Family
@@ -2714,24 +2714,24 @@ Cut: the edited-story card (about your life, not now — a Past card in Raw clot
 **Warm 8** → the quiet-envy card, rehomed from dissolved Make. "Skill" rather than "work" carries the broader sense intended: anything a person makes or does well, not artwork and not employment. It replaces the hill-you'd-die-on card, the last of the stubbornness cluster, keeping Warm pointed at fond and funny answers.
 **Family 5** → the pointless-argument card, giving a uniformly heavy category one card that costs nothing to answer. It replaces the won't-pass-on card, which twinned the inherited-trait card at 6 — both asked what you fear repeating.
 
-## Patch v6.20 — owner sweep batch 3
+## Patch v6.20 — the user sweep batch 3
 **Connect 8** → the instead-of-how-are-you card, brought back from the bench where it landed when Quick was trimmed in v6.17. Connect is its right home: it is about how people approach you, which is what the category does. It replaces the physical-trust card, the weakest in the set.
 **Grief 4** → what surprised you about how you grieved, replacing the ending-that-made-you card. The earlier proposal for this slot carried a verdict inside the question; this one invites the answer instead.
 **Grief 6** → what grief changed about what you find important. The category needed this idea — that loss reorders what matters — but the old wording asked for a lesson rather than a specific thing.
 **Between Us 11** → the most-me-thing card, replacing the insecurity card. Between Us was uniformly earnest; this gives it one affectionate, funny card that still produces a story.
 
-## Patch v6.19 — Make dissolved · owner sweep batch 2
+## Patch v6.19 — Make dissolved · the user sweep batch 2
 **Make retired.** The category was gated on an activity rather than an experience, half its cards asked for a stance instead of a scene, and two of them were the same card. Triage kept three: the last-thing-made card to Quick (displacing the coffee order), the repaired-instead-of-replaced card to Warm (displacing the party-skill card), and the creative-jealousy card benched pending a home — note that "work" in that card means output, not employment, so Work is the wrong destination. The `make` level is retired from all three builds. Deck now 396 cards / 33 categories.
 **Mind** 2 → the restraint card, built on a sliding scale so it captures both having it and losing it; 9 → the earliest-memory card, whose doubt clause makes it a thinking card rather than a nostalgia one.
 **Deep** 5 and 12 replaced. Both retained cards are benched rather than discarded.
-**Grief broadened past bereavement.** 5 → who showed up and who didn't; 7 → the how-you-grieve card (placed at 7 rather than 4, since it twinned the card that was there); 11 → what you lost that wasn't a person. Card 6 kept at the owner's call.
-**Also:** Attract 8 to the owner's wording; Family 9 → who knows you best, replacing the inheritance-object card, which assumed a family with something to divide; Past 4 → the stayed-too-long card, trimmed of its "version of yourself" clause to avoid Past 7; Us: Love 5 → the how-do-you-know card, replacing the protect-at-any-cost card as the weaker twin of Us: Love 1.
+**Grief broadened past bereavement.** 5 → who showed up and who didn't; 7 → the how-you-grieve card (placed at 7 rather than 4, since it twinned the card that was there); 11 → what you lost that wasn't a person. Card 6 kept at the user's call.
+**Also:** Attract 8 to the user's wording; Family 9 → who knows you best, replacing the inheritance-object card, which assumed a family with something to divide; Past 4 → the stayed-too-long card, trimmed of its "version of yourself" clause to avoid Past 7; Us: Love 5 → the how-do-you-know card, replacing the protect-at-any-cost card as the weaker twin of Us: Love 1.
 
 ## Patch v6.18 — Mind rebuilt · Warm 7 (in progress)
 **Mind de-ruminated.** Five of twelve cards were the same card — an unwanted recurring thought (old 1, 3, 6, 8, and adjacent 11) — which is what made the category read as trauma-focused. Card 3 kept as the sole survivor of that family; old 1, 6, 8, 11 cut, plus old 7 (unclear premise). Mind is now about thinking itself: habit formation (1), attention (5), the inner voice (6), inherited opinion (7), decision style (8), reading people (11), alongside the retained intuition, recurring-question and idea-that-changed-you cards. Old 10 retained rather than replaced — it is one of the few genuinely intellectual cards in the category.
 **Warm 7** → *"Is there something you're genuinely bad at that you still refuse to stop doing?"* — replaces the pettiest-grudge card, which was the third of a disproportion cluster with 8 and 10.
-**Owner sweep, batch 1.** Connect 6 → the misunderstood card and Connect 7 → the listening card; the two yes/no cards they replace were kept against review in v5.8, now deliberately reversed. Attract 3 → the being-wanted card (restores the *"Being desired does what to you?"* orphan benched when Desire was deleted in v5.5); Attract 4 rephrased to the claimed-type/actual-pattern construction. Values 3 → the luck card, which also clears the defend-what-you-can't-justify twin with the reworked Spirit 8. World 5 → the hard-to-defend political position; World 9 → the worry card, with the action clause dropped so it does not repeat World 2. Work 8 → why you chose this field.
-**Length pass.** 15 cards over 95 characters trimmed for wording only, same content, owner-approved per card: Life 6, Self 8, Self 10, Spirit 7, Friends 8, Attract 11, Values 6, World 5, World 8, Work 6, Work 11, Deep 1, Bare 6, Bare 9, Kinks 1. Bare 9 dropped "gut" at the owner's request; final wording *"In a relationship, what age difference makes you hesitate, no matter what anyone else would think?"* Owner reviewed the remaining nine over-length cards (Attract 4, Attract 6, Values 12, Carnal 12, Culture 5, Body 7, Values 3, Abyss 1, Abyss 11) and chose to keep each as-is over any of the shortened options offered.
+**The user sweep, batch 1.** Connect 6 → the misunderstood card and Connect 7 → the listening card; the two yes/no cards they replace were kept against review in v5.8, now deliberately reversed. Attract 3 → the being-wanted card (restores the *"Being desired does what to you?"* orphan benched when Desire was deleted in v5.5); Attract 4 rephrased to the claimed-type/actual-pattern construction. Values 3 → the luck card, which also clears the defend-what-you-can't-justify twin with the reworked Spirit 8. World 5 → the hard-to-defend political position; World 9 → the worry card, with the action clause dropped so it does not repeat World 2. Work 8 → why you chose this field.
+**Length pass.** 15 cards over 95 characters trimmed for wording only, same content, approved per card: Life 6, Self 8, Self 10, Spirit 7, Friends 8, Attract 11, Values 6, World 5, World 8, Work 6, Work 11, Deep 1, Bare 6, Bare 9, Kinks 1. Bare 9 dropped "gut" at the user's request; final wording *"In a relationship, what age difference makes you hesitate, no matter what anyone else would think?"* The user reviewed the remaining nine over-length cards (Attract 4, Attract 6, Values 12, Carnal 12, Culture 5, Body 7, Values 3, Abyss 1, Abyss 11) and chose to keep each as-is over any of the shortened options offered.
 ## Patch v6.17 — After Dark rebuilt from the ground up
 Skin restored as its own category and redefined: **erotic-sensory, the gateway** — touch, scent, temperature, texture, hands, wordless signalling, public charge. Seven gated categories, each with one clear job:
 Attract ✦ (the pull, before anything happens) · Skin (the erotic senses) · Carnal (the act, from the inside) · Bare (the honest truths and history) · Kinks (fantasy, power, turn-ons) · Abyss (the far end) · Us: Intimate (the person across from you).
@@ -2767,7 +2767,7 @@ Unwind 3 → *"What would a truly wasted afternoon look like for you — and how
 Self 6 → *"When are you most lonely — and is anyone around when it happens?"*; Self 8 → *"Do you take up space in a room, or fold into it?"* (the parked Move card); Self 12 → *"Is there a noise in your head that you've learned to live with?"*
 
 ## Patch v6.11 — category sweep, batch 1
-Owner sweep across Quick, Warm, Playful, Culture, Move, Life, Home, Roots, Past, Unwind — stronger, more felt cards replacing weaker ones.
+The user sweep across Quick, Warm, Playful, Culture, Move, Life, Home, Roots, Past, Unwind — stronger, more felt cards replacing weaker ones.
 Quick: 2 back to "what song's stuck this week", 4 → greatest extravagance, 10 → state of mind in three words, 12 → "wish people asked instead of 'how are you'".
 Warm: 9 → last thing done purely for pleasure, 11 → "suspiciously specific amount about".
 Playful: 3 rephrased (die-on-a-hill), 4 → useless-in-a-crisis-great-at-a-party skill.

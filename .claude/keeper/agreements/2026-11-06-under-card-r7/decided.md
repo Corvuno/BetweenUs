@@ -1,9 +1,9 @@
 # Under the card (#113): decided, open, proposals
 
-Every round page for this topic opens with this file. Only the owner's own words move a line to
+Every round page for this topic opens with this file. Only the user's own words move a line to
 "Decided". Earlier rounds: 2026-11-05-under-card-r1 … r6, and 2026-11-06-under-card-r7/thinking.md.
 
-## Decided (owner's words)
+## Decided (the user's words)
 
 - **One standard, scaled.** Designed for a phone the size of a Xiaomi 14 Ultra (412 × 915), scaled
   down on smaller phones: "Design for a phone like the Xiaomi 14 Ultra and scale the interface down
@@ -67,9 +67,9 @@ Every round page for this topic opens with this file. Only the owner's own words
   the draw is a proposal.
 - Where the menu's handle sits.
 - Whether Back keeps any visible control.
-- The interaction model (round 7 questions, waiting for the owner).
+- The interaction model (round 7 questions, waiting for the user).
 
-## Turned down (owner's words)
+## Turned down (the user's words)
 
 - Gold bar as the only direction: "Gold bar is an option. Not the way." (2026-11-05)
 - Menu as a bare icon in the top-right corner: "lazy and ugly" (2026-11-05)

@@ -1,6 +1,6 @@
 # Under the card: what each control is (#113, before round 3)
 
-Written after round 2, when the owner asked: "Did you look what the functions are, what you are
+Written after round 2, when the user asked: "Did you look what the functions are, what you are
 editing, and what the philosophy of the application is?" and said of G, I and K: "take element,
 paste elsewhere". Rounds 1 and 2 moved the same parts around without this.
 
@@ -31,7 +31,7 @@ Spotlight changes how the card is shown. Three different things dressed as equal
 and Menu (a correction and an exit) drawn as boxes, is a large part of why it reads incoherent.
 Moving those same parts to new places (rounds 1 and 2) can't fix that.
 
-## The owner's answers (2026-11-05)
+## The user's answers (2026-11-05)
 1. Where it's played differs: at a table, in a line for a rave, in a car; then one person holds it
    and taps for the others. Sometimes it's passed around, sometimes everyone uses their own phone,
    and it has been used in WhatsApp conversations with dates.

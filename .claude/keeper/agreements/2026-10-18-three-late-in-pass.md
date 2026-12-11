@@ -1,6 +1,6 @@
 # Three goes quiet late in a round — 2026-10-18
 
-Owner reported (PC and Spotlight, 5-card hands): Three switched on mid-hand gives single
+The user reported (PC and Spotlight, 5-card hands): Three switched on mid-hand gives single
 cards; it only works after going through the end-of-hand summary. Area: C (how the app
 works). A (deck) and B (looks) don't change.
 
@@ -16,7 +16,7 @@ What changes:
 1. When fewer than two unseen extras are available, Three tops its options up from cards
    already seen in this pass (never from the current hand, never already offered this
    hand); the sit-out cards from last hand only after that. Three no longer drops to a
-   single card because the pass is nearly used up. (Owner OK, 2026-10-18.)
+   single card because the pass is nearly used up. (the user OK, 2026-10-18.)
 2. Three can be tapped as soon as the first card is on screen (it no longer ignores taps
    for about a second during the first draw animation), main screen and Spotlight.
 3. The 3 key switches Three on and off on the main screen too, not only in Spotlight.

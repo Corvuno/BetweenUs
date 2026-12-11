@@ -1,6 +1,6 @@
 # The Deck, round 6: the plate in rows (#183)
 
-Owner: "Yes, that's the line" (round 5). On the plate: with Random picked it doesn't fit, and the
+The user: "Yes, that's the line" (round 5). On the plate: with Random picked it doesn't fit, and the
 settings now have hints that must fit as well.
 
 Why the columns fail: a column is a third of the plate; the strokes either side of a picked word

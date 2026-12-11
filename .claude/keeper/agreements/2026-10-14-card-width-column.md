@@ -1,6 +1,6 @@
 # The card is the widest thing on the main screen — 2026-10-14
 
-Owner's report: the progress line under the card should span the full width "so it's an
+The report: the progress line under the card should span the full width "so it's an
 infinite line illusion"; it doesn't, and looks worse on PC. The bottom controls (Next Card
 and others) can be wider than the card on PC. "The card should be the max width for all
 elements" — including the logo and the "Selected" line above the card. Area: B (looks).

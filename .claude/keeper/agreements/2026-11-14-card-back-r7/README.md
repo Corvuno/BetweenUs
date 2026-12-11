@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/XhQ6MF2nBZRd5cMGjmhaKR (the live start card with each drawing laid
 over it, phone and computer, beside today's back).
 
-Owner while round 6 was being shown: "Better: make a few option. Really different once. If you give
+The user while round 6 was being shown: "Better: make a few option. Really different once. If you give
 me one, ill be shooting it down all day." And: "be more subtle. Your lines are big bold and
 unforgiving. Look at the references: they use shades, small and large objects. All in a different
 way. Never just a large diamond."

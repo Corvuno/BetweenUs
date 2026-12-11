@@ -1,8 +1,8 @@
 # Preset colours: Custom wears its categories (agreed 2026-10-18)
 
-Wish (owner): "Preset Custom needs a better colour. It's the one someone went out of their way
+Wish (the user): "Preset Custom needs a better colour. It's the one someone went out of their way
 to create, so it might as well show." Plus: the tans (New People / Strangers, Family) are too
-close to gold. Mockup round 1: `2026-10-18-preset-colours-mockup/round1.html`. Owner picked
+close to gold. Mockup round 1: `2026-10-18-preset-colours-mockup/round1.html`. The user picked
 option C ("I really like C, both the Custom and the other colours"), asked for the logo to
 change colour between breaths, then: "Just build it."
 

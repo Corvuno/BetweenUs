@@ -4,7 +4,7 @@ Shown: https://claude.ai/artifact/49DMGZuXCaKTxDAKH1GxVd (the live start card wi
 `backs.js` laid over it, phone and computer, beside today's back). Round 5 (winged) was stopped
 before it was shown.
 
-Owner before this round: the name leaves the back ("The startup screen should not have the between us
+The user before this round: the name leaves the back ("The startup screen should not have the between us
 words in to. That's too much"). Deco and Egyptian may be mixed. On what the references share, after
 the Keeper named it (nothing floats; one figure edge to edge; lines echo the shape beside them; bold,
 lighter and finest lines that know each other, each area its own fill; the frame part of the

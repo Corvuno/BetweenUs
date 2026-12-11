@@ -1,8 +1,8 @@
 # Spotlight turns for a phone held sideways — 2026-10-20
 
-Owner: the Sideways/Upright word "changes the layout somewhat … people don't understand the
+The user: the Sideways/Upright word "changes the layout somewhat … people don't understand the
 use. Also it does not show in sideways position. Can we detect if the screen is rotated?"
-Keeper's proposal, owner: "This sounds like the right way to move!"
+Keeper's proposal, the user: "This sounds like the right way to move!"
 Areas: C (how it works), B (what the turned screen looks like). A doesn't change.
 
 ## Why
@@ -55,10 +55,10 @@ direction mapping and the feel of the turn (no animation). Open on main, not fro
 
 ## Double-turn fix — 2026-10-21
 
-Owner (Android, rotation lock off): tapping Sideways and then turning the phone turned it twice.
+The user (Android, rotation lock off): tapping Sideways and then turning the phone turned it twice.
 Fixed (34c8042, tidy-up cd45030): own turns wait for the browser's rotation; a phone that rotates
 by itself is remembered and Spotlight stops turning there (a 2 s sideways hold with the screen
 still upright re-enables it); turn direction corrected (top to the left = cw). Tester: double
 turn gone in every simulated case; reviewer clean. Landed on main by another session
 (3ea10cc, cache stamp h) while this one was stopped by the spend limit; branch and main
-identical afterwards, tests 61/61. Real-phone confirmation pending from the owner.
+identical afterwards, tests 61/61. Real-phone confirmation pending from the user.

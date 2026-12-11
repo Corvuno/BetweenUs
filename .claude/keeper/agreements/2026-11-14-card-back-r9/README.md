@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/YUfdDpui4kE3JRmtJfysCe (the live start card with each drawing laid
 over it, phone and computer, beside today's back).
 
-Owner on round 8: "streams with overlaying parts like two circles. And the two colours combined,
+The user on round 8: "streams with overlaying parts like two circles. And the two colours combined,
 though never in the same part. (so they dont overlap, its or one colour or the other." Then: "And the
 same overlapping, with just the petrol".
 

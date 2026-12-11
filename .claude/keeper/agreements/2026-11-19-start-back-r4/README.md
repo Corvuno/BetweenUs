@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/8uRp3ph3PGowmUCQBTMeey (the live start card on a phone, still and
 arriving, each beside the picture it starts from).
 
-Owner on round 3: "I like 2A. It's a good solution to the issue. So we're keeping that one for now."
+The user on round 3: "I like 2A. It's a good solution to the issue. So we're keeping that one for now."
 On 3: "I didn't ask for whatever freaking 3A it has become. Make it more like the shape of 3 is good,
 the original 3, not the remakes of 3. The arcing lines, the lines that hit each other of the current
 intermezzo card are good. Combine those two. Don't just use the round thing from intermezzo. Don't

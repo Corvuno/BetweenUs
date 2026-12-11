@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/PY1hw4HCrUgBwB7TBjKDrM (the live start card on a phone, still and
 arriving, under the round 7 pictures they come from).
 
-Owner on round 7: "Ooohh, Im liking 2d Cut areas · the outlier. Can you now see if adding some purple
+The user on round 7: "Ooohh, Im liking 2d Cut areas · the outlier. Can you now see if adding some purple
 to it is possible. And I like both 2a and 2b. Though I think a combination (while keeping it stylish and
 well designed) would be cool. Can you make a few options that showcase that?"
 

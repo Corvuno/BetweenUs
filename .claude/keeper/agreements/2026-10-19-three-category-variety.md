@@ -1,13 +1,13 @@
 # Three: options from different categories — 2026-10-19
 
-Owner's wish: Three often shows several options from the same category. With only one or
+The wish: Three often shows several options from the same category. With only one or
 two categories in the selection that's fine; with more, variety is better. Area: C (how the
 app works). A and B don't change.
 
 Cause: in Arc the extras are sorted by nearest depth to the planned card, and every card in a
 category shares one depth, so the planned card's own category tends to win.
 
-Rule (owner, 2026-10-19: "Freshness beats variety. Always."):
+Rule (the user, 2026-10-19: "Freshness beats variety. Always."):
 - Freshness order stays exactly as now: unseen cards first, then cards seen this pass, then
   last hand's sit-outs (unseen before seen).
 - Within a freshness tier, prefer cards whose category is not yet among the options (the

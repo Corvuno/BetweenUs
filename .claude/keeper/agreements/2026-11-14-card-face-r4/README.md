@@ -1,8 +1,8 @@
 # Card face, round 4 (#159)
 
-Shown to the owner: https://claude.ai/artifact/TGhHFzg1TW88CugpDiiEwi
+Shown to the user: https://claude.ai/artifact/TGhHFzg1TW88CugpDiiEwi
 
-Owner on round 3: likes the first variant (colour in the lines): "I like this. So that's fine.
+The user on round 3: likes the first variant (colour in the lines): "I like this. So that's fine.
 We are looking if it can be better." The ground of colour: "I don't like the background colour,
 it makes it too much." Asked to see a stronger line and the stripes at the bottom; "If they are
 not it we are doing the current best."

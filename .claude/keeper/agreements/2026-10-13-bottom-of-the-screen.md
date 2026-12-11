@@ -1,10 +1,10 @@
 # The bottom of the screen — agreement, 2026-10-13
 
-Owner's words: "the bottom side of the application looks less well designed as the rest
+The ask: "the bottom side of the application looks less well designed as the rest
 and is fricking unclear to people." Approved after three rounds of questions, with the
-owner's amendments to B folded in.
+the user's amendments to B folded in.
 
-What players did (owner's observations): back was probably found; one person found the
+What players did (the user's observations): back was probably found; one person found the
 menu (fine — most of it is on screen already); people tap Twist when it isn't active (e.g.
 while Three shows its options), nothing happens, and they don't try again; when Twist works
 they don't see what it did; Three gets tapped and then figured out; one player who had found
@@ -15,11 +15,11 @@ which he missed entirely.
 
 What changes:
 - Back and menu may stay part of the bar, but must look like they belong and are tappable,
-  not like empty slots. Owner: Next Card, back and menu may also change if that helps — not
+  not like empty slots. The user: Next Card, back and menu may also change if that helps — not
   a must, they only have to look good.
 - Three, Full screen and Twist read as tappable at one even strength, without explaining
   words added. No loose pills or boxes — unless a mockup shows a version that works.
-- Full screen must read as "just the card, nothing else". Its label may change (owner:
+- Full screen must read as "just the card, nothing else". Its label may change (the user:
   "Focus, or whatever word works better").
 - Existing words may change where that makes things clearer; no extra words.
 - Where the "n / total" numbers sit is open (they used to be on the card) — part of the
@@ -29,7 +29,7 @@ What stays: Draw is the one clear main action; the symmetry (basis of the design
 the progress bar.
 
 Way of working: mockup rounds, current bottom next to the options, every round its own new
-link; the owner picks; nothing is built before that.
+link; the user picks; nothing is built before that.
 
 ## C) How the app works — app-builder
 
@@ -40,7 +40,7 @@ What changes:
 
 What stays: what Three, Full screen and Twist do; what is in the menu.
 
-Options in plain words go to the owner before anything is built.
+Options in plain words go to the user before anything is built.
 
 ## How they pull on each other
 
@@ -49,8 +49,8 @@ Twist choices from C are shown inside the B mockups.
 
 ## Done when
 
-The mockup the owner picked is built as shown, and the Keeper has checked it on phone-size
-screenshots against that mockup; the C behaviour the owner picked works when tried as a
+The mockup the user picked is built as shown, and the Keeper has checked it on phone-size
+screenshots against that mockup; the C behaviour the user picked works when tried as a
 player.
 
 ---
@@ -86,7 +86,7 @@ reference; round 8 https://claude.ai/artifact/6bzN7zqn8ZtRpmhN4Tn6Nj option B1 i
 
 ### C) How it works — app-builder
 - "Full screen" is renamed "Spotlight" on the button and anywhere else in the app's chrome.
-  NOT in How to play — the owner leaves How to play alone for now.
+  NOT in How to play — the user leaves How to play alone for now.
 - Each hint disappears for good the moment its control has actually worked once (Three
   switched on, Spotlight opened, Twist applied). A shake on a dimmed Twist does not count.
   Stored per device; never comes back by itself.
@@ -112,7 +112,7 @@ screenshots against those mockups; the tester has gone through it as a player; o
 - One accent: celadon. Back and menu symbols in celadon (#A9C7B6), frame the faint gold of the
   first edition (rgba(201,168,76,.2)); on tap/press (and hover) frame and symbol turn gold
   (#c9a84c), as in between-us-first.html `.btn-nav:hover`. Copper stays only in the logo's centre
-  diamond and in Custom. Owner on cream: too close to the card's letters, fights it for attention.
+  diamond and in Custom. The user on cream: too close to the card's letters, fights it for attention.
   Reference: round 10 https://claude.ai/artifact/9AHupwHrWbcZg2vGqrr77T, "One accent: celadon".
 
 ---
@@ -123,12 +123,12 @@ C) How it works — app-builder
 - Start screen (before the first card is drawn): Three, Spotlight and Twist are all dimmed and
   can't be used; a tap makes the tapped one shake, exactly like Twist does now. They become
   usable with the first card. The hints under them stay at full strength while the row is
-  dimmed (owner: "option 2"). Back is NOT part of this (owner didn't decide; stays as is).
+  dimmed (the user: "option 2"). Back is NOT part of this (the user didn't decide; stays as is).
   Three no longer starts a hand from the start screen — first draw, then Three.
 - How to play: archive everything except the opening line ("This isn't a quiz…"), the Ways to
   play section (the seven tiles + the "There are more ways than these…" note) and the closing
   line ("No winners, no right answers…"). Archived text is kept word for word in
-  questions/how-to-play-archive.md. Menu item renamed — owner delegated the wording, it is a
+  questions/how-to-play-archive.md. Menu item renamed — the user delegated the wording, it is a
   placeholder: label "Ways to play", sub-line "Seven ways round the table". The help panel's
   own title follows the new name.
 
@@ -136,14 +136,14 @@ B) Looks — same builder
 - Hover (pointer devices) and press on Three, Spotlight and Twist: they light up gold (#c9a84c),
   like back and menu, so they read as buttons. Not while dimmed.
 - 2026-10-14, added: Back (#btn-prev) is dimmed on the start screen too, before the first card, and
-  shakes when tapped, like the row. The doubled "Ways to play" heading stays as it is (owner is fine
+  shakes when tapped, like the row. The doubled "Ways to play" heading stays as it is (the user is fine
   with it).
-- 2026-10-14, added (owner: "option two, looks way better"): the start card's diamond and its line use
+- 2026-10-14, added (the user: "option two, looks way better"): the start card's diamond and its line use
   a deeper shade of the preset colour (HSL lightness −7, never below 45%), so to the eye it matches
   the preset name. Built 8e5ab02.
 - 2026-10-14, added (round 11 option C, https://claude.ai/artifact/T4kBDBjHqQz5AAFZp3gwX6): the menu
   stays as it is; only the chosen Shuffle option (Arc/Random) and the chosen Cards number
   (5/10/20/All) in the categories sheet's Round section turn celadon (text), the rest unchanged.
-- 2026-10-14, added (owner, after C was built: "I thought the text in this screen would change as
+- 2026-10-14, added (the user, after C was built: "I thought the text in this screen would change as
   well — do it anyway, leave the icons alone"): in the main menu drawer, item labels in celadon
   #A9C7B6 and sub-lines in the darker hint celadon #5b6b63 (as round 11 option A), icons unchanged.

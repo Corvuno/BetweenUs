@@ -1,6 +1,6 @@
 # Categories and chapters in their own file — agreement, 2026-10-30
 
-Owner: "Where do the categories and all their attributes live? Isn't that something that should be
+The user: "Where do the categories and all their attributes live? Isn't that something that should be
 in its own file like the questions?" Keeper's take, agreed ("Execute the move"): yes. Areas: A (where
 the deck lives) and C (how the app is built). B doesn't change.
 

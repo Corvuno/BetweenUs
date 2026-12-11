@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/MxMoQAwKKw8GshSFhDvVJn (the live start card with each drawing from
 `backs.js` laid over it, phone and computer, beside today's back).
 
-Owner on round 1. Crossing bands: "is not it. To little cohesion, to much different objects without
+The user on round 1. Crossing bands: "is not it. To little cohesion, to much different objects without
 relations. To little attention for what it should do." Sunburst: "closer to what i want. The pc
 version is better than the phone. Phone is to much." "What im missing is the balance between lines,
 curves and whitespace. And then not whitespace as in loose objects, space between interconnecting

@@ -1,11 +1,11 @@
 # Spotlight follows the main screen — 2026-10-18
 
-Owner: "the colours need to be updated from main … spotlight and normal screen should be
+The user: "the colours need to be updated from main … spotlight and normal screen should be
 updated simultaneously, not drift. Check if elements are used in spotlight and make them
 integrate with the normal version." Areas: B (looks) and C (how it's built: shared styles).
 Based on a read-only audit (2026-10-18): the main screen moved to one chrome system on
 10-13/14; Spotlight never followed, and no Spotlight control shares a rule with its twin.
-Owner agreed to the Keeper's proposal and decisions in full ("I agree with your suggestions").
+The user agreed to the Keeper's proposal and decisions in full ("I agree with your suggestions").
 
 ## Changes
 
@@ -23,7 +23,7 @@ Owner agreed to the Keeper's proposal and decisions in full ("I agree with your 
    reach Spotlight; INTERMEZZO upright in Spotlight like on the main screen.
    (Done separately, live: "Three" on the main row in Jost like Twist/Spotlight, e27e0cc.)
 
-## Keeper's decisions (owner agreed)
+## Keeper's decisions (the user agreed)
 
 - Close becomes celadon, like the main screen's Spotlight button (replaces round 1's gold):
   open and close in the same place, looking the same.

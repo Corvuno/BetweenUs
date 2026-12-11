@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/LX2oZddhwS4a7smMEYCgCr (now, A and B, one switch).
 Rounds 1 and 2: `../2026-11-14-text-sets-r1/`, `../2026-11-15-text-sets-r2/`.
 
-Owner on round 2: "It needs a logic what is and issent Fedora. Not random because cool." "I do
+The user on round 2: "It needs a logic what is and issent Fedora. Not random because cool." "I do
 think the next card button gets better from it. It's more personality. So at least do that. On the
 other places it feels a bit too busy trying. (Like it becomes comic sans. Trying to hard). It's
 not a reading font. It's fancy font." On the Keeper's reading that the small line of a tappable

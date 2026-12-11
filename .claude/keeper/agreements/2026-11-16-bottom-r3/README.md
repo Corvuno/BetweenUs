@@ -1,15 +1,15 @@
 # The phone's bottom, round 3: three ornaments (#160)
 
-Shown to the owner: https://claude.ai/artifact/AmbTF7h7th64DUCPUvetrK
+Shown to the user: https://claude.ai/artifact/AmbTF7h7th64DUCPUvetrK
 
-Owner before the round:
+The user before the round:
 - "i dont like the current, The previous also has its issues... I;d like something I like... this is not it."
 - The previous: "What it looked like before. Liek before this version was life." (the row of Three,
   Spotlight and Twist under a wide Next card with Back and Menu in square frames)
 - "No, its about looks, though functin can follow looks."
 - "I think it needs a ornement, not a grapthic, though surprice me i'd say"
 
-Round 2 (the pointed bar) has no verdict from the owner on record.
+Round 2 (the pointed bar) has no verdict from the user on record.
 
 Three ornaments, laid over the live app beside today's screen on a small, an ordinary and a tall
 phone, before the first card, at the end of a hand and on a hand of twenty:
@@ -31,7 +31,7 @@ phone the fan comes close to the card.
 
 `draw.js` lays the options over the live app and takes the pictures (`today,fan,window,pendant`).
 
-## Owner on round 3
+## The user on round 3
 "Nope. Nope nope.. It should stay together as a coherent piece." and "No... I don't know. Just
 nope.. this is just random things thrown at something". None of the three goes on. Next: what
 "coherent" means here, in words, before anything is drawn.

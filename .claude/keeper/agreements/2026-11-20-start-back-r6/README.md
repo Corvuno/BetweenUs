@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/FfMR1SRhjzC7usd7sAwViH (the live start card on a phone, still and
 arriving, each beside the round 4 or 5 picture it starts from, under today's Intermezzo).
 
-Owner on rounds 4 and 5: "Im seeing the point, and its more and more a cool graphic instead of a card
+The user on rounds 4 and 5: "Im seeing the point, and its more and more a cool graphic instead of a card
 back... The two are different things." Take round 4's 3a (columns and arches) and 3b (taking turns)
 and round 5's b (taking turns). "What is different in these then the eye (im gonna call it that now -
 the intermezzo card) is that there the lines contine. Even in round 4, the inner (coloured lines) do

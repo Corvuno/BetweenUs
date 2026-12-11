@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/VEd118iChdAT7UG21bMiYq (the live app three ways: now, tight,
 loose; one switch flips every picture in place). Nothing here is chosen.
 
-Owner before the round: "Main issue is the sizes and colours that are all over the place." "I can
+The user before the round: "Main issue is the sizes and colours that are all over the place." "I can
 see that there is little coherence. And that bothers me." On the typefaces: "The question text is
 important to have its own font. I like this one. And there needs to be a reable font as well. The
 federo was Introduced to make some things stand out more." On Federo leaving the quiet lines:

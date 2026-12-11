@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/9Kib1E5rNwUo9mW5GfBVdn (the live app with `mid.css` laid over it).
 Round 1: `../2026-11-14-weight-r1/`.
 
-Owner on round 1: "Ohhh, wouw. That's different. It helps. Though you might have over done it a
+The user on round 1: "Ohhh, wouw. That's different. It helps. Though you might have over done it a
 tad. How does a middle ground look and feel? Especially under the card. Though that's gonna change
 anyway." "Also have the lines on the deck and menu get the metallic look? Id like that.." "I think
 it now lost the elegance it had. It does make everything way more readable. That's also a thing."

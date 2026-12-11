@@ -1,6 +1,6 @@
 # Short release notes (agreed 2026-10-19)
 
-Wish: the 1.5.0 notes were ~30 detailed lines for a "Medium update", repeating and contradicting themselves. Owner: "way too detailed, who cares."
+Wish: the 1.5.0 notes were ~30 detailed lines for a "Medium update", repeating and contradicting themselves. The user: "way too detailed, who cares."
 
 Agreed (area C, release machinery):
 - Release notes are headlines for players: about five bullets, one per thing a player would notice, card changes as one bullet with counts, everything small folded into a final "smaller fixes" bullet. No section headings, nothing about colours, fonts, sizes or positions, no card text.

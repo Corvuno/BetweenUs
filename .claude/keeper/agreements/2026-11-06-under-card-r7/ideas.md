@@ -12,7 +12,7 @@ Spotlight (decided: Spotlight stays; Three and Twist leave this space; Three's s
    in this hand lie under the question as card backs and get fewer as you play, so the progress is what
    you see, not numbers; played cards slide onto a small pile, and tapping the pile takes the last one
    back (Back); Spotlight is the one plain control; Menu opens from "Selected deck" at the top (the
-   box the deck came in); the empty start card shows the ways to play (owner liked it).
+   box the deck came in); the empty start card shows the ways to play (the user liked it).
 3. **Rethink: you choose which card to turn.** The whole hand lies face down under the question and the
    player decides which card to turn next, any of them, so drawing becomes choosing; turned cards stay
    face up and small, and tapping one brings it back (Back); the count is how many are still face down;
@@ -37,5 +37,5 @@ b. **A die above the card.** A small die sits just above the card, outside it, n
 - Back, Menu's handle and hint places were written as fixed; they are open and need a reason each.
 - Twist above the card sits against the card ("no interaction elements on the card"); shaking can't
   be done while holding the phone up for others.
-Not shown to the owner as options. Raised with the owner instead: the vision rule on past and future
+Not shown to the user as options. Raised with the user instead: the vision rule on past and future
 cards decides whether "handling the hand" can exist at all.

@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/6BTZUhRu5TMMpk4XsE6UMR (the live start card on a phone, still and
 arriving).
 
-Owner on round 6: "You still gave it the shape of the eye, now the shape of the new card... Also: The
+The user on round 6: "You still gave it the shape of the eye, now the shape of the new card... Also: The
 alternative version: look at the refeneces I mentionsed and show me options that utilize that
 knowlage" and "So two sets".
 

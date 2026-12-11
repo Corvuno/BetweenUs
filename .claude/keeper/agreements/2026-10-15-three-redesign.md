@@ -1,10 +1,10 @@
 # Three, redesigned (+ skip counts as seen) — 2026-10-15
 
-Agreed with the owner 2026-10-15, building on the Three bug report and fixes
+Agreed with the user 2026-10-15, building on the Three bug report and fixes
 (the 2026-10-15 three-fixes agreement, which this replaced; removed in the 2026-10-19 upkeep, still in git history). Area: C (how the app works). B only where
 the three options stop covering Spotlight's controls. A doesn't change.
 
-Owner's idea: "Just keep the current Arc, just give options in that section of the Arc, then
+The user's idea: "Just keep the current Arc, just give options in that section of the Arc, then
 the end screen. … Then it also does not have to return to the start screen." Three is there to
 help new players find an easy-to-answer card.
 
@@ -44,14 +44,14 @@ acts from the next card without a restart; unpicked cards are absent from the ne
 return from the one after; skipped cards don't return and don't show in the history;
 `node tests/run.mjs between-us.html` passes with new checks for these.
 
-## Added after the first build (owner, 2026-10-15)
+## Added after the first build (the user, 2026-10-15)
 
 - Skip gap: the card that slides in after a skip is treated like any card shown — it counts
   as seen and is listed in the history.
 - Start screen: while Three is still on, the Three button stays tappable on the start screen
   and switches Three off. While Three is off it stays dimmed until the first card, as now
   (it can be switched off, not on, before the first draw).
-- Builder decisions the owner saw and let stand: end message "That's your N cards." / "M new
+- Builder decisions the user saw and let stand: end message "That's your N cards." / "M new
   cards left — hold to continue."; already-played steps don't re-offer three; Back with three
   up closes them without a choice; Three switched on at the last card waits for the next hand;
   fewer options when the selection can't supply two extras.

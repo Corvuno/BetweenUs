@@ -1,6 +1,6 @@
 # Writer test key — round 3 (2026-10-22)
 
-Do not open or mention in front of the owner until every card is picked. A = normal method, B = method + humanizer.
+Do not open or mention in front of the user until every card is picked. A = normal method, B = method + humanizer.
 
 ## Connect 1
 1. A — Which detail did someone remember about you that told you, out of nowhere, that you mattered to them?

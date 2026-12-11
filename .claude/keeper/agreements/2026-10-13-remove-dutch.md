@@ -1,6 +1,6 @@
 # Remove Dutch — agreement, 2026-10-13
 
-Owner's words: "Remove Dutch here." Approved after the area split and two questions were
+The ask: "Remove Dutch here." Approved after the area split and two questions were
 answered: the work version only loses its Dutch, nothing else changes; the Dutch text is
 kept in a notes file.
 

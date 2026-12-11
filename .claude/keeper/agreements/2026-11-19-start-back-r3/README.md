@@ -3,7 +3,7 @@
 Shown: https://claude.ai/artifact/TyqrqqmKpa4n2CWUSArr9t (the live start card on a phone, still and
 arriving, each beside the round 2 picture it came from).
 
-Owner on round 2: "This is better. See, thinking helps!" Asked for variations: "Version 2, with a
+The user on round 2: "This is better. See, thinking helps!" Asked for variations: "Version 2, with a
 better green to purple transition." "Version 3, though then with the way the lines cross in the end
 of hand version. Ripples? And playing with green and purple in that version. (Still not blending)"
 "And a refined version of 5. I like the thoughts, the execution is somewhat hamhanded." On 4: "boring
