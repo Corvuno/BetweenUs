@@ -50,3 +50,9 @@ quotes, dates or moods.
 - **Layout details in the vision.** Given vision and taste notes that said where buttons sit.
   Blocked ordinary changes such as moving a menu item. Why: those files give direction; placement
   belongs in `design/`.
+- **A review at screen level.** Asked for a review of the app's design against the design logic,
+  with no limits. Given eighteen proposals drawn from a look at a dozen screens, each a paragraph.
+  Called shallow and surface level; the bar was the question review that judged every card on its
+  own against its logic. Why: the logic is built part by part and family by family, so a review of
+  it goes through every part, state and interaction on every layout and says what each one does
+  against each quality; a handful of screen impressions skips exactly the parts where it fails.
