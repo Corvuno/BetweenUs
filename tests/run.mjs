@@ -1599,14 +1599,15 @@ async function run() {
       const next = getComputedStyle(document.getElementById('btn-next')), app = getComputedStyle(document.querySelector('.app'), '::before');
       return { next: box('btn-next'), spot: box('btnParty'), menu: box('btn-menu'), card: box('card'), tok: box('tokCats'), tick: box('ticker'), gone: ['btn-prev', 'btnPick', 'btnTwist'].filter(id => document.getElementById(id).offsetParent !== null),
         word: { bg: next.backgroundImage, bgc: next.backgroundColor, color: next.color, border: next.borderTopWidth }, plane: { bg: app.backgroundColor, bottom: document.querySelector('.app').getBoundingClientRect().bottom },
-        icons: [...document.querySelectorAll('#btnParty svg, #btn-menu svg')].filter(e => e.getBoundingClientRect().width).length, hints: [...document.querySelectorAll('.row-hint')].filter(e => e.getBoundingClientRect().width).length };
+        icons: [...document.querySelectorAll('#btnParty svg, #btn-menu svg')].filter(e => e.getBoundingClientRect().width).length, hints: [...document.querySelectorAll('.row-hint')].filter(e => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map(e => e.parentElement.id) };
     });
     const vw = await page.evaluate(() => innerWidth);
     assert(!r.gone.length, `a computer-only button shows on the phone: ${r.gone}`);
     assert(r.word.bg === 'none' && r.word.bgc === 'rgba(0, 0, 0, 0)' && r.word.border === '0px', `Next card still has a bar or a box: ${JSON.stringify(r.word)}`);
     assert(r.word.color === 'rgb(201, 168, 76)', `Next card's word is not gold: ${r.word.color}`);
     assert(r.plane.bg === 'rgb(22, 19, 16)' && r.plane.bottom >= await page.evaluate(() => innerHeight) - 1, `the plane is not --surface or does not reach the bottom edge: ${JSON.stringify(r.plane)}`);
-    assert(r.icons === 0 && r.hints === 0, 'Spotlight or Menu has an icon, or a hint shows under a word');
+    assert(r.icons === 0, 'Spotlight or Menu has an icon');
+    assert(r.hints.every(id => id === 'btnParty'), `a hint shows under a word other than Spotlight (whose hint shows until it is used): ${r.hints}`);
     for (const [name, b] of [['Spotlight', r.spot], ['Menu', r.menu], ['Next card', r.next]]) assert(b.h >= 44 && b.w >= 44, `${name}'s tap area is ${b.w} x ${b.h}`);
     assert(r.spot.r <= r.next.l && Math.abs((r.spot.t + r.spot.b) / 2 - (r.next.t + r.next.b) / 2) <= 2, 'Spotlight and Next card are not on one row, Spotlight left');
     assert(r.menu.b <= r.card.t && r.menu.r >= r.card.r - 2 && r.tok.l <= r.card.l + 2 && r.tok.b <= r.card.t, 'Selected deck and Menu are not on one row above the card, on its edges');
@@ -3666,7 +3667,10 @@ async function run() {
         assert(n.visible && n.text === 'Saved as a file' && !n.undo, `${name}: Save note: ${JSON.stringify(n)}`);
         assert(n.box.l >= 0 && n.box.r <= vp.width && n.box.t >= 0 && n.box.b <= vp.height, `${name}: the note is off screen: ${JSON.stringify(n.box)}`);
         assert(n.box.t >= asked.bottom || n.box.b <= asked.top || n.box.r <= asked.left || n.box.l >= asked.right, `${name}: the note covers the question: ${JSON.stringify([n.box, asked])}`);
-        assert(n.box.b < vp.height / 3, `${name}: the note is not at the top of the screen: ${JSON.stringify(n.box)}`);
+        if (name === 'computer') {   // the title stands at the top there: the note stands over the hand's count under the card
+          const t = await pg.evaluate(() => { const r = document.getElementById('ticker').getBoundingClientRect(); return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; });
+          assert(Math.abs((n.box.l + n.box.r) / 2 - t.x) < 2 && Math.abs((n.box.t + n.box.b) / 2 - t.y) < 2, `${name}: the note is not on the ticker: ${JSON.stringify([n.box, t])}`);
+        } else assert(n.box.b < vp.height / 3, `${name}: the note is not at the top of the screen: ${JSON.stringify(n.box)}`);
         assert((await noteOver(pg)).length === 0, `${name}: the note sits over ${await noteOver(pg)}`);
         await noteGone(pg, 4000);
         await tapSaveForLater(pg); await pg.waitForTimeout(500);
@@ -4636,6 +4640,103 @@ async function run() {
       const st = await p.evaluate(() => ({ idx: state.currentIndex, last: state.visibleDeck.length - 1 }));
       assert(st.idx === st.last, `the last card is not shown after the reload: ${JSON.stringify(st)}`);
       assert((await label()) === 'End of hand', `after the reload the last card reads "${await label()}"`);
+    } finally { await ctx.close(); }
+  });
+
+  // ── Design review fixes: nothing cut silently, hints that teach and go, the note off the title, Jost and 44px, fixed sets ──
+  await check('a long question with Twist on a phone is never cut silently: question and Twist scroll together, the edge it carries on past fades', async () => {
+    for (const vp of [{ width: 390, height: 844 }, { width: 844, height: 390 }]) {
+      const { ctx, pg } = await freshApp({ viewport: vp });
+      try {
+        await pg.locator('#btn-next').click(); await pg.waitForTimeout(1600);
+        await twistFromMenu(pg);
+        await pg.evaluate(() => { const c = ALL_CARDS.slice().sort((a, b) => translateQ(b).length - translateQ(a).length)[0]; setCardDisplay(c); });
+        await pg.waitForTimeout(200);
+        const top = await pg.evaluate(() => { const b = document.querySelector('#card .card-body-inner'); return { below: b.classList.contains('more-below'), above: b.classList.contains('more-above'), inside: b.contains(document.getElementById('twistSentence')), twist: document.getElementById('twistSentence').textContent }; });
+        assert(top.twist && top.inside, `${vp.width}: the Twist line is not with the question: ${JSON.stringify(top)}`);
+        assert(top.below && !top.above, `${vp.width}: a question running past the card's foot shows no sign of more: ${JSON.stringify(top)}`);
+        await pg.locator('#card .card-body-inner').evaluate(b => { b.scrollTop = b.scrollHeight; }); await pg.waitForTimeout(200);
+        const end = await pg.evaluate(() => { const b = document.querySelector('#card .card-body-inner'), t = document.getElementById('twistSentence').getBoundingClientRect(), r = b.getBoundingClientRect(); return { below: b.classList.contains('more-below'), above: b.classList.contains('more-above'), twistIn: t.bottom <= r.bottom + 1 && t.top >= r.top }; });
+        assert(end.above && !end.below && end.twistIn, `${vp.width}: scrolled to the end, the Twist line is not reachable or the fades are wrong: ${JSON.stringify(end)}`);
+        await pg.evaluate(() => nextCard()); await pg.waitForTimeout(700);
+        assert(await pg.evaluate(() => document.querySelector('#card .card-body-inner').scrollTop === 0), `${vp.width}: the next question did not start at its first line`);
+      } finally { await ctx.close(); }
+    }
+  });
+
+  await check('hints beside the card: the phone shows Spotlight\'s until it is used, then it fades; a computer retires Spotlight\'s, Three\'s and Twist\'s hover hints once used', async () => {
+    const { ctx, pg } = await freshApp();
+    try {
+      await pg.locator('#btn-next').click(); await pg.waitForTimeout(1600);
+      const shown = () => pg.evaluate(() => { const h = document.querySelector('#btnParty .row-hint'); return h.checkVisibility({ opacityProperty: true, visibilityProperty: true }); });
+      assert(await shown(), 'the phone shows no hint under Spotlight before it is used');
+      await pg.locator('#btnParty').click(); await pg.waitForTimeout(600);
+      await pg.keyboard.press('Escape'); await pg.waitForTimeout(1600);
+      assert(!(await shown()), 'Spotlight\'s hint is still there after Spotlight was used');
+    } finally { await ctx.close(); }
+    const pc = await freshApp({ viewport: { width: 1440, height: 900 }, hasTouch: false });
+    try {
+      const p = pc.pg;
+      await p.locator('#btn-next').click(); await p.waitForTimeout(1600);
+      const hoverShows = async id => { await p.locator(id).hover(); await p.waitForTimeout(350); const v = await p.evaluate(s => document.querySelector(`${s} .row-hint`).checkVisibility({ opacityProperty: true, visibilityProperty: true }), id); await p.mouse.move(2, 2); await p.waitForTimeout(900); return v; };
+      for (const id of ['#btnPick', '#btnParty', '#btnTwist']) assert(await hoverShows(id), `${id}: no hint on hover before it is used`);
+      await p.locator('#btnTwist').click(); await p.waitForTimeout(200);
+      await p.locator('#btnPick').click(); await p.waitForTimeout(200);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      await p.locator('#btnParty').click(); await p.waitForTimeout(600);
+      await p.keyboard.press('Escape'); await p.waitForTimeout(600);
+      await p.mouse.move(2, 2); await p.waitForTimeout(1200);
+      for (const id of ['#btnPick', '#btnParty', '#btnTwist']) assert(!(await hoverShows(id)), `${id}: the hover hint still shows after the word was used`);
+    } finally { await pc.ctx.close(); }
+  });
+
+  await check('note on a computer: Start over\'s note stands clear of the title and the card, between Back and Next card', async () => {
+    for (const vp of [{ width: 1280, height: 720 }, { width: 1440, height: 900 }, { width: 1024, height: 768 }]) {
+      const { ctx, pg } = await freshApp({ viewport: vp, hasTouch: false });
+      try {
+        await pg.locator('#btn-next').click(); await pg.waitForTimeout(1600);
+        await pg.locator('#btn-menu').click(); await pg.waitForTimeout(900);
+        await pg.locator('[data-menu="start"]:visible').click(); await pg.waitForTimeout(700);
+        const r = await pg.evaluate(() => {
+          const box = s => document.querySelector(s).getBoundingClientRect();
+          const n = box('#note'), hit = o => o.left < n.right && o.right > n.left && o.top < n.bottom && o.bottom > n.top;
+          return { visible: document.getElementById('note').classList.contains('visible'), title: hit(box('.title')), sub: hit(box('.subtitle')), card: hit(box('#card')), back: hit(box('#btn-prev')), next: hit(box('#btn-next')) };
+        });
+        assert(r.visible && !r.title && !r.sub && !r.card && !r.back && !r.next, `${vp.width}x${vp.height}: ${JSON.stringify(r)}`);
+      } finally { await ctx.close(); }
+    }
+  });
+
+  await check('The Deck: preset names are set in Jost, and every choice on the plate gives a finger at least 44px each way', async () => {
+    const { ctx, pg } = await freshApp();
+    try {
+      await pg.evaluate(() => window.openCats()); await pg.waitForTimeout(900);
+      const font = await pg.evaluate(() => getComputedStyle(document.querySelector('.preset-row .pick-word')).fontFamily);
+      assert(/^"?Jost/.test(font), `preset names are in ${font}`);
+      const small = await pg.evaluate(() => [...document.querySelectorAll('#cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt)')].filter(el => el.checkVisibility()).map(el => {
+        el.scrollIntoView({ block: 'center' });
+        const r = el.getBoundingClientRect(); let w = 0, h = 0;
+        for (let x = r.left - 40; x < r.right + 40; x++) if (document.elementFromPoint(x, r.top + r.height / 2) === el) w++;
+        for (let y = r.top - 30; y < r.bottom + 30; y++) if (document.elementFromPoint(r.left + r.width / 2, y) === el) h++;
+        return { t: el.textContent.trim(), w, h };
+      }).filter(o => o.w < 44 || o.h < 44));
+      assert(!small.length, `plate choices under 44px: ${JSON.stringify(small)}`);
+    } finally { await ctx.close(); }
+  });
+
+  await check('fixed sets: picking The 36 lights it and leaves The Deck open with no plate and no None / Open all; Select deck starts it at question 1', async () => {
+    const { ctx, pg } = await freshApp();
+    try {
+      await pg.evaluate(() => window.openCats()); await pg.waitForTimeout(900);
+      await pg.locator('#fixedSeqToggle').click(); await pg.waitForTimeout(600);
+      await pg.locator('.mode-btn[data-mode="aronmode"]').click(); await pg.waitForTimeout(800);
+      const st = await pg.evaluate(() => ({ open: document.getElementById('cat-area').classList.contains('sheet-open'), idx: state.currentIndex, lit: document.querySelector('.mode-btn[data-mode="aronmode"]').classList.contains('active'),
+        shown: ['.play-sect--2', '#deselectAll', '#foldAll'].filter(s => document.querySelector(s).checkVisibility()) }));
+      assert(st.open && st.idx === -1 && st.lit, `picking The 36 did not just light it: ${JSON.stringify(st)}`);
+      assert(!st.shown.length, `still on screen with a fixed set: ${st.shown}`);
+      await pg.locator('#catGoBtn').click(); await pg.waitForTimeout(1800);
+      const after = await pg.evaluate(() => ({ idx: state.currentIndex, first: state.visibleDeck[0]?.id === ALL_CARDS.find(c => c.level === 'aron').id, open: document.getElementById('cat-area').classList.contains('sheet-open') }));
+      assert(after.idx === 0 && after.first && !after.open, `Select deck did not start The 36: ${JSON.stringify(after)}`);
     } finally { await ctx.close(); }
   });
 

@@ -359,7 +359,8 @@ body.showing-hand-summary :is(.card.mark-full .card-frame,.party-frame.mark-full
 .end-msg>span{padding-left:.32em;}   /* the last letter's trailing space would push the line off-centre */
 .end-msg.out{opacity:0;}
 @media (prefers-reduced-motion:reduce){.end-msg{transition:none;}}
-.card:has(.twist-sentence.twist) .card-body-inner{padding-bottom:0;}   /* the Twist line below stands in the bottom room, so a long question keeps the room it had */
+.card-body-inner:has(.twist-sentence.twist){padding-bottom:0;}   /* the Twist line stands in the bottom room, so a long question keeps the room it had */
+.card-body-inner:has(.twist-sentence.twist) .card-question{margin-top:auto;}   /* with the line's own auto margin: the question centred in the room above it, the line at the foot; a question too long for that room pushes both down and they scroll together */
 .card-body-inner:has(.end-msg){padding-block:var(--body-bottom);}      /* even padding, so the message sits in the middle of the card */
 .card-body-inner:has(.end-msg) .card-level{display:none;}
 .party-inner:has(.is-end-msg) .twist-div{display:none;}
@@ -397,7 +398,7 @@ body.showing-hand-summary .card-question{
    draw. In-flow (not position:absolute) like .party-number, so a long modifier
    sentence pushes the question's flex area to make room instead of floating
    over it or the card's corner marks. */
-.twist-sentence{display:none;flex:0 0 auto;width:100%;text-align:center;padding:0 28px calc(var(--frame-i) + 6 * var(--u));}   /* the line stays above the frame's inner line */
+.twist-sentence{display:none;flex:0 0 auto;width:100%;margin-top:auto;text-align:center;padding:0 0 calc(var(--frame-i) + 6 * var(--u));}   /* inside the card's body (its side padding is the body's); the line stays above the frame's inner line */
 .twist-sentence.twist{
   display:block;color:var(--celadon);
   font-family:'Cormorant Garamond',serif;font-style:italic;font-size:var(--fs-4);line-height:1.45;
@@ -507,6 +508,15 @@ body.showing-hand-summary .card-question{
 #btn-prev,#btnPick,#btnTwist{display:none;}   /* Back is a swipe on the phone, Three a setting in The Deck, Twist a line in the Menu; the buttons are for a computer */
 .quiet-word:disabled{opacity:.32;pointer-events:none;}   /* as Spotlight's Back */
 :is(#btnPick,#btnWays,#btnParty,#btnSave,#btnTwist) .row-hint{display:none;margin-top:7px;max-width:112px;font:italic 400 var(--fs-4)/1.15 'Cormorant Garamond',serif;letter-spacing:0;text-transform:none;color:var(--celadon-dim);}
+/* The phone's word in Spotlight's place (Ways to play, Spotlight, Save) shows its hint until it has been used once, as every
+   hint does (HINTS in state.js). It stands in the room under the bottom row, so it takes no room and nothing moves when it
+   fades; sideways, where the word stands at the strip's foot, it stands above it, centred in the strip. */
+:where(:root:not(.pc)) :is(#btnWays,#btnParty,#btnSave){position:relative;}
+:where(:root:not(.pc)) :is(#btnWays,#btnParty,#btnSave) .row-hint{display:block;position:absolute;left:0;top:calc(100% - 8px);margin:0;max-width:none;white-space:nowrap;pointer-events:none;}
+@media (orientation:landscape) and (max-height:500px){
+  :where(:root:not(.pc)) :is(#btnWays,#btnParty,#btnSave) .row-hint{top:auto;bottom:100%;left:50%;transform:translateX(-50%);
+    width:max-content;max-width:var(--strip-min);white-space:normal;text-align:center;text-wrap:balance;}
+}
 .btn-draw{--bd-a:#c9a84c;--bd-b:#a07830;background:linear-gradient(135deg,var(--bd-a) 0%,var(--bd-b) 100%);border:none;color:var(--bg);font-family:'Federo','Jost',sans-serif;font-size:var(--fs-2);font-weight:400;letter-spacing:var(--track-2);text-transform:uppercase;height:var(--gold-btn-h);padding:0;cursor:pointer;transition:opacity .2s,color .2s,transform .16s var(--ease-out),--bd-a .2s ease,--bd-b .2s ease;text-align:center;user-select:none;-webkit-touch-callout:none;touch-action:manipulation;}
 /* Next card (design/card-screen.md): the word in gold on the plane, no bar and no box; it keeps the button's type, and its colour (--bd-a) is the word's colour. */
 #btn-next,#btn-next.hold-mode{background:none;color:var(--bd-a);min-height:44px;height:auto;padding:0;
@@ -628,7 +638,16 @@ body.showing-hand-summary .card-question{
     padding-inline:calc(var(--bracket-inset) + var(--text-gap) + var(--u) - 1px);}
   .card-question{font-size:calc(26.496 * var(--u));}
   .card .end-msg{font-size:calc(16 * var(--u));}
-  .card .twist-sentence{padding-inline:calc(48 * var(--u));}   /* the line stops short of the frame's corner squares */
+  .card .twist-sentence{padding-inline:calc(48 * var(--u) - var(--bracket-inset) - var(--text-gap) - var(--u) + 1px);}   /* 48u from the card's sides with the body's padding: the line stops short of the frame's corner squares */
+  /* A question longer than the card scrolls inside it (with its Twist). The edge it carries on past fades, as the hand list's
+     edges do, and the fade ends before the frame's inner line, so no letter is ever cut by the frame and a cut line never
+     reads as the question's end. card.js markCardOverflow sets the two classes. */
+  .card-body-inner{--fade-top:0px;--fade-bottom:0px;}
+  .card-body-inner.more-above{--fade-top:calc(var(--frame-i-top) + 30 * var(--u));}
+  .card-body-inner.more-below{--fade-bottom:calc(var(--frame-i) + 30 * var(--u));}
+  .card:not(.is-hand-list) .card-body-inner:is(.more-above,.more-below){
+    -webkit-mask-image:linear-gradient(transparent var(--frame-i-top),#000 var(--fade-top),#000 calc(100% - var(--fade-bottom)),transparent calc(100% - var(--frame-i)));
+    mask-image:linear-gradient(transparent var(--frame-i-top),#000 var(--fade-top),#000 calc(100% - var(--fade-bottom)),transparent calc(100% - var(--frame-i)));}
   .card .twist-sentence.twist{font-size:calc(var(--fs-4) * var(--u));}
 }
 /* everything in a row is sized from the question's own size, so diamonds and stars grow with it */
@@ -972,7 +991,10 @@ body.showing-hand-summary .card-question{
    or drawing from at random — none of that applies to Colbert/The 36's fixed, in-order
    sequence, so they disappear rather than sit there meaningless. Spotlight stays: it only
    shows the current question full screen, in the same order (without its own Three and Twist). */
-body.fixed-seq-mode :is(#btnPick,#btnTwist,#pickToggle,.seg:has(#pickToggle),.seg:has(#leanSlider),#d-three,#s-three,#d-twist,#s-twist){display:none;}
+body.fixed-seq-mode :is(#btnPick,#btnTwist,#pickToggle,#d-three,#s-three,#d-twist,#s-twist){display:none;}
+/* a fixed set plays every card in its own order: The Deck's plate (Shuffle, Cards, Three, About) has nothing to set, and with
+   the chapters put away None and Open all have nothing to act on, so they step aside with them */
+body.fixed-seq-mode :is(.play-sect--2,#deselectAll,#foldAll){display:none;}
 body.fixed-seq-mode :is(#partyPick,#partyBtnTwist){visibility:hidden;}   /* in Spotlight they keep their places, so the count stays centred */
 
 /* ── PICK-3 MODE ── */
@@ -1064,7 +1086,7 @@ body.showing-hand-summary #btnSave{display:flex;}
 
 /* ── THE NOTE — one short line that says what just happened (design/note-line.md) ── */
 .note{
-  position:fixed;left:50%;top:max(16px,calc(env(safe-area-inset-top) + 8px));z-index:1000;
+  position:fixed;left:var(--note-x,50%);top:var(--note-top,max(16px,calc(env(safe-area-inset-top) + 8px)));z-index:1000;   /* --note-x, --note-top: ui.js placeNote (a computer) */
   display:flex;align-items:center;gap:18px;width:max-content;max-width:calc(100vw - 32px);text-align:center;
   transform:translateX(-50%) translateY(-6px);opacity:0;pointer-events:none;
   background:var(--card-bg);border:1px solid rgba(201,168,76,.5);box-shadow:0 4px 24px rgba(0,0,0,.5);
@@ -1501,6 +1523,7 @@ body.showing-hand-summary #btnSave{display:flex;}
 .ch-hit{background:none;border:none;padding:0;cursor:pointer;color:inherit;font:inherit;text-align:left;}
 .ch-hit::after{content:'';position:absolute;inset:0;}
 .spice-glyph--inline{position:relative;z-index:1;flex-shrink:0;align-self:center;padding:8px 8px;}
+.spice-glyph--inline::before{content:'';position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);}   /* the glyph stays small; the finger gets 44px */
 .chapter .ch-name{font-family:'Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-1);
   text-transform:uppercase;color:var(--stone);white-space:nowrap;font-weight:500;}
 .chapter .ch-desc{font-family:'Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-text);color:var(--stone);
@@ -1552,7 +1575,7 @@ body.showing-hand-summary #btnSave{display:flex;}
 /* a preset: a diamond in its colour (hollow while out, filled when picked), its name, a leader, its count; picked, a lit
    line beneath with its light */
 .preset-row .mode-btn{--tc:var(--c);position:relative;display:flex;align-items:center;min-width:0;height:38px;padding:4px 0 0;
-  background:none;border:none;border-radius:0;cursor:pointer;text-align:start;white-space:nowrap;color:var(--stone);}
+  background:none;border:none;border-radius:0;cursor:pointer;font-family:'Jost',sans-serif;text-align:start;white-space:nowrap;color:var(--stone);}   /* a button does not inherit the page font: the name, leader and count are Jost */
 .preset-row .mode-btn::before{content:'';flex:none;box-sizing:border-box;width:6px;height:6px;margin-right:8px;transform:rotate(45deg);
   border:1px solid color-mix(in srgb,var(--c) 80%,transparent);transition:background-color .2s,border-color .2s;}
 .preset-row .mode-btn.active::before{background:var(--c);border-color:var(--c);}
@@ -1694,8 +1717,14 @@ body.showing-hand-summary #btnSave{display:flex;}
   opacity:0;transition:opacity .2s;}
 .cat-area :is(.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active){color:var(--cream);font-weight:600;}
 .cat-area :is(.shuffle-toggle-opt.active,.limit-btn.active,.three-opt.active)::after{opacity:1;}
-/* the word stays small; the finger gets a 44px tall target round it */
-.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt)::before{content:'';position:absolute;left:-9px;right:-9px;top:50%;height:44px;transform:translateY(-50%);}
+/* the word stays small; the finger gets a target of at least 44px each way round it: each choice reaches halfway to its
+   neighbour, the first grows left into the name column and the last to the right. The numbers stand a little further apart,
+   so even "5" gets its 44px. */
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt){--reach:9px;}
+.cat-area .limit-btn{--reach:13px;margin-right:26px;}
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt)::before{content:'';position:absolute;left:calc(-1 * var(--reach));right:calc(-1 * var(--reach));top:50%;height:44px;transform:translateY(-50%);}
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt):first-child::before{left:auto;width:max(calc(100% + 2 * var(--reach)),44px);}
+.cat-area :is(.shuffle-toggle-opt,.limit-btn,.three-opt):last-child::before{right:auto;width:max(calc(100% + 2 * var(--reach)),44px);}
 .cat-area .limit-btn[hidden]{display:none;}   /* All, hidden in Arc */
 /* A setting's hint (a HINTS entry): one quiet line under its options */
 .seg-hint{flex:0 0 100%;margin:6px 0 0;padding-inline-start:var(--seg-head-w);white-space:normal;font-size:var(--fs-3);line-height:1.3;color:var(--stone);}
@@ -1734,7 +1763,8 @@ body.hint-ways-taught .menu-hint{
 body.tok-taught .tok-hint{width:0;opacity:0;visibility:hidden;
   transition:opacity var(--hint-fade) var(--ease-move), width var(--hint-fold) var(--ease-move) var(--hint-fold-at),
     visibility 0s linear calc(var(--hint-fold-at) + var(--hint-fold));}
-body.hint-ways-word-taught #btnWays .row-hint,body.hint-spot-taught #btnParty .row-hint,body.hint-save-taught #btnSave .row-hint{
+body.hint-ways-word-taught #btnWays .row-hint,body.hint-spot-taught #btnParty .row-hint,body.hint-save-taught #btnSave .row-hint,
+body.hint-three-taught #btnPick .row-hint,body.hint-twist-taught #btnTwist .row-hint{
   opacity:0;visibility:hidden;transition:opacity var(--hint-fade) var(--ease-move), visibility 0s linear var(--hint-fade);}
 @media (prefers-reduced-motion:reduce){body :is(.seg-hint,.menu-hint,.tok-hint,.row-hint){transition:none !important;}}
 /* About, the You–Us lean, as "the stops": YOU and US either side of nine dots in the settings' gold. The middle
@@ -2005,8 +2035,7 @@ body{padding-bottom:0;}
   :where(.pc) #screenRow .row-hint{display:block;position:absolute;right:100%;top:50%;transform:translateY(-50%);margin:0 calc(var(--k)*18px) 0 0;
     max-width:none;white-space:nowrap;text-align:right;font-size:var(--wide-hint-fs);line-height:1.15;
     opacity:0;transition:opacity .2s;pointer-events:none;}
-  /* hover and keyboard focus always show the hint here; "taught" only retires the phone's hint at rest */
-  :where(.pc) body #screenRow .quiet-word .row-hint{visibility:visible;}
+  /* hover and keyboard focus show the hint here until the word has been used once; then it is retired, as on the phone */
   @media (hover:hover) and (pointer:fine){:where(.pc) #screenRow .quiet-word:hover .row-hint{opacity:1;}}
   :where(.pc) #screenRow .quiet-word:focus-visible .row-hint{opacity:1;}
   /* beside the card the stack hugs its right edge, so a word's hint shows under the stack, not over the card */
@@ -2059,7 +2088,7 @@ body{padding-bottom:0;}
   :where(.pc) .card-area .picker-options::after{bottom:calc(var(--k)*24px);right:calc(var(--k)*24px);width:calc(var(--k)*40px);height:calc(var(--k)*40px);}
 
   /* Twist: a line you read from across the table, about half the question's size */
-  :where(.pc) .twist-sentence{padding:0 7cqw calc(var(--frame-i) + 1.5cqw);}
+  :where(.pc) .twist-sentence{padding:0 0 calc(var(--frame-i) + 1.5cqw);}
   :where(.pc) .twist-sentence.twist{font-size:3.3cqw;line-height:1.3;}
 
 

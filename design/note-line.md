@@ -24,11 +24,17 @@ A note shows only when the action did something: Save with an empty list says no
   note (the file one on a 360px phone) wraps rather than leaving the screen.
 
 ## Place
-- `position:fixed`, horizontally centred, at the top: 16px or the notch's inset plus 8px, whichever is
-  more. One element in the page, `z-index` 1000: above the dimming overlay, every sheet and the
+- `position:fixed`, one element in the page, `z-index` 1000: above the dimming overlay, every sheet and the
   full-screen Spotlight.
-- That is over the title area, where no control sits: it never covers Next card, Spotlight, Menu,
-  Back or a sheet's buttons, so a tap meant for them cannot land on Undo. It never reaches the question.
+- Phone: horizontally centred, at the top: 16px or the notch's inset plus 8px, whichever is more. That
+  is the band above the title, where no control sits: it never covers Next card, Spotlight, Menu, Back
+  or a sheet's buttons, so a tap meant for them cannot land on Undo. It never reaches the question.
+- Computer: the title stands at the top of the screen, and the band under it is too narrow on a laptop,
+  so the note stands over the hand's count, centred on the ticker under the card, between Back and
+  Next card (`placeNote` in `ui.js` sets `--note-x` and `--note-top`). It covers neither the name, the
+  card nor a control, and says what just happened to the evening where the evening's count is.
+- Known: on a phone held sideways the card fills the middle from the top, so the note covers the
+  card's top frame (not its words); on a 360x640 phone it covers the title.
   Checked on 360x640, 412x915 and 1440x900, with no sheet open and with Played open (the checks assert
   that its box overlaps no visible button, link or field, and not the question). With the computer's
   side panel open the note's edge can touch the panel's edge, never its buttons.

@@ -1398,6 +1398,21 @@ function placeSheet() {
   const top = y(title) - y(app) + title.offsetHeight / 2 - parseFloat(getComputedStyle(app).paddingTop);
   app.style.setProperty('--sheet-top', Math.round(top) + 'px');
   app.style.setProperty('--title-gap', Math.round(w / 2 + 14) + 'px');
+  placeNote(y);
+}
+/* The note (design/note-line.md) stands in the empty band above the title. On a computer the title stands at the top of the
+   screen and the band under it can be too narrow for the note, so there it stands over the hand's count, centred on the
+   ticker under the card: never on the name, the card or a control, and it says what just happened to the evening where the
+   evening's count is. */
+/** @param {(el: HTMLElement) => number} y the layout place, untouched by the fade-in moves */
+function placeNote(y) {
+  const note = document.getElementById('note'), ticker = document.getElementById('ticker');
+  if (!note) return;
+  if (!ticker || !document.documentElement.classList.contains('pc')) { note.style.removeProperty('--note-top'); note.style.removeProperty('--note-x'); return; }
+  let x = 0;
+  for (let el = /** @type {HTMLElement|null} */ (ticker); el; el = /** @type {HTMLElement|null} */ (el.offsetParent)) x += el.offsetLeft;
+  note.style.setProperty('--note-top', Math.round(y(ticker) + (ticker.offsetHeight - note.offsetHeight) / 2) + 'px');
+  note.style.setProperty('--note-x', Math.round(x + ticker.offsetWidth / 2) + 'px');
 }
 placeSheet();
 if (document.fonts) document.fonts.ready.then(placeSheet);

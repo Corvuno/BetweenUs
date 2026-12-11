@@ -57,7 +57,7 @@ function setTwist(on) {
   if (currentTwist) flashTwist();
   syncSpotlightSettings();
 }
-function toggleTwist() { setTwist(!twistOn); }
+function toggleTwist() { setTwist(!twistOn); hintRetire('twist'); }   // every switch by hand (Menu, Spotlight, the computer's word, T)
 // Restart a one-shot CSS animation class on an element.
 function replayClass(el, cls, ms) {
   if (!el) return;
@@ -279,6 +279,20 @@ function showStartFace({ qEl, nextBtn, accent }) {
   updatePartyDisplay(null);
 }
 
+/* A question too long for the card scrolls inside it (phones: styles.css, the phone block). The edge it carries on past
+   fades (more-above / more-below), so nobody reads a cut line as the end; a new face starts at the top. */
+const cardBody = /** @type {HTMLElement} */ (document.querySelector('#card .card-body-inner'));
+function markCardOverflow() {
+  const rest = cardBody.scrollHeight - cardBody.clientHeight - cardBody.scrollTop;
+  cardBody.classList.toggle('more-above', cardBody.scrollTop > 1);
+  cardBody.classList.toggle('more-below', rest > 1);
+}
+cardBody.addEventListener('scroll', markCardOverflow, { passive: true });
+if (window.ResizeObserver) {
+  const watch = new ResizeObserver(markCardOverflow);
+  [cardBody, document.getElementById('card-question'), document.getElementById('twistSentence')].forEach(el => el && watch.observe(el));
+}
+
 function setCardDisplay(card) {
   broughtBack = viewBeforeBringBack = null;   // a fresh face: nothing brought back is up any more
   startCovered = false;
@@ -306,6 +320,7 @@ function setCardDisplay(card) {
   paintLevelLabel(lvlEl, card);
   paintCardId(card);
   if (qEl)   qEl.textContent = translateQ(card);
+  cardBody.scrollTop = 0;
   /* .card-level and .card-question are invisible until they carry `in` —
      every route that shows a card without the flip (Spotlight before the first
      draw, a restored session) must turn them on itself, or the category title
@@ -426,6 +441,7 @@ function flipToCard(card, isFirstDraw) {
     paintLevelLabel(lvlEl, shown);
     paintCardId(shown);
     if (qEl)   qEl.textContent = translateQ(shown);
+    cardBody.scrollTop = 0;   // a new question starts at its first line
     lvlEl?.classList.add('in');
     qEl?.classList.add('in');
     /* let updateDrawMore own the button label — hard-coding "Next Card" here

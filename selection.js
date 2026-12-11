@@ -182,17 +182,7 @@ document.querySelectorAll('.mode-btn').forEach(btn =>
     document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     applyPreset(btn.dataset.mode);
-    initDeck();
-    // Colbert/The 36 are a fixed start-to-finish sequence, not a hand to
-    // tune first — picking one should act like pressing Select deck: draw
-    // straight into question 1 instead of leaving the sheet open on the
-    // configuration screen.
-    if (btn.classList.contains('fixed-seq-btn')) {
-      _nextCardBase();
-      updateDeckInfo();
-      updateDrawMore();
-      window.closeCats();
-    }
+    initDeck();   // a fixed set too: picking lights it, and Select deck starts it, as with every other pick
   })
 );
 

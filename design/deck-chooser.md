@@ -60,6 +60,9 @@ once every shown chapter is open. The cards sit in the well (`.play-sect--1`).
   word at the right in `--stone`; one switch for the whole row.
 - **Fixed Sets** (`.ch-fold--row` in `.chapter-group--fixed`): lit only while Colbert or The 36 is picked; the whole row
   is the fold, a chevron at the right; Colbert and The 36 inside are built like categories (name, then the line from `categories.js`).
+  Picking one lights it, as every pick does, and Select deck starts it at its first question. A fixed set plays every
+  card in its own order, so while one is picked the plate has nothing to set and steps aside, and None and Open all go
+  with the chapters they act on (`body.fixed-seq-mode`).
 - **A group a preset hides or brings back** opens or folds by its real height (`setChapterHidden` in `ui.js`), settling
   from 6px above while it fades; rows that change together go 40ms apart from the top. Instant under reduced motion.
 - **Hover** (mouse only, docked): the name of an out card goes to cream; a lit one keeps its colour.
@@ -68,7 +71,10 @@ once every shown chapter is open. The cards sit in the well (`.play-sect--1`).
 Shuffle, Cards, Three and About in the leaf's frame, a row each split by a `--dim` hairline. The name is at the left in
 a fixed 76px column (`.seg-head`: `--fs-1`, `--track-2`, caps, `--stone`), the choices right of it, the hint under
 the choices. Cards keeps 5, 10, 20 and All (All shows outside Arc).
-- **A choice** (`.shuffle-toggle-opt`, `.limit-btn`, `.three-opt`): a word in `--fs-1`, `--track-2`, caps, 500, `--stone`;
+- **Targets**: the words stay small, and each gives a finger at least 44px each way: it reaches halfway to its
+  neighbour (the numbers stand 26px apart for it), the first reaches left into the name column, the last to the right.
+  The After Dark ✦ beside its name has a 44px target too.
+- **A choice** (`.shuffle-toggle-opt`, `.limit-btn`, `.three-opt`): a word in Jost `--fs-1`, `--track-2`, caps, 500, `--stone`;
   the picked one cream, 600, with a lit line beneath in the plate's gold (`--gold-l`). Words keep their bold width
   (`.pick-word`), so nothing moves when another is picked.
 - **About** (`#lean`, the You–Us stops): YOU at the left and US at the right (`--stone`; the side it leans to cream,

@@ -55,8 +55,14 @@ eighth as the phone's 16 became 18. The question's side padding is unchanged:
 ## Room
 - Every core-deck question breaks into the same lines and the question area does not scroll on
   phones 360 and 412 wide and at 1440x900 (`design/card-question-width.md`).
-- A Twist line takes the bottom room: while it shows the question area has no bottom padding, and
-  the line's own bottom padding (inner line + 6u; computer: inner line + 1.5cqw) keeps it above the
-  frame's inner line.
+- A Twist line takes the bottom room: it stands in the question area under the question, at its foot,
+  with the question centred in the room above it. While it shows the question area has no bottom
+  padding, and the line's own bottom padding (inner line + 6u; computer: inner line + 1.5cqw) keeps it
+  above the frame's inner line.
+- A question longer than the phone card (The 36's longest; any long one with a Twist line) scrolls
+  inside the card together with its Twist line, so the line is always reached after the question. The
+  edge it carries on past fades, as the hand list's edges do, and the fade ends before the frame's
+  inner line: no letter is cut by the frame, and a cut line never reads as the end (`more-above`,
+  `more-below`, set by `markCardOverflow` in `card.js`). A new question starts at its first line.
 - The end message is centred with equal top and bottom padding (`--body-bottom`). The hand list
   sits inside the frame; its last, fading row comes close to the inner line on a phone.

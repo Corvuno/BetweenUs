@@ -18,7 +18,8 @@ border and shadow) stands out from the sheet. Every control keeps its own type s
   empty strip at the bottom on a short or a tall phone. The bottom row sits `--app-pb` (30px) above the edge.
 - The card keeps the phone's card scale (`--u`, 1/376 of its width) and its proportions.
 - Selected deck keeps its type and underline, left-aligned; its two hairlines are not drawn.
-- Spotlight, Ways to play and Save have no hint line on the phone (`.row-hint` shows on a computer, on hover).
+- The word in Spotlight's place (Ways to play, Spotlight, Save) shows its hint until it has been used once, as every
+  hint does: in its italic, in the room under the bottom row, so it takes no room and nothing moves when it fades.
   Spotlight, Menu and Next card are at least 44px tall.
 - Next card `#btn-next`: the word in gold, Federo `--fs-2` with `--track-2` (the gold button's type), no
   bar, no fill, no hairlines. Its colour is `--bd-a` (gold, `#ddb85c` on hover with a mouse), so the
@@ -35,7 +36,7 @@ is larger), 20px corners. The title stands inside the sheet here, so its outline
 - The card is as tall as the screen allows less 14px each side (`--card-gap`), with its real proportions,
   and never leaves a strip narrower than 160px (`--strip-min`): `--cardW` is the smaller of the two.
 - Left strip: logo (the title is sized to the strip width so it stays on one line, then divider and tagline, which wraps balanced), then Selected deck (its "tap to change" on its own line, no dot) and Menu at the foot. Right
-  strip: the ticker at the top, Next card in the middle, Spotlight at the foot. Strips take the notch's
+  strip: the ticker at the top, Next card in the middle, Spotlight at the foot, its hint (until used) above it, centred in the strip. Strips take the notch's
   safe area on the outer side.
 - Built on the `100dvh` height, so it holds with the browser's bars shown (844x340) or hidden (844x390).
 - The card uses the phone's `--u` scale here too, so every question breaks as on an upright phone and a
@@ -49,7 +50,7 @@ The computer layout (`html.pc`: see the script at the top of `between-us.html`).
   each side, with `--plane-r` corners (`clamp(48px,5.5vw,96px)`), stops `--sheet-in` (the smaller of
   `--plane-in` and 16px) above the bottom edge and starts at the title's middle. Stacks sit `--plane-x` in from the sheet's edge, level with the card's top.
 - Three, Spotlight and Twist are `.quiet-word`s at the 31px * `--k` pitch of Spotlight's own Close: icon at
-  the outer edge, hint beside the word on hover and keyboard focus only. Three and Twist switch the same
+  the outer edge, hint beside the word on hover and keyboard focus only, until the word has been used once (Three's goes with The Deck's Three hint, `HINTS.three`; Twist's is `HINTS.twist`). Three and Twist switch the same
   settings as The Deck and the menu (`syncSpotlightSettings`) and show "on" with an underline. Back
   (`#btn-prev`) does what a swipe right and the left arrow key do and is dimmed when there is no earlier
   card. On the phone Back, Three and Twist are hidden; in the fixed sets the stack hides with Spotlight.

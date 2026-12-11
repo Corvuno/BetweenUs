@@ -76,7 +76,8 @@ const HINTS = {
   waysWord:  { key: 'bu.hintWaysWordTaught', cls: 'hint-ways-word-taught', sel: '#btnWays .row-hint' },  // under Ways to play (Spotlight's place before the first card)
   shuffle:   { key: 'bu.hintShuffleTaught', cls: 'hint-shuffle-taught', sel: '.seg-hint[data-hint="shuffle"]' }, // under Shuffle in The Deck
   cards:     { key: 'bu.hintCardsTaught',   cls: 'hint-cards-taught',   sel: '.seg-hint[data-hint="cards"]' }, // under Cards in The Deck
-  three:     { key: 'bu.hintThreeTaught',   cls: 'hint-three-taught',   sel: '.seg-hint[data-hint="three"]' }, // under Three in The Deck
+  three:     { key: 'bu.hintThreeTaught',   cls: 'hint-three-taught',   sel: '.seg-hint[data-hint="three"], #btnPick .row-hint' }, // under Three in The Deck, and beside Three on a computer
+  twist:     { key: 'bu.hintTwistTaught',   cls: 'hint-twist-taught',   sel: '#btnTwist .row-hint' },    // beside Twist on a computer
   lean:      { key: 'bu.hintLeanTaught',    cls: 'hint-lean-taught',    sel: '.seg-hint[data-hint="lean"]' }  // under About (the You–Us lean) in The Deck
 };
 function hintIsTaught(id) {
