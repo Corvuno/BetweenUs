@@ -13,3 +13,5 @@ Rules:
 - Do not add detail. Update or merge an existing headline instead of adding a new one.
 - The size label line ("**Medium update.**") is added by the script.
 -->
+
+- The pause after each hand is now off: one hand runs straight into the next. Turn Intermezzo on in the Menu to bring it back.

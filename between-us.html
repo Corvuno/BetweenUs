@@ -54,7 +54,7 @@
   touch.addEventListener('change',decide);
 })();
 </script>
-<link rel="stylesheet" href="styles.css?v=20261211b">
+<link rel="stylesheet" href="styles.css?v=20261212b">
 </head>
 <body class="before-first-card">
 <div class="app">
@@ -219,7 +219,7 @@
               <button class="limit-btn" data-limit="20">20</button>
               <button class="limit-btn" data-limit="all">All</button>
             </div>
-            <p class="seg-hint" data-hint="cards">how many questions before a pause</p>
+            <p class="seg-hint" data-hint="cards">how many questions in a hand</p>
           </div>
           <div class="seg">
             <div class="seg-head"><span>Three</span></div>
@@ -353,6 +353,7 @@
     <button class="menu-line" type="button" id="d-cats" data-menu="cats" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="3" y="8" width="13" height="13"/><path d="M8 8V3h13v13h-5"/></svg></span><span class="menu-label">The Deck</span><span class="menu-state" data-menu-state="cats"></span><span class="menu-act">Change</span></button>
     <button class="menu-line" type="button" id="d-three" data-menu="three"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="2" y="7" width="5.5" height="13"/><rect x="9.2" y="4" width="5.5" height="16"/><rect x="16.5" y="7" width="5.5" height="13"/></svg></span><span class="menu-label">Three</span><span class="menu-state">pick one of three</span><span class="menu-act" id="threeAct"><span class="hold-word" data-w="Off">Off</span></span></button>
     <button class="menu-line" type="button" id="d-twist" data-menu="twist"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 2 22 12 12 22 2 12z"/></svg></span><span class="menu-label">Twist</span><span class="menu-state">same question, new angle</span><span class="menu-act" id="twistAct"><span class="hold-word" data-w="Off">Twist</span></span></button>
+    <button class="menu-line" type="button" id="d-intermezzo" data-menu="intermezzo"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 14.5 14 17 12 19.5 10 17z"/></svg></span><span class="menu-label">Intermezzo</span><span class="menu-state">a pause after each hand</span><span class="menu-act" id="intermezzoAct"><span class="hold-word" data-w="Off">Off</span></span></button>
     <div class="menu-rule"></div>
     <div class="menu-head">Tonight</div>
     <button class="menu-line" type="button" id="d-reshuffle" data-menu="start"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M20 10V4H4v16h16v-5"/><path d="M14.5 10H20"/></svg></span><span class="menu-label">Start over</span><span class="menu-state" data-menu-state="start"></span><span class="menu-act">Shuffle</span></button>
@@ -372,6 +373,7 @@
     <div class="chapter"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="cats" aria-haspopup="dialog" aria-expanded="false"><span class="ch-name">The Deck</span></button></div><span class="ch-desc">Change who it’s for, and what’s in it</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="cats"></span></div></div>
     <div class="chapter" id="s-three"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="three"><span class="ch-name">Three</span></button></div><span class="ch-desc">Pick one of three</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="three"></span></div></div>
     <div class="chapter" id="s-twist"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="twist"><span class="ch-name">Twist</span></button></div><span class="ch-desc">Same question, new angle</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="twist"></span></div></div>
+    <div class="chapter" id="s-intermezzo"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="intermezzo"><span class="ch-name">Intermezzo</span></button></div><span class="ch-desc">A pause after each hand</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="intermezzo"></span></div></div>
     <div class="menu-head">Tonight</div>
     <div class="chapter"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="start"><span class="ch-name">Start over</span></button></div><span class="ch-desc">Every card back in, freshly shuffled</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="start"></span></div></div>
     <div class="chapter" id="s-save" hidden><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="save"><span class="ch-name">Save</span></button></div><span class="ch-desc">Take this evening with you</span></div><div class="ch-fold"><span class="ch-ct">Save</span></div></div>
@@ -572,19 +574,19 @@
   </div>
 </div>
 
-<script src="questions.js?v=20261211b"></script>
-<script src="categories.js?v=20261211b"></script>
-<script src="config.js?v=20261211b"></script>
-<script src="gilt.js?v=20261211b"></script>
-<script src="state.js?v=20261211b"></script>
-<script src="deck.js?v=20261211b"></script>
-<script src="backs.js?v=20261211b"></script>
-<script src="card.js?v=20261211b"></script>
-<script src="library.js?v=20261211b"></script>
-<script src="session.js?v=20261211b"></script>
-<script src="selection.js?v=20261211b"></script>
-<script src="presentation.js?v=20261211b"></script>
-<script src="ui.js?v=20261211b"></script>
+<script src="questions.js?v=20261212b"></script>
+<script src="categories.js?v=20261212b"></script>
+<script src="config.js?v=20261212b"></script>
+<script src="gilt.js?v=20261212b"></script>
+<script src="state.js?v=20261212b"></script>
+<script src="deck.js?v=20261212b"></script>
+<script src="backs.js?v=20261212b"></script>
+<script src="card.js?v=20261212b"></script>
+<script src="library.js?v=20261212b"></script>
+<script src="session.js?v=20261212b"></script>
+<script src="selection.js?v=20261212b"></script>
+<script src="presentation.js?v=20261212b"></script>
+<script src="ui.js?v=20261212b"></script>
 <script>
 // Installable + offline (see sw.js). Only on http(s): the downloaded single-file
 // copies open from file:// and skip this.

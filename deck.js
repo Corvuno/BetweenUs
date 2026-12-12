@@ -137,6 +137,21 @@ function setWildcardSwitch(on) {
 }
 loadWildcardSwitch();
 
+/* Intermezzo: the pause after each hand (the message, the card back, the hand's list behind it). Off unless the
+   players turn it on in the Menu: how many questions an evening holds varies widely, so a pause at a fixed count
+   mostly comes at the wrong moment. Off, the last card of a hand goes straight on into the next hand's first card;
+   the hand still shapes the Arc, and every drawn card stays in Played. A device preference, like Wildcards. */
+const INTERMEZZO_KEY = 'bu.intermezzo';
+function loadIntermezzoSwitch() {
+  try { state.intermezzo = localStorage.getItem(INTERMEZZO_KEY) === '1'; } catch { /* storage blocked: off */ }
+}
+function setIntermezzo(on) {
+  state.intermezzo = on;
+  try { localStorage.setItem(INTERMEZZO_KEY, on ? '1' : '0'); } catch { /* private mode: only this visit remembers */ }
+  updateDrawMore();   // the last card's word follows ("End of hand" only with the pause on)
+}
+loadIntermezzoSwitch();
+
 /* Mirrors state.cardLimit onto the limit-button row's active class. All is
    Wild-only: Arc hides it, since an arc needs a set length. */
 function syncLimitButtons() {
@@ -759,12 +774,22 @@ function nextCard() {
       drawStep(action.step);
       return;
     case 'advance':
+      if (action.wasAtEnd && !state.intermezzo) { carryOnIntoNextHand(); return; }
       _nextCardBase();
       if (action.wasAtEnd) {
         endMessageToIntermezzo();   // message, fade, then the card turns to Intermezzo (both surfaces)
       }
       return;
   }
+}
+
+/* Intermezzo off: past the last card of a hand the next hand's first card comes up as a plain next card.
+   When that hand has drawn the last unseen card of the selection, the note says so: the next hand starts a
+   fresh pass over the same cards. */
+function carryOnIntoNextHand() {
+  const spent = state.fullDeck.length > 0 && _unseenCount(state.fullDeck) === 0;
+  startNewHand();
+  if (spent) showNote(`You've drawn all ${state.fullDeck.length} cards. They come round again.`);
 }
 
 /* Three, inside the hand. The options for a step are the card the hand

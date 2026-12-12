@@ -1355,8 +1355,9 @@ body.showing-hand-summary #btnSave{display:flex;}
 #menuDrawer .menu-rule{margin-block:calc(var(--m) * .8);}
 #menuDrawer .menu-foot{margin-top:var(--m);}
 #menuDrawer .drawer-handle{padding-block:calc(var(--m) + 2px);}
-@media (max-height:760px){#menuDrawer{--m:7px;}}
-@media (max-height:680px){#menuDrawer{--m:5px;}#menuDrawer .drawer-body{padding-bottom:max(10px,env(safe-area-inset-bottom));}}
+@media (max-height:820px){#menuDrawer{--m:7px;}}
+@media (max-height:720px){#menuDrawer{--m:5px;}}
+@media (max-height:680px){#menuDrawer{--m:3px;}#menuDrawer .drawer-body{padding-bottom:max(10px,env(safe-area-inset-bottom));}}
 .menu-foot button{background:none;border:none;font-family:'Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-text);color:var(--celadon);cursor:pointer;padding:10px 2px;}
 .menu-foot-item{display:flex;flex-direction:column;align-items:center;}
 /* the once-only line under Ways to play, like the hints under Three, Spotlight and Twist */

@@ -82,7 +82,7 @@ again". Change and the icon row (`#handActionsRow`) are gone; The Deck stays in 
 Selected deck. Colbert and The 36 hide Spotlight but keep Save.
 
 ## Menu
-- Three groups, each under its heading, in this order: "How you play" (The Deck, Three, Twist),
+- Three groups, each under its heading, in this order: "How you play" (The Deck, Three, Twist, Intermezzo),
   "Tonight" (Start over, Save), "Yours" (Played, Favourites). Ways to play and Show hints again
   stay at the foot. On the phone a metal divider (`.menu-rule`) sits between the groups, two in all;
   the computer's panel separates them by their headings.
@@ -91,6 +91,10 @@ Selected deck. Colbert and The 36 hide Spotlight but keep Save.
   `#pickToggle` (The Deck's own setting, so The Deck, the top-right button and Spotlight follow),
   then closes the menu; `fillMenu` reads On / Off from `pickMode` each time the menu opens. It is
   hidden in the fixed sets, with Twist.
+- Intermezzo (`#d-intermezzo` phone drawer, `#s-intermezzo` computer panel) is built the same way: the
+  pause mark as its icon (two arches over a diamond), "Intermezzo", "a pause after each hand", On / Off
+  at the right. A tap flips `state.intermezzo` (remembered on the device, `bu.intermezzo`), then closes
+  the menu. Off by default; it stays in the fixed sets, where the hand is the whole set.
 - Save (`#d-save` phone drawer, `#s-save` computer panel), line "take this evening with you", action
   word "Save", in the existing row style; hidden until the first card is drawn (`state.sessionLog` is
   empty before), so before it "Tonight" holds Start over alone.

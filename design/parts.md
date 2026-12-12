@@ -58,9 +58,10 @@ Deck choices (G):
 
 Settings and toggles:
 - **Shuffle** (The Deck, G): Arc or Random.
-- **Cards** (The Deck, G): how many questions before a pause.
+- **Cards** (The Deck, G): how many questions in a hand.
 - **Three** (The Deck, menu, card screen, Spotlight; G): pick one of three, on or off.
 - **Twist** (menu, card screen, Spotlight; G): on or off.
+- **Intermezzo** (menu; G): the pause after each hand, on or off; off by default.
 - **About** (The Deck, G): who the questions are about, from You to Us.
 - **Turn sideways** (Spotlight, A): turns the card to lie wide, for phones locked upright.
 

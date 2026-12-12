@@ -172,12 +172,15 @@ async function run() {
   const newContext = browser.newContext.bind(browser);
   // The double-press guard (NEXT_GUARD_MS in deck.js) is off in every page unless the context asks for it ({ guard: true },
   // the double-press checks): the checks press again within a few hundred ms and mean every press.
+  // The Intermezzo (off in the app until the players turn it on) is on in every context unless it asks otherwise
+  // ({ intermezzo: false }, the checks for going straight on): most end-of-hand checks look at the pause itself.
   // The real full screen (Spotlight on a phone) is off unless the context asks for it ({ fullscreen: true }, the
   // full-screen check): a window in full screen cannot be resized, and the checks turn the phone by resizing.
-  browser.newContext = async ({ wildcards = false, guard = false, fullscreen = false, ...options } = {}) => {
+  browser.newContext = async ({ wildcards = false, guard = false, fullscreen = false, intermezzo = true, ...options } = {}) => {
     const ctx = await newContext(options);
     if (!fullscreen) await ctx.addInitScript(() => { Element.prototype.requestFullscreen = undefined; });
     if (!guard) ctx.on('page', p => p.on('load', () => p.evaluate(() => { NEXT_GUARD_MS.draw = 0; NEXT_GUARD_MS.pause = 0; }).catch(() => {})));
+    if (intermezzo) await ctx.addInitScript(() => { try { if (localStorage.getItem('bu.intermezzo') === null) localStorage.setItem('bu.intermezzo', '1'); } catch { /* storage blocked */ } });
     if (!wildcards) await ctx.addInitScript(() => { try { if (localStorage.getItem('bu.wildcards') === null) localStorage.setItem('bu.wildcards', '0'); } catch { /* storage blocked */ } });
     return ctx;
   };
@@ -2442,7 +2445,7 @@ async function run() {
         await p.waitForSelector('#card', { state: 'visible' });
         await openDeck();
         const words = await p.evaluate(() => [...document.querySelectorAll('.seg-hint')].map(h => `${h.dataset.hint}: ${h.textContent.trim()}`));
-        assert(words.join('|') === 'shuffle: Arc lets the questions go deeper step by step and come back up by the last card. Random: any order.|cards: how many questions before a pause|three: Each draw shows three questions; you pick the one you ask or answer.|lean: Towards You: more questions about the one answering. Towards Us: more about the two of you.', `${where}: the hints read ${JSON.stringify(words)}`);
+        assert(words.join('|') === 'shuffle: Arc lets the questions go deeper step by step and come back up by the last card. Random: any order.|cards: how many questions in a hand|three: Each draw shows three questions; you pick the one you ask or answer.|lean: Towards You: more questions about the one answering. Towards Us: more about the two of you.', `${where}: the hints read ${JSON.stringify(words)}`);
         assert(await shown('shuffle') && await shown('cards') && await shown('three') && await shown('lean'), `${where}: a fresh device does not show all four hints`);
         await p.locator('.shuffle-toggle-opt[data-mode="wild"]').scrollIntoViewIfNeeded();
         const letGo = async () => { await p.mouse.move(1, 1); await p.waitForTimeout(700); };   // the hint waits until the pointer has left its row
@@ -2518,6 +2521,45 @@ async function run() {
       assert(leaves && arrives, 'the diamond never went from the first pick to the second pick');
       // a step covers the 10%-90% span in one frame; the blend takes well over half a second
       assert(arrives.t - leaves.t >= 500, `the first change took ${Math.round(arrives.t - leaves.t)}ms from 10% to 90%, it should blend`);
+    } finally { await ctx.close(); }
+  });
+
+  await check('Intermezzo off (the default): past the last card the next hand’s first card comes up, no pause; the Menu turns the pause on and remembers it', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, serviceWorkers: 'block', intermezzo: false });
+    const p = await ctx.newPage();
+    p.on('pageerror', (e) => consoleErrors.push(e.message));
+    try {
+      await p.goto(`http://127.0.0.1:${port}/${TARGET}`);
+      await p.waitForSelector('#card', { state: 'visible' });
+      await p.waitForTimeout(500);
+      assert(await p.evaluate(() => state.intermezzo === false), 'the Intermezzo is on by default');
+      await p.evaluate(() => { nextCard(); nextCard(); });   // lift the start card, draw the first
+      const n = await p.evaluate(() => state.visibleDeck.length);
+      await p.evaluate(() => { while (state.currentIndex < state.visibleDeck.length - 1) nextCard(); });
+      const last = (await p.locator('#btn-next').textContent()).trim();
+      assert(last === 'Next Card', `the last card's button reads "${last}" with the pause off`);
+      const logged = await p.evaluate(() => state.sessionLog.length);
+      await p.evaluate(() => nextCard());
+      await p.waitForTimeout(400);
+      const st = await p.evaluate(() => ({ side: state.handSide, idx: state.currentIndex, log: state.sessionLog.length, start: document.getElementById('card').classList.contains('is-start'), body: document.body.classList.contains('showing-hand-summary'), btn: document.getElementById('btn-next').textContent.trim() }));
+      assert(st.side === null && st.idx === 0 && st.log === logged + 1 && !st.start && !st.body && st.btn === 'Next Card', `after the last card of a hand of ${n}: ${JSON.stringify(st)}`);
+      // the selection spent: the note says the cards come round again, and play carries on
+      await p.evaluate(() => { while (state.currentIndex < state.visibleDeck.length - 1) nextCard(); state.fullDeck.forEach(c => state.skippedSeen.add(c.id)); nextCard(); });
+      await p.waitForTimeout(300);
+      const note = (await p.locator('#noteText').textContent()).trim();
+      assert(/come round again/.test(note), `no note when every card was drawn: "${note}"`);
+      assert(await p.evaluate(() => state.currentIndex === 0 && state.handSide === null), 'play did not carry on after the selection was spent');
+      // the Menu line: Off, a tap turns it On, remembered, and the next hand ends on the pause again
+      await p.evaluate(() => openMenu(document.getElementById('btn-menu')));
+      await p.waitForTimeout(400);
+      assert((await p.locator('#intermezzoAct').textContent()).trim() === 'Off', 'the Menu line does not read Off');
+      await p.locator('#d-intermezzo').click();
+      await p.waitForTimeout(500);
+      assert(await p.evaluate(() => state.intermezzo && localStorage.getItem('bu.intermezzo') === '1'), 'the Menu line did not turn the pause on, or it is not remembered');
+      await p.evaluate(() => { while (state.currentIndex < state.visibleDeck.length - 1) nextCard(); });
+      assert((await p.locator('#btn-next').textContent()).trim() === 'End of hand', 'the last card does not say End of hand with the pause on');
+      await p.evaluate(() => nextCard());
+      await p.waitForFunction(() => state.handSide === 'intermezzo', null, { timeout: 6000 });
     } finally { await ctx.close(); }
   });
 
@@ -2995,8 +3037,8 @@ async function run() {
         };
       });
       assert(m.open && !m.sideShown, `the phone menu should be the one showing: ${JSON.stringify({ open: m.open, sideShown: m.sideShown })}`);
-      assert(JSON.stringify(m.order) === JSON.stringify(['How you play', 'The Deck', 'Three', 'Twist', 'Tonight', 'Start over', 'Yours', 'Played', 'Favourites', 'Ways to play', 'Show hints again']), `menu order: ${JSON.stringify(m.order)}`);
-      assert(JSON.stringify(m.acts) === JSON.stringify(['Change', 'Off', 'Off', 'Shuffle', 'Open', 'Open']), `action words: ${JSON.stringify(m.acts)}`);
+      assert(JSON.stringify(m.order) === JSON.stringify(['How you play', 'The Deck', 'Three', 'Twist', 'Intermezzo', 'Tonight', 'Start over', 'Yours', 'Played', 'Favourites', 'Ways to play', 'Show hints again']), `menu order: ${JSON.stringify(m.order)}`);
+      assert(JSON.stringify(m.acts) === JSON.stringify(['Change', 'Off', 'Off', 'On', 'Shuffle', 'Open', 'Open']), `action words: ${JSON.stringify(m.acts)}`);
       assert(m.old.length === 0, `old menu items still there: ${m.old}`);
       assert(!/\b(mode|preset|session|category|chapter)\b/i.test(m.text), `the menu uses our own words: ${m.text}`);
       assert(await menuLine(pg, 'cats') === 'Balanced, five cards', `The Deck line: ${await menuLine(pg, 'cats')}`);
@@ -3022,7 +3064,7 @@ async function run() {
         await pg.waitForFunction(() => Math.abs(document.getElementById('menuDrawer').getBoundingClientRect().bottom - innerHeight) < 1, null, { timeout: 4000 });   // the sheet has finished sliding in
         const m = await pg.evaluate(() => { const d = document.getElementById('menuDrawer'); const lines = [...d.querySelectorAll('.menu-line')].filter(e => e.offsetParent);
           return { over: d.scrollHeight - d.clientHeight, top: d.getBoundingClientRect().top, footBottom: d.querySelector('.menu-foot').getBoundingClientRect().bottom, vh: innerHeight, minLine: Math.min(...lines.map(e => e.getBoundingClientRect().height)), lines: lines.length }; });
-        assert(m.lines === 7, `${width}x${height}: expected the seven lines, saw ${m.lines}`);
+        assert(m.lines === 8, `${width}x${height}: expected the eight lines, saw ${m.lines}`);
         assert(m.over <= 0 && m.top >= 0 && m.footBottom <= m.vh, `${width}x${height}: the menu does not fit: ${JSON.stringify(m)}`);
         assert(m.minLine >= 44, `${width}x${height}: a line is ${m.minLine}px tall, under a finger's 44`);
         await pg.keyboard.press('Escape'); await pg.waitForFunction(() => !document.querySelector('#menuDrawer.open'), null, { timeout: 3000 });
@@ -3035,7 +3077,7 @@ async function run() {
     const { ctx, pg } = await freshApp();
     try {
       await openPhoneMenu(pg);
-      assert(JSON.stringify(await order(pg, '#menuDrawer')) === JSON.stringify(['How you play', 'The Deck', 'Three', 'Twist', 'Tonight', 'Start over', 'Yours', 'Played', 'Favourites']), `phone order before a card: ${JSON.stringify(await order(pg, '#menuDrawer'))}`);
+      assert(JSON.stringify(await order(pg, '#menuDrawer')) === JSON.stringify(['How you play', 'The Deck', 'Three', 'Twist', 'Intermezzo', 'Tonight', 'Start over', 'Yours', 'Played', 'Favourites']), `phone order before a card: ${JSON.stringify(await order(pg, '#menuDrawer'))}`);
       assert(await pg.evaluate(() => document.querySelectorAll('#menuDrawer .menu-rule').length === 2 && document.querySelector('#d-three .menu-state').textContent === 'pick one of three'), 'two dividers and the line "pick one of three"');
       // before the first card: Three on from the menu, the first draw offers three
       await pg.locator('[data-menu="three"]:visible').click(); await pg.waitForTimeout(500);
@@ -3054,7 +3096,7 @@ async function run() {
     const wide = await freshApp({ viewport: { width: 1440, height: 900 }, hasTouch: false });
     try {
       await wide.pg.locator('#btn-menu').click(); await wide.pg.waitForTimeout(900);
-      assert(JSON.stringify(await order(wide.pg, '#menuSideDrawer')) === JSON.stringify(['How you play', 'The Deck', 'Three', 'Twist', 'Tonight', 'Start over', 'Yours', 'Played', 'Favourites']), `computer order: ${JSON.stringify(await order(wide.pg, '#menuSideDrawer'))}`);
+      assert(JSON.stringify(await order(wide.pg, '#menuSideDrawer')) === JSON.stringify(['How you play', 'The Deck', 'Three', 'Twist', 'Intermezzo', 'Tonight', 'Start over', 'Yours', 'Played', 'Favourites']), `computer order: ${JSON.stringify(await order(wide.pg, '#menuSideDrawer'))}`);
       await wide.pg.locator('#menuSideDrawer [data-menu="three"]').click(); await wide.pg.waitForTimeout(500);
       assert(await wide.pg.evaluate(() => pickMode && document.getElementById('btnPick').classList.contains('on')), 'Three from the computer menu did not switch on Three, and the top-right button');
     } finally { await wide.ctx.close(); }
@@ -3895,7 +3937,7 @@ async function run() {
       });
       assert(m.open && m.left === 0 && m.top === 0 && m.height === 900 && !m.phoneShown, `side panel: ${JSON.stringify(m)}`);
       assert(m.focus, 'focus did not move into the menu');
-      assert(JSON.stringify(m.rows) === JSON.stringify([['The Deck', 'BALANCED five cards'], ['Three', 'Off'], ['Twist', 'Off'], ['Start over', `2 seen ${total - 2} left`], ['Save', 'Save'], ['Played', '2 drawn so far'], ['Favourites', 'None starred yet']]), `count column: ${JSON.stringify(m.rows)}`);
+      assert(JSON.stringify(m.rows) === JSON.stringify([['The Deck', 'BALANCED five cards'], ['Three', 'Off'], ['Twist', 'Off'], ['Intermezzo', 'On'], ['Start over', `2 seen ${total - 2} left`], ['Save', 'Save'], ['Played', '2 drawn so far'], ['Favourites', 'None starred yet']]), `count column: ${JSON.stringify(m.rows)}`);
       await pg.locator('#overlay').click({ position: { x: 1200, y: 400 } }); await pg.waitForTimeout(800);
       assert(!(await pg.evaluate(() => document.getElementById('menuSideDrawer').classList.contains('open'))), 'overlay click did not close the panel');
       await pg.locator('#btn-menu').click(); await pg.waitForTimeout(800);

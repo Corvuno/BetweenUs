@@ -1,5 +1,14 @@
 # The end of a hand
 
+The pause at the end of a hand is a setting, Intermezzo in the Menu, off by default: how many
+questions an evening holds varies widely, so a pause at a fixed count mostly comes at the wrong
+moment. Off, the last card's button reads Next Card and leads straight into the next hand's first
+card as a plain next card (`carryOnIntoNextHand` in `deck.js`); the hand still shapes the Arc, and
+every drawn card stays in Played, which is where the hand's list lives with the pause off. When that
+hand drew the last unseen card of the selection, the note says "You've drawn all N cards. They come
+round again." and the next hand starts a fresh pass. With the pause off a new version is put in only
+on the start screen, since there is no moment between hands. Everything below is the pause, on.
+
 After the last card of a hand the app shows, in order: the message, the Intermezzo card back, and
 (on a tap on the card) the hand's list. The list stays behind that tap, with no hint pointing to it:
 the Intermezzo asks nothing of the players, is easier on the eyes, and the list is there for whoever

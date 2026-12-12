@@ -262,6 +262,7 @@ function menuStates() {
     start: total ? [`${seenCount} seen`, `${total - seenCount} left`] : [],
     three: [pickMode ? 'On' : 'Off'],
     twist: [twistOn ? 'On' : 'Off'],
+    intermezzo: [state.intermezzo ? 'On' : 'Off'],
     played: [drawn ? `${drawn} drawn so far` : 'Nothing drawn yet', ...(saved ? [`${saved} saved`] : [])],
     favs: [starred ? `${starred} starred` : 'None starred yet'],
   };
@@ -271,6 +272,7 @@ function fillMenu() {
   const states = menuStates();
   document.getElementById('threeAct').firstElementChild.textContent = pickMode ? 'On' : 'Off';
   document.getElementById('twistAct').firstElementChild.textContent = twistOn ? 'On' : 'Off';
+  document.getElementById('intermezzoAct').firstElementChild.textContent = state.intermezzo ? 'On' : 'Off';
   // Save has something to save from the first card on; on the start screen the line isn't there
   document.querySelectorAll('#d-save, #s-save').forEach((/** @type {HTMLElement} */ line) => { line.hidden = !state.sessionLog.length; });
   const tokCats = document.getElementById('tokCats');
@@ -379,6 +381,7 @@ const MENU_ACTIONS = {
   save: () => { saveSessionFiles(); closeAllDrawers(); },
   three: () => { document.getElementById('pickToggle').click(); closeAllDrawers(); },   // The Deck's own setting, so every mirror follows
   twist: () => { toggleTwist(); closeAllDrawers(); },
+  intermezzo: () => { setIntermezzo(!state.intermezzo); closeAllDrawers(); },
   played: trigger => leaveMenuFor(() => { renderLog(); renderSessionsList(); openDrawer('playedDrawer', trigger); }),
   favs: trigger => leaveMenuFor(() => { renderFavourites(); openDrawer('favsDrawer', trigger); }),
   help: trigger => { hintRetire('ways'); leaveMenuFor(() => openDrawer('helpDrawer', trigger)); },
@@ -789,7 +792,7 @@ function paintEndHints(text) {
 // The main button's words while a hand is in play.
 function drawLabel(atLastCard, begun) {
   if (state.pickerOpen) return 'Three others';
-  if (atLastCard) return 'End of hand';
+  if (atLastCard && state.intermezzo) return 'End of hand';
   return begun ? 'Next Card' : 'Draw Card';
 }
 
