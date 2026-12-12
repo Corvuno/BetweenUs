@@ -56,3 +56,10 @@ quotes, dates or moods.
   own against its logic. Why: the logic is built part by part and family by family, so a review of
   it goes through every part, state and interaction on every layout and says what each one does
   against each quality; a handful of screen impressions skips exactly the parts where it fails.
+- **A whole-app design built before a round.** Asked for one integral design of the whole app,
+  with how to show it left open. Given four ideas in words, then two of them built as finished,
+  tap-through evenings with full-finish cards before the user had seen any direction. Seen as
+  burning credits rather than running a round. Why: design goes in rounds; a round shows
+  directions as layouts, structure, behaviour and the thinking behind them, rough enough to judge
+  the idea, and finish is spent only on the direction the user picks. Leaving the form open
+  doesn't lift that.

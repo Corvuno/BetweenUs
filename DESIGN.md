@@ -83,7 +83,9 @@ any look.
    behaving like a material: light that sits on a surface the way it would on paper, metal or
    cloth, edges that catch it, depth between layers, and a response to touch that gives a little
    and settles. Between hard and soft there is a range, and things feel real when they sit
-   somewhere in it on purpose.
+   somewhere in it on purpose. The goal is the feel, not the thing: a part feels like an object
+   where that helps the whole hold together, and never becomes a picture of one. Real objects
+   (a card, a box, paper, foil) are examples to learn the feel from, not something to copy.
 
 4. **Made for real, all the way through.** Beauty comes from how a thing is built, not from what is
    printed on top. Every layer is finished, including the ones people only find later. Things are
@@ -223,8 +225,9 @@ is judged whole, on the screen and at the moment it is used: a part works becaus
 around it, and something turned down in one place can be right in another.
 
 A round finds the idea first, and its sketches can stay coarse. The design that is kept is made to
-full finish: material, light, edges and motion, at the size it is seen on a phone. What that level
-looks like: `.claude/keeper/references/full-finish/`. A no on the idea gets a new idea, drawn from
+full finish: material, light, edges and motion, at the size it is seen on a phone. An example of
+that level of care: `.claude/keeper/references/full-finish/`; it shows how far finish goes, not what
+a design should be. A no on the idea gets a new idea, drawn from
 what the part is; a no on a detail gets that detail fixed well, as part of the whole.
 
 References lend qualities, such as how lines work together or how space is left. The design is
@@ -239,8 +242,8 @@ the question holds the space for them. The question is the thing people come for
 most contrast, and everything else is everything else.
 
 **A person brings the game.** Someone introduces it at the table; the design makes people want to
-look. Once a question is up, the phone is a card on the table: an object with a question on it,
-which asks nothing else. A card never switches off, so the phone shouldn't either.
+look. Once a question is up, the phone feels like a card on the table: an object with a question
+on it, which asks nothing else. A card never switches off, so the phone shouldn't either.
 
 **The centre is the card.** One object with a face (how it looks), states (the question, an
 outcome of how it was drawn, or what the hand held) and backs (its other side, shown when no
@@ -278,7 +281,8 @@ it is a card in the middle. Nothing floats: the card is tied into the screen aro
 its shape and its top line in the category colour.
 
 **Depth and light.** Tones in layers, with light as a sheen on gold or the shine in the card
-backs.
+backs. Where a surface carries texture, it is paper, and only a hint of it; it does not answer a
+touch.
 
 **Parts.** A title with the logo under it: two overlapping diamonds, meaning "between us", at the
 centre of the line under the name. A way to choose a chapter. The card. Next card, as a gold word.

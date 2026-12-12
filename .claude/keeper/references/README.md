@@ -15,11 +15,13 @@ gold line on grey, quiet long sides, the life in corners and midpoints.
 
 ## Full finish
 
-`full-finish/`: what "full finish" means for a kept design (`DESIGN.md`, "How a design is made and
+`full-finish/`: an example of the level of care "full finish" means for a kept design (`DESIGN.md`, "How a design is made and
 judged"). One card made to that level: heavy cotton paper whose fibres catch a light that follows
 the finger, a gold foil edge that glints, a ring pressed into the paper, and a card that gives a
 little under a press. Open `tactile-card.html` in a browser to move the light; `tactile-card.png`
 is a still. On a phone the paper's texture barely shows, so at phone size it has to be stronger.
+It is input, not a goal: the card is not meant to become this object, and its light that follows
+the finger is not wanted (texture is a hint of paper that does not answer a touch).
 
 ## Moodboards
 
@@ -139,7 +141,7 @@ that rise from a base; a tall centre, mirrored left to right; many are doors and
   family: one fine pale line over flat tone planes, rhythm of tiny repeats round concentric rings.
   Not Where Should We Begin (whose build is the reference there, not its styling).
 - `wswb-card-embossed-dot-texture.jpg`, `wswb-box-open-cards-and-tray.jpg`,
-  `wswb-box-closed-foil-shapes.jpg`: Where Should We Begin. The point is the
+  `wswb-box-closed-foil-shapes.jpg`: Where Should We Begin, an example, not a goal. The point is the
   box as the thing and the quality of its materials, not its graphic design: heavy rigid board, a magnet flap that closes with a pull, a moulded tray with a place
   for each part, thick card stock with a fine pressed texture that shows when light skims it,
   real foil.
