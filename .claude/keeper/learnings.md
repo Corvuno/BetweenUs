@@ -63,3 +63,10 @@ quotes, dates or moods.
   directions as layouts, structure, behaviour and the thinking behind them, rough enough to judge
   the idea, and finish is spent only on the direction the user picks. Leaving the form open
   doesn't lift that.
+- **Directions that redesigned the game.** Asked for one integral design of the app, with
+  everything open to change. Given four directions that changed how the game is played (a pause
+  that gates every change, the deck changed by scrolling into a box, settings read out from house
+  cards). Rejected: the interface went out of its way to invent new ways to play instead of
+  serving the game as it is. Why: "everything may change" covers the interface, not the game it
+  serves; a direction changes where things live and how they look and answer, while play stays
+  what it is.
