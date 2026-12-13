@@ -26,15 +26,16 @@ pause before an answer.
 You open it and draw. Everything beyond the draw (presets, chapters, categories, Twist, the ways to
 play) is there to discover once you're curious.
 
-Design starts from how the game is played. Usually one phone serves the whole group: it is held, laid
-on the table, picked up and handed on. One person reads the question aloud, or everyone leans in and
-reads it at once. So a screen is seen by several people at the same moment, from different sides and
-distances, often by someone who isn't holding it.
+Design starts from how the game is played. It goes wherever there is room for a conversation: around
+a table, standing in a queue, side by side in a car. Usually one phone serves the whole group: it is
+held, handed on, and laid down when there is somewhere to lay it. One person reads the question aloud,
+or everyone leans in and reads it at once. So a screen is seen by several people at the same moment,
+from different sides and distances, often by someone who isn't holding it.
 
 The group is two to eight people: friends, colleagues, a date, a team session. It is played at any
 time of day, in good light and bad, so nothing relies on a dim room.
 
-Every screen is read at three distances. Across the table, the screen is a shape: what it is showing
+Every screen is read at three distances. From across the table, the screen is a shape: what it is showing
 and where the question sits must be clear from there. At arm's length, the question reads in full.
 Up close, the detail and finish reward the person holding it. The test is to blur a screen to
 thumbnail size: what still reads is what reads from across the table, and that should be the card
