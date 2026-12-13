@@ -244,6 +244,8 @@ most contrast, and everything else is everything else.
 **A person brings the game.** Someone introduces it at the table; the design makes people want to
 look. Once a question is up, the phone feels like a card on the table: an object with a question
 on it, which asks nothing else. A card never switches off, so the phone shouldn't either.
+How the game is played (one device shared by two to eight people, read at three distances) is in
+`PRODUCT.md`, "Operating Context"; every design starts from it.
 
 **The centre is the card.** One object with a face (how it looks), states (the question, an
 outcome of how it was drawn, or what the hand held) and backs (its other side, shown when no

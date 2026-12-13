@@ -24,7 +24,24 @@ pause before an answer.
 ## Operating Context
 
 You open it and draw. Everything beyond the draw (presets, chapters, categories, Twist, the ways to
-play) is there to discover once you're curious. Phone and computer, often passed round a table.
+play) is there to discover once you're curious.
+
+Design starts from how the game is played. Usually one phone serves the whole group: it is held, laid
+on the table, picked up and handed on. One person reads the question aloud, or everyone leans in and
+reads it at once. So a screen is seen by several people at the same moment, from different sides and
+distances, often by someone who isn't holding it.
+
+The group is two to eight people: friends, colleagues, a date, a team session. It is played at any
+time of day, in good light and bad, so nothing relies on a dim room.
+
+Every screen is read at three distances. Across the table, the screen is a shape: what it is showing
+and where the question sits must be clear from there. At arm's length, the question reads in full.
+Up close, the detail and finish reward the person holding it. The test is to blur a screen to
+thumbnail size: what still reads is what reads from across the table, and that should be the card
+and its question.
+
+A big screen, a laptop or a TV, serves both a group in a room, reading from a distance, and two
+people side by side, reading at arm's length. The same screen has to work for both.
 
 ## Capabilities and Constraints
 
