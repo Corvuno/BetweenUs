@@ -32,6 +32,9 @@ held, handed on, and laid down when there is somewhere to lay it. One person rea
 or everyone leans in and reads it at once. So a screen is seen by several people at the same moment,
 from different sides and distances, often by someone who isn't holding it.
 
+Most play is on a phone, and it starts upright, the way people hold their phones; the upright phone
+leads every design. Turned sideways it gets a layout of its own, which may look different.
+
 The group is two to eight people: friends, colleagues, a date, a team session. It is played at any
 time of day, in good light and bad, so nothing relies on a dim room.
 
