@@ -12,7 +12,7 @@ card. Notes: `cards.md`, `taste.md`; `panel.md` for the card panel.
 where every design starts, is `DESIGN.md`, with `PRODUCT.md` beside it for Impeccable. Every design brief opens with
 `vision.md`, "Why it exists", and walks through a night with the game moment by moment.
 Notes: `look.md`,
-the pictures in `.claude/keeper/references/`, `DESIGN-SYSTEM.md` for the named values and the
+the pictures in `.claude/keeper/references/` (start with `way-of-seeing.html`, each picture shown beside what is seen in it; open it in a browser, since the text alone loses what it is for), `DESIGN-SYSTEM.md` for the named values and the
 file in `design/` for the screen being changed. Every design job goes to the `designer` agent; the
 product's style skill, which it always loads, is `art-deco` (`.claude/skills/art-deco/`: Deco craft in general; what Between Us wants from it is `DESIGN.md`). Placement, form, size and colour are yours to
 decide and show; the builder builds only from the design the user chose.

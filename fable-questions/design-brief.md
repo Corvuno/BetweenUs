@@ -37,7 +37,7 @@ judgement. The user doesn't program and reads on a phone.
 2. `DESIGN.md`: the design overview, what Between Us wants from its look. What it calls fixed is
    open for this job (`fable-questions/open-issues.md`, "Today's choices").
 3. `fable-questions/open-issues.md`: what we're trying to solve, after your own first read (below).
-4. `.claude/keeper/references/way-of-seeing.md` (its images sit in the same folder) and
+4. `.claude/keeper/references/way-of-seeing.html` (open it in a browser: each picture beside its text) and
    `.claude/keeper/references/moodboards/`: how the user looks at Deco. Read how things are
    drawn, not what they are. The rest of that folder is the user's reference library; use it
    freely.

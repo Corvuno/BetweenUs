@@ -9,8 +9,10 @@ on what they show and what quality they carry.
 
 ## The way of seeing
 
-`way-of-seeing.md`: nine of these pictures looked at one by one (how each is drawn, not what it
-is) and what they share. `frames-four-gold-line-on-grey.jpg` belongs to it: four frames in one thin
+`way-of-seeing.html`: nine of these pictures looked at one by one (how each is drawn, not what it
+is) and what they share, each picture beside its text. Read it as the page, in a browser: the
+looking only makes sense with the pictures in view. `way-of-seeing.md` is its text and the file to
+edit; `node scripts/build-way-of-seeing.mjs` rebuilds the page from it. `frames-four-gold-line-on-grey.jpg` belongs to it: four frames in one thin
 gold line on grey, quiet long sides, the life in corners and midpoints.
 
 ## Full finish

@@ -9,7 +9,7 @@ its own file in `design/`, that file holds its details.
 - The line under the title and the logo are the source: gold line work in stepped bundles where
   every line ends on something, layered diamonds, symmetry about a
   centre (`design/title-bar.md`). New elements are family of these, or simply pretty.
-- References in `.claude/keeper/references/` give qualities, built from
+- References in `.claude/keeper/references/` give qualities (`way-of-seeing.html` shows how to look at them, picture by picture), built from
   this deck's own pieces (`DESIGN.md`, "Overview").
 - Settled: the logo and its emblem stay as they are unless the user asks; the small diamond
   belongs to After Dark and elsewhere lives only inside a control, never on a dividing line;

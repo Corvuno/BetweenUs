@@ -1,5 +1,8 @@
 # The way of seeing
 
+> Read this as `way-of-seeing.html` in a browser, where every picture sits beside its text. After
+> editing this file, rebuild that page: `node scripts/build-way-of-seeing.mjs`.
+
 Nine reference pictures looked at one by one: what is seen in each, then what they share. It is a
 way of seeing, not a rulebook: the pictures are inspiration, and things stay fluid. Look at how a
 picture is drawn, not what it is.
