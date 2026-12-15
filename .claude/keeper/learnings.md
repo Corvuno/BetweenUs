@@ -70,3 +70,9 @@ quotes, dates or moods.
   serving the game as it is. Why: "everything may change" covers the interface, not the game it
   serves; a direction changes where things live and how they look and answer, while play stays
   what it is.
+- **An image prompt that named an object.** Asked for a prompt for a generated card screen, the
+  user described the shapes they liked as more built up than a flat plane. The prompt turned that
+  into "like a Deco building" and asked for line frames at the edge; the generator drew a literal
+  tower, boxed every control and put the logo on a plaque. Rejected as trying too hard to be
+  something. Why: a remark about how shapes feel is a quality, not an object; written as an object
+  it becomes the picture. For Deco backgrounds the point is abstract shapes that are simply pretty.
