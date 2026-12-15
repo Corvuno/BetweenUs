@@ -76,3 +76,8 @@ quotes, dates or moods.
   tower, boxed every control and put the logo on a plaque. Rejected as trying too hard to be
   something. Why: a remark about how shapes feel is a quality, not an object; written as an object
   it becomes the picture. For Deco backgrounds the point is abstract shapes that are simply pretty.
+- **A prompt rewritten after every remark.** Asked for an image prompt, then given a reaction to
+  each generated picture. Each rewrite answered only the latest remark and dropped what earlier
+  ones had settled, so the fourth picture lost the mass and hold the user liked in the first.
+  Called losing the plot. Why: a remark adjusts the whole picture, it doesn't replace it; between
+  tries, the whole agreed picture is listed and checked, and the prompt is written from that list.
