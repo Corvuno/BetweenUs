@@ -81,3 +81,9 @@ quotes, dates or moods.
   ones had settled, so the fourth picture lost the mass and hold the user liked in the first.
   Called losing the plot. Why: a remark adjusts the whole picture, it doesn't replace it; between
   tries, the whole agreed picture is listed and checked, and the prompt is written from that list.
+- **Executing to get something rather than thinking.** A run of image-prompt tries kept missing,
+  each written quickly after a remark; asked to sit back and do it well, the next finished prompt
+  arrived minutes later, built on the Keeper's own composition without asking whether that
+  direction was wanted. Called out as guessing instead of thinking. Why: the user values thinking
+  harder over a fast result every time; the bias is to understand first, think it through, and
+  only then maybe make, with the direction agreed before anything is written.
