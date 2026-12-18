@@ -278,8 +278,9 @@ the question. The other fonts are Federo and Jost. In order of size: the title, 
 category, then the rest.
 
 **Layout.** Composed around the question. On a computer the card is the largest thing; on a phone
-it is a card in the middle. Nothing floats: the card is tied into the screen around it. Its shape is
-free, as long as every question in the deck fits it, the shortest and the longest.
+it is a card in the middle. Nothing floats: the card is tied into the screen around it. Its shape is a real playing card's,
+5 to 7, with room for every question in the deck, the shortest and the longest. Whether it
+stands upright or lies wide is still open.
 
 **Depth and light.** Tones in layers, with light as a sheen on gold or the shine in the card
 backs. Where a surface carries texture, it is paper, and only a hint of it; it does not answer a
