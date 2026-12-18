@@ -26,8 +26,8 @@ the look it wears today.
 
 The logic is everything you can't see. Any look can be laid over it and every decision still
 holds. The look can change; the logic is what a new look is checked against. How Art Deco is built
-is the `art-deco` skill, today's named values are in `DESIGN-SYSTEM.md`, and which family each part
-of the app belongs to is in `design/parts.md`.
+is the `art-deco` skill, today's named values are in `DESIGN-SYSTEM.md`, and what each screen has to
+hold, with each part's family, is in `design/parts.md`.
 
 # Part 1: The design logic
 

@@ -1,122 +1,177 @@
-# Every part of the app, by family
+# What each screen holds
 
-Which family each part of today's app belongs to, by the families in `DESIGN.md` ("The families"; the centre is the card).
-This list changes with the app; the families don't. G = game territory, A = application territory.
+What every screen has to show, and why: a brief a designer can start from. It names each thing
+and what it is for, never how it looks or where it sits, so a new design starts from what the
+screen must hold instead of from today's screen. How it looks today is in the screen records next
+to this file (`card-screen.md` and the others).
 
-## 1. Identity
-- **Title** (card screen): the name, Between Us.
-- **Divider** (under the title): the logo, two overlapping diamonds between lines; part of the name's mark.
-- **Subtitle** (under the divider): the preset's line, such as "Everything on the table"; deck information riding on identity.
+Each screen starts with its default state, the one people see while just playing; the other
+states follow, each in its own short section. Every item carries its family and territory from
+`DESIGN.md` ("The families"), since a design is checked family by family: *game* is the core,
+what shapes the questions and the evening; *around* is keeping, going back, starting again,
+learning the app. Things that hold on every device are listed plainly; "computer" or "phone"
+marks the rest.
 
-## 2. The card
-Face:
-- **Card** (card screen, Spotlight): the object that holds the question.
-- **Question** (on the card): the card's words, not the app's voice.
-- **Category word** (top of the card): which category the question comes from; information on the card.
-- **Small cards** (Played, Favourites): the same card, small, in a list.
+## 1. The card screen
 
-States:
-- **Question**: one question up.
-- **Three** (G): three questions side by side; you choose one.
-- **Twist** (G): the same question, with a new angle written under it.
-- **End-of-hand list**: the hand's questions in a list, behind a tap on the Intermezzo.
+Where the game is played. The question card is the reason for the screen; everything else on it
+serves the card or gets out of its way.
 
-Backs:
-- **Start back**: the card's back before the first draw, one of several drawings with the logo plate.
-- **Intermezzo**: the card's back at the end of a hand, with its pause mark and the word Intermezzo.
+### Playing (default, mid-hand)
+1. **The name, Between Us** (identity): says at once which product this is.
+2. **The logo, two overlapping diamonds** (identity): the name's mark; two people and what lies
+   between them.
+3. **The deck's line**, such as "Everything on the table" (information riding on identity, in the
+   deck's colour): what kind of evening the deck is set for.
+4. **The selected deck's name**, such as Balanced (information, game): what is being played.
+5. **A way to change the deck** (control, link, game): opens The Deck.
+6. **A way into the menu** (control, link, around).
+7. **The card** (centre, game): the object that holds the question; the one thing people come for.
+8. **The question** (centre, game): the card's words, not the app's voice; the main thing to read.
+9. **The category** (information on the card, game): which category the question comes from, by its
+   name and its own colour.
+10. **The star** (control, action, around): keeps the question in Favourites, and shows whether it
+    is kept.
+11. **Where you are in the hand** (information, game): cards drawn out of the hand's total.
+12. **Next card** (control, game): the most used control; draws the next question.
+13. **Spotlight** (control, link, game): shows the question big, for reading out or passing round.
+14. **Back** (control, game; computer): the card before. On a phone a swipe does it.
+15. **Three, on or off** (control, setting, game; computer): showing whether it is on.
+16. **Twist, on or off** (control, setting, game; computer): showing whether it is on.
 
-## 3. Screens
-- **Home, the card screen**: where the game is played.
-- **Spotlight**: the question big, for reading out or passing round.
-- **Ways to play**: seven ways to play round the table, each with a small drawing.
+On some cards only:
+17. **After Dark mark** (information, game): the card comes from After Dark.
+18. **Wildcard mark** (information, game): the card asks the players to ask their own question.
 
-## 4. Menus
-- **Menu** (A and G): a drawer on the phone, a side panel on a computer.
-- **The Deck** (G): the sheet where the deck is set.
-- **Played** (A): saved evenings and the cards drawn so far.
-- **Favourites** (A): the starred cards.
+### Before the first card
+19. **The card's back** (centre, game): one of several drawings, with the logo and the line "Each
+    question is a door, left slightly open." A tap or Draw turns it.
+20. **Next card reads Draw Card.**
+21. **Ways to play** (control, link, around), in place of Spotlight: the seven ways to play round
+    the table.
+22. **No category chosen** (information, game): the card asks for at least one category instead
+    of showing its back.
 
-## 5. Controls
-Card interaction (G):
-- **Draw Card / Next card** (card screen): draws the next card.
-- **Back** (card screen): goes to the card before.
-- **Tap or swipe on the card**: draws, or turns the start back.
-- **Choosing one of Three**: tapping one of the three questions.
-- **Next hand** (the Intermezzo, and the word under the card): starts a new hand.
-- **Draw 10 more**: carries on past the hand's end.
-- **Previous and next in Spotlight**: arrows, and the left and right halves of the card.
+### Three on
+23. **Three questions on the card** (centre, game): the players choose the one they ask.
+24. **Next card offers three others** for the same step.
 
-Deck choices (G):
-- **Presets** (The Deck): who it's for, such as Balanced, Strangers, Partner.
-- **Chapters** (The Deck): tapping a chapter's name takes in all its categories.
-- **Categories** (inside a chapter): one category in or out.
-- **None and All** (The Deck): every chapter out or in.
-- **After Dark's extra mark** (The Deck): a little more, once After Dark is open.
-- **Wildcards** (The Deck): ask-your-own-question cards in or out.
-- **Fixed sets** (The Deck): The 36, the Colbert Questionnaire; decks played start to finish.
-- **Select deck** (The Deck): takes the chosen deck and returns to the card.
+### Twist on
+25. **The twist** (centre, game): a line under the question that turns it to a new angle.
 
-Settings and toggles:
-- **Shuffle** (The Deck, G): Arc or Random.
-- **Cards** (The Deck, G): how many questions in a hand.
-- **Three** (The Deck, menu, card screen, Spotlight; G): pick one of three, on or off.
-- **Twist** (menu, card screen, Spotlight; G): on or off.
-- **Intermezzo** (menu; G): the pause after each hand, on or off; off by default.
-- **About** (The Deck, G): who the questions are about, from You to Us.
-- **Turn sideways** (Spotlight, A): turns the card to lie wide, for phones locked upright.
+### End of a hand
+Only with Intermezzo on, which is off by default; off, the hand runs straight into the next.
+26. **The message** (information, game): the hand is done, such as "Those were your 10 cards.", or
+    that every card in the selection has been drawn.
+27. **The Intermezzo** (centre, game): the card's back as a pause, with the pause mark and the
+    word Intermezzo.
+28. **The hand's list** (centre, game): the hand's questions, each with its star, behind a tap on
+    the Intermezzo.
+29. **Next hand** (control, game): Next card's words at the pause; starts the next hand.
+30. **Save** (control, action, around), in place of Spotlight: keeps this evening as a file.
 
-Links:
-- **Selected deck** (card screen): goes to The Deck.
-- **Menu** (card screen): opens the menu.
-- **The Deck, Played, Favourites, Ways to play** (menu lines): go there.
-- **Spotlight** (card screen): goes to Spotlight.
-- **Ways to play** (card screen, before the first card): goes there.
-- **Close and exit** (every sheet, Spotlight): goes back.
+### Now and then
+31. **The note** (information, temporary): one short line saying what just happened, sometimes
+    with Undo, then gone.
 
-Actions (A):
-- **Star** (on the card, Spotlight, small cards, end-of-hand list): keeps a question in Favourites.
-- **Save** (card screen at the end of a hand, menu): keeps this evening.
-- **Save for later** (Played): keeps this evening.
-- **A saved evening** (Played): open it, rename it, delete it.
-- **Start over** (menu): every card back in, freshly shuffled.
-- **Download the list, Open a list, Clear the list** (Played).
-- **Show hints again** (menu).
-- **Undo** (in the note): takes back what just happened.
+### Hints
+Each shows until its control has been used once (hint, around).
+32. "tap to change", by the selected deck.
+33. Under Spotlight, Save and Ways to play.
+34. By Three and Twist (computer).
 
-## 6. Information
-General:
-- **Hand ticker** (card screen): a tick per card and the count; how far you are in the hand.
-- **Count in Spotlight**: the same, in Spotlight.
-- **Note** (bottom of the screen): temporary information; one short line saying what just happened, then gone.
-- **What's on in each menu line**: the line's current state, such as the deck's name or the number played.
-- **Empty lists** (Played, Favourites): what shows when there's nothing yet.
+### Fixed sets
+The 36 and the Colbert Questionnaire are played start to finish, so Spotlight, Three and Twist
+are not there; Save is.
 
-Deck:
-- **Selected deck's name** (card screen): what the deck is set to.
-- **Chapter counts** (The Deck): how many of a chapter's categories are in.
-- **Fixed set note** (The Deck): what a fixed set does.
-- **After Dark mark, wildcard mark** (on the card): where this card comes from.
+## 2. The Deck
 
-## 7. Hints (A)
-- **"tap to change"** under Selected deck.
-- **Under Spotlight, Save, Ways to play, Three and Twist** (card screen).
-- **Under Ways to play** (menu).
-- **Under Shuffle, Cards, Three and About** (The Deck).
+Where the deck is set: who it's for, what's in it, how it comes.
 
-## 8. Voice
-- **Headings**: How you play, Tonight, Yours; What kind of evening?; Saved, Drawn so far.
-- **Every label, hint, note and state line** above, and the Ways to play text.
+### Default
+1. **The sheet's name, The Deck, and its heading, What kind of evening?** (menu, game).
+2. **A way to close** (control, link).
+3. **Presets** (control, deck choice, game): who it's for, ten in all: Everything, Balanced,
+   Strangers, Coworkers, Friends, Close friends, Date, Partner, Family, Yourself.
+4. **Chapters** (control, deck choice, game): six, each with its name and its one line. Tapping a
+   chapter's name takes in all its categories.
+5. **How many of a chapter's categories are in** (information, game).
+6. **A chapter's categories** (control, deck choice, game): behind a fold, each one in or out.
+7. **None, and Open all / Close all** (control): every chapter out; every chapter open or shut.
+8. **After Dark's extra mark** (control, deck choice, game): a little more, once After Dark is open.
+9. **Wildcards** (control, setting, game): ask-your-own-question cards in or out.
+10. **Fixed sets** (control, deck choice, game): The 36 and the Colbert Questionnaire, played
+    start to finish.
+11. **Shuffle** (control, setting, game): Arc (deeper step by step, back up by the last card) or
+    Random.
+12. **Cards** (control, setting, game): questions in a hand, 5, 10, 20 or all.
+13. **Three** (control, setting, game): off or on.
+14. **About** (control, setting, game): who the questions are about, from You to Us, in nine stops.
+15. **Select deck** (control, game): takes the chosen deck and goes back to the card.
 
-## 9. Decoration
-- **Card frame**: the fine lines round the card.
-- **The card's top line**: decoration carrying the category colour.
-- **Drawings on the backs**, and the Intermezzo's breathing mark.
-- **Rules and diamonds** between menu groups and under counts.
-- **Icons** beside menu lines and words: decoration on a link.
+### A fixed set chosen
+16. **What the set is** (information, game): a line on what that set does.
 
-## 10. Colour
-- **Deck colour**: lands on the subtitle and the selected deck.
-- **Category colour**: lands on the card's top line and the category word.
+### Hints
+Under Shuffle, Cards, Three and About (hint, around).
 
-## Behaviour
-- Chapters opening and folding, sheets sliding up and down, the dimmed screen behind a sheet, the card turning, hints fading.
+## 3. The menu
+
+A list of choices and paths, sheet on a phone, side panel on a computer. Each line shows its
+name, a line on what it does, and how it stands now.
+1. **How you play** (heading): The Deck, Three (on or off), Twist (on or off), Intermezzo (on or
+   off).
+2. **Tonight** (heading): Start over (every card back in, freshly shuffled), Save (keeps this
+   evening as a file; only once a card has been drawn).
+3. **Yours** (heading): Played, Favourites.
+4. **Ways to play**, with its hint "seven ways round the table".
+5. **Show hints again.**
+6. **A way to close.**
+
+Twist can't act with no card up. In the fixed sets Three and Twist are not there.
+
+## 4. Played
+
+The evenings kept and the cards drawn so far (around).
+1. **The sheet's name, Played, and a way to close.**
+2. **Saved** (heading): Save for later (keeps this evening here), and the saved evenings, each to
+   open, rename or delete.
+3. **Drawn so far** (heading): the cards drawn, as small cards, each with its category, question
+   and star.
+4. **Download the list, Open a list, Clear the list** (control, action).
+5. **Empty**: "Nothing saved yet.", "Nothing drawn yet." (information).
+
+## 5. Favourites
+
+The starred cards (around).
+1. **The sheet's name, Favourites, and a way to close.**
+2. **The starred cards**, as small cards, each with its category, question and star.
+3. **Empty**: "Nothing starred yet. Tap the star on a card." (information).
+
+## 6. Spotlight
+
+The question big, for reading out or passing round (screen, game).
+
+### Default
+1. **The card, big** (centre): the question and its category, by name and colour.
+2. **Where you are in the hand** (information).
+3. **The star** (control, action, around).
+4. **Three and Twist, on or off** (control, setting).
+5. **Previous and next** (control): also the card's left and right halves.
+6. **Close** (control, link): back to the card screen.
+7. **Turn sideways** (control, setting, around; phone): lays the card wide for a phone locked
+   upright.
+8. **Key hints** (hint, around; computer): Esc, T and 3.
+
+### Other states
+The same as the card screen: Three's three questions, the twist, the end-of-hand message, the
+Intermezzo and the hand's list, and what to do next at the end of a hand.
+
+## 7. Ways to play
+
+How to play round the table (screen, around).
+1. **The sheet's name, Ways to play, and a way to close.**
+2. **The opening line**: "This isn't a quiz. It's a door, left slightly open."
+3. **Seven ways to play**, each with a small drawing, its name and a few lines: Round the table,
+   Ask someone, Pass the deck, Both of you, Choose your card, One follow-up, On your own.
+4. **Two closing lines**: invent your own; no winners, no right answers.
