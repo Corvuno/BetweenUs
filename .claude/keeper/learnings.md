@@ -23,6 +23,9 @@ quotes, dates or moods.
   their progress marks, and called the round worth it, while turning down the table as an object. Why:
   each world was drawn whole, so its parts were made to belong to something; the user picks
   parts across worlds when each part carries the world it came from.
+
+## Went wrong
+
 - **Parts before a whole.** Given a round of card borders, corners, top bars and tap looks, each
   part with its own options and a mixer to combine them, meant as one design language. Rejected
   before choosing: "we are doing elements again". Why: cohesion starts from one overall look and
