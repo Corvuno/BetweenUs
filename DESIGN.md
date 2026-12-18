@@ -269,25 +269,21 @@ layers, rhythm, contrast) is in the `art-deco` skill.
 **Feel.** Art Deco saloon nights: luxury, depth and ease, at a table at night, at lunch or in the
 morning. The question comes across first, and then it is pretty.
 
-**Colour.** Gold and grey, from dark golds to light, with cream for the lettering. Accent colours
-come from the categories and chapters in play; two of them fill two colour spots, so the screen
-shows two distinct colours for what is active, and they change as the game goes on. The card face
-may carry a colour of its own.
+**Colour.** Gold and grey, from dark golds to light, with cream for the lettering. Two content
+colours carry meaning: the deck's colour shows the deck being played, outside the card's face; the
+category's colour shows only on the card's face. The card's back has colours of its own.
 
 **Type.** The title is Poiret One, the question Bodoni Moda, and the category header sits above
 the question. The other fonts are Federo and Jost. In order of size: the title, the question, the
 category, then the rest.
 
 **Layout.** Composed around the question. On a computer the card is the largest thing; on a phone
-it is a card in the middle. Nothing floats: the card is tied into the screen around it, and keeps
-its shape and its top line in the category colour.
+it is a card in the middle. Nothing floats: the card is tied into the screen around it. Its shape is
+free, as long as every question in the deck fits it, the shortest and the longest.
 
 **Depth and light.** Tones in layers, with light as a sheen on gold or the shine in the card
 backs. Where a surface carries texture, it is paper, and only a hint of it; it does not answer a
 touch.
 
-**Parts.** A title with the logo under it: two overlapping diamonds, meaning "between us", at the
-centre of the line under the name. A way to choose a chapter. The card. Next card, as a gold word.
-Ways into the menu and Spotlight. The menu, where the deck holds the presets that draw a number of
-cards, the chapters that hold categories that hold cards, and how it shuffles. A part that is good
-on its own comes back, layered or smaller, elsewhere in the app.
+**The mark.** The logo is two overlapping diamonds, meaning "between us". What each screen holds
+is in `design/parts.md`.
