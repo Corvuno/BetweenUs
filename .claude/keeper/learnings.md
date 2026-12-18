@@ -23,15 +23,6 @@ quotes, dates or moods.
   their progress marks, and called the round worth it, while turning down the table as an object. Why:
   each world was drawn whole, so its parts were made to belong to something; the user picks
   parts across worlds when each part carries the world it came from.
-- **The user file kept personal.** Given the Keeper rewritten around the user as a role, with the
-  user file still holding this user's habits (reading on a phone, numbered questions) without a
-  name, and the Keeper's note that this is what makes it fit. Agreed, and the user added that
-  filling in those habits should be a step offered when the Keeper is installed in a product.
-  Why: the habits are what make the Keeper fit one person, so a new user needs a way to give
-  theirs from the start instead of inheriting someone else's.
-
-## Went wrong
-
 - **Parts before a whole.** Given a round of card borders, corners, top bars and tap looks, each
   part with its own options and a mixer to combine them, meant as one design language. Rejected
   before choosing: "we are doing elements again". Why: cohesion starts from one overall look and
@@ -56,13 +47,6 @@ quotes, dates or moods.
   own against its logic. Why: the logic is built part by part and family by family, so a review of
   it goes through every part, state and interaction on every layout and says what each one does
   against each quality; a handful of screen impressions skips exactly the parts where it fails.
-- **A whole-app design built before a round.** Asked for one integral design of the whole app,
-  with how to show it left open. Given four ideas in words, then two of them built as finished,
-  tap-through evenings with full-finish cards before the user had seen any direction. Seen as
-  burning credits rather than running a round. Why: design goes in rounds; a round shows
-  directions as layouts, structure, behaviour and the thinking behind them, rough enough to judge
-  the idea, and finish is spent only on the direction the user picks. Leaving the form open
-  doesn't lift that.
 - **Directions that redesigned the game.** Asked for one integral design of the app, with
   everything open to change. Given four directions that changed how the game is played (a pause
   that gates every change, the deck changed by scrolling into a box, settings read out from house
@@ -76,14 +60,3 @@ quotes, dates or moods.
   tower, boxed every control and put the logo on a plaque. Rejected as trying too hard to be
   something. Why: a remark about how shapes feel is a quality, not an object; written as an object
   it becomes the picture. For Deco backgrounds the point is abstract shapes that are simply pretty.
-- **A prompt rewritten after every remark.** Asked for an image prompt, then given a reaction to
-  each generated picture. Each rewrite answered only the latest remark and dropped what earlier
-  ones had settled, so the fourth picture lost the mass and hold the user liked in the first.
-  Called losing the plot. Why: a remark adjusts the whole picture, it doesn't replace it; between
-  tries, the whole agreed picture is listed and checked, and the prompt is written from that list.
-- **Executing to get something rather than thinking.** A run of image-prompt tries kept missing,
-  each written quickly after a remark; asked to sit back and do it well, the next finished prompt
-  arrived minutes later, built on the Keeper's own composition without asking whether that
-  direction was wanted. Called out as guessing instead of thinking. Why: the user values thinking
-  harder over a fast result every time; the bias is to understand first, think it through, and
-  only then maybe make, with the direction agreed before anything is written.
