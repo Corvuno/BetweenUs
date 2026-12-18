@@ -24,7 +24,7 @@ serves the card or gets out of its way.
    for. _[information riding on identity]_
 4. **The selected deck**: which deck is being played, by its name. _[information · game]_
 5. **The deck's colour**: every deck has its own colour, so which deck is playing reads at a
-   glance and the screen belongs to tonight's deck. It shows outside the card, never on it. A deck
+   glance and the screen belongs to tonight's deck. It shows outside the card, never on its face. A deck
    put together by hand takes the colours of the categories picked. _[colour · game]_
 6. **A way to change the deck.** _[control, link · game]_
 7. **A way into the menu.** _[control, link · around]_
@@ -33,7 +33,7 @@ serves the card or gets out of its way.
    _[centre · game]_
 10. **The category**: which category the question comes from, by its name. _[information · game]_
 11. **The category's colour**: every category has its own, so the kind of question reads before
-    its words, and cards from one category belong together. It shows only on the card.
+    its words, and cards from one category belong together. It shows only on the card's face.
     _[colour · game]_
 12. **A way to keep the question as a favourite**, which also shows whether it is kept.
     _[control, action · around]_
@@ -54,7 +54,8 @@ On some cards only:
 
 ### Before the first card
 21. **The card, not yet turned** (its back): the evening hasn't started; the first draw turns it.
-    It carries the logo and the line "Each question is a door, left slightly open."
+    It carries the logo and the line "Each question is a door, left slightly open." The back has
+    colours of its own; the deck's and the category's colour rules are about the face.
     _[centre · game]_
 22. **A way to draw the first card.** _[control · game]_
 23. **A way into the ways to play**: how to play round the table. _[control, link · around]_
