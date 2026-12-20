@@ -13,5 +13,7 @@ quotes, dates or moods.
 
 ## Went wrong
 
+- The user handed over a finished design as the base for the new card screen, with a list of points. The brief ran the usual round shape, so the designer replaced the design with new directions; based on this meant refine this. After the user's anger, the Keeper passed each further order straight to the designer without judging it (circles that were too big, a jumping counter, outlined choice boxes), so the user ended up doing the judging. The user called the whole run poor and asked how to make the Keeper's judgement hold; agreed answer: gates that another agent checks (gates-proposal in the project's keeper docs).
+
 - The user handed in an outside design as the base for the card screen, with a list of fixes. The brief out of habit asked for a full round of three options plus an outlier, and the designer replaced the design instead of working on it. The user was angry: a design given as the base is the thing to refine. A round of alternatives answers a question the user had already settled, and throws away the work they picked.
 - The user gave a list of changes to that design, several of them unclear, and asked to be asked when anything was unclear. The thread built the clear ones and asked about the rest. The user was angry: building part now and editing it again after the answers is wasted effort, and a half-finished build shown is worse than none. When any part of a change list is unclear, every question goes out first, and the whole list is built in one pass once the answers are in.
