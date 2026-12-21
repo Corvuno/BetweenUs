@@ -12,6 +12,12 @@ for the piece in front of you, follow the reason. What a particular product need
 (what must read first, its colours, what it is meant to feel like) comes from that product's own design
 brief, not from here.
 
+## In short
+
+Art Deco is built like architecture: straight lines and compass curves on a structure, mirrored
+left and right. Daring happens inside that structure, in how lines gather, cross and step. Solid
+gold is worked: cut into lines, ribbed or textured, so the dark or the grain shows through it.
+
 ## What the ornament is for
 
 Deco ornament frames and leads to something: a door, a clock face, a name, a jewel, a figure. The
@@ -35,11 +41,11 @@ rewards a look without smothering. A piece that only works from far turns heavy;
 works up close turns flimsy and loses its order.
 
 **It's what you do with gold, not how much.** Gold earns its place through its shape, the dark
-around it, and where it gathers. Solid gold, cut gold and gold line are all ways to get there,
-each with its own job. A black playing card with a gold winged figure carries a great deal of gold
-and still feels light: its wings are cut into thin bands with black between them, the way an
-engraver or a die-cutter would make it, so the dark shows through everywhere and the gold reads
-as rich rather than heavy. A green and gold fan panel has one fan in solid gold among darker fans,
+around it, and where it gathers. Gold line, cut gold and solid gold that is ribbed or textured are
+all ways to get there, each with its own job. A black playing card with a gold winged figure
+carries a great deal of gold and still feels light: its wings are cut into thin bands with black
+between them, the way an engraver or a die-cutter would make it, so the dark shows through
+everywhere and the gold reads as rich rather than heavy. A green and gold fan panel has one fan in ribbed gold among darker fans,
 and it is the jewel of the wall: a clear shape, set against plenty of dark, at the place the
 rhythm leads to. A frosted-glass wall lamp stands on a solid brass base under a plain glass fan,
 and the metal reads as the weight that holds it up. Gold turns heavy when it loses those three
@@ -57,7 +63,7 @@ firmer, put a field of tone behind it, or give it a solid shape: whichever keeps
 and air around it.
 
 **Mass is a clear shape.** Real weight comes from a flat field with a clean edge, often a fine
-line: a dark tone, a colour, or metal, solid or broken up (ribbed, cut, engraved). Its outline
+line: a dark tone, a colour, or metal that is ribbed, cut, engraved or textured. Its outline
 is what makes it read as made rather than poured.
 
 ## Contrast is the engine
@@ -145,7 +151,7 @@ Colour is handled the way weight is: a few fields, held by line.
   on.
 - **Two tones alternating, metal as the edge.** A green and gold fan panel alternates a dark and a
   lighter green from fan to fan, so the rhythm is carried by tone; the gold only draws rims and
-  ribs, with one solid gold fan as the place where it gathers. Here colour is the mass and gold
+  ribs, with one ribbed gold fan as the place where it gathers. Here colour is the mass and gold
   mostly the line.
 - **Gold on dark, with a ghost between.** Black ground, a grey pattern far behind, gold in front.
   The grey is a colour used as depth rather than accent.
@@ -192,8 +198,8 @@ that rewards a close look. Each part takes the mix its job needs.
 - **Choose the line weights once**, a few with clear jobs, and keep them as the piece scales so it
   stays one family; change lengths and counts first.
 - **Choose the tool for weight by what the piece needs**: gathered fine lines for presence with air,
-  a field of tone for calm mass, a solid shape of gold or colour for where the eye should land, cut
-  gold for richness that stays light. Whichever it is, give it a shape and dark around it.
+  a field of tone for calm mass, a shape of worked gold or of colour for where the eye should land,
+  cut gold for richness that stays light. Whichever it is, give it a shape and dark around it.
 - **Look at three distances**: thumbnail (does the shape read), normal size (does the eye go to what
   the piece holds, then to the gathering points), zoomed in (is there air, and fine work worth
   finding).
