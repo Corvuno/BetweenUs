@@ -9,11 +9,14 @@ on what they show and what quality they carry.
 
 ## The way of seeing
 
-`way-of-seeing.html`: nine of these pictures looked at one by one (how each is drawn, not what it
+`way-of-seeing.html`: these pictures looked at one by one (how each is drawn, not what it
 is) and what they share, each picture beside its text. Read it as the page, in a browser: the
 looking only makes sense with the pictures in view. `way-of-seeing.md` is its text and the file to
 edit; `node scripts/build-way-of-seeing.mjs` rebuilds the page from it. `frames-four-gold-line-on-grey.jpg` belongs to it: four frames in one thin
-gold line on grey, quiet long sides, the life in corners and midpoints.
+gold line on grey, quiet long sides, the life in corners and midpoints. So do
+`frame-fan-crowns-gold-on-marble.jpg` (a thin frame with fan crowns top and bottom),
+`frame-crossing-diagonals-gold-line.jpg` (one gold line, crossing bundles and stepped sides) and
+`marble-flowing-teal-gold-cream.jpg` (teal, gold and cream flowing into each other).
 
 ## Full finish
 

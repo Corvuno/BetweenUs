@@ -3,9 +3,10 @@
 > Read this as `way-of-seeing.html` in a browser, where every picture sits beside its text. After
 > editing this file, rebuild that page: `node scripts/build-way-of-seeing.mjs`.
 
-Nine reference pictures looked at one by one: what is seen in each, then what they share. It is a
+Reference pictures looked at one by one: what is seen in each, then what they share. It is a
 way of seeing, not a rulebook: the pictures are inspiration, and things stay fluid. Look at how a
-picture is drawn, not what it is.
+picture is drawn, not what it is. Seeing is not judging: any picture can come in, and the looking
+says what is there.
 
 ## The pictures
 
@@ -140,6 +141,58 @@ How they are drawn, rather than what they are:
 - The first and last have two diamonds crossing at their heart, close to the logo: a divider with
   the logo woven in rather than floating.
 
+### 10. Gold fan crowns on a black marble frame
+
+![](frame-fan-crowns-gold-on-marble.jpg)
+
+- Three thin frame lines with even gaps; the corners are notched, neither round nor square.
+- All the weight gathers at the top and bottom middle: a ribbed fan crown with short rays either
+  side, and two wide diagonal bands running out to the corners like searchlights. The bottom
+  answers the top, pointing inwards.
+- The fan blades and bands are dark grey fields edged in gold: the mass is tone, the gold only
+  draws its edge.
+- The fan breaks through the frame lines instead of sitting inside them.
+- Small diamonds mark the middle of the long sides and the ends of the side bars; otherwise the
+  long sides stay bare.
+- The gold carries a metal sheen, lighter and darker along its length. The marble is faint enough
+  to show only up close.
+- One line weight throughout. Where it looks stronger, there are more lines, not thicker ones.
+
+### 11. Gold line frame with crossing diagonals
+
+![](frame-crossing-diagonals-gold-line.jpg)
+
+- Every mark is the same thin gold line, with no fill anywhere, and it still reads strong because
+  the lines lie so close together.
+- Bundles of three or four lines cross from the corners. Down the sides, vertical lines step down
+  like organ pipes or a stepped tower.
+- The open middle is a long many-sided shape, cut out by where those steps stop.
+- Top and bottom answer each other without matching: a gridded diamond hanging from a ring above,
+  arcs fanning out like a web from a small ring below.
+- Lines end on a dot, a small ring or a turn; larger rings sit in the upper corners like rivets.
+- Mostly straight, with a few circles as stopping points.
+- It guides the eye without the path being logical: the lines lead somewhere, though no one route
+  explains why.
+
+Spectacular line work that is still Deco: it is the line itself that does the show.
+
+### 12. Teal, gold and cream flowing marble
+
+![](marble-flowing-teal-gold-cream.jpg)
+
+- Not a drawing: a close, photographic picture of a material.
+- It moves from left to right: near-black teal, turquoise and white swirls, a band of gold, then
+  cream marble with thin brown veins like cells.
+- The gold is not line or fill but light: glitter, sparks, blurred points.
+- The borders between the colours are drawn by many fine parallel wavy lines, like a contour map:
+  fine lines gather where one thing turns into the next.
+- Sharp in the middle, blurred at the edges, so focus does the leading.
+- It flows from one thing into another without a break. Order and chaos at once: it has order,
+  though it doesn't look like it.
+
+The colours are lovely, and they are not the point. The flow is: continuous, one thing becoming
+the next.
+
 ## What the pictures share
 
 Every picture plays a quiet field against a few places where things gather. The eye goes to the
@@ -155,6 +208,8 @@ What they have in common:
 - Mass, when there is any, is a field of tone or gold that is cut, ribbed or broken up.
 - Repetition and rhythm: rays, dots, steps and fans repeat evenly, and the repeat is what sparkles.
 - Layers: something faint behind, something clear in front.
+- Movement: the eye is led, by lines gathering towards a point or by one thing flowing into the
+  next, without the route having to be logical.
 
 Where they differ:
 
@@ -193,6 +248,7 @@ Ideas from the looking, not decisions:
 - The divider as engraved gold, cut through with fine lines like the card back's wings, with the
   logo's two diamonds woven into its heart, like dividers 1 and 5 of picture 9.
 - Long bands that wrap round a rounded corner, like the house.
+- Parts that flow into each other, like the marble, instead of sitting side by side.
 
 Where this went: the Art Deco skill (`.claude/skills/art-deco/SKILL.md`) and the design overview
 (`DESIGN.md`) were rewritten from this session.
