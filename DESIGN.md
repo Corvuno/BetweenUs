@@ -225,9 +225,10 @@ is judged whole, on the screen and at the moment it is used: a part works becaus
 around it, and something turned down in one place can be right in another.
 
 A round finds the idea first, and its sketches can stay coarse. The design that is kept is made to
-full finish: material, light, edges and motion, at the size it is seen on a phone. An example of
-that level of care: `.claude/keeper/references/full-finish/`; it shows how far finish goes, not what
-a design should be. A no on the idea gets a new idea, drawn from
+full finish: material, light, edges and motion, at the size it is seen on a phone. That
+level of care is a card whose paper has fibres that catch the light, whose foil edge glints and
+whose ring is pressed into the surface; it shows how far finish goes, not what a design should
+be. A no on the idea gets a new idea, drawn from
 what the part is; a no on a detail gets that detail fixed well, as part of the whole.
 
 References lend qualities, such as how lines work together or how space is left. The design is
