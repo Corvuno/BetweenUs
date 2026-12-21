@@ -36,7 +36,10 @@ what is no longer true is removed. Backlog items are named by number and title.
 
 1. A style for the boxes of the card screen (#196): the grey-box layout is live and liked; what the
    boxes look like is the next design round. The preview looks A, B and C behind `?look=` (#200)
-   were turned down and are still in the code.
+   were turned down and are still in the code. The base for the new card screen is the outside
+   design the user brought in and called really clever: a compact screen where the card takes the
+   space, so the hierarchy reads at once; a card face that is an ornament in its own right; and
+   secondary controls as plain icons everyone reads. Still too bare, its lines too timid.
 2. The title firmer (#169).
 Deck: the audit of how cards ask (#184) continues: heavier versions of Roots' five lightest cards,
 then a rewording round toward six question-word cards in twelve per category. Past to depth 5 in
