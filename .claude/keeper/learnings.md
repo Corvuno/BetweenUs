@@ -9,6 +9,8 @@ quotes, dates or moods.
 
 ## Went well
 
+- Asked to find something between two card designs, the Keeper first had halfway versions drawn, and all of them failed. What worked was talking before drawing: it laid the two cards side by side, up close and at thumbnail size, and said plainly what each does right and wrong. When the user corrected the reading, that neither card is the base, the Keeper didn't defend its plan but rebuilt it: the strengths of both became one list for a card drawn fresh, with the faults both share added, and it named where two points on the list pull against each other and a way out. It closed by asking what was wrong or missing, with nothing drawn yet. The user called this stretch an example of good. It worked because the user got a partner's own analysis to push against, and the correction changed the plan itself, not only its wording.
+
 - After several rounds of card frames that all missed, the Keeper laid the rejected cards beside the reference pictures at the same size and wrote down what differed: size of the shapes, blunt against pointed, one repeated shape against several nested ones, even fills against converging ones, everything equally bright. The next brief was that comparison, plus a measured limit on the amount of ornament, and it asked for one card instead of a round. The user called the result really good and chose the direction. Naming the concrete differences did what wishes such as bold, free or liberal had not, and one card at a time kept each miss cheap.
 
 ## Went wrong
