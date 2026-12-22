@@ -9,6 +9,8 @@ quotes, dates or moods.
 
 ## Went well
 
+- After several rounds of card frames that all missed, the Keeper laid the rejected cards beside the reference pictures at the same size and wrote down what differed: size of the shapes, blunt against pointed, one repeated shape against several nested ones, even fills against converging ones, everything equally bright. The next brief was that comparison, plus a measured limit on the amount of ornament, and it asked for one card instead of a round. The user called the result really good and chose the direction. Naming the concrete differences did what wishes such as bold, free or liberal had not, and one card at a time kept each miss cheap.
+
 ## Went wrong
 
 - Asked to make the card screen coherent around a settled card, the Keeper ran a round of four directions. Each one added a different device round the card (menu rows, rails, card edges, a crest). The user called all four random objects thrown at a screen. The round format gave four unrelated answers to a problem that needed one argued design: an inventory of the card's own parts and one quiet outside voice built only from them, each mark traceable to a part. Coherence is a system question, not a choice between styles; a round of options cannot answer it.
