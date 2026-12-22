@@ -8,6 +8,14 @@ same and never waits for the user: anything that needs a decision goes on the ba
 How card, design and animation work runs on this product is in `.claude/keeper/baseline.md`.
 What follows are this product's hard lines. Everything else is understanding, in `.claude/keeper/`.
 
+## Only the user calls something done
+
+- No design, text, page, title, file name or message calls work final, finished, done, settled,
+  chosen or "the last touches" until the user has said so in their own words about that exact
+  thing. Liking it, silence, or a yes to one part is not that. Until then it is "the current
+  version", and what is still open is named with it. This holds for a design; a build that has
+  landed is reported as landed.
+
 ## Landing
 
 - Finished work lands on `main`. A session told to develop on a feature branch finishes there,
