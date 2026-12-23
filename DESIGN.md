@@ -290,8 +290,8 @@ everywhere.
   such as "Off" or a deck's name already says how things are; the font adds that it can be pressed.
   A small arrow beside such a word belongs to the word and takes its colour.
 - *Info:* Jost. Everything that tells something and can't be pressed. A label (the category, a
-  heading, the name in front of a menu line, a number) stands in thin, widely spaced capitals; a
-  subtitle or explanation is a plain sentence, small and grey.
+  heading) stands in thin, widely spaced capitals; the name of a setting stands in normal letters; a
+  subtitle or explanation is a plain sentence, small and grey, and a number looks the same.
 
 Press and info are both capitals, so weight and spacing together keep them apart: thick and close
 against thin and wide. The title is a logo in Poiret One, and nothing else uses its letters. In order
