@@ -12,10 +12,16 @@ typography:
   question:
     fontFamily: "Bodoni Moda, serif"
     fontStyle: italic
-  category-header:
-    fontFamily: "Jost, sans-serif"
-    fontWeight: 600
+  press:
+    fontFamily: "Federo, sans-serif"
     textTransform: uppercase
+    letterSpacing: "0.06em"
+  label:
+    fontFamily: "Jost, sans-serif"
+    textTransform: uppercase
+    letterSpacing: "0.14em to 0.28em"
+  subtitle:
+    fontFamily: "Jost, sans-serif"
 ---
 
 # Between Us: design
@@ -274,9 +280,22 @@ morning. The question comes across first, and then it is pretty.
 colours carry meaning: the deck's colour shows the deck being played, outside the card's face; the
 category's colour shows only on the card's face. The card's back has colours of its own.
 
-**Type.** The title is Poiret One, the question Bodoni Moda, and the category header sits above
-the question. The other fonts are Federo and Jost. In order of size: the title, the question, the
-category, then the rest.
+**Type.** Each font has one job on every screen, so a player learns it once and can trust it
+everywhere.
+
+- *Question:* Bodoni Moda italic. Only the question on a card, wherever that question appears. It is
+  what the game is about, so nothing else wears its letters.
+- *Press:* Federo capitals, drawn thicker than the font comes and set close together. Only what can
+  be pressed: the deck's name, Next, a word that switches or opens something, a deck to pick. A word
+  such as "Off" or a deck's name already says how things are; the font adds that it can be pressed.
+- *Info:* Jost. Everything that tells something and can't be pressed. A label (the category, a
+  heading, the name in front of a menu line, a number) stands in thin, widely spaced capitals; a
+  subtitle or explanation is a plain sentence, small and grey.
+
+Press and info are both capitals, so weight and spacing together keep them apart: thick and close
+against thin and wide. The title is a logo in Poiret One, and nothing else uses its letters. In order
+of size: the title, the question, the category, then the rest. The new card screen is drawn this way;
+the live app still mixes its fonts, as `DESIGN-SYSTEM.md` lists.
 
 **Layout.** Composed around the question. On a computer the card is the largest thing; on a phone
 it is a card in the middle. Nothing floats: the card is tied into the screen around it. Its shape is a real playing card's,
