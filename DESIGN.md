@@ -19,7 +19,7 @@ typography:
   label:
     fontFamily: "Jost, sans-serif"
     textTransform: uppercase
-    letterSpacing: "0.14em to 0.28em"
+    letterSpacing: "0.28em"
   subtitle:
     fontFamily: "Jost, sans-serif"
 ---
