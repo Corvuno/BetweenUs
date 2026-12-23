@@ -288,6 +288,7 @@ everywhere.
 - *Press:* Federo capitals, drawn thicker than the font comes and set close together. Only what can
   be pressed: the deck's name, Next, a word that switches or opens something, a deck to pick. A word
   such as "Off" or a deck's name already says how things are; the font adds that it can be pressed.
+  A small arrow beside such a word belongs to the word and takes its colour.
 - *Info:* Jost. Everything that tells something and can't be pressed. A label (the category, a
   heading, the name in front of a menu line, a number) stands in thin, widely spaced capitals; a
   subtitle or explanation is a plain sentence, small and grey.
