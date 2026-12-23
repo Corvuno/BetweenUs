@@ -187,7 +187,7 @@ hand's questions, and what to do next at the end of a hand.
 How to play round the table. _[screen · around]_
 1. **What this is, Ways to play, and a way to close it.**
 2. **The opening line**: "This isn't a quiz. It's a door, left slightly open."
-3. **Seven ways to play**, each with its name, a few lines on how it goes and a picture of it:
-   Round the table, Ask someone, Pass the deck, Both of you, Choose your card, One follow-up, On
+3. **Six ways to play**, each with its name, a few lines on how it goes and a picture of it:
+   Round the table, Ask someone, Pass the deck, Both of you, Choose your card, On
    your own.
 4. **Two closing lines**: invent your own; no winners, no right answers.

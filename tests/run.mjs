@@ -1261,7 +1261,7 @@ async function run() {
     await page.locator('#btnWays').click();
     await page.waitForTimeout(700);
     const w = await page.evaluate(() => ({ open: document.getElementById('helpDrawer').classList.contains('open'), tiles: document.querySelectorAll('#helpDrawer .hp-tile').length, party: document.getElementById('partyOverlay').classList.contains('open'), drawn: state.currentIndex }));
-    assert(w.open && w.tiles === 7 && !w.party && w.drawn === -1, `Ways to play did not open the Menu's sheet, or a card was drawn: ${JSON.stringify(w)}`);
+    assert(w.open && w.tiles === 6 && !w.party && w.drawn === -1, `Ways to play did not open the Menu's sheet, or a card was drawn: ${JSON.stringify(w)}`);
     await page.evaluate(() => closeAllDrawers());
     await page.waitForTimeout(600);
     assert(await page.evaluate(() => !document.getElementById('helpDrawer').classList.contains('open') && state.currentIndex === -1), 'closing the ways to play did not return to the start screen');
@@ -3865,7 +3865,7 @@ async function run() {
     try {
       const hintShown = () => pg.evaluate(() => getComputedStyle(document.querySelector('#menuDrawer .menu-hint')).visibility !== 'hidden');
       await openPhoneMenu(pg);
-      assert(await hintShown() && /seven ways round the table/.test(await pg.locator('#menuDrawer .menu-hint').textContent()), 'the hint is not there at first');
+      assert(await hintShown() && /six ways round the table/.test(await pg.locator('#menuDrawer .menu-hint').textContent()), 'the hint is not there at first');
       await pg.locator('#d-help').click(); await pg.mouse.move(1, 1); await pg.waitForTimeout(1600);   // the pause after letting go, then about a second of fading and folding
       assert(await pg.evaluate(() => document.getElementById('helpDrawer').classList.contains('open')), 'Ways to play did not open');
       await pg.evaluate(() => closeAllDrawers());
@@ -4026,7 +4026,7 @@ async function run() {
         const ways = await place('btnWays');
         assert(ways.shown && !(await place('btnParty')).shown && !(await place('btnSave')).shown, `${name}: Ways to play is not alone in the place before the first card`);
         const h0 = await hintOf();
-        assert(/seven ways round the table/.test(h0.text) && h0.vis === 'visible' && (wide ? h0.op === 0 : h0.op === 1), `${name}: first-visit hint wrong: ${JSON.stringify(h0)}`);
+        assert(/six ways round the table/.test(h0.text) && h0.vis === 'visible' && (wide ? h0.op === 0 : h0.op === 1), `${name}: first-visit hint wrong: ${JSON.stringify(h0)}`);
         if (wide) {
           await pg.locator('#btnWays').hover(); await pg.waitForTimeout(400);
           assert((await hintOf()).op === 1, 'computer: the hint does not show on hover');

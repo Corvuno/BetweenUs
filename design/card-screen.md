@@ -68,7 +68,7 @@ The computer layout (`html.pc`: see the script at the top of `between-us.html`).
 The start screen, and after Start over until a card is drawn: Ways to play (`#btnWays`, no icon)
 takes Spotlight's place, same slot and style, so nothing moves when the word changes
 (`body.before-first-card` swaps it with Spotlight; the icon-less word keeps Spotlight's box height
-on a computer). It opens the Menu's Ways to play sheet. Its hint is the Menu's "seven ways round
+on a computer). It opens the Menu's Ways to play sheet. Its hint is the Menu's "six ways round
 the table", retired after the first tap (`HINTS.waysWord`, `hint-ways-word-taught`), on a computer
 on hover. Spotlight has no ways-to-play view.
 

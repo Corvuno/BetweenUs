@@ -1,7 +1,7 @@
 # How to play — archive
 
 Archived 2026-10-14 from the How to play panel, kept so it can be rewritten later.
-The panel is now "Ways to play" and keeps only: the opening line, the seven ways, the note under them, and the closing line.
+The panel is now "Ways to play" and keeps only: the opening line, the six ways, the note under them, and the closing line.
 
 Each part has the raw HTML (nothing lost, SVG illustrations included) and a plain-text reading copy (illustrations shown as [illustration: …] from their aria-labels).
 
