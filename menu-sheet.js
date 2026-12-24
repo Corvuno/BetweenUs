@@ -56,7 +56,7 @@ function menuHTML() {
     + menuItem('Favourites', 'The ones you starred.', { to: 'favourites', count: state.favourites.length })
     + menuItem(saved ? 'Saved' : 'Save', drawn ? 'Find it again in Played.' : 'Once a card is drawn.', { act: 'save', off: !drawn, done: saved && drawn > 0 })
     + menuItem('Start over', touched ? 'All cards back, new list.' : 'Every card is still in.', { act: 'startOver', off: !touched });
-  const pause = state.intermezzo ? 'On: a pause after each hand.' : 'Off: hands run on.', dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', pause, { act: 'intermezzo' }) : '';
+  const pause = state.intermezzo ? 'On: a pause after each arc.' : 'Off: arcs run on.', dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', pause, { act: 'intermezzo' }) : '';
   return `${sheetHead('Menu')}<div class="scroll"><div class="leaf">${BG}<div class="items">${items}</div></div><div class="dark"><h3 class="label">How it works</h3><div class="items two">${menuItem('Ways to play', 'Six ways round the table.', { to: 'ways' })}${menuItem('Show hints again', 'The small tips, once more.', { act: 'hints' })}${dev}</div></div></div>`;
 }
 

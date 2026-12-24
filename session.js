@@ -25,7 +25,8 @@ function serializeSession() {
   return {
     deckIds: state.visibleDeck.map(c=>c.id),
     fullDeckIds: state.fullDeck.map(c=>c.id),
-    position: state.currentIndex, toggles:[...state.activeToggles],
+    pastIds: state.pastHands.map(hand => hand.map(c => c.id)),
+    position: state.currentIndex, reached: state.reachedIdx, toggles:[...state.activeToggles],
     safeMode: state.safeMode, randomMode: state.randomMode, cardLimit: state.cardLimit,
     activePreset: state.activePreset,
     sessionLog: window.LOG_PERSIST ? state.sessionLog : undefined,
@@ -101,7 +102,9 @@ function restoreSessionData(data) {
     state.visibleDeck=hand.cards;
     state.fullDeck=liveHand(data.fullDeckIds ?? data.fullDeckQuestions ?? data.deckIds ?? data.deckQuestions ?? []).cards;
     state.currentIndex=hand.position;
-    state.reachedIdx=state.currentIndex;
+    state.reachedIdx=Math.max(state.currentIndex, liveHand(data.deckIds ?? [], data.reached).position);
+    state.pastHands = (Array.isArray(data.pastIds) ? data.pastIds : []).map(ids => liveHand(ids).cards).filter(cards => cards.length);
+    lookingBack = null;
     closePicker();
     dropBroughtBack();
     startCovered = false;

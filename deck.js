@@ -146,12 +146,19 @@ function setIntermezzo(on) {
 }
 loadIntermezzoSwitch();
 
-/* Arc has no All: arriving in Arc with All picked (switched over from Wild,
-   a saved session, a profile default) lands on 20. Colbert / The 36 played
-   alone still run their whole list, and give the old number back after. */
+/* The number of cards is the length of an arc. A game saved with every card in one hand lands on 20.
+   Colbert / The 36 played alone run their whole list, and give the old number back after. */
 const ARC_ALL_FALLBACK = 20;
 function _arcLimit() {
   if (state.randomMode === 'arc' && state.cardLimit === null && !orderedSoloLevel()) state.cardLimit = ARC_ALL_FALLBACK;
+}
+
+/* How many cards are drawn up at a time. Random has no arc to fill, so it goes on in runs of five and shows none of it. */
+const _handSize = () => (state.randomMode === 'arc' ? state.cardLimit : RUN);
+
+/* The cards drawn from this hand join the ones Back can reach. */
+function keepDrawn(cards = state.visibleDeck.slice(0, state.reachedIdx + 1)) {
+  if (cards.length) state.pastHands.push(cards);
 }
 
 /* A fresh hand for the selection and settings as they are, nothing drawn yet. State only: whoever
@@ -176,22 +183,36 @@ function initDeck() {
   state.visibleDeck = sliceVisibleDeck(state.fullDeck, state.drawUnseen);
 }
 
+/* What a fresh hand brings after `drawn` cards already on the way through it. `cut`: the hand it replaces had cards left. */
+function _stillToCome(fresh, drawn, cut) {
+  if (orderedSoloLevel()) return fresh;
+  const rest = fresh.slice(drawn);
+  if (rest.length || !cut || state.randomMode !== 'arc') return rest;
+  return fresh.filter(c => c.level !== WILDCARD_LEVEL).slice(-1);
+}
+
 /* The deck or a setting changed. Before the first card that is simply another hand. With a card on the table
-   that card stays, with the ones before it, and what is still to come is drawn the new way: the fresh hand
-   fills the places after it. A fixed set plays from its own first card, so there only the card on the table
-   stays in front of it. Three options that were up are offered again from the new selection. */
+   that card stays, with every card drawn so far, and what is still to come is drawn the new way: the fresh hand
+   fills the places after them. An arc made shorter than what is already drawn still gets the card it ends on.
+   A fixed set plays from its own first card, so there only the card on the table stays in front of it. Three
+   options that were up are offered again from the new selection. */
 function rebuildHand() {
-  if (startCovered) { startCovered = false; state.currentIndex = -1; }   // a hand from the last visit still waiting under the start card gives way
-  const played = state.visibleDeck.slice(0, state.currentIndex + 1), at = Math.min(state.currentIndex, state.visibleDeck.length - 1);
+  if (startCovered) {   // a hand from the last visit still waiting under the start card gives way
+    startCovered = false;
+    keepDrawn();
+    state.currentIndex = -1;
+  }
+  const played = state.visibleDeck.slice(0, state.reachedIdx + 1), at = Math.min(state.currentIndex, state.visibleDeck.length - 1), cut = played.length < state.visibleDeck.length;
   const offering = state.pickerOpen, wasFixed = state.colbertPrevLimit !== null;
   const logged = new Set(state.loggedQuestions), starred = new Set(state.handStarred);
   dropBroughtBack();
   initDeck();
   if (at >= 0) {
-    const kept = wasFixed || orderedSoloLevel() ? played.slice(-1) : played, ids = new Set(kept.map(c => c.id));
-    const fresh = state.visibleDeck.filter(c => !ids.has(c.id));
-    state.visibleDeck = [...kept, ...(orderedSoloLevel() ? fresh : fresh.slice(kept.length))];
-    state.currentIndex = state.reachedIdx = kept.length - 1;
+    const alone = wasFixed || !!orderedSoloLevel(), kept = alone ? [played[at]] : played, ids = new Set(kept.map(c => c.id));
+    if (alone) keepDrawn(played.filter((c, i) => i !== at));
+    state.visibleDeck = [...kept, ..._stillToCome(state.visibleDeck.filter(c => !ids.has(c.id)), kept.length, cut)];
+    state.currentIndex = alone ? 0 : at;
+    state.reachedIdx = kept.length - 1;
     state.loggedQuestions = logged;
     state.handStarred = starred;
   }
@@ -362,24 +383,22 @@ function _unseenFirst(cards){
   let eligible = unseenCards.filter(c => !_sittingOut(c));
   if (!eligible.length) eligible = unseenCards;
   const eligSet = new Set(eligible);
-  const size = state.cardLimit ?? eligible.length;
+  const size = _handSize();
   const fresh = state.randomMode === 'arc'
     ? _arcRuns(orderUnseen(eligible, cards), size)
     : _spreadRuns(orderUnseen(eligible, cards), size, false);
   const used  = shuffle(cards.filter(c => !eligSet.has(c)));
   return {deck: fresh.concat(used), unseen: fresh.length};
 }
-/* The hand: the first N unseen cards in draw order (N = the limit, or every
-   unseen card for All); fewer only when fewer unseen cards are left. */
+/* The hand: the first unseen cards in draw order; fewer only when fewer unseen cards are left. */
 function _sliceDraw(deck, unseen){
-  const n = state.cardLimit === null ? unseen : Math.min(unseen, state.cardLimit);
-  const hand = deck.slice(0, n);
+  const hand = deck.slice(0, Math.min(unseen, _handSize()));
   return state.randomMode === 'arc' ? _arcHand(hand) : hand;
 }
 
-/* Arc: every Arc hand, 5, 10 or 20, is one arc on the
-   same curve, set in shares of the hand rather than fixed counts, so the
-   three sizes always have the same feel. The hand of five is the model: an
+/* Arc: every Arc hand, from 5 to 30 cards, is one arc on the
+   same curve, set in shares of the hand rather than fixed counts, so every
+   length has the same feel. The hand of five is the model: an
    easy climb, a short deep stretch, then a quicker way back down.
      climb  about half the hand: from the lightest selected depth upwards,
             never reaching the deepest
@@ -495,13 +514,6 @@ function _arcHand(hand){
   return hand;
 }
 
-// How many cards a hand has: null is every card.
-function setCardLimit(limit) {
-  state.cardLimit = limit;
-  rebuildHand();
-}
-
-
 // ── ?Q= TEST DECK ─────────────────────────────────────────────────────────
 // Test/demo link: ?Q=214,friendship-7,the36-5 (or ?q=, any case) renders exactly those cards, in that order,
 // as the whole hand — instead of the normal random draw — so a specific card can be pulled up or shown to
@@ -561,14 +573,16 @@ function _nextCardBase() {
 function prevCard() {
   if (startCovered) return;   // the opening start card waits for a tap forward
   if (dismissBroughtBack()) return;   // Back from a card brought back from Played or Favourites: the hand's own view
+  if (!canGoBack()) return;
+  if (lookingBack) { lookBack(); return; }
   /* Three options on screen: Back leaves them (no pick, nothing sits out) and is the card behind them again.
-     On the first card of a hand there is no card behind the options: they stay. */
-  if (state.pickerOpen) { if (state.currentIndex >= 0) { closePicker(); refresh(); } return; }
+     On the first card of an arc that card lies in the arc before it, and the options wait. */
+  if (state.pickerOpen && state.currentIndex >= 0) { closePicker(); refresh(); return; }
   if (state.currentIndex > 0) {
     state.currentIndex--;
     autoSaveSession();
     refresh();
-  }
+  } else lookBack();
 }
 
 // Pure: given the current state, decide what a "next" press should do. No
@@ -605,6 +619,8 @@ function drawStep(step) {
 /* Same settings, next hand, drawn straight into its first card. With Three on that first card is offered as
    three like every other step. */
 function startNewHand() {
+  keepDrawn();
+  lookingBack = null;
   initDeck();
   drawFirstCard();
 }
@@ -637,6 +653,7 @@ function nextCard() {
   if (performance.now() < _nextLockedUntil) return;
   if (uncoverStart()) { _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw; return; }   // the opening start card lifts, nothing is drawn
   dropBroughtBack();   // Next carries on the hand where it was
+  if (lookingBack) { _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw; lookForward(); return; }
   const action = decideNextCardAction();
   _nextLockedUntil = performance.now() + (action.type === 'advance' && action.wasAtEnd ? NEXT_GUARD_MS.pause : NEXT_GUARD_MS.draw);
   switch (action.type) {
@@ -797,7 +814,7 @@ function closePicker() {
 function setThree(on, { later = false } = {}) {
   if (on === pickMode || FIXED_SEQ_PRESETS.includes(state.activePreset)) return;
   pickMode = on;
-  if (on && !later && state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
+  if (on && !later && !lookingBack && state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
     uncoverStart();
     dropBroughtBack();
     _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw;

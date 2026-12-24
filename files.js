@@ -65,7 +65,8 @@ function openListFile(text) {
   if (!imported.length) return false;
   keepCurrentGame();
   setActiveSessionId('');
-  Object.assign(state, { sessionLog: imported, seenFrom: 0, loggedQuestions: new Set(imported.map(c => c.id).filter(Number.isInteger)) });
+  lookingBack = null;
+  Object.assign(state, { pastHands: [], sessionLog: imported, seenFrom: 0, loggedQuestions: new Set(imported.map(c => c.id).filter(Number.isInteger)) });
   return true;
 }
 /** @param {() => void} opened  what to do once a file is open */
@@ -87,7 +88,8 @@ function chooseGameFile(opened) {
 function startOver() {
   const was = { session: restorableSession(), log: state.sessionLog, activeSessionId: state.activeSessionId, handStarred: new Set(state.handStarred) };
   setActiveSessionId('');
-  Object.assign(state, { sessionLog: [], seenFrom: 0 });
+  Object.assign(state, { sessionLog: [], seenFrom: 0, pastHands: [] });
+  lookingBack = null;
   state.skippedSeen.clear();
   dropBroughtBack();
   startCovered = false;

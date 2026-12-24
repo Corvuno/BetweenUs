@@ -261,7 +261,7 @@ svg { display: block; overflow: visible; }
 .cat.on i::after { opacity: 1; }
 
 .leaf.up .label { position: relative; padding-top: .21rem; }
-.leaf.up > .label, .leaf.up > .sets { transition: opacity .2s; }
+.leaf.up > .label, .leaf.up > .sets { transition: opacity .2s, padding .24s; }
 .leaf.up.no > .label, .leaf.up.no > .sets { opacity: 0; }
 .phone .sets { position: relative; padding: .16rem var(--m) 0; }
 .phone .set { height: .56rem; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; }
@@ -273,7 +273,12 @@ svg { display: block; overflow: visible; }
 .opts button::after { content: ''; position: absolute; left: .12rem; right: .13rem; bottom: .11rem; height: .015rem; background: var(--bright); opacity: 0; transition: opacity .2s; }
 .opts [aria-pressed="true"] { color: var(--bright); }
 .opts [aria-pressed="true"]::after { opacity: 1; }
-.phone .lean .opts { margin-right: -.08em; }
+.phone :is(.lean, .length) .opts { margin-right: -.08em; }
+.length .end { min-width: 1.25em; text-align: right; }
+.phone .length .end { align-self: baseline; }
+.phone .length { transition: height .24s, opacity .2s; }
+.phone .length.gone { height: 0; opacity: 0; overflow: hidden; }
+.phone .sets.room { padding-bottom: .56rem; }
 .end { color: var(--stone); }
 .end.on { color: var(--bright); }
 .stops { position: relative; width: 1.2rem; height: .18rem; margin: 0 .16rem; }
@@ -319,7 +324,7 @@ svg { display: block; overflow: visible; }
 .more .what { --to: 34px; }
 .desk .page--deck .sh-foot { padding: 0 var(--m); }
 .desk .page--deck .sh-foot > .label { position: relative; padding-top: .22rem; }
-.desk .sets { position: relative; display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; column-gap: .12rem; padding-top: .09rem; transition: opacity .2s; }
+.desk .sets { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; column-gap: .12rem; padding-top: .09rem; transition: opacity .2s; }
 .desk .sets.no, .desk .sh-foot:has(.sets.no) > .label { opacity: .3; }
 .desk .set { text-align: center; }
 .desk .set .sn { display: block; }
@@ -329,6 +334,7 @@ svg { display: block; overflow: visible; }
 .desk .opts button { height: .28rem; min-width: .28rem; margin: 0; padding: 0 .08rem; }
 .desk .opts button::after { left: .08rem; right: .09rem; bottom: .02rem; }
 .desk .stops { width: .72rem; height: .22rem; margin: 0 .11rem; }
+.desk .length.gone { display: none; }
 .desk .stops input { top: -.05rem; height: .32rem; }
 .desk .select { height: .5rem; }
 .desk .select button { height: .36rem; }

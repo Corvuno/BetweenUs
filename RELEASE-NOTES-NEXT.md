@@ -14,4 +14,5 @@ Rules:
 - The size label line ("**Medium update.**") is added by the script.
 -->
 
+- Back now goes all the way to the first card of the game, and you choose how long an arc is, from 5 to 30 cards.
 - Smaller fixes throughout.

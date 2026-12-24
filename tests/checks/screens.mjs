@@ -45,15 +45,49 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   });
 
   check('past the last card the next hand runs on, and Played keeps every card', {}, async page => {
-    await page.evaluate(() => setCardLimit(5));
+    await page.evaluate(() => { state.cardLimit = 5; rebuildHand(); });
     const hand = await page.evaluate(() => state.handNo);
     for (let i = 0; i < 6; i++) await next(page);
     const r = await page.evaluate(() => ({ hand: state.handNo, at: state.currentIndex, played: state.sessionLog.length, kind: tableView().kind }));
     assert(r.hand === hand + 1 && r.at === 0 && r.played === 6 && r.kind === 'card', JSON.stringify(r));
   });
 
+  const shown = page => page.evaluate(() => shownCard()?.id ?? tableView().kind);
+  check('Back goes through every arc to the first card of the game, and Next walks forward again before drawing', {}, async page => {
+    const drawn = [];
+    for (let i = 0; i < 12; i++) { await next(page); drawn.push(await shown(page)); }
+    const back = [drawn.at(-1)];
+    while (await page.evaluate(() => canGoBack())) { await page.keyboard.press('ArrowLeft'); back.unshift(await shown(page)); }
+    assert(back.join() === drawn.join(), `back: ${back} drawn: ${drawn}`);
+    assert(await page.evaluate(() => document.getElementById('count').getAttribute('aria-label')) === 'Card 1 of 5', 'the counter is not on the first arc');
+    await page.reopen(); await next(page);
+    assert(await shown(page) === drawn[10] && await page.evaluate(() => canGoBack()), 'the way back was lost on a reload');
+    for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowLeft');
+    const forward = [await shown(page)];
+    while (await page.evaluate(() => !!lookingBack || state.currentIndex < state.reachedIdx)) { await next(page); forward.push(await shown(page)); }
+    assert(forward.join() === drawn.slice(5).join() && await page.evaluate(() => state.sessionLog.length) === 12, `forward: ${forward}`);
+    await next(page); assert(await page.evaluate(() => state.sessionLog.length) === 13, 'Next did not draw a new card');
+  });
+
+  check('Back from the first three of a new arc shows the card before it, and Next brings the same three back', {}, async page => {
+    await page.evaluate(() => { state.cardLimit = 5; rebuildHand(); });
+    for (let i = 0; i < 5; i++) await next(page);
+    const last = await shown(page);
+    await page.evaluate(() => setThree(true, { later: true })); await next(page);
+    const three = await page.evaluate(() => tableView().key);
+    await page.keyboard.press('ArrowLeft'); assert(await shown(page) === last, 'Back stayed on the three');
+    await next(page); assert(await page.evaluate(() => tableView().key) === three, 'other questions came up');
+  });
+
+  check('Random counts the cards that have been, with no end', {}, async page => {
+    await page.evaluate(() => setShuffle('wild'));
+    for (let i = 0; i < 7; i++) await next(page);
+    const r = await page.evaluate(() => [document.getElementById('count').getAttribute('aria-label'), document.querySelectorAll('#count path[stroke-width=".9"]').length].join());
+    assert(r === 'Card 7,0', r);
+  });
+
   check('with the pause on, a hand ends in one, and one press starts the next', { query: '?profile=editor' }, async page => {
-    await page.evaluate(() => { setIntermezzo(true); setCardLimit(5); });
+    await page.evaluate(() => { setIntermezzo(true); state.cardLimit = 5; rebuildHand(); });
     for (let i = 0; i < 6; i++) await next(page);
     assert(await kind(page) === 'pause', `after the last card: ${await kind(page)}`);
     await next(page);
@@ -61,7 +95,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   });
 
   check('a double press draws one card, and the tail of one never runs through the pause', { guard: true, query: '?profile=editor' }, async page => {
-    await page.evaluate(() => { setIntermezzo(true); setCardLimit(5); });
+    await page.evaluate(() => { setIntermezzo(true); state.cardLimit = 5; rebuildHand(); });
     for (let n = 1; n <= 5; n++) { await page.locator('#btnNext').dblclick(); assert(await at(page) === n, `press ${n} came to card ${await at(page)}`); await page.waitForTimeout(560); }
     await page.locator('#btnNext').dblclick(); await page.waitForTimeout(600); await next(page);
     assert(await kind(page) === 'pause', 'a press as the pause came in went on');

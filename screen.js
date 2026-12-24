@@ -255,13 +255,29 @@ function renderDeckWords() {
 }
 function measureDeckWords() { deckWordsWidth = Math.max(134, $('deckLine').offsetWidth / G.t, $('btnDeck').firstElementChild.offsetWidth / G.t); }
 
-function renderCounter(view) {
-  const total = state.visibleDeck.length || state.cardLimit || 10;
+/* What the counter counts: the arc or fixed set the card on the table belongs to. Random has no end to count to, so
+   there it is every card drawn in the game, and it flows on. */
+const counterFlows = () => state.randomMode !== 'arc' && !orderedSoloLevel() && !state.queryDeckActive;
+function counted(view) {
   let at = state.currentIndex;
   if (view.kind === 'three') at = state.pickOptions.step;
   else if (view.kind === 'start' || view.kind === 'none') at = -1;
-  $('count').innerHTML = counterSvg(total, at, i => cardColour(state.visibleDeck[i]), view.kind === 'card' && hasCurrentCard() ? cardColour(state.visibleDeck[at]) : INK.light);
-  $('count').setAttribute('aria-label', at < 0 ? `${total} cards` : `Card ${Math.min(at + 1, total)} of ${total}`);
+  if (!counterFlows()) {
+    if (lookingBack) return { cards: state.pastHands[lookingBack.hand], at: lookingBack.place };
+    return { cards: state.visibleDeck, at };
+  }
+  const before = lookingBack ? state.pastHands.slice(0, lookingBack.hand) : state.pastHands;
+  if (lookingBack) at = lookingBack.place;
+  return { cards: [...state.pastHands.flat(), ...state.visibleDeck.slice(0, state.reachedIdx + 1)], at: at < 0 ? at : at + before.flat().length };
+}
+function counterWords(at, total) {
+  if (counterFlows()) return at < 0 ? 'No card yet' : `Card ${at + 1}`;
+  return at < 0 ? `${total} cards` : `Card ${Math.min(at + 1, total)} of ${total}`;
+}
+function renderCounter(view) {
+  const { cards, at } = counted(view), total = counterFlows() ? Math.max(cards.length, at + 1, 1) : cards.length || state.cardLimit;
+  $('count').innerHTML = counterSvg(total, at, i => cardColour(cards[i]), view.kind === 'card' && cards[at] ? cardColour(cards[at]) : INK.light);
+  $('count').setAttribute('aria-label', counterWords(at, total));
   sizeCounter();
 }
 function sizeCounter() {

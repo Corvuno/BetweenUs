@@ -19,13 +19,14 @@ const state = {
   safeMode: false,
   spiceMode: SPICE_MODE,  // dev version: After Dark cards come up about one time in three once it is open (deck.js)
   randomMode: window.DEFAULT_SHUFFLE || 'wild',
-  cardLimit: (window.DEFAULT_LIMIT === 0 ? null : (window.DEFAULT_LIMIT || 5)),
+  cardLimit: window.DEFAULT_LIMIT || 5,   // cards in an arc; null while a fixed set plays its whole list
   wildcards: true,        // the Wildcards switch in The Deck (deck.js reads and remembers it)
   intermezzo: false,      // dev version only: a pause after each hand instead of straight on into the next (deck.js)
   fullDeck: [],
   visibleDeck: [],
   drawUnseen: undefined,  // how many of fullDeck this session hasn't shown yet; set by buildFullDeck()
   currentIndex: -1,
+  pastHands: [],                // the cards drawn in each earlier hand of this game, oldest first: where Back goes past this hand's first card
   sessionLog: [],               // {id, level, question} per card drawn
   seenFrom: 0,                  // index into sessionLog: cards logged from here on count as "seen" this pass (a fresh pass moves it to the end; the log itself is never wiped)
   loggedQuestions: new Set(),   // question numbers; per-round guard against duplicate log entries

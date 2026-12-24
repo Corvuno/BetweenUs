@@ -6,10 +6,10 @@
 const DECK_ORDER = ['open', 'balanced', 'newpeople', 'work', 'friends', 'latenight', 'dating', 'partner', 'family_p', 'solo'];
 const FIXED_INK = '#d9cfbb';                 // Fixed Sets, while one plays
 const NAME_LIFT = .12;                       // a category's name stands a little lighter than its line
-const HAND_SIZES = [5, 10, 20, null];        // null: all of them, which an Arc never plays
+const ARC_SIZES = [5, 10, 15, 20, 25, 30];   // how many cards an Arc takes, the stops of the Cards slider
 const KEEP_ROW = 32;                         // the height of the row a deck outside the ten gets on a phone
 
-const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, leanTimer: 0, saved: null };
+const deckPage = { open: new Set(), row: false, hadArc: false, col: 157, right: 334.5, pointY: null, restTimer: 0, saved: null };
 
 function timeOfDay(hour = new Date().getHours()) {
   if (hour >= 5 && hour < 12) return 'morning';
@@ -63,19 +63,31 @@ const chapters = () => chaptersShown().map(chapterHTML).join('') + wildcardsHTML
 // ── How you play ──
 const setting = (name, options, say) => `<div class="set" role="group" aria-label="${name}"><span class="sn">${name}</span>${DOTS}<div class="opts">${options.map(([word, act, value, on]) => `<button type="button" class="list" data-do="${act}" data-v="${value}" aria-pressed="${on}">${word}</button>`).join('')}</div><p class="say">${say}</p></div>`;
 const offOn = (act, on) => [['Off', act, 0, !on], ['On', act, 1, on]];
+// A row of stops under a finger: `look` gives each one's class, the slider over them does the moving.
+const stopsHTML = (count, look, input) => `<span class="stops">${Array.from({ length: count }, (_, i) => `<i class="${look(i)}" style="left:${n2(100 * i / (count - 1))}%"></i>`).join('')}<input type="range" step="1" ${input}></span>`;
+const arcStop = () => Math.max(0, ARC_SIZES.filter(n => n <= (state.cardLimit ?? state.colbertPrevLimit)).length - 1);
+function arcLengthHTML(arc) {
+  const at = arcStop(), size = ARC_SIZES[at];
+  const look = i => {
+    if (i === at) return 'at';
+    return i < at ? 'lit' : '';
+  };
+  return `<div class="set length${arc ? '' : ' gone'}" role="group" aria-label="Cards" ${arc ? '' : 'inert'}><span class="sn">Cards</span><span class="gap"></span><div class="opts">${stopsHTML(ARC_SIZES.length, look, `data-sets="cards" min="0" max="${ARC_SIZES.length - 1}" value="${at}" aria-label="How many cards an arc takes" aria-valuetext="${size}"`)}<span class="list end on">${size}</span></div><p class="say">How many cards that takes.</p></div>`;
+}
 function leanHTML() {
   const at = Math.round(intentFocus * LEAN_STEPS);
-  const stops = Array.from({ length: 2 * LEAN_STEPS + 1 }, (_, i) => {
+  const look = i => {
     const step = i - LEAN_STEPS, lit = at > 0 ? step > 0 && step < at : step < 0 && step > at;
-    return `<i class="${step ? '' : 'zero'}${step === at ? ' at' : ''}${lit && step !== at ? ' lit' : ''}" style="left:${i * 12.5}%"></i>`;
-  }).join('');
-  return `<div class="set lean" role="group" aria-label="About"><span class="sn">About</span><span class="gap"></span><div class="opts"><span class="list end${at < 0 ? ' on' : ''}">You</span><span class="stops">${stops}<input type="range" min="${-LEAN_STEPS}" max="${LEAN_STEPS}" step="1" value="${at}" aria-label="Who the questions are about, from you to the two of you"></span><span class="list end${at > 0 ? ' on' : ''}">Us</span></div><p class="say">The one answering, or the two of you.</p></div>`;
+    return `${step ? '' : 'zero'}${step === at ? ' at' : ''}${lit ? ' lit' : ''}`;
+  };
+  return `<div class="set lean" role="group" aria-label="About"><span class="sn">About</span><span class="gap"></span><div class="opts"><span class="list end${at < 0 ? ' on' : ''}">You</span>${stopsHTML(2 * LEAN_STEPS + 1, look, `data-sets="lean" min="${-LEAN_STEPS}" max="${LEAN_STEPS}" value="${at}" aria-label="Who the questions are about, from you to the two of you"`)}<span class="list end${at > 0 ? ' on' : ''}">Us</span></div><p class="say">The one answering, or the two of you.</p></div>`;
 }
 function settingsHTML() {
-  const arc = state.randomMode === 'arc', sizes = arc ? HAND_SIZES.filter(Boolean) : HAND_SIZES;
-  return `<div class="sets${isFixedSet() ? ' no' : ''}" ${isFixedSet() ? 'inert' : ''}>`
+  const arc = state.randomMode === 'arc';
+  deckPage.hadArc ||= arc;   // on a phone the room Cards leaves in Random goes to the foot, so nothing under the finger shifts
+  return `<div class="sets${isFixedSet() ? ' no' : ''}${!arc && deckPage.hadArc ? ' room' : ''}" ${isFixedSet() ? 'inert' : ''}>`
     + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], 'Goes deeper, then comes back up.')
-    + setting('Cards', sizes.map(n => [n ?? 'All', 'cards', n ?? '', state.cardLimit === n]), 'How many before a pause.')
+    + arcLengthHTML(arc)
     + setting('Three', offOn('three', pickMode), 'Pick one of three questions.')
     + setting('Twist', offOn('twist', twistOn), 'Same question, new angle.') + leanHTML() + '</div>';
 }
@@ -97,7 +109,8 @@ function deckHTML() {
 // ── Place ── on the desk everything but the chapters is always in view: in a lower window the settings' sentences go
 // first, then the two headings, and the rows of the list stand closer.
 function placeDeck(el) {
-  el.querySelector('input').value = String(Math.round(intentFocus * LEAN_STEPS));   // once touched, a slider no longer follows its attribute
+  // once touched, a slider no longer follows its attribute
+  el.querySelectorAll('input[type="range"]').forEach((/** @type {HTMLInputElement} */ range) => { range.value = range.getAttribute('value'); });
   const s = sheet.s, bgs = el.querySelectorAll('.bg');
   if (!onDesk()) {
     const [leaf, up] = el.querySelectorAll('.leaf');
@@ -168,7 +181,7 @@ function showFold(button) {
 PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
-  opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
+  opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = deckPage.hadArc = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
   closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
   acts: {
     pick: d => {
@@ -193,29 +206,28 @@ PAGES.deck = {
     },
     foldAll: () => { const open = !allOpen(); chaptersShown().forEach(id => deckPage.open[open ? 'add' : 'delete'](id)); refreshSheet(); },
     shuffle: d => setShuffle(d.v),
-    cards: d => setCardLimit(d.v ? +d.v : null),
     three: d => setThree(d.v === '1', { later: true }),
     twist: d => setTwist(d.v === '1'),
     select: () => {
-      clearTimeout(deckPage.leanTimer);
+      clearTimeout(deckPage.restTimer);
       if (deckPage.saved) putBackSavedData(deckPage.saved);
       setActiveSessionId('');
       closeSheet();
       startFreshTable();
       dropBroughtBack();
       startCovered = false;
-      initDeck();
-      drawFirstCard();
+      startNewHand();
     },
   },
 };
-// About is dragged: the stops follow at once, the hand is drawn anew once it rests.
-const LEAN_REST_MS = 350;
+// About and Cards are dragged: the stops follow at once, the hand is drawn anew once the slider rests.
+const SLIDER_REST_MS = 350;
 $('sheet').addEventListener('input', e => {
   const range = /** @type {HTMLInputElement} */ (e.target);
   if (range.type !== 'range') return;
-  setLean(+range.value);
+  if (range.dataset.sets === 'cards') state.cardLimit = ARC_SIZES[+range.value];
+  else setLean(+range.value);
   refreshSheet();
-  clearTimeout(deckPage.leanTimer);
-  deckPage.leanTimer = window.setTimeout(rebuildHand, LEAN_REST_MS);
+  clearTimeout(deckPage.restTimer);
+  deckPage.restTimer = window.setTimeout(rebuildHand, SLIDER_REST_MS);
 });

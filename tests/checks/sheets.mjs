@@ -50,16 +50,29 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => state.visibleDeck.slice(state.currentIndex + 1).every(c => state.activeToggles.has(c.level) || c.level === WILDCARD_LEVEL)), 'the hand still to come is not from the deck');
   });
 
-  check('The Deck: the settings each do what they say, and Arc has no All', {}, async page => {
+  check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());
-    await act(page, '[data-do="shuffle"][data-v="arc"]'); await act(page, '[data-do="cards"][data-v="10"]'); await act(page, '[data-do="three"][data-v="1"]'); await act(page, '[data-do="twist"][data-v="1"]');
-    assert(await has() === 'arc,10,true,true' && await page.locator(`${page$} [data-do="cards"][data-v=""]`).count() === 0, await has());
-    await act(page, '[data-do="shuffle"][data-v="wild"]'); await act(page, '[data-do="cards"][data-v=""]'); await act(page, '[data-do="three"][data-v="0"]'); await act(page, '[data-do="twist"][data-v="0"]');
-    assert(await has() === 'wild,,false,false', await has());
-    await page.locator(`${page$} input[type="range"]`).focus(); await page.keyboard.press('ArrowRight');
+    await act(page, '[data-do="shuffle"][data-v="arc"]'); const cards = page.locator(`${page$} [data-sets="cards"]`); await cards.focus(); await page.keyboard.press('ArrowRight'); await act(page, '[data-do="three"][data-v="1"]'); await act(page, '[data-do="twist"][data-v="1"]');
+    assert(await has() === 'arc,10,true,true' && !await cards.evaluate(el => !!el.closest('[inert]')), await has());
+    await act(page, '[data-do="shuffle"][data-v="wild"]'); await act(page, '[data-do="three"][data-v="0"]'); await act(page, '[data-do="twist"][data-v="0"]');
+    assert(await has() === 'wild,10,false,false' && await cards.evaluate(el => !!el.closest('[inert]')), await has());
+    await page.locator(`${page$} [data-sets="lean"]`).focus(); await page.keyboard.press('ArrowRight');
     assert(await page.evaluate(() => intentFocus) === .25, 'About did not follow');
     await page.keyboard.press('Escape'); await wait(page); assert(!(await facts(page)).open, 'Escape on the slider');
+  });
+
+  check('Cards moved in the middle of an arc: the drawn cards stay, a longer arc goes on, a shorter one still ends on its last card', {}, async page => {
+    await page.evaluate(() => { state.cardLimit = 20; state.wildcards = false; rebuildHand(); });
+    await draw(page, 8); await open(page, 'deck');
+    const slide = async key => {
+      const was = await page.evaluate(() => state.visibleDeck.slice(0, 8).map(c => c.id).join());
+      await page.locator(`${page$} [data-sets="cards"]`).focus(); await page.keyboard.press(key); await page.waitForTimeout(450);
+      const r = await page.evaluate(() => { const depths = [...new Set(getFilteredCards().map(c => levelDepth(c.level)))].sort((a, b) => a - b); return { limit: state.cardLimit, len: state.visibleDeck.length, at: state.currentIndex, kept: state.visibleDeck.slice(0, 8).map(c => c.id).join(), end: levelDepth(state.visibleDeck.at(-1).level) === depths[Math.floor((depths.length - 1) / 2)] }; });
+      assert(r.at === 7 && r.kept === was && r.end, JSON.stringify(r));
+      return `${r.limit} ${r.len}`;
+    };
+    assert(await slide('End') === '30 30', 'longer'); assert(await slide('Home') === '5 9', 'shorter');
   });
 
   check('Three in The Deck waits for the next card and leaves the one on the table', {}, async page => {

@@ -30,7 +30,7 @@
       MASTER_SAFE:      false,   // true → no adult content anywhere, ever (hard lock)
       WORKPLACE_MODE:   false,   // true → hard lock + starts in Work mode
       DEFAULT_SHUFFLE:  "arc",   // wild · deep · breadth · arc
-      DEFAULT_LIMIT:    5,       // cards per hand: 5 · 10 · 20 · 0 (= All)
+      DEFAULT_LIMIT:    5,       // cards in an arc: 5 · 10 · 15 · 20 · 25 · 30
       SPICE_MODE:       false,   // true → adult categories pre-activated
       SHOW_BACKUP:      true,    // true → shows the hidden Backup overflow category
       SHOW_CARD_ID:     false,   // true → the card screen names the card's place and question number
