@@ -28,15 +28,16 @@ let shape = '';
 const cardShape = () => (shape === 'wide' ? 'wide' : 'upright');
 
 // What a card holds and where, in card units (GEO in frame.js draws the frame in the same units).
+// twist.gap: from the middle of the word Twist to its sentence, as styles.css sets it (.twist b). Together with
+// `end` it gives the sentence about as much room above it as it has to the point of the frame's foot.
 const FACE = {
   upright: { W: 350, H: 490, nameY: 71, name: 16, side: 38, mid: 245, top: 96, foot: 428, q: [24, 22, 20], lh: 1.3, marks: [48, 302, 444],
     three: { top: 63, end: 415, side: 50, gap: 18, cap: Infinity, sizes: [17, 16, 15] },
-    twist: { side: 50, end: 428, air: 26, mid: 245 }, start: 60 },
+    twist: { side: 50, end: 432, gap: 24, air: 24, mid: 245 }, start: 60 },
   wide: { W: 490, H: 350, nameY: 62, name: 17, side: 48, mid: 175, top: 82, foot: 268, q: [32, 29, 26, 23, 20], lh: 1.3, marks: [60, 430, 309],
     three: { top: 52, end: 294, side: 48, gap: 20, cap: 44, sizes: [17, 16, 15] },
-    twist: { side: 96, end: 300, air: 16, mid: 152 }, start: 46 },
+    twist: { side: 96, end: 296, gap: 21, air: 14, mid: 152 }, start: 46 },
 };
-const TWIST_TO_SENTENCE = 18;   // from the middle of the word Twist to its sentence
 
 // ── Layout ── every measure in one pass. t: the size of words and signs, k: the size of the card.
 const G = { W: 0, H: 0, t: 1, k: 1, x: 0, top: 0, w: 0, h: 0, cy: 0 };
@@ -195,7 +196,7 @@ function sizeFace(el) {
   if (twistLine) {
     twist.lastElementChild.textContent = twistLine;
     setBox(twist, { left: F.twist.side * k, right: F.twist.side * k, bottom: (F.H - F.twist.end) * k });
-    const labelY = F.twist.end - twist.lastElementChild.offsetHeight / k - TWIST_TO_SENTENCE;
+    const labelY = F.twist.end - twist.lastElementChild.offsetHeight / k - F.twist.gap;
     measurer.font = `500 ${F.name}px Jost`;
     art += nameLines(F.W / 2, labelY, (measurer.measureText('TWIST').width + F.name * LABEL_TRACKING * 4) / 2, INK.dark);
     end = labelY - 8 - F.twist.air;

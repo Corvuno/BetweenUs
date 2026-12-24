@@ -86,16 +86,16 @@ svg { display: block; overflow: visible; }
 .name, .twist b { font: 500 calc(16px * var(--k))/1 Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; }
 .name { position: absolute; left: 0; right: 0; top: calc(63px * var(--k)); text-align: center; }
 .wide .name { top: calc(53.5px * var(--k)); font-size: calc(17px * var(--k)); }
-.wide .twist b { font-size: calc(17px * var(--k)); }
 .name .spark, .pick .spark, .sp-name .spark { display: inline-block; width: .92em; height: .92em; margin-left: .3em; vertical-align: -.1em; }
 .box { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .box .q { font-size: calc(24px * var(--k)); text-wrap: pretty; }
 .wide .card .box .q { font-size: calc(32px * var(--k)); text-wrap: balance; }
 .face--none .q, .face--start .q { text-wrap: balance; }
-/* Twist: its own name and sentence, standing on the foot */
+/* Twist: its own name and sentence, standing on the foot. The room between the two is FACE's twist.gap (screen.js) */
 .twist { position: absolute; text-align: center; }
-.twist b { display: block; color: var(--dark); margin-bottom: calc(10px * var(--k)); }
+.twist b { display: block; color: var(--dark); margin-bottom: calc(16px * var(--k)); }
 .twist .q { font-size: calc(17px * var(--k)); line-height: 1.26; text-wrap: balance; }
+.wide .twist b { font-size: calc(17px * var(--k)); margin-bottom: calc(12.5px * var(--k)); }
 /* the star and the three cards, on the card's lower corners */
 .mark { position: absolute; display: grid; place-items: center; width: max(44px, calc(40px * var(--k))); height: max(44px, calc(40px * var(--k))); transform: translate(-50%, -50%); }
 .mark svg { width: calc(24px * var(--k)); height: calc(24px * var(--k)); }

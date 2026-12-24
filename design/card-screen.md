@@ -9,7 +9,8 @@ separate pieces from the crown down (`GEO`, `drawFrame`), so the colour can run 
 **On its face:** the category's name between two lines, the question, the star low on the left and the three cards low on the
 right. The question stands at the card's middle, at one size, and steps down only when it doesn't fit.
 
-**Twist** stands on the card's foot under its own name, in dark gold. The question gets the room above it. A wildcard has no Twist.
+**Twist** stands on the card's foot under its own name, in dark gold, its sentence halfway between that
+name and the point of the frame. The question gets the room above it. A wildcard has no Twist.
 
 **Three** puts three questions on the one card, each with its category's name and an arrow; each is pressed as a whole. On a
 computer the other two dim under the mouse. The frame then takes the deck's colour, and gold for a Custom deck. Next
