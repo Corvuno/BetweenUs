@@ -4,7 +4,7 @@ Code: `sheet.js` (the sheet itself), `deck-sheet.js`, `menu-sheet.js`; the rules
 
 **The sheet** slides up over the dimmed card screen. On a phone it opens a little lower and rises when it is scrolled; it closes by a
 pull on its head, a press beside it, Escape or the back button, one page at a time. On a computer it is as wide as the card, and what is
-chosen stands left, what belongs to it right. Its top edge wears the deck's colour with the crown's dip in the middle.
+chosen stands left, what belongs to it right; a gold line between them points at the picked deck and ends alike above and below it. Its top edge wears the deck's colour with the crown's dip in the middle.
 Light surfaces lie on the dark; where a part begins the gold dips to a point at its heading.
 
 **The Deck.** Ten decks, then the chapters with their categories, then how you play, then Select deck.
@@ -15,7 +15,7 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   nothing under the finger shifts.
 - A fixed set rests the settings. Cards is the length of an arc, 5 to 30 in steps of five, so it is there only with Arc; its line reads on
   from Shuffle's. Moved in the middle of an arc, the cards drawn so far stay and the rest follows the new length; an arc made shorter than
-  that still gets the card it ends on. Strangers and Coworkers have no Wildcards.
+  that still gets the card it ends on. Shuffle's sentence is about the one picked. Strangers and Coworkers have no Wildcards.
 - In a low window on a computer the settings' sentences go first, then the headings.
 
 **The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play and Show hints again. Press a question in Played to have it come next; Back returns to the

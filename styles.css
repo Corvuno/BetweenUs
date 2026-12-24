@@ -202,7 +202,7 @@ svg { display: block; overflow: visible; }
 .dia { align-self: center; margin-left: .09rem; }
 .dia path { fill: transparent; stroke: var(--dark); transition: fill .15s, stroke .15s; }
 .dia.full path { fill: var(--bright); stroke: var(--bright); }
-.sheet .spark { width: .1rem; height: .1rem; margin-left: .06rem; align-self: center; color: #d4606b; }
+.sheet .spark { width: .1rem; height: .1rem; margin-left: .06rem; align-self: center; color: var(--c); }
 .scroll { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline-offset: -3px; }
 .desk .scroll { scrollbar-width: thin; scrollbar-color: #5d4a2b transparent; }
 
@@ -332,6 +332,7 @@ svg { display: block; overflow: visible; }
 .desk .set .dots, .desk .set .gap { display: none; }
 .desk .set .say { max-width: 1.18rem; margin: .06rem auto 0; text-wrap: balance; }
 .desk .opts { justify-content: center; margin-inline: -.08rem; height: .22rem; margin-top: .02rem; }
+.desk :is(.lean, .length) .opts { margin-inline: 0; }
 .desk .opts button { height: .28rem; min-width: .28rem; margin: 0; padding: 0 .08rem; }
 .desk .opts button::after { left: .08rem; right: .09rem; bottom: .02rem; }
 .desk .stops { width: .72rem; height: .22rem; margin: 0 .11rem; }
