@@ -39,11 +39,8 @@ function runAlong(root, [duration, delay], start = 0, back = false) {
   return Array.from(root.querySelectorAll('[data-at]'), (/** @type {SVGElement} */ el) => {
     const [from, to] = el.dataset.at.split(' ').map(Number);
     const share = p => clamp((start + p * (end - start) - from) / (to - from), 0, 1);
-    const isRun = el.classList.contains('fr-run'), isTop = el.classList.contains('fr-top');
-    const look = v => {
-      if (isRun) return { strokeDasharray: '1 1', strokeDashoffset: String(n2(1 - v)), visibility: v ? 'visible' : 'hidden' };
-      return isTop ? { transform: `scaleX(${n2(v)})` } : { opacity: n2(v) };
-    };
+    const isRun = el.classList.contains('fr-run');
+    const look = v => (isRun ? { strokeDasharray: '1 1', strokeDashoffset: String(n2(1 - v)), visibility: v ? 'visible' : 'hidden' } : { '--shown': n2(v) });
     // only the samples where this piece changes, so a long run stays a handful of keyframes
     const shares = runCurve.map(share), frames = [];
     shares.forEach((v, i) => { if (!i || i === RUN_STEPS || v !== shares[i - 1] || v !== shares[i + 1]) frames.push({ ...look(v), offset: i / RUN_STEPS }); });
@@ -62,9 +59,9 @@ function runLight([duration, delay]) {
 // The crown's outer blades: folded behind the middle one, or open.
 function blades(root, open, duration, easing, delay = 0) {
   root?.querySelectorAll('.fr-blade').forEach(el => {
-    const shut = `rotate(${el.dataset.fold}deg)`, now = getComputedStyle(el).transform;
-    el.animate(open ? [{ transform: shut, visibility: 'visible' }, { transform: 'none', visibility: 'visible' }]
-      : [{ transform: now, visibility: 'visible' }, { transform: shut, visibility: 'visible', offset: .999 }, { transform: shut, visibility: 'hidden' }], { duration, easing, delay, fill: open ? 'backwards' : 'both' });
+    const shut = `${el.dataset.fold}deg`, now = getComputedStyle(el).getPropertyValue('--folded');
+    el.animate(open ? [{ '--folded': shut, visibility: 'visible' }, { '--folded': '0deg', visibility: 'visible' }]
+      : [{ '--folded': now, visibility: 'visible' }, { '--folded': shut, visibility: 'visible', offset: .999 }, { '--folded': shut, visibility: 'hidden' }], { duration, easing, delay, fill: open ? 'backwards' : 'both' });
   });
 }
 

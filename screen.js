@@ -45,6 +45,7 @@ let deckWordsWidth = 140;   // how wide the deck's own words are at size 1: the 
 const setBox = (el, box) => Object.assign(el.style, Object.fromEntries(Object.entries(box).map(([k, v]) => [k, typeof v === 'number' ? px(v) : v])));
 
 function layout() {
+  holdGlide();
   const next = shapeNow(), W = innerWidth, H = innerHeight;
   if (next !== shape) {
     const from = shape;
@@ -64,19 +65,26 @@ function layout() {
   layoutSpotlight();
 }
 
-function placeCard({ W, H, t, k, x, top }) {
-  const { W: cw, H: ch } = FACE[cardShape()];
+/* What moves is drawn as a picture of its own and laid on the screen where it stands; what stands still is drawn on the
+   screen's pixels. At whole measures the two are the same, so nothing shifts when a movement ends: the card has an
+   even width and stands at a whole place, and so do the name, the question and the marks on it. */
+const evenK = (k, width) => 2 * Math.round(width * k / 2) / width;
+function placeCard({ W, H, t, k, ...at }) {
+  const x = Math.round(at.x), top = Math.round(at.top);
+  const { W: cw, H: ch, nameY, name, marks } = FACE[cardShape()], [star, three, row] = marks;
   Object.assign(G, { W, H, t, k, x, top, w: cw * k, h: ch * k, cy: top + ch * k / 2 });
   document.documentElement.style.setProperty('--t', String(n2(t)));
   document.documentElement.style.setProperty('--k', String(k));
   setBox($('card'), { left: x, top, width: G.w, height: G.h });
+  const spots = { 'name-y': (nameY - name / 2) * k, 'star-x': star * k, 'three-x': three * k, 'marks-y': row * k, mark: 2 * Math.round(Math.max(44, 40 * k) / 2) };
+  Object.entries(spots).forEach(([key, v]) => $('card').style.setProperty(`--${key}`, `${Math.round(v)}px`));
 }
 
 // 390 x 750 is the drawing. Everything keeps its place in it; the card takes what the window gives, a smaller
 // window makes the words a little smaller too, and height left over goes above and below.
 function layoutUpright(W, H) {
   const t = clamp(Math.min(W / 390, H / 750), .82, 1.7), head = 144 * t, foot = 116 * t;
-  const k = Math.max(.5, Math.min((W - 40 * Math.min(1, t)) / 350, (H - head - foot) / 490));
+  const k = evenK(Math.max(.5, Math.min((W - 40 * Math.min(1, t)) / 350, (H - head - foot) / 490)), 350);
   const spare = Math.max(0, H - head - foot - 490 * k), up = spare * .42, x = (W - 350 * k) / 2, top = head + up;
   placeCard({ W, H, t, k, x, top });
   // on a card much narrower than the window the words keep the card's edges, but never less room than they need
@@ -91,7 +99,7 @@ function layoutUpright(W, H) {
 
 function layoutWide(W, H) {
   const t = clamp(Math.min(W / 1240, H / 800) ** .8, .94, 2.4), head = 100 * t, foot = 62 * t, margin = clamp(W * .052, 30, 90);
-  const w = Math.min(W - 2 * margin, (H - head - foot) * 490 / 350), k = w / 490, h = 350 * k;
+  const k = evenK(Math.min(W - 2 * margin, (H - head - foot) * 490 / 350) / 490, 490), w = 490 * k, h = 350 * k;
   // a tall window leaves height over: the title grows and rises off the row under it, the rest is shared above and below
   const spare = Math.max(0, H - head - foot - h), up = clamp(spare / (150 * t), 0, 1), e = ease01(up), big = 1 + .6 * e;
   const top = head + spare * .58, x = (W - w) / 2;
@@ -114,7 +122,7 @@ const nextId = () => `d${++drawingId}`;
 function drawFrame() {
   const s = cardShape(), g = GEO[s], id = nextId();
   $('frame').setAttribute('viewBox', `0 0 ${FACE[s].W} ${FACE[s].H}`);
-  $('frame').innerHTML = `${frameDefs(g, id)}<g transform="translate(1.65 1.65)"><g id="frUnder">${frameUnder(g, id)}</g><g id="frColours"></g><g id="frOver">${frameOver(g, id)}</g></g>`;
+  $('frame').innerHTML = `${frameDefs(g, id)}<g transform="translate(${FRAME_IN} ${FRAME_IN})"><g id="frUnder">${frameUnder(g, id)}</g><g id="frColours"></g><g id="frOver">${frameOver(g, id)}</g></g>`;
 }
 function addColourLayer(colour) {
   const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
@@ -190,7 +198,7 @@ function sizeFace(el) {
   if (kind === 'three') { sizeThree(el, F, k); return; }
   const box = el.querySelector('.box'), q = box.querySelector('.q');
   if (kind !== 'card') { setBox(box, { left: F.side * k, right: F.side * k, top: F.start * k, bottom: F.start * k }); return; }
-  let art = nameLines(F.W / 2, F.nameY, halfName(view.card, F.name), cardColour(view.card)), end = F.foot, mid = F.mid;
+  let art = `<g class="beside">${nameLines(F.W / 2, F.nameY, halfName(view.card, F.name), cardColour(view.card))}</g>`, end = F.foot, mid = F.mid;
   const twist = el.querySelector('.twist');
   twist.hidden = !twistLine;
   if (twistLine) {
@@ -202,16 +210,17 @@ function sizeFace(el) {
     end = labelY - 8 - F.twist.air;
     mid = F.twist.mid;
   }
-  setBox(box, { left: F.side * k, right: F.side * k });   // its width first: the question is measured in it
+  setBox(box, { left: Math.round(F.side * k), right: Math.round(F.side * k) });   // its width first: the question is measured in it
   let height = 0;
   for (const size of F.q) {
     q.style.fontSize = px(size * k);
+    q.style.lineHeight = px(Math.round(size * k * F.lh));
     height = q.offsetHeight / k;
     if (height <= end - F.top) break;
   }
   mid = Math.min(mid, end - height / 2);
   if (height / 2 > mid - F.top) mid = F.top + height / 2;   // a long question grows down from under the name
-  setBox(box, { top: (mid - height / 2) * k, bottom: 'auto' });
+  setBox(box, { top: Math.round((mid - height / 2) * k), bottom: 'auto' });
   lines.innerHTML = art;
 }
 function sizeThree(el, F, k) {

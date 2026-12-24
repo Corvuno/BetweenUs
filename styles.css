@@ -81,11 +81,22 @@ svg { display: block; overflow: visible; }
 .wide .card-ground { box-shadow: 0 calc(16px * var(--k)) calc(20px * var(--k)) calc(-14px * var(--k)) rgba(0, 0, 0, .7); }
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 .fr-light { visibility: hidden; }
+/* The frame's pieces come and go by a measure of their own: a piece that animates its opacity or transform itself is
+   drawn apart and laid between the pixels, and the line would jump a little when it stops. */
+@property --shown { syntax: '<number>'; inherits: false; initial-value: 1; }
+@property --folded { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+[data-at]:not(.fr-run) { opacity: var(--shown); }
+[data-at].fr-top { opacity: 1; transform: scaleX(var(--shown)); }
+.fr-blade { transform: rotate(var(--folded)); }
+@property --at-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --at-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
+@property --at-s { syntax: '<number>'; inherits: false; initial-value: 1; }
+.cr-place { transform: translate(var(--at-x), var(--at-y)) scale(var(--at-s)); }
 .face { position: absolute; inset: 0; }
 .face .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .name, .twist b { font: 500 calc(16px * var(--k))/1 Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; }
-.name { position: absolute; left: 0; right: 0; top: calc(63px * var(--k)); text-align: center; }
-.wide .name { top: calc(53.5px * var(--k)); font-size: calc(17px * var(--k)); }
+.name { position: absolute; left: 0; right: 0; top: var(--name-y); text-align: center; }
+.wide .name { font-size: calc(17px * var(--k)); }
 .name .spark, .pick .spark, .sp-name .spark { display: inline-block; width: .92em; height: .92em; margin-left: .3em; vertical-align: -.1em; }
 .box { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .box .q { font-size: calc(24px * var(--k)); text-wrap: pretty; }
@@ -99,13 +110,11 @@ svg { display: block; overflow: visible; }
 .twist .q { font-size: calc(17px * var(--k)); line-height: 1.26; text-wrap: balance; }
 .wide .twist b { font-size: calc(17px * var(--k)); margin-bottom: calc(12.5px * var(--k)); }
 /* the star and the three cards, on the card's lower corners */
-.mark { position: absolute; display: grid; place-items: center; width: max(44px, calc(40px * var(--k))); height: max(44px, calc(40px * var(--k))); transform: translate(-50%, -50%); }
+.mark { position: absolute; display: grid; place-items: center; top: var(--marks-y); width: var(--mark); height: var(--mark); transform: translate(-50%, -50%); }
 .mark svg { width: calc(24px * var(--k)); height: calc(24px * var(--k)); }
 .mark--star svg { width: calc(22px * var(--k)); height: calc(22px * var(--k)); }
-.mark--star { left: calc(48px * var(--k)); top: calc(444px * var(--k)); }
-.mark--three { left: calc(302px * var(--k)); top: calc(444px * var(--k)); }
-.wide .mark--star { left: calc(60px * var(--k)); top: calc(309px * var(--k)); }
-.wide .mark--three { left: calc(430px * var(--k)); top: calc(309px * var(--k)); }
+.mark--star { left: var(--star-x); }
+.mark--three { left: var(--three-x); }
 /* the card grows far more than the words round it there: these keep the size of the signs in the rows */
 .wide .mark svg { width: calc(26px * var(--t)); height: calc(26px * var(--t)); }
 .sg-star, .sg-card { fill: transparent; stroke: var(--dark); transition: fill .15s, stroke .15s; }
@@ -153,9 +162,9 @@ svg { display: block; overflow: visible; }
 .sp-face .night { background: radial-gradient(120% 100% at 50% 100%, rgba(193, 39, 45, .09), transparent 62%); }
 .sp-name { position: absolute; transform: translate(-50%, -50%); font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; }
 .sp-q { position: absolute; }
-.sp-pick { position: absolute; pointer-events: auto; line-height: 1.27; text-wrap: balance; }
+.sp-pick { position: absolute; pointer-events: auto; text-wrap: balance; }
 .sp-pick .arrow { position: absolute; right: calc(-20px * var(--u)); top: 50%; width: calc(6.84px * var(--u)); height: calc(14px * var(--u)); transform: translateY(-50%); color: var(--c); transition: translate .3s var(--ease-out); }
-.sp-sign { position: absolute; display: grid; place-items: center; width: calc(48px * var(--u)); height: calc(48px * var(--u)); min-width: 44px; min-height: 44px; transform: translate(-50%, -50%); transition: opacity .38s var(--ease-out); }
+.sp-sign { position: absolute; display: grid; place-items: center; width: var(--sign); height: var(--sign); transform: translate(-50%, -50%); transition: opacity .38s var(--ease-out); }
 .sp-sign svg { width: calc(24px * var(--u)); height: calc(24px * var(--u)); }
 .sp-sign--arrow { color: var(--cat); }
 .sp-sign--arrow svg { width: calc(9.2px * var(--u)); height: calc(18.9px * var(--u)); }

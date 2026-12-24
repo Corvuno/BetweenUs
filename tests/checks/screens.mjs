@@ -197,6 +197,58 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(jump(before, await places(...card)) < 1 && await page.evaluate(() => getComputedStyle(document.getElementById('spotlight')).visibility === 'hidden' && [...document.querySelectorAll('#table, #card, #frame, #cardGround, #head, #foot, #faces .name, #faces .q, #faces .mark')].every(el => getComputedStyle(el).opacity === '1')), 'the card did not come back whole');
   });
 
+  // The last moment of the movement and what then stays, laid over each other: how many pixels differ.
+  // A few may, at the edge of a line; a crown that is another drawing, or arrives between the pixels, gives thousands.
+  const swapAtTheEnd = async (page, go) => {
+    await go();
+    await page.waitForFunction(() => document.getAnimations().length > 5);
+    await page.evaluate(async () => {
+      clearTimeout(glide.timer);
+      const running = () => document.getAnimations().filter(a => Number.isFinite(a.effect.getComputedTiming().endTime));
+      for (let i = 0; i < 3; i++) {   // some start others
+        running().forEach(a => { a.pause(); a.currentTime = Math.max(0, a.effect.getComputedTiming().endTime - .01); });
+        await new Promise(done => { setTimeout(done, 400); });
+      }
+    });
+    const last = (await page.screenshot()).toString('base64');
+    await page.evaluate(() => document.getAnimations().forEach(a => { if (Number.isFinite(a.effect.getComputedTiming().endTime)) a.finish(); }));
+    await page.evaluate(() => endGlide());
+    await settle(page);
+    const still = (await page.screenshot()).toString('base64');
+    const differ = await page.evaluate(async pictures => {
+      const [a, b] = await Promise.all(pictures.map(async data => {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(data), c => c.charCodeAt(0))], { type: 'image/png' })), canvas = new OffscreenCanvas(bitmap.width, bitmap.height), pen = canvas.getContext('2d');
+        pen.drawImage(bitmap, 0, 0);
+        return pen.getImageData(0, 0, bitmap.width, bitmap.height);
+      }));
+      const seen = { share: 0, pixels: 0, most: 0, box: [a.width, a.height, 0, 0] };
+      for (let i = 0; i < a.data.length; i += 4) {
+        const off = Math.max(...[0, 1, 2].map(c => Math.abs(a.data[i + c] - b.data[i + c])));
+        if (off <= 48) continue;
+        const x = i / 4 % a.width, y = Math.floor(i / 4 / a.width), box = seen.box;
+        seen.pixels++; seen.most = Math.max(seen.most, off); seen.box = [Math.min(box[0], x), Math.min(box[1], y), Math.max(box[2], x), Math.max(box[3], y)];
+      }
+      seen.share = seen.pixels / (a.width * a.height);
+      return seen;
+    }, [last, still]);
+    return differ;
+  };
+  const intoSpotlight = page => page.evaluate(() => openSpotlight()), outOfSpotlight = page => page.evaluate(() => closeSpotlight());
+  for (const [label, screen, there, back] of [
+    ['a phone', {}, intoSpotlight, outOfSpotlight],
+    ['a phone that is turned', {}, page => page.setViewportSize({ width: 844, height: 390 }), page => page.setViewportSize({ width: 390, height: 844 })],
+    ['a phone with a sharp screen', { viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625 }, intoSpotlight, outOfSpotlight],
+    ['a computer', COMPUTER, intoSpotlight, outOfSpotlight],
+    ['a computer with a sharp screen', { ...COMPUTER, deviceScaleFactor: 2 }, intoSpotlight, outOfSpotlight],
+  ]) check(`the crown, the name and the rest arrive in Spotlight and on the card as exactly what stays, on ${label}`, screen, async page => {
+    await next(page); await page.waitForTimeout(2200);
+    for (const [way, go] of [['into Spotlight', there], ['back to the card', back]]) {
+      const r = await swapAtTheEnd(page, () => go(page));
+      assert(r.share < .0005, `${way}: ${JSON.stringify(r)}`);
+      await page.waitForTimeout(600);
+    }
+  });
+
   check('the first card leaves the frame where it lies, from the start card and from a newly chosen deck', {}, async page => {
     const frameMoves = go => page.evaluate(async go => {
       (0, eval)(go);
