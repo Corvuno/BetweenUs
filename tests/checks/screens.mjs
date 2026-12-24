@@ -38,6 +38,15 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(r.q === r.card.replace(/\s+/g, ' ') && /3/.test(r.count) && /5/.test(r.count), JSON.stringify(r));
   });
 
+  check('the question can be marked with the mouse without drawing a card', COMPUTER, async page => {
+    await next(page); await settle(page);
+    const box = await page.evaluate(() => { const r = document.createRange(); r.selectNodeContents(document.querySelector('#faces .face .q')); const b = r.getClientRects()[0]; return { x: b.left, y: b.top + b.height / 2, w: b.width }; });
+    await page.mouse.move(box.x + 2, box.y); await page.mouse.down(); await page.mouse.move(box.x + box.w - 2, box.y, { steps: 6 }); await page.mouse.up();
+    assert((await page.evaluate(() => String(getSelection()))).length > 5, 'nothing was marked'); assert(await at(page) === 1, 'marking it drew a card');
+    const press = async () => { await page.mouse.click(box.x + box.w / 2, box.y); await page.waitForTimeout(600); };
+    await press(); await press(); assert(await at(page) === 2, 'one press lets go of the marking, the next draws');
+  });
+
   check('on a computer Back goes a card back, and has nothing to do on the first', COMPUTER, async page => {
     await next(page); await next(page); await page.locator('#btnBack').click();
     assert(await at(page) === 1, 'Back did not go back');

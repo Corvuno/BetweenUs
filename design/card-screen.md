@@ -7,7 +7,7 @@ computer's height is what runs out. It takes the room the rows leave. Its frame 
 separate pieces from the crown down (`GEO`, `drawFrame`), so the colour can run along it.
 
 **On its face:** the category's name between two lines, the question, the star low on the left and the three cards low on the
-right. The question stands at the card's middle, at one size, and steps down only when it doesn't fit.
+right. The question's words can be marked and copied; marking them draws no card. The question stands at the card's middle, at one size, and steps down only when it doesn't fit.
 
 **Twist** stands on the card's foot under its own name, in dark gold, its sentence halfway between that
 name and the point of the frame. The question gets the room above it. A wildcard has no Twist.

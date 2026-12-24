@@ -50,6 +50,21 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => state.visibleDeck.slice(state.currentIndex + 1).every(c => state.activeToggles.has(c.level) || c.level === WILDCARD_LEVEL)), 'the hand still to come is not from the deck');
   });
 
+  check('the star at After Dark in The Deck is a switch of its own: more of it to come, kept with the game', {}, async page => {
+    await draw(page, 2); await open(page, 'deck');
+    const star = page.locator(`${page$} [data-key="afterdark"] .spice`), now = () => page.evaluate(() => [state.spiceMode, levelsOn(CHAPTER_LEVELS.afterdark).length > 0, shownCard().id].join());
+    const [, , card] = (await now()).split(',');
+    assert(await now() === `false,false,${card}` && await star.getAttribute('aria-pressed') === 'false', `at the start: ${await now()}`);
+    await star.click(); assert(await now() === `true,false,${card}` && await star.getAttribute('aria-pressed') === 'true', `the star took more with it than itself: ${await now()}`);
+    await act(page, '[data-key="afterdark"] .under'); assert(await now() === `true,true,${card}`, `the name beside it: ${await now()}`);
+    const share = () => page.evaluate(() => { let dark = 0, all = 0; for (let i = 0; i < 60; i++) { rebuildHand(); state.visibleDeck.slice(state.currentIndex + 1).forEach(c => { all++; dark += SPICY_LEVELS.includes(c.level); }); } return dark / all; });
+    await page.evaluate(() => { state.randomMode = 'wild'; state.sessionLog = []; });
+    const lit = await share(); await star.click(); const plain = await share();
+    assert(lit > .25 && lit > plain * 1.4, `on ${lit.toFixed(2)}, off ${plain.toFixed(2)}`);
+    await star.click(); await page.reopen(); assert(await page.evaluate(() => state.spiceMode), 'it was forgotten');
+    await open(page, 'deck'); assert(await star.getAttribute('aria-pressed') === 'true', 'it does not show what was kept');
+  });
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());

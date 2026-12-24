@@ -92,6 +92,8 @@ svg { display: block; overflow: visible; }
 .wide .card .box .q { font-size: calc(32px * var(--k)); text-wrap: balance; }
 .face--none .q, .face--start .q { text-wrap: balance; }
 /* Twist: its own name and sentence, standing on the foot. The room between the two is FACE's twist.gap (screen.js) */
+/* the question can be marked and copied; everything round it takes presses only */
+.face--card .box .q { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
 .twist { position: absolute; text-align: center; }
 .twist b { display: block; color: var(--dark); margin-bottom: calc(16px * var(--k)); }
 .twist .q { font-size: calc(17px * var(--k)); line-height: 1.26; text-wrap: balance; }
@@ -201,7 +203,12 @@ svg { display: block; overflow: visible; }
 .dia { align-self: center; margin-left: .09rem; }
 .dia path { fill: transparent; stroke: var(--dark); transition: fill .15s, stroke .15s; }
 .dia.full path { fill: var(--bright); stroke: var(--bright); }
-.sheet .spark { width: .1rem; height: .1rem; margin-left: .06rem; align-self: center; color: var(--c); }
+/* After Dark's star, a switch: hollow is off, filled is on, like every sign. It takes a finger's room to its right, clear of the name */
+.spice { position: relative; z-index: 1; align-self: center; margin-left: .06rem; color: var(--c); }
+.spice::before { content: ''; position: absolute; left: -.06rem; top: 50%; width: .44rem; height: .44rem; transform: translateY(-50%); }
+.spice .spark { width: .13rem; height: .13rem; }
+.spice path { fill: transparent; stroke: var(--dark); stroke-width: 2; transition: fill .15s, stroke .15s; }
+.spice.on path { fill: currentColor; stroke: currentColor; }
 .scroll { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline-offset: -3px; }
 .desk .scroll { scrollbar-width: thin; scrollbar-color: #5d4a2b transparent; }
 
@@ -241,6 +248,10 @@ svg { display: block; overflow: visible; }
 .chap { position: relative; padding-bottom: .09rem; }
 .chap .row { display: flex; text-align: left; }
 .nm { flex: 1; min-width: 0; padding-bottom: .12rem; text-align: left; }
+.nm.holds { position: relative; }
+.under { position: absolute; inset: 0; width: 100%; }
+.nm.holds .ln, .nm.holds > .say { position: relative; pointer-events: none; }
+.nm.holds .spice { pointer-events: auto; }
 .nm .say { display: block; margin-top: .01rem; white-space: nowrap; }
 .nm .ln, .op { height: .18rem; }
 .op { display: flex; align-items: baseline; box-sizing: content-box; padding: .13rem 0 .13rem .04rem; margin: -.13rem 0; }

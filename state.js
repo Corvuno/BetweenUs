@@ -17,7 +17,7 @@ const state = {
                           // is being written to.
   pickerOpen: false,      // tracks the pick-3 picker so nextCard() avoids a DOM query
   safeMode: false,
-  spiceMode: SPICE_MODE,  // dev version: After Dark cards come up about one time in three once it is open (deck.js)
+  spiceMode: SPICE_MODE,  // the star at After Dark in The Deck: its cards come up about one time in three once it is open (deck.js)
   randomMode: window.DEFAULT_SHUFFLE || 'wild',
   cardLimit: window.DEFAULT_LIMIT || 5,   // cards in an arc; null while a fixed set plays its whole list
   wildcards: true,        // the Wildcards switch in The Deck (deck.js reads and remembers it)

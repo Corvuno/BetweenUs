@@ -27,7 +27,7 @@ function serializeSession() {
     fullDeckIds: state.fullDeck.map(c=>c.id),
     pastIds: state.pastHands.map(hand => hand.map(c => c.id)),
     position: state.currentIndex, reached: state.reachedIdx, toggles:[...state.activeToggles],
-    safeMode: state.safeMode, randomMode: state.randomMode, cardLimit: state.cardLimit,
+    safeMode: state.safeMode, spiceMode: state.spiceMode, randomMode: state.randomMode, cardLimit: state.cardLimit,
     activePreset: state.activePreset,
     sessionLog: window.LOG_PERSIST ? state.sessionLog : undefined,
     seenFrom: window.LOG_PERSIST ? state.seenFrom : undefined,
@@ -83,7 +83,7 @@ function restoreSessionData(data) {
   if (!data) return false;
   retireNote();
   try {
-    state.safeMode=data.safeMode||false; state.spiceMode=SPICE_MODE;
+    state.safeMode=data.safeMode||false; state.spiceMode=data.spiceMode??SPICE_MODE;
     state.randomMode=data.randomMode||'wild'; state.cardLimit=data.cardLimit;
     // ignore keys that no longer exist (e.g. a retired category like "abyss")
     state.activeToggles=new Set((data.toggles||[]).filter(l => Object.prototype.hasOwnProperty.call(CATEGORIES, l)));

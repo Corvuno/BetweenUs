@@ -10,6 +10,8 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
 **The Deck.** Ten decks, then the chapters with their categories, then how you play, then Select deck.
 - Every press works at once on the cards still to come; the card on the table stays. Select deck starts a fresh hand.
 - A chapter's name takes it in or out whole; its arrow opens it. The line under it shows how far it is in.
+- The star beside After Dark is a switch of its own: hollow is off, filled is on. On, about one card in three comes from After Dark once
+  that chapter is in. It can be set before the chapter is, and is kept with the game.
 - Everything and Balanced become Custom when edited; the other decks keep their name.
 - What plays outside the ten (Custom, a fixed set) gets a row of its own, only while it plays. On a phone the list moves with it, so
   nothing under the finger shifts.

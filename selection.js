@@ -170,6 +170,11 @@ function toggleWildcards() {
   setWildcardSwitch(!state.wildcards);
   rebuildHand();
 }
+// The star at After Dark: more of it among the cards still to come. A fixed set has its own cards, so there it only waits.
+function toggleSpice() {
+  state.spiceMode = !state.spiceMode;
+  if (isFixedSet()) { autoSaveSession(); refresh(); } else rebuildHand();
+}
 function setShuffle(mode) {
   state.randomMode = mode;
   rebuildHand();

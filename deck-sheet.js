@@ -40,10 +40,19 @@ const chaptersShown = () => Object.keys(CHAPTERS_META).filter(id => shownLevels(
 const fold = (open, inside) => `<div class="fold${open ? ' up' : ''}"><div><div class="cats">${inside}</div></div></div>`;
 const chapterLine = body => `<div class="cl">${underline(deckPage.right, body)}</div>`;
 const catButton = (act, id, name, line, colour, on) => `<button type="button" class="cat${on ? ' on' : ''}" data-do="${act}" data-id="${id}" aria-pressed="${on}" style="--c:${mixHex(colour, '#ffffff', NAME_LIFT)};--l:${colour}"><span class="list">${typo(name)}</span><span class="say">${typo(line)}</span><i></i></button>`;
+/* After Dark's star is a switch of its own on the chapter's row: filled, After Dark comes up about one card in three (deck.js).
+   A button can't hold another, so there the row's button lies under its words. */
+const SPICE_SAYS = 'A little more, once After Dark is open';
+const spiceButton = () => `<button type="button" class="spice${state.spiceMode ? ' on' : ''}" data-do="spice" aria-pressed="${state.spiceMode}" aria-label="${SPICE_SAYS}" title="${SPICE_SAYS}">${SIGN.spark}</button>`;
+function chapterName(id, pressed) {
+  const { label, line } = CHAPTERS_META[id], does = `data-do="chapter" data-id="${id}" aria-pressed="${pressed}"`, say = `<span class="say">${typo(line)}</span>`;
+  if (id !== 'afterdark') return `<button type="button" class="nm" ${does}><span class="ln"><span class="list">${label}</span>${DOTS}</span>${say}</button>`;
+  return `<div class="nm holds"><button type="button" class="under" ${does} aria-label="${label}. ${typo(line)}"></button><span class="ln"><span class="list">${label}</span>${spiceButton()}${DOTS}</span>${say}</div>`;
+}
 function chapterHTML(id) {
-  const { label, color, line } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), here = shownLevels(id), on = isFixedSet() ? [] : levelsOn(here), open = deckPage.open.has(id);
+  const { label, color } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), here = shownLevels(id), on = isFixedSet() ? [] : levelsOn(here), open = deckPage.open.has(id);
   const whole = here.filter(l => !OPT_IN_ONLY.includes(l)).every(l => on.includes(l)), some = whole ? 'true' : 'mixed', pressed = on.length ? some : 'false';
-  return `<section class="chap${on.length ? ' on' : ''}" data-key="${id}" style="--c:${color}"><div class="row"><button type="button" class="nm" data-do="chapter" data-id="${id}" aria-pressed="${pressed}"><span class="ln"><span class="list">${label}</span>${id === 'afterdark' ? SIGN.spark : ''}${DOTS}</span><span class="say">${typo(line)}</span></button><button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
+  return `<section class="chap${on.length ? ' on' : ''}" data-key="${id}" style="--c:${color}"><div class="row">${chapterName(id, pressed)}<button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
     + chapterLine(on.length ? lineShare(deckPage.right, on.length / all.length, color) : lineOut(deckPage.right))
     + fold(open, here.map(l => catButton('category', l, plainName(l), CATEGORIES[l].desc, labelColor(levelColor(l)), on.includes(l))).join('')) + '</section>';
 }
@@ -198,6 +207,7 @@ PAGES.deck = {
     none: () => keepPlace(selectNone),
     all: () => keepPlace(selectAll),
     wild: () => { if (!isFixedSet() && state.activeToggles.size) toggleWildcards(); },
+    spice: toggleSpice,
     fold: (d, button) => {
       const opens = !deckPage.open.delete(d.id);
       if (opens) deckPage.open.add(d.id);

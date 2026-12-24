@@ -91,6 +91,7 @@ Where the deck is set: who it's for, what's in it, how it comes.
    _[control, deck choice · game]_
 6. **Each chapter's colour**: marks the chapter. _[colour · game]_
 7. **How many of a chapter's categories are in.** _[information · game]_
+   **After Dark's star**, on or off: more of After Dark among the cards. _[control, setting · game]_
 8. **A chapter's categories**, each one in or out. _[control, deck choice · game]_
 9. **Each category's colour**: the same colour its cards carry. _[colour · game]_
 10. **A way to take every chapter out**, and **a way to show or hide every chapter's categories

@@ -15,10 +15,19 @@ const ACTS = {
   menu: () => openSheet('menu'),
 };
 const pressed = e => /** @type {HTMLElement | null} */ (/** @type {Element} */ (e.target).closest('[data-act]'));
+// Marking the question's words with the mouse ends in a click too; that one draws no card.
+const DRAG_SELECT_PX = 6;
+let mouseDownAt = null;
+$('card').addEventListener('mousedown', e => { mouseDownAt = { x: e.clientX, y: e.clientY }; });
+function markedWords(e) {
+  const from = mouseDownAt;
+  mouseDownAt = null;
+  return (!!from && Math.hypot(e.clientX - from.x, e.clientY - from.y) > DRAG_SELECT_PX) || !!String(getSelection());
+}
 $('table').addEventListener('click', e => {
   const button = pressed(e);
   if (button) { ACTS[button.dataset.act](button); return; }
-  if (/** @type {Element} */ (e.target).closest('#card') && !state.pickerOpen) nextCard();
+  if (/** @type {Element} */ (e.target).closest('#card') && !state.pickerOpen && !markedWords(e)) nextCard();
 });
 $('spotlight').addEventListener('click', e => {
   wakeSpotlight();
