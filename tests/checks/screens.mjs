@@ -145,6 +145,16 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await page.waitForTimeout(1600); assert(await isLit(), 'a card in Random came to rest');
   });
 
+  check('while the last card rests, a mouse left lying on Next lights nothing, and one that moves lights its row', { ...COMPUTER, hasTouch: false, isMobile: false }, async page => {
+    await page.evaluate(() => { MOVE.rest.after = 600; MOVE.rest.sink = 100; state.cardLimit = 5; rebuildHand(); });
+    const row = () => page.evaluate(() => +getComputedStyle(document.getElementById('foot')).opacity);
+    for (let n = 1; n <= 5; n++) await next(page);
+    await page.waitForTimeout(1300); assert(await row() < .5, `the row stayed lit under a mouse that lies still: ${await row()}`);
+    const at = await page.locator('#btnNext').boundingBox();
+    await page.mouse.move(at.x + at.width / 2 + 5, at.y + at.height / 2, { steps: 3 }); await page.waitForTimeout(500);
+    assert(await row() === 1, `the row stayed down under a moving mouse: ${await row()}`);
+  });
+
   check('Next goes on as soon after an arc as after any other card, and a double press there still draws one', { guard: true }, async page => {
     await page.evaluate(() => { state.cardLimit = 5; rebuildHand(); });
     const hand = () => page.evaluate(() => state.handNo);
@@ -234,6 +244,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
 
   // The last moment of the movement and what then stays, laid over each other: how many pixels differ.
   // A few may, at the edge of a line; a crown that is another drawing, or arrives between the pixels, gives thousands.
+  // A phone here is as sharp as a real one: on a coarse screen the browser colours the edges of letters, but only while they stand still.
   const swapAtTheEnd = async (page, go) => {
     await go();
     await page.waitForFunction(() => document.getAnimations().length > 5);
@@ -270,8 +281,8 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   };
   const intoSpotlight = page => page.evaluate(() => openSpotlight()), outOfSpotlight = page => page.evaluate(() => closeSpotlight());
   for (const [label, screen, there, back] of [
-    ['a phone', {}, intoSpotlight, outOfSpotlight],
-    ['a phone that is turned', {}, page => page.setViewportSize({ width: 844, height: 390 }), page => page.setViewportSize({ width: 390, height: 844 })],
+    ['a phone', { deviceScaleFactor: 3 }, intoSpotlight, outOfSpotlight],
+    ['a phone that is turned', { deviceScaleFactor: 3 }, page => page.setViewportSize({ width: 844, height: 390 }), page => page.setViewportSize({ width: 390, height: 844 })],
     ['a phone with a sharp screen', { viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625 }, intoSpotlight, outOfSpotlight],
     ['a computer', COMPUTER, intoSpotlight, outOfSpotlight],
     ['a computer with a sharp screen', { ...COMPUTER, deviceScaleFactor: 2 }, intoSpotlight, outOfSpotlight],

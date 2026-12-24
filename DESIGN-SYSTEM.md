@@ -85,7 +85,8 @@ text keeps its size. `typo()` sets the quotes and keeps the last two words of a 
   stays lit. `press.js` marks it with `.down`, because a browser holds its own `:active` back until the finger lifts.
 - Under the mouse the whole of a pressable thing takes the full light, never only its arrow. It is lit already then, so a press with the
   mouse takes the light down (`--deep`) instead, and it comes back as the button is let go. The diamond and the lines that say what is
-  picked stay out of both. Where the lights are down on the last card of an arc, the row under the mouse comes up.
+  picked stay out of both. Where the lights are down on the last card of an arc, the row under the mouse comes up once
+  the mouse moves; one left lying there lights nothing.
 - What is pressed answers at once. A setting takes effect where it stands; nothing needs saving.
 - Signs that aren't needed all the time sink to a third of their strength when nobody touches the screen, and keep working.
 

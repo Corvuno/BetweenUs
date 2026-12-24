@@ -518,8 +518,8 @@ svg { display: block; overflow: visible; }
   .pick:hover .q, .sp-pick:hover, .qq:hover .qt { color: var(--bright); }
   .deck:hover .press, .dk.on:hover .list, .ev:hover .list, .chap.on .nm:hover .list, .cat.on:hover .list, .chap.on .holds:has(.under:hover) .list { filter: brightness(1.42); }
   .deck:hover .deck-line { color: var(--cream); }
-  /* on the last card of an arc, where the lights are down, the row under the mouse comes back up */
-  .resting :is(.head, .foot):has(button:hover), .resting .mark:hover { opacity: 1; transition-duration: .24s; }
+  /* on the last card of an arc, where the lights are down, the row under a mouse that moves comes back up (motion.js) */
+  .resting.stirred :is(.head, .foot):has(button:hover), .resting.stirred .mark:hover { opacity: 1; transition-duration: .24s; }
   .face:has(.pick:hover) .pick:not(:hover), .face:has(.pick:nth-of-type(1):hover) .lines g:not(:nth-of-type(1)), .face:has(.pick:nth-of-type(2):hover) .lines g:not(:nth-of-type(2)), .face:has(.pick:nth-of-type(3):hover) .lines g:not(:nth-of-type(3)) { opacity: .45; }
 }
 /* ── A press ── What is pressed changes the moment it is touched and lets go of it in a short fade, so it is still to be seen when
