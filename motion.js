@@ -179,7 +179,7 @@ function holdMarks() {
 // ── Twist on or off ── while its card lies on the table: the question goes to its new place, the rest comes or goes.
 /** @param {HTMLElement} face  @param {() => void} change */
 function changeTwist(face, change) {
-  const q = face.querySelector('.box .q'), was = placeOf(q), hadTwist = !face.querySelector('.twist').hidden, calm = reducedMotion.matches;
+  const q = face.querySelector('.box .q'), was = placeOf(q), hadTwist = !face.querySelector('.twist[hidden]'), calm = reducedMotion.matches;
   if (hadTwist) {
     const ghost = /** @type {HTMLElement} */ (face.cloneNode(false));
     ghost.append(face.querySelector('.lines').cloneNode(true), face.querySelector('.twist').cloneNode(true));
