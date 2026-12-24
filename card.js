@@ -61,7 +61,7 @@ function placeKey() {
 function tableView() {
   const card = shownCard();
   if (card) return { kind: 'card', key: `card ${placeKey()} ${card.id ?? card.question}`, card };
-  if (startCovered) return { kind: 'start', key: 'start' };
+  if (startCovered) return { kind: 'start', key: 'start', carriesOn: true };
   if (!state.visibleDeck.length) return { kind: 'none', key: 'none' };
   if (state.pickerOpen) return { kind: 'three', key: `three ${state.pickOptions.options.map(c => c.id).join(' ')}`, options: state.pickOptions.options };
   if (atEnd()) return { kind: 'pause', key: `pause ${state.handNo}` };

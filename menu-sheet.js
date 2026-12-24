@@ -57,7 +57,7 @@ function menuHTML() {
     + menuItem(saved ? 'Saved' : 'Save', drawn ? 'Find it again in Played.' : 'Once a card is drawn.', { act: 'save', off: !drawn, done: saved && drawn > 0 })
     + menuItem('Start over', touched ? 'All cards back, new list.' : 'Every card is still in.', { act: 'startOver', off: !touched });
   const pause = state.intermezzo ? 'On: a pause after each arc.' : 'Off: arcs run on.', dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', pause, { act: 'intermezzo' }) : '';
-  return `${sheetHead('Menu')}<div class="scroll"><div class="leaf">${BG}<div class="items">${items}</div></div><div class="dark"><h3 class="label">How it works</h3><div class="items two">${menuItem('Ways to play', 'Six ways round the table.', { to: 'ways' })}${menuItem('Show hints again', 'The small tips, once more.', { act: 'hints' })}${dev}</div></div></div>`;
+  return `${sheetHead('Menu')}<div class="scroll"><div class="leaf">${BG}<div class="items">${items}</div></div><div class="dark"><h3 class="label">How it works</h3><div class="items two">${menuItem('Ways to play', 'Six ways round the table.', { to: 'ways' })}${dev}</div></div></div>`;
 }
 
 // ── Played ──
@@ -228,7 +228,6 @@ Object.assign(PAGES, {
     acts: {
       save: () => { if (storeCurrentSession()) refreshSheet(); },
       startOver: () => { closeSheet(); startOver(); },
-      hints: () => { hintsReset(); closeSheet(); refresh(); showNote('The tips are back'); },
       intermezzo: () => { setIntermezzo(!state.intermezzo); refreshSheet(); },
     },
   },

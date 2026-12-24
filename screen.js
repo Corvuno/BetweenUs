@@ -281,8 +281,12 @@ function renderCounter(view) {
   sizeCounter();
 }
 function sizeCounter() {
-  const svg = $('count').firstElementChild, scale = (shape === 'wide' ? 1.5 : 1.055) * G.t;
-  if (svg) setBox(svg, { width: svg.viewBox.baseVal.width * scale, height: 26 * scale });
+  const svg = $('count').firstElementChild;
+  if (!svg) return;
+  // on a narrow phone it gives way to the word beside it
+  const word = $('foot').offsetWidth - $('btnNext').offsetLeft - parseFloat(getComputedStyle($('btnNext')).paddingLeft);
+  const room = $('foot').offsetWidth - 2 * (word + 10 * G.t), scale = Math.min((shape === 'wide' ? 1.5 : 1.055) * G.t, room / svg.viewBox.baseVal.width);
+  setBox(svg, { width: svg.viewBox.baseVal.width * scale, height: 26 * scale });
 }
 
 // The start card's logo glows in the deck's colour, a shade deeper than its name. Custom passes from one of its
@@ -320,17 +324,17 @@ function refresh() {
     showOnTable(view, from);
   } else updateFace(view);
   renderDeckWords();
-  renderCounter(view);
   $('btnBack').disabled = !canGoBack();
   $('btnNext').disabled = view.kind === 'none';
   $('nextWord').textContent = nextWord(view);
+  renderCounter(view);
   if (shape === 'wide') layRules();
   refreshSpotlight(view, isNew);
   refreshSheet();
 }
-// What the way on is called: with no card on the table yet, there is nothing to be next to.
+// What the way on is called: with no card on the table yet, there is nothing to be next to. A game from the last visit goes on where it was.
 const NEXT_WORD = { start: 'Draw', none: 'Draw', three: 'Redraw' };
-const nextWord = view => NEXT_WORD[view.kind] ?? 'Next';
+const nextWord = view => (view.carriesOn ? 'Continue' : NEXT_WORD[view.kind] ?? 'Next');
 function buildFace(view) {
   const el = /** @type {any} */ (document.createElement('div'));
   el.className = `face face--${view.kind}`;

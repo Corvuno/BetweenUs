@@ -279,6 +279,24 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
+  for (const [name, size] of [['a phone', PHONE], ['a small phone', { ...PHONE, viewport: { width: 320, height: 568 } }], ['a computer', COMPUTER]]) {
+    check(`a game from the last visit goes on with Continue, and a new deck says Draw again: ${name}`, size, async page => {
+      const word = () => page.locator('#nextWord').textContent();
+      await page.evaluate(() => { state.cardLimit = 30; rebuildHand(); });
+      for (let n = 1; n <= 12; n++) await next(page);
+      const card = await page.evaluate(() => shownCard().question);
+      await page.reopen();
+      assert(await kind(page) === 'start' && await word() === 'Continue', `reopened, the button says ${await word()}`);
+      const clear = await page.evaluate(() => document.getElementById('count').getBoundingClientRect().right <= document.querySelector('#nextWord').getBoundingClientRect().left);
+      assert(clear, 'Continue runs into the counter');
+      await next(page);
+      assert(await page.evaluate(() => shownCard().question) === card && await word() === 'Next', 'Continue did not bring back the card that was there');
+      await page.reopen();
+      await page.evaluate(() => { pickDeck('friends'); initDeck(); refresh(); });
+      assert(await word() === 'Draw', `a new deck over the waiting game: ${await word()}`);
+    });
+  }
+
   check('on a computer the signs on the card are no larger than those around it, with more room to press', COMPUTER, async page => {
     await page.locator('#btnNext').click(); await page.waitForTimeout(400);
     const [sign, ...marks] = await page.evaluate(() => ['#btnMenu svg', '.mark--star svg', '.mark--three svg', '.mark--star', '.mark--three'].map(s => document.querySelector(s).getBoundingClientRect().width));
