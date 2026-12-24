@@ -8,7 +8,11 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
   the foot, over the old one. The question can be read after about a third of a second.
 - **The first card, from the start card or a newly chosen deck,** comes like any other: the card lies there already, so its frame stays, and only
   the logo and its sentence give way to the name and the question.
-- **A press during a movement** starts the next one from what is on the screen; the screen never waits.
+- **The row under the card** changes along with the card: a word or sign that gives way goes with the card's words, the next one follows
+  (`changeInPlace`). The counter fades over itself, so the stones that stay never dim.
+- **Twist, turned on or off** while its card lies there: the question travels to its new place, Twist and its lines come or go.
+- **A press during a movement** starts the next one from what is on the screen; the screen never waits. The lines beside the card and
+  the counter are only drawn again when they differ, so a press elsewhere doesn't cut them off.
 - **Into Spotlight and out again** is one movement, there and back (0.42s). What the card and Spotlight both have (the crown, the category, the
   question, the star, the three cards) travels from where it is seen to where it stands next and never leaves the screen. The frame rolls up into
   the crown on the way in and runs down from it on the way out; only what the other side doesn't have fades. A question that breaks into other

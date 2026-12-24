@@ -40,7 +40,7 @@ button, input { font: inherit; color: inherit; background: none; border: 0; bord
 button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 button[disabled] { cursor: default; }
 :focus { outline: none; }
-button:focus-visible, input:focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
+html.by-tab :is(button, input):focus-visible { outline: 2px solid var(--bright); outline-offset: 2px; }
 svg { display: block; overflow: visible; }
 [hidden] { display: none; }
 
@@ -98,8 +98,8 @@ svg { display: block; overflow: visible; }
 @property --at-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --at-s { syntax: '<number>'; inherits: false; initial-value: 1; }
 .cr-place { transform: translate(var(--at-x), var(--at-y)) scale(var(--at-s)); }
-.face { position: absolute; inset: 0; }
-.face .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.face, .going { position: absolute; inset: 0; }
+:is(.face, .going) .lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .name, .twist b { font: 500 calc(16px * var(--k))/1 Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; }
 .name { position: absolute; left: 0; right: 0; top: var(--name-y); text-align: center; }
 .wide .name { font-size: calc(17px * var(--k)); }
@@ -301,6 +301,8 @@ svg { display: block; overflow: visible; }
 .op { display: flex; align-items: baseline; box-sizing: content-box; padding: .13rem 0 .13rem .04rem; margin: -.13rem 0; }
 .chap .list { color: var(--stone); }
 .chap.on .nm .list, .cat.on .list { color: var(--c); }
+.nm[disabled] { pointer-events: none; }
+.nm[disabled] :is(.list, .say) { color: var(--rest); }
 .cl { position: relative; height: .12rem; margin-top: -.09rem; pointer-events: none; }
 .cl .rl { top: .02rem; }
 .fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .26s var(--ease-out); }
@@ -352,7 +354,7 @@ svg { display: block; overflow: visible; }
 .stops i.zero::after { display: none; }
 .stops input { position: absolute; left: -.12rem; top: -.13rem; width: calc(100% + .24rem); height: .44rem; margin: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
 .stops input::-webkit-slider-thumb { width: .24rem; height: .44rem; }
-.stops:has(input:focus-visible) { outline: 2px solid var(--bright); outline-offset: 3px; }
+html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); outline-offset: 3px; }
 
 .sh-foot { flex: none; position: relative; z-index: 4; }
 .phone .sh-foot { height: .8rem; padding-top: .14rem; transform: translateY(calc(var(--tuck) * -1)); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
@@ -498,7 +500,7 @@ svg { display: block; overflow: visible; }
 .way .say { text-wrap: balance; }
 
 /* ── The note ── */
-.note { position: fixed; z-index: 60; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 18px; max-width: calc(100vw - 32px); padding: 0 18px; min-height: 44px; background: var(--surface); box-shadow: 0 0 0 1px var(--dark), 0 14px 30px rgba(0, 0, 0, .6); font-size: 14.5px; color: var(--cream); transform: translate(-50%, 8px); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s .2s; }
+.note { position: fixed; z-index: 60; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 18px; width: max-content; max-width: calc(100vw - 32px); padding: 0 18px; min-height: 44px; background: var(--surface); box-shadow: 0 0 0 1px var(--dark), 0 14px 30px rgba(0, 0, 0, .6); font-size: 14.5px; color: var(--cream); transform: translate(-50%, 8px); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s .2s; }
 .note.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
 .note button { min-height: 44px; font: 400 16px/1 Federo, serif; text-transform: uppercase; letter-spacing: .06em; -webkit-text-stroke: .045em currentColor; color: var(--bright); }
 

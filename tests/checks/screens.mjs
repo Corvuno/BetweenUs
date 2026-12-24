@@ -242,6 +242,59 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(jump(before, await places(...card)) < 1 && await page.evaluate(() => getComputedStyle(document.getElementById('spotlight')).visibility === 'hidden' && [...document.querySelectorAll('#table, #card, #frame, #cardGround, #head, #foot, #faces .name, #faces .q, #faces .mark')].every(el => getComputedStyle(el).opacity === '1')), 'the card did not come back whole');
   });
 
+  check('three questions leave Spotlight from where they were seen, and their arrows fade instead of vanishing', {}, async page => {
+    await next(page); await page.evaluate(() => { setThree(true); nextCard(); openSpotlight(); }); await page.waitForTimeout(1600);
+    const middles = sel => page.evaluate(sel => [...document.querySelectorAll(sel)].map(el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; }), sel);
+    const seen = await middles('#spFaces .sp-pick');
+    const { after, arrows } = await page.evaluate(() => { closeSpotlight(); return {
+      after: [...document.querySelectorAll('#faces .pick .q')].map(el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; }),
+      arrows: [...document.querySelectorAll('#spFaces .sp-pick')].map(el => +getComputedStyle(el).opacity * +getComputedStyle(el.querySelector('.arrow')).opacity) }; });
+    assert(seen.length === 3 && seen.every((y, i) => Math.abs(y - after[i]) < 6), `the questions jump: ${JSON.stringify([seen, after])}`);
+    assert(arrows.every(o => o > .5), `the arrows are gone at once: ${arrows}`);
+  });
+
+  check('Twist turned on or off moves the question from where it was, and its lines come and go with it', COMPUTER, async page => {
+    await next(page); await page.waitForTimeout(1600);
+    const flip = on => page.evaluate(on => {
+      const middle = () => { const b = document.querySelector('.face .box .q').getBoundingClientRect(); return b.top + b.height / 2; }, was = middle();
+      setTwist(on);
+      return { jump: Math.abs(middle() - was), lines: [...document.querySelectorAll('.face .lines > :not(.beside)')].map(el => +getComputedStyle(el).opacity), going: document.querySelectorAll('.going').length };
+    }, on);
+    const on = await flip(true); await settle(page);
+    const off = await flip(false); await settle(page);
+    assert(on.jump < 1 && off.jump < 1, `the question jumps: ${on.jump}, ${off.jump}`);
+    assert(on.lines.length && on.lines.every(o => o < .1), `the lines stand there at once: ${on.lines}`);
+    assert(off.going === 1 && await page.locator('.going').count() === 0, 'what leaves does not fade, or stays behind');
+  });
+
+  check('the row under the card changes along with it, and nothing is left behind', {}, async page => {
+    const copies = first => page.evaluate(first => { if (first) nextCard(); return document.querySelectorAll('#table > [aria-hidden="true"][inert]').length; }, first);
+    assert(await copies(true) >= 2, 'the old words vanish at once');
+    await page.waitForTimeout(1600);
+    assert(await copies(false) === 0 && await page.evaluate(() => ['btnSpot', 'count', 'nextWord'].every(id => getComputedStyle(document.getElementById(id)).opacity === '1')), 'something stays behind');
+  });
+
+  check('a press while the card moves leaves the lines beside it moving', COMPUTER, async page => {
+    await next(page); await page.waitForTimeout(1600);
+    assert(await page.evaluate(() => { nextCard(); const mark = document.querySelector('#rules .mk'); refresh(); return mark.isConnected; }), 'the lines were drawn again');
+  });
+
+  check('only the Tab key draws a line round a button', COMPUTER, async page => {
+    const ringed = () => page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none' && document.activeElement !== document.body);
+    await next(page); await page.keyboard.press('ArrowRight');
+    assert(!await ringed(), 'a line round Next after the mouse and an arrow key');
+    await page.locator('#btnMenu').click(); await settle(page); await page.keyboard.press('Escape'); await settle(page);
+    assert(!await ringed(), 'a line round the Menu sign after Escape');
+    await page.keyboard.press('Tab');
+    assert(await ringed(), 'no line for the Tab key');
+  });
+
+  check('the note stands on one line on a phone', {}, async page => {
+    await page.evaluate(() => showNote('Every card back in', { undo: () => {} }));
+    const lines = await page.evaluate(() => { const words = document.createRange(); words.selectNodeContents(document.getElementById('noteText')); return words.getClientRects().length; });
+    assert(lines === 1, `${lines} lines`);
+  });
+
   // The last moment of the movement and what then stays, laid over each other: how many pixels differ.
   // A few may, at the edge of a line; a crown that is another drawing, or arrives between the pixels, gives thousands.
   // A phone here is as sharp as a real one: on a coarse screen the browser colours the edges of letters, but only while they stand still.

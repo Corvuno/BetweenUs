@@ -290,11 +290,15 @@ function counterWords(at, total) {
   if (counterFlows()) return at < 0 ? 'No card yet' : `Card ${at + 1}`;
   return at < 0 ? `${total} cards` : `Card ${Math.min(at + 1, total)} of ${total}`;
 }
+let counterShown = '';
 function renderCounter(view) {
   const { cards, at } = counted(view), total = counterFlows() ? Math.max(cards.length, at + 1) + 1 : cards.length || state.cardLimit;   // in Random one more always follows
-  $('count').innerHTML = counterSvg(total, at, i => cardColour(cards[i]), view.kind === 'card' && cards[at] ? cardColour(cards[at]) : INK.light);
+  const row = counterSvg(total, at, i => cardColour(cards[i]), view.kind === 'card' && cards[at] ? cardColour(cards[at]) : INK.light);
+  if (row === counterShown) return;
+  const draw = () => { $('count').innerHTML = row; sizeCounter(); };
+  if (counterShown) changeInPlace($('count'), draw, { overlaps: true }); else draw();
+  counterShown = row;
   $('count').setAttribute('aria-label', counterWords(at, total));
-  sizeCounter();
 }
 function sizeCounter() {
   const svg = $('count').firstElementChild;
@@ -331,7 +335,7 @@ function glow(el) {
 let tableKey = '', tableKind = '';
 function refresh() {
   if (!shape) return;   // the app is still starting: the first layout shows it
-  const view = tableView(), isNew = view.key !== tableKey;
+  const view = tableView(), isNew = view.key !== tableKey, opens = isNew && tableKind === 'start';
   if (isNew) {
     if (view.card) twistLine = twistFor(view.card);
     const from = tableKind;
@@ -343,12 +347,24 @@ function refresh() {
   renderDeckWords();
   $('btnBack').disabled = !canGoBack();
   $('btnNext').disabled = view.kind === 'none';
-  $('nextWord').textContent = nextWord(view);
-  $('foot').classList.toggle('begin', view.kind === 'start');
+  renderFoot(view);
   renderCounter(view);
   if (shape === 'wide') layRules();
+  if (opens) holdMarks();
   refreshSpotlight(view, isNew);
   refreshSheet();
+}
+// The words and signs of the row under the card: what the card on the table calls for.
+const FOOT_LEFT = ['btnWays', 'btnSpot', 'btnBack'];
+function renderFoot(view) {
+  const foot = $('foot'), word = $('nextWord'), begins = view.kind === 'start', says = nextWord(view);
+  if (foot.classList.contains('begin') !== begins) {
+    const shown = () => FOOT_LEFT.map(id => $(id)).find(el => el.offsetWidth), was = shown(), change = () => foot.classList.toggle('begin', begins);
+    if (!was) change();
+    else { changeInPlace(was, change); fadeIn(shown(), MOVE.name, MOVE.leave); }
+  }
+  if (word.textContent === says) return;
+  changeInPlace(word, () => { word.textContent = says; });
 }
 // What the way on is called: with no card on the table yet, there is nothing to be next to. A game from the last visit goes on where it was.
 const NEXT_WORD = { start: 'Draw', none: 'Draw', three: 'Redraw' };
@@ -373,7 +389,7 @@ function updateFace(view) {
   if (view.card) {
     mark('star', isFavouriteCard(view.card));
     const wants = twistOn && view.card.level !== WILDCARD_LEVEL;
-    if (wants !== !!twistLine) { twistLine = wants ? twistFor(view.card) : ''; sizeFace(el); fadeIn(el.querySelector('.twist')); }
+    if (wants !== !!twistLine) changeTwist(el, () => { twistLine = wants ? twistFor(view.card) : ''; sizeFace(el); });
   }
   // a deck picked behind the sheet changes what a face may offer
   const three = el.querySelector('[data-act="three"]');
@@ -392,6 +408,7 @@ function setFrameInk(ink) {
 // ── The lines beside the rows (wide) ── Four slants come out from behind the card on the card's own 65 degrees and
 // give the title and the counter the middle; finer lines gather beside the title. Back and Next wear the mark a
 // category wears on the card, from the word to the slant. A line that can't pass the divider stops short of it.
+let rulesDrawn = '';
 const RULE = { tan: tanDeg(65), sin: Math.sin(65 * Math.PI / 180) };
 function layRules() {
   if (shape !== 'wide' || !G.k) return;
@@ -436,7 +453,10 @@ function layRules() {
   const from = n2((W / 2 - inner + half / RULE.tan) / k), above = `<g data-side="top" data-from="${from}">${slant(1, top, [.72, .46])}</g>`, below = mark => `<g data-side="foot" data-from="${from}">${slant(-1, H - top - h, [])}${mark}</g>`;
   // Ways to play can fill its side: then Draw goes without its line as well
   const begin = !$('btnBack').offsetWidth, left = wordMark($(begin ? 'btnWays' : 'btnBack')), right = begin && !left ? '' : wordMark($('btnNext'));
-  $('rules').innerHTML = `<defs>${defs}</defs>${above}${below(left)}<g transform="translate(${W} 0) scale(-1 1)">${above}${below(right)}</g>`;
+  const drawn = `<defs>${defs}</defs>${above}${below(left)}<g transform="translate(${W} 0) scale(-1 1)">${above}${below(right)}</g>`;
+  if (drawn === rulesDrawn) return;   // a line that moves goes on moving
+  rulesDrawn = drawn;
+  $('rules').innerHTML = drawn;
 }
 
 // ── The note ── the one short line that says what just happened, and may offer to take it back. A new note

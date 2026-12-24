@@ -61,7 +61,7 @@ function chapterHTML(id) {
 }
 function wildcardsHTML() {
   const here = wildcardsOffered(), on = here && state.wildcards && !isFixedSet() && !!state.activeToggles.size;
-  return section('wild', { on, here, colour: INK.bright }, `<div class="row"><button type="button" class="nm" data-do="wild" aria-pressed="${on}"><span class="ln"><span class="list">Wildcards</span>${DOTS}${diamond(on)}</span><span class="say">Ask your own question</span></button></div>${chapterLine(lineWhole(deckPage.right, on, INK.bright))}`);
+  return section('wild', { on, here, colour: INK.bright }, `<div class="row"><button type="button" class="nm" data-do="wild" aria-pressed="${on}"${isFixedSet() || !state.activeToggles.size ? ' disabled' : ''}><span class="ln"><span class="list">Wildcards</span>${DOTS}${diamond(on)}</span><span class="say">Ask your own question</span></button></div>${chapterLine(lineWhole(deckPage.right, on, INK.bright))}`);
 }
 function fixedSetsHTML() {
   const on = isFixedSet(), open = deckPage.open.has('fixed');
@@ -207,14 +207,14 @@ PAGES.deck = {
         deckPage.row = false;
         deckPage.open.delete('fixed');
         pickDeck(d.id);
-        if (onDesk()) pageEl().querySelector('.what').scrollTop = 0;
+        if (onDesk()) pageEl().querySelector('.what').scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       } else keepPlace(() => pickDeck(d.id));
     },
     chapter: d => keepPlace(() => toggleChapter(d.id)),
     category: d => keepPlace(() => toggleCategory(d.id)),
     none: () => keepPlace(selectNone),
     all: () => keepPlace(selectAll),
-    wild: () => { if (!isFixedSet() && state.activeToggles.size) toggleWildcards(); },
+    wild: toggleWildcards,
     spice: toggleSpice,
     fold: (d, button) => {
       const opens = !deckPage.open.delete(d.id);

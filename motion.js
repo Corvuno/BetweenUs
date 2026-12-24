@@ -77,6 +77,24 @@ function leaveWords(el, ms) {
   setTimeout(() => el.remove(), ms + 20);
 }
 
+/* What stands under the card changes with it: what was there goes the way the card's words go, what comes follows it.
+   `overlaps`: a row of which most stays as it is fades over itself, so what stays never dims. */
+/** @param {HTMLElement} el  @param {() => void} change  @param {{ overlaps?: boolean }} [how] */
+function changeInPlace(el, change, { overlaps = false } = {}) {
+  const { left, top, width, height } = el.getBoundingClientRect(), ghost = /** @type {HTMLElement} */ (el.cloneNode(true)), leave = reducedMotion.matches ? 80 : MOVE.leave;
+  const { font, color, letterSpacing, textTransform, webkitTextStroke, opacity: own } = getComputedStyle(el), opacity = +own * +getComputedStyle($('foot')).opacity;   // away from its row it keeps the row's letters
+  change();
+  if (width) {
+    [ghost, ...ghost.querySelectorAll('[id]')].forEach(e => e.removeAttribute('id'));
+    ghost.removeAttribute('data-act');
+    ghost.setAttribute('aria-hidden', 'true');
+    setBox(ghost, { position: 'absolute', left, top, width, height, margin: 0, transform: 'none', opacity: String(opacity), font, color, letterSpacing, textTransform, webkitTextStroke });
+    $('table').append(ghost);
+    leaveWords(ghost, overlaps ? 2 * leave : leave);
+  }
+  fadeIn(el, MOVE.name, overlaps ? 0 : leave);
+}
+
 let pendingCard = 0;       // the crown is shutting: another press only changes which card comes
 let pendingView = null;
 
@@ -90,7 +108,7 @@ function showOnTable(view, from) {
   pendingCard = window.setTimeout(() => {
     pendingCard = 0;
     if (calm) calmIn(pendingView);
-    else nextIn(pendingView);
+    else nextIn(pendingView, from);
   }, fold);
 }
 function settleOnTable(view) {
@@ -115,7 +133,7 @@ function layColour(view) {
   layer.dataset.ink = ink;
   return layer;
 }
-function nextIn(view) {
+function nextIn(view, from) {
   const layer = layColour(view), el = buildFace(view), [rise, riseMs] = MOVE.rise, { colour, light } = shape === 'wide' ? MOVE.wide : MOVE;
   blades(layer, true, MOVE.open, EASE.out);
   runAlong(layer, colour);
@@ -125,13 +143,13 @@ function nextIn(view) {
   bodyOf(el).forEach(e => fadeIn(e, MOVE.question));
   marksOf(el).forEach(e => fadeIn(e, MOVE.question));
   el.querySelectorAll('.q').forEach(e => animate(e, [{ transform: `translateY(${rise}px)` }, { transform: 'none' }], riseMs, EASE.out, 0, 'backwards'));
-  passRules(light);
+  passRules(light, from === 'start');
 }
 
 // ── The lines beside the rows (wide) ── The light that goes round the card lights them as it passes: those at the top
 // soon after the crown, those at the foot when it gets there. The fine ones slip behind the card and come out with it.
-/** @param {number[]} light  duration and delay of the light round the card */
-function passRules([duration, delay]) {
+/** @param {number[]} light  duration and delay of the light round the card  @param {boolean} areNew  the marks beside Back and Next weren't there yet */
+function passRules([duration, delay], areNew) {
   if (shape !== 'wide' || reducedMotion.matches) return;
   const { length } = GEO.wide, out = 'cubic-bezier(.22,.8,.3,1)', home = 'translate(0px,0px)';
   const passes = p => delay + duration * Math.max(0, runCurve.findIndex(v => v * (length + LIGHT_TAIL) >= p)) / RUN_STEPS;
@@ -141,7 +159,7 @@ function passRules([duration, delay]) {
       const away = `translate(${el.style.getPropertyValue('--x')},${el.style.getPropertyValue('--y')})`;
       if (el.matches('.mk')) {
         const whole = { strokeDasharray: '1 1', strokeDashoffset: 0 }, gone = { strokeDasharray: '1 1', strokeDashoffset: 1 };
-        el.animate([{ ...whole, offset: 0 }, { ...gone, offset: MOVE.leave / (at + 420) }, { ...gone, offset: at / (at + 420), easing: out }, { ...whole, offset: 1 }], { duration: at + 420 });
+        el.animate([{ ...(areNew ? gone : whole), offset: 0 }, { ...gone, offset: MOVE.leave / (at + 420) }, { ...gone, offset: at / (at + 420), easing: out }, { ...whole, offset: 1 }], { duration: at + 420 });
         return;
       }
       if (el.matches('.run')) { el.animate([{ transform: home, opacity: 1 }, { transform: away, opacity: 1 }], { duration: 480, delay: at, easing: 'cubic-bezier(.3,.45,.5,1)' }); return; }
@@ -150,6 +168,31 @@ function passRules([duration, delay]) {
       el.lastElementChild.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 640, delay: start });
     });
   });
+}
+
+// Until that light comes by, marks that weren't there yet stay away.
+function holdMarks() {
+  if (shape !== 'wide' || reducedMotion.matches) return;
+  $('rules').querySelectorAll('.mk').forEach(el => animate(el, [{ opacity: 0 }, { opacity: 0 }], MOVE.fold + 60, EASE.leave, 0, 'none'));
+}
+
+// ── Twist on or off ── while its card lies on the table: the question goes to its new place, the rest comes or goes.
+/** @param {HTMLElement} face  @param {() => void} change */
+function changeTwist(face, change) {
+  const q = face.querySelector('.box .q'), was = placeOf(q), hadTwist = !face.querySelector('.twist').hidden, calm = reducedMotion.matches;
+  if (hadTwist) {
+    const ghost = /** @type {HTMLElement} */ (face.cloneNode(false));
+    ghost.append(face.querySelector('.lines').cloneNode(true), face.querySelector('.twist').cloneNode(true));
+    ghost.querySelector('.beside').remove();
+    ghost.className = 'going';
+    face.before(ghost);
+    leaveWords(ghost, calm ? 80 : MOVE.leave);
+  }
+  change();
+  const is = placeOf(q);
+  if (calm || !breaksAlike(was, is)) fadeIn(q, MOVE.question);
+  else animate(q, [{ transform: `translateY(${n2(was.y - is.y)}px) scale(${n2(was.s / is.s)})` }, { transform: 'none' }], 300, EASE.move, 0, 'none');
+  if (!hadTwist) [...face.querySelectorAll('.lines > :not(.beside)'), face.querySelector('.twist')].forEach(el => fadeIn(el, MOVE.question, calm ? 0 : 120));
 }
 
 // ── Rest ── The last card of an arc is a moment to sit. It comes like any other; a moment later the lights go down
