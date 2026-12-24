@@ -118,9 +118,8 @@ stands now. _[menu]_
 1. **This game**: save it, or start over (every card back in, freshly shuffled). _[control, action]_
 2. **Played** and **Favourites**, each with how much is in it. _[control, link]_
 3. **Ways to play.** _[control, link]_
-4. **A way to show the hints again.** _[control, action]_
-5. **Intermezzo**, a pause after each arc, on or off: in the dev version only. _[control, setting]_
-6. **A way to close it.**
+4. **Intermezzo**, a pause after each arc, on or off: in the dev version only. _[control, setting]_
+5. **A way to close it.**
 
 ## 4. Played
 
