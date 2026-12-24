@@ -244,17 +244,19 @@ function dividerSvg(cols) {
 }
 
 // ---- the counter ---- cols: one colour per card of the hand (null = not drawn yet), cur: where we are.
-// Ten stones swell to the seventh and settle again. A longer hand shows the ten around the current card.
-const STONES = [0, 1, 2, 2, 3, 4, 3, 4, 3, 2], STONE_STEP = 9.5;
+// The cards to come swell away from both ends of the row; the played ones shrink back into the past. A hand longer
+// than ten shows the ten around the current card.
+const STONES_SHOWN = 10, STONE_STEP = 9.5, TO_COME = [2, 3, 3.6], PLAYED = [0, 1, 2, 2, 3];
+const stoneSize = (i, shown, played) => (played ? PLAYED[Math.min(i, PLAYED.length - 1)] : TO_COME[Math.min(i, shown - 1 - i, TO_COME.length - 1)]);
 function counterSvg(total, cur, colourAt, current) {
-  const shown = Math.min(total, STONES.length), first = clamp(cur - Math.floor(shown / 2), 0, total - shown);
+  const shown = Math.min(total, STONES_SHOWN), first = clamp(cur - Math.floor(shown / 2), 0, total - shown);
   let body = '';
   for (let i = 0; i < shown; i++) {
-    const card = first + i, x = 7 + i * STONE_STEP, h = (2.4 + STONES[i] * 1.15) * 1.035, colour = colourAt(card);
+    const card = first + i, x = 7 + i * STONE_STEP, h = (2.4 + stoneSize(i, shown, card < cur) * 1.15) * 1.035;
     if (card === cur) {
       body += stroke(`M${x} -10.8L${x - 5.4} 0L${x} 10.8L${x + 5.4} 0Z`, 1.2, INK.bright) + fill(`M${x} -5.4L${x + 2.7} 0L${x} 5.4L${x - 2.7} 0Z`, current);
     } else {
-      body += `<path d="M${x} ${n2(-h)}L${n2(x + h / 2)} 0L${x} ${n2(h)}L${n2(x - h / 2)} 0Z" ${card < cur ? `fill="${colour}"` : `fill="${INK.empty}" stroke="${INK.emptyLine}" stroke-width=".9"`}/>`;
+      body += `<path d="M${x} ${n2(-h)}L${n2(x + h / 2)} 0L${x} ${n2(h)}L${n2(x - h / 2)} 0Z" ${card < cur ? `fill="${colourAt(card)}"` : `fill="${INK.empty}" stroke="${INK.emptyLine}" stroke-width=".9"`}/>`;
     }
   }
   const w = 14 + STONE_STEP * (shown - 1);

@@ -66,7 +66,8 @@ svg { display: block; overflow: visible; }
 .go { display: flex; align-items: center; gap: calc(9px * var(--t)); height: 100%; min-height: 44px; font-size: calc(16px * var(--t)); color: var(--bright); transition: color .2s, opacity .3s; }
 .go[disabled] { opacity: .45; }
 .go--back { color: var(--dark); }
-.go--next { padding-left: calc(12px * var(--t)); }
+.wide .go--back { padding-right: calc(24px * var(--t)); }
+.go--next { padding-left: calc(24px * var(--t)); }
 .go .arrow { width: calc(6.84px * var(--t)); height: calc(14px * var(--t)); transition: transform .3s var(--ease-out); }
 .count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .wide .deck { gap: calc(7px * var(--t)); }
@@ -115,6 +116,7 @@ svg { display: block; overflow: visible; }
 .wild { position: absolute; left: calc(-42px * var(--k)); right: 0; top: 50%; transform: translateY(-50%); text-align: center; font: italic 500 calc(230px * var(--k))/1 'Bodoni Moda', serif; font-variation-settings: 'opsz' 6; color: var(--light); opacity: .085; pointer-events: none; }
 .wide .wild { font-size: calc(200px * var(--k)); }
 /* Three: three questions on one card, each pressed as a whole */
+.lines g { transition: opacity .25s var(--ease-out); }
 .pick { position: absolute; text-align: center; transition: opacity .25s var(--ease-out); }
 .pick b { display: block; font: 500 calc(16px * var(--k))/1 Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; text-indent: .28em; white-space: nowrap; color: var(--c); }
 .pick .q { display: block; margin-top: calc(10px * var(--k)); font-size: var(--q, 17px); line-height: 1.26; text-wrap: balance; transition: color .2s; }
@@ -173,7 +175,7 @@ svg { display: block; overflow: visible; }
   .mark:hover, .sp-sign:hover { filter: brightness(1.3); }
   .pick:hover .q, .sp-pick:hover { color: #fffaf0; }
   .pick:hover .arrow, .sp-pick:hover .arrow { translate: calc(4px * var(--k)) 0; }
-  .face:has(.pick:hover) .pick:not(:hover) { opacity: .45; }
+  .face:has(.pick:hover) .pick:not(:hover), .face:has(.pick:nth-of-type(1):hover) .lines g:not(:nth-of-type(1)), .face:has(.pick:nth-of-type(2):hover) .lines g:not(:nth-of-type(2)), .face:has(.pick:nth-of-type(3):hover) .lines g:not(:nth-of-type(3)) { opacity: .45; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms; }
