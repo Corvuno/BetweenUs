@@ -9,7 +9,7 @@ const NAME_LIFT = .12;                       // a category's name stands a littl
 const ARC_SIZES = [5, 10, 15, 20, 25, 30];   // how many cards an Arc takes, the stops of the Cards slider
 const KEEP_ROW = 32;                         // the height of the row a deck outside the ten gets on a phone
 
-const deckPage = { open: new Set(), row: false, hadArc: false, col: 157, right: 334.5, pointY: null, restTimer: 0, saved: null };
+const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, restTimer: 0, saved: null };
 
 function timeOfDay(hour = new Date().getHours()) {
   if (hour >= 5 && hour < 12) return 'morning';
@@ -83,7 +83,7 @@ function arcLengthHTML(arc) {
     if (i === at) return 'at';
     return i < at ? 'lit' : '';
   };
-  return `<div class="set length${arc ? '' : ' gone'}" role="group" aria-label="Cards" ${arc ? '' : 'inert'}><span class="sn">Cards</span><span class="gap"></span><div class="opts">${stopsHTML(ARC_SIZES.length, look, `data-sets="cards" min="0" max="${ARC_SIZES.length - 1}" value="${at}" aria-label="How many cards an arc takes" aria-valuetext="${size}"`)}<span class="list end on">${size}</span></div><p class="say">How many cards that takes.</p></div>`;
+  return `<div class="set length${arc ? '' : ' idle'}" role="group" aria-label="Cards" ${arc ? '' : 'inert'}><span class="sn">Cards</span><span class="gap"></span><div class="opts">${stopsHTML(ARC_SIZES.length, look, `data-sets="cards" min="0" max="${ARC_SIZES.length - 1}" value="${at}" aria-label="How many cards an arc takes" aria-valuetext="${size}"`)}<span class="list end on">${size}</span></div><p class="say">How many cards that takes.</p></div>`;
 }
 function leanHTML() {
   const at = Math.round(intentFocus * LEAN_STEPS);
@@ -95,9 +95,10 @@ function leanHTML() {
 }
 function settingsHTML() {
   const arc = state.randomMode === 'arc';
-  deckPage.hadArc ||= arc;   // on a phone the room Cards leaves in Random goes to the foot, so nothing under the finger shifts
-  return `<div class="sets${isFixedSet() ? ' no' : ''}${!arc && deckPage.hadArc ? ' room' : ''}" ${isFixedSet() ? 'inert' : ''}>`
-    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], arc ? 'Goes deeper, then comes back up.' : 'Any order.')
+  // both sentences keep their room, so Shuffle and what stands beside it stay where they are
+  const shuffleSays = `<span${arc ? '' : ' class="unsaid"'}>Slowly goes deep, then back to light.</span><span${arc ? ' class="unsaid"' : ''}>Any order.</span>`;
+  return `<div class="sets${isFixedSet() ? ' no' : ''}" ${isFixedSet() ? 'inert' : ''}>`
+    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], shuffleSays)
     + arcLengthHTML(arc)
     + setting('Three', offOn('three', pickMode), 'Pick one of three questions.')
     + setting('Twist', offOn('twist', twistOn), 'Same question, new angle.') + leanHTML() + '</div>';
@@ -192,7 +193,7 @@ function showFold(button) {
 PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
-  opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = deckPage.hadArc = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
+  opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
   // on a phone the list dissolves above Select deck, less and less as its end comes near
   scrolled: el => {
     const list = el.querySelector('.scroll'), left = list.scrollHeight - list.clientHeight - list.scrollTop;

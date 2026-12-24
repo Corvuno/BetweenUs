@@ -40,8 +40,9 @@ Three shapes: `upright` (a phone, a narrow window), `side` (a phone on its side:
 | `--bright` | #e2c27e | leads: what can be pressed, the frame's bright line |
 | `--dark` | #a48047 | carries: outlines, signs at rest |
 | `--light` | #efd9a6 | the crown's point, a wildcard |
-| `--hover` | #eed5a0 | a pressable word under the mouse: one step up, well below a press |
-| `--pressed` | #fff0cf | a pressable word or sign while it is held |
+| `--hover` | #fff0cf | a pressable word or sign under the mouse |
+| `--pressed` | #fff0cf, with a mouse `--deep` | the same while it is held |
+| `--deep` | #b38a4a | gold with its light taken down |
 | `--dots` / `--hair` | #75623f / #39301f | the dots that lead to a number / the thin line under a row |
 | `--cream` | #f0e8d8 | the question |
 | `--name` / `--lit` / `--stone` | #e6dccb / #d8cdb9 / #b5a892 | a setting's name / a sentence under what is on / every other sentence |
@@ -82,7 +83,10 @@ text keeps its size. `typo()` sets the quotes and keeps the last two words of a 
 - What is pressed goes light at the touch and fades back in .24s, so the light is still there when the finger lifts. Its own letters or
   sign do it: gold goes to `--pressed`, a question from cream to gold, a coloured name brightens in its colour. Nothing moves and nothing
   stays lit. `press.js` marks it with `.down`, because a browser holds its own `:active` back until the finger lifts.
-- Under the mouse the whole of a pressable thing gets a little lighter, never only its arrow.
+- Under the mouse the whole of a pressable thing takes the full light, never only its arrow. It is lit already then, so a press with the
+  mouse takes the light down (`--deep`) instead, and it comes back as the button is let go. The diamond and the lines that say what is
+  picked stay out of both. Where the lights are down on the last card of an arc, the row under the mouse comes up once
+  the mouse moves; one left lying there lights nothing.
 - What is pressed answers at once. A setting takes effect where it stands; nothing needs saving.
 - Signs that aren't needed all the time sink to a third of their strength when nobody touches the screen, and keep working.
 

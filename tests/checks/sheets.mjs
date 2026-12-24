@@ -122,13 +122,27 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
+  for (const [where, options] of [['phone', { viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true }], ['laptop', { viewport: { width: 1366, height: 640 } }], ['computer', { viewport: { width: 1440, height: 900 } }]]) {
+    check(`The Deck on a ${where}: nothing under How you play moves when a setting is switched`, options, async page => {
+      await open(page, 'deck');
+      const places = () => page.evaluate(() => [...document.querySelectorAll('.page--deck :is(.set, .sn, .opts, .set .say, .select)')].flatMap(el => { const r = el.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom]; }));
+      const before = await places();
+      for (const [does, value] of [['shuffle', 'wild'], ['three', 1], ['twist', 1], ['shuffle', 'arc'], ['three', 0], ['twist', 0]]) {
+        await page.locator(`${page$} [data-do="${does}"][data-v="${value}"]`).evaluate(el => el.click()); await wait(page);
+        const after = await places();
+        assert(after.length === before.length && after.every((v, i) => Math.abs(v - before[i]) < 1), `${does} ${value} moved something`);
+      }
+    });
+  }
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());
     await act(page, '[data-do="shuffle"][data-v="arc"]'); const cards = page.locator(`${page$} [data-sets="cards"]`); await cards.focus(); await page.keyboard.press('ArrowRight'); await act(page, '[data-do="three"][data-v="1"]'); await act(page, '[data-do="twist"][data-v="1"]');
     assert(await has() === 'arc,10,true,true' && !await cards.evaluate(el => !!el.closest('[inert]')), await has());
     await act(page, '[data-do="shuffle"][data-v="wild"]'); await act(page, '[data-do="three"][data-v="0"]'); await act(page, '[data-do="twist"][data-v="0"]');
-    assert(/Any order/.test(await text(page)) && !/Goes deeper/.test(await text(page)), 'Random is described as Arc');
+    const says = await page.locator(`${page$} [aria-label="Shuffle"] .say`).innerText();   // what is seen, without the sentence that only keeps its room
+    assert(says.trim() === 'Any order.', `Random is described as: ${says}`);
     assert(await has() === 'wild,10,false,false' && await cards.evaluate(el => !!el.closest('[inert]')), await has());
     await page.locator(`${page$} [data-sets="lean"]`).focus(); await page.keyboard.press('ArrowRight');
     assert(await page.evaluate(() => intentFocus) === .25, 'About did not follow');

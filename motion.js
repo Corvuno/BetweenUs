@@ -162,7 +162,14 @@ let restTimer = 0;
 function setLights(isDown, ms) {
   document.documentElement.style.setProperty('--dim', `${ms}ms`);
   document.documentElement.classList.toggle('resting', isDown);
+  document.documentElement.classList.remove('stirred');
 }
+// A mouse left lying on Next lights nothing while the lights are down; one that moves does. A browser also sends a
+// move when only the page under the mouse changed: that one covers no distance.
+document.addEventListener('pointermove', e => {
+  const { classList } = document.documentElement;
+  if (e.pointerType === 'mouse' && (e.movementX || e.movementY) && classList.contains('resting')) classList.add('stirred');
+});
 const restLight = () => $(spotVisible() ? 'spCrown' : 'frame');
 function restTable() {
   const isLast = isLastOfArc(tableView()), light = isLast ? restLight() : null, { after, sink, breath, wake } = MOVE.rest;
