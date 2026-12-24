@@ -136,7 +136,7 @@ coverWithStart();
 tableKey = '';
 layout();
 refresh();
-if (shape === 'side') showSpotlight(false);
+if (shape === 'side') showSpotlight(true, true);
 addEventListener('resize', layout);
 screen.orientation?.addEventListener?.('change', layout);
 // widths that were measured before the fonts came are measured again with them

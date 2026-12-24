@@ -105,7 +105,9 @@ const FRAMES = {
 };
 const RAIL = [[0, INK.bright], [.08, '#ecd091'], [.2, '#d5af68'], [.33, '#b89152'], [.44, INK.bright], [.5, '#ecd091'],
   [.56, INK.bright], [.67, '#b89152'], [.8, '#d5af68'], [.93, '#ecd091'], [1, INK.bright]];
-const RUN_LIGHTS = [[120, .3, 2], [64, .45, 2], [24, .95, 2.1]];   // the light on the bright line: length, strength, width
+// the light on the bright line: length, strength, width. On the wide card it goes far round the question, at the edge
+// of what the eye takes in, so it is longer and firmer there.
+const RUN_LIGHTS = { upright: [[120, .3, 2], [64, .45, 2], [24, .95, 2.1]], wide: [[160, .4, 2.6], [96, .6, 2.6], [44, 1, 2.8]] };
 
 function frameGeometry({ W, H, sweep, tip, rays, foot, straight }) {
   const cx = W / 2, cy = H / 2, dy = tip - A, R = (sweep * sweep + dy * dy) / (2 * dy);
@@ -230,7 +232,7 @@ function frameOver(g, id) {
       + `<g clip-path="url(#${id}in)">${footRoof(g, gold)}</g>`)
     + `<g class="fr-mid" style="transform-origin:${n2(cx)}px ${n2(g.root[1])}px">${crownMiddle(g)}</g>`
     + mirror(W, runLine('rail', [0, g.length], rail, 1.75, gold)
-      + RUN_LIGHTS.map(([len, o, w]) => `<path class="fr-light" data-len="${len}" d="${rail}" fill="none" stroke="#fff3d2" stroke-opacity="${o}" stroke-width="${w}"/>`).join(''));
+      + RUN_LIGHTS[g === GEO.wide ? 'wide' : 'upright'].map(([len, o, w]) => `<path class="fr-light" data-len="${len}" d="${rail}" fill="none" stroke="#fff3d2" stroke-opacity="${o}" stroke-width="${w}"/>`).join(''));
 }
 
 // ---- the crown alone: Spotlight ---- 0,0 is the middle, on the bright line. The lines run out to

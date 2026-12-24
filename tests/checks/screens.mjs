@@ -79,6 +79,17 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await next(page); assert(await page.evaluate(() => tableView().key) === three, 'other questions came up');
   });
 
+  check('the last card of an arc has an open foot, in Spotlight too and when Back returns to it; no other card has', {}, async page => {
+    const foot = where => page.evaluate(w => document.querySelectorAll(`${w} > :last-child .at-foot`).length > 0, where), seen = [];
+    for (let i = 0; i < 7; i++) { await next(page); await settle(page); seen.push(await foot('#frColours')); }
+    assert(seen.join() === 'false,false,false,false,true,false,false', seen.join());
+    await page.keyboard.press('ArrowLeft'); await page.keyboard.press('ArrowLeft'); await settle(page);
+    assert(await foot('#frColours'), 'not when Back returned to it');
+    await page.evaluate(() => openSpotlight()); await settle(page); assert(await foot('#spCrown'), 'not in Spotlight');
+    await page.evaluate(() => nextCard()); await settle(page); assert(!await foot('#spCrown'), 'the next arc kept it in Spotlight');
+    await page.evaluate(() => { closeSpotlight(); setShuffle('wild'); }); await settle(page); assert(!await foot('#frColours'), 'Random has it');
+  });
+
   check('Random counts the cards that have been, with no end', {}, async page => {
     await page.evaluate(() => setShuffle('wild'));
     for (let i = 0; i < 7; i++) await next(page);
@@ -158,6 +169,25 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     }
   });
 
+  for (const [label, screen] of [['a phone', {}], ['a computer', COMPUTER]]) check(`going into Spotlight and out of it, nothing jumps on ${label}: crown, name and question start where they were seen`, screen, async page => {
+    await next(page); await page.waitForTimeout(2200);
+    const places = (name, q) => page.evaluate(([name, q]) => {
+      window.middles = (...parts) => parts.map(part => { const b = document.querySelector(part).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.height]; });
+      return middles(name, q);
+    }, [name, q]);
+    const jump = (a, b) => Math.max(...a.flatMap((part, i) => part.slice(0, 2).map((v, j) => Math.abs(v - b[i][j]))));
+    const card = ['#faces .name', '#faces .q'], spotlight = ['#spFaces .sp-name', '#spFaces .q'], crowns = ['#frame .fr-mid', '#spCrown .fr-mid'];
+    const before = await places(...card), crown = await places(crowns[0], crowns[0]);
+    const into = await page.evaluate(parts => { openSpotlight(); return middles(...parts); }, [...spotlight, crowns[1]]);
+    assert(jump([...before, crown[0]], into) < 6, `in: ${JSON.stringify([before, crown[0], into])}`);
+    await page.waitForTimeout(1100);
+    const there = await places(...spotlight), crownThere = await places(crowns[1], crowns[1]);
+    const out = await page.evaluate(parts => { closeSpotlight(); return middles(...parts); }, [...spotlight, crowns[0]]);
+    assert(jump([...there, crownThere[0]], out) < 6, `out: ${JSON.stringify([there, crownThere[0], out])}`);
+    await page.waitForTimeout(1100);
+    assert(jump(before, await places(...card)) < 1 && await page.evaluate(() => getComputedStyle(document.getElementById('spotlight')).visibility === 'hidden' && [...document.querySelectorAll('#table, #card, #frame, #cardGround, #head, #foot, #faces .name, #faces .q, #faces .mark')].every(el => getComputedStyle(el).opacity === '1')), 'the card did not come back whole');
+  });
+
   check('turning the phone brings Spotlight, and turning back brings back what was there: the card, or Spotlight itself', {}, async page => {
     for (let i = 0; i < 3; i++) await next(page);
     await turn(page, 844, 390); assert(await page.evaluate(() => shape === 'side' && spotVisible()), 'no Spotlight on its side');
@@ -188,7 +218,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await next(page); await page.waitForTimeout(60);
     const moves = await page.evaluate(() => document.getAnimations().filter(a => a instanceof Animation && a.effect.getKeyframes().some(k => k.transform || k.clipPath || k.strokeDashoffset)).length);
     assert(moves === 0, `${moves} things travel`);
-    await page.evaluate(() => openSpotlight()); await settle(page); await next2(page); await settle(page);
+    await page.evaluate(() => openSpotlight()); await settle(page); await page.evaluate(() => nextCard()); await settle(page); await settle(page);
     assert(await at(page) === 2 && await page.locator('#spFaces .sp-face').count() === 1, 'Spotlight did not follow');
   });
   const next2 = page => page.keyboard.press('ArrowRight');
