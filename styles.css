@@ -224,7 +224,7 @@ svg { display: block; overflow: visible; }
 .rl { position: absolute; left: 0; }
 
 /* ── The Deck ── */
-.page--deck .label { display: block; text-align: center; }
+.page--deck .label { display: block; margin-right: 0; padding-left: .28em; text-align: center; }
 .decks { position: relative; display: grid; grid-template-columns: 1.57rem 1.57rem; justify-content: space-between; grid-auto-rows: .32rem; padding: .12rem var(--m) .1rem; }
 .dk { position: relative; display: flex; text-align: left; }
 .phone .dk { align-items: flex-start; }
@@ -310,7 +310,7 @@ svg { display: block; overflow: visible; }
 .desk .dk { align-items: center; width: var(--col); height: var(--row); }
 .desk .dk .rl { top: calc(50% + .035rem); }
 .desk .page--deck .right { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-left: .3rem; }
-.desk .right > .label { margin: .14rem calc(var(--m) - .28em) 0 0; }
+.desk .right > .label { margin: .14rem var(--m) 0 0; }
 .desk .acts { flex: none; align-items: center; margin: -.04rem 0 0; height: .42rem; padding-right: var(--m); }
 .desk .what { flex: 1; min-height: 0; padding: .03rem var(--m) .24rem 0; mask-image: linear-gradient(transparent, #000 var(--from), #000 calc(100% - var(--to)), transparent); transition: --from .2s, --to .2s; }
 @property --from { syntax: '<length>'; inherits: false; initial-value: 0px; }
@@ -344,7 +344,7 @@ svg { display: block; overflow: visible; }
 .cream { color: var(--cream); }
 .rest .list, .list.rest { color: var(--rest); }
 .mid { text-align: center; }
-.page .dark > .label { display: block; text-align: center; margin-bottom: .14rem; }
+.page .dark > .label { display: block; margin: 0 0 .14rem; padding-left: .28em; text-align: center; }
 .items { position: relative; display: grid; grid-template-columns: 1.57rem 1.57rem; justify-content: space-between; row-gap: .09rem; padding: .05rem var(--m) .22rem; }
 .items.two { padding: 0; }
 .it { display: block; min-width: 0; padding: .04rem 0; text-align: left; }
@@ -458,6 +458,6 @@ svg { display: block; overflow: visible; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms; }
-  .logo *, .shade { animation: none; stroke-dashoffset: 0; }
+  .logo *, .logo .lg-lines path, .shade { animation: none; stroke-dashoffset: 0; }
   .lg-heart, .shade { opacity: .9; }
 }

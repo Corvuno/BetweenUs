@@ -150,9 +150,8 @@ function keepPlace(change) {
   change();
   deckPage.row = !onDesk() && (had || !!pageEl().querySelector('.dk.own'));
   if (onDesk() || before || !deckPage.row) return;
-  holdSheet = true;
-  scroll.scrollTop += KEEP_ROW * sheet.s;
-  requestAnimationFrame(() => { holdSheet = false; });
+  sheet.shifted = KEEP_ROW * sheet.s;
+  scroll.scrollTop += sheet.shifted;
 }
 // a chapter that opens past the foot of the list comes up into view
 const FOLD_MS = 260;

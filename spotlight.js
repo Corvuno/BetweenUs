@@ -131,6 +131,8 @@ function placeSigns(view, P) {
 
 function layoutSpotlight() {
   if (!spotVisible()) return;
+  clearTimeout(spotSwap);   // a card still on its way in is drawn here, at once
+  spotSwap = 0;
   const view = tableView(), P = spotPlaces();
   $('spFaces').replaceChildren();
   drawSpotCrown(view, P);

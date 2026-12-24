@@ -2,9 +2,13 @@
 
 A plain Node script, not a test framework — this app has no build step, so
 its tests don't get one either. It drives the real HTML file in a real
-headless Chromium and asserts on real DOM state: deck load, tap/swipe/
-hold, keyboard arrows, category toggles, the draw-three picker, drawers,
-After Dark, and fullscreen party mode.
+headless Chromium and asserts on what it does. Every check opens a page of its
+own, so they run side by side (four at a time, `--jobs=`). They are in `checks/`:
+
+- `rules.mjs`: which cards come up and in what order; Arc, Three, Twist, Wildcards, After Dark, decks.
+- `saves.mjs`: the game that was playing, saved games, favourites, files, older saves.
+- `screens.mjs`: the card screen and Spotlight, turning the phone, and that everything fits in each window.
+- `sheets.mjs`: The Deck and the Menu with what opens from it.
 
 ## Setup
 
@@ -31,8 +35,8 @@ node tests/run.mjs between-us-dev.html
 Exits non-zero if any check fails, with the failing assertion printed inline.
 
 ```
-node tests/run.mjs --smoke                       # 7 core checks, about 10 seconds
-node tests/run.mjs --smoke --only=wildcard,tilt  # plus the checks whose name holds a word
+node tests/run.mjs --smoke                       # 5 core checks, a few seconds
+node tests/run.mjs --smoke --only=wildcard,fits  # plus the checks whose name holds a word
 ```
 
 Which of these a build runs: `CHECKS.md`, "Which checks a build runs": the
@@ -48,7 +52,7 @@ when anything changed outside the area the change was allowed to touch. It needs
 Playwright lookup above, and no model has to look at the pictures when it passes.
 
 ```
-node tests/visual-diff.mjs --allow='#btn-next'          # the change may alter #btn-next, nothing else
+node tests/visual-diff.mjs --allow='#btnNext'           # the change may alter #btnNext, nothing else
 node tests/visual-diff.mjs                              # nothing may change at all
 ```
 
@@ -56,7 +60,7 @@ node tests/visual-diff.mjs                              # nothing may change at 
   the working tree, index and branch are never touched. "After" is the working tree
   (`--after-dir=<dir>` for another copy).
 - It photographs six moments on a phone (412x915) and a wide screen (1440x900): the start card, a card
-  in a hand, The Deck sheet, the menu, Spotlight and the end of a hand. `--only=<word>` limits the
+  in a hand, three questions, The Deck, the menu and Spotlight. `--only=<word>` limits the
   moments, `--phone` / `--wide` the devices.
 - `--allow=<selector>[,<selector>]`: a difference inside the box of a matching element (before or after
   page, padded a few pixels) is allowed. Every difference is named in words with its place and size.

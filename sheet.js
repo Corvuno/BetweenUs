@@ -10,7 +10,8 @@
 
 /** @type {Record<string, any>} */
 const PAGES = {};
-const sheet = { open: false, name: '', form: 'phone', s: 1, W: 390, tall: 0, low: 0, raised: false, aside: false, margin: 27.75, opener: null };
+const sheet = { open: false, name: '', form: 'phone', s: 1, W: 390, tall: 0, low: 0, raised: false, shifted: 0, aside: false, margin: 27.75, opener: null };
+// shifted: how far a page has scrolled its own list to keep things in place, which raises nothing
 const PHONE = { W: 390, margin: 27.75, top: 20, low: 70 };     // top: what stays above a raised sheet; low: how much lower it opens
 const DESK_FROM = { width: 700, height: 500 };
 
@@ -195,7 +196,6 @@ function still(change) {
 
 /* Scrolling a phone's sheet raises it to its full height. The head gets its own edge once the light part under it
    has gone by, and where a list goes on it fades. */
-let holdSheet = false;    // the page is moving its own scroll: that raises nothing
 function onSheetScroll() {
   const el = pageEl(), scroll = el?.querySelector('.scroll');
   if (!scroll) return;
@@ -204,7 +204,7 @@ function onSheetScroll() {
   el.classList.toggle('more', !atEnd);
   el.classList.toggle('gone-by', scroll.scrollTop > 2);
   sheetPage().scrolled?.(el);
-  if (!onDesk() && !sheet.raised && !holdSheet && scroll.scrollTop > 6) raiseSheet();
+  if (!onDesk() && !sheet.raised && scroll.scrollTop - sheet.shifted > 6) raiseSheet();
 }
 function raiseSheet() {
   sheet.raised = true;
@@ -218,7 +218,7 @@ function openSheet(name) {
   if (sheet.open) return;
   clearTimeout(awayTimer);
   hideNote();
-  Object.assign(sheet, { name, raised: false, opener: document.activeElement });
+  Object.assign(sheet, { name, raised: false, shifted: 0, opener: document.activeElement });
   $('sheetPages').replaceChildren();
   sheetPage().opened?.();
   measureSheet();
@@ -251,7 +251,7 @@ function closeSheet() {
 function turnTo(name, focus = '') {
   const old = pageEl(), from = sheet.name;
   sheetPage().closed?.();
-  Object.assign(sheet, { name, raised: false });
+  Object.assign(sheet, { name, raised: false, shifted: 0 });
   old.classList.add('leaving');
   old.inert = true;
   setTimeout(() => old.remove(), 120);

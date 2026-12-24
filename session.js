@@ -14,6 +14,7 @@ function addToLog(card) {
   /* Three can set a card already seen this pass beside the unseen ones; if it is
      picked it is already in the history and counted as seen — no second entry */
   if (state.sessionLog.slice(Math.max(state.seenFrom || 0, 0)).some(c => c.id === card.id)) return;
+  retireNote();   // an Undo would take this card away again
   state.sessionLog.push(entryOf(card));
 }
 
