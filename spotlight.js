@@ -10,7 +10,10 @@ const SPOT_REST_MS = 2800;      // after the last touch the signs sink to a thir
 
 // Where everything stands. u: one unit of the drawing; reach: how far the crown's lines run, in units.
 const SPOT_PLACES = { side: spotPlacesSide, wide: spotPlacesWide, upright: spotPlacesUpright };
-const spotPlaces = () => SPOT_PLACES[shape](innerWidth, innerHeight);
+function spotPlaces() {
+  const P = SPOT_PLACES[shape](innerWidth, innerHeight);
+  return { ...P, crown: Math.round(P.crown), width: P.W - 2 * Math.round((P.W - P.width) / 2) };
+}
 function spotPlacesSide(W, H) {
   const u = clamp(W / 844, .78, 1.2), tall = H > 350 * u, edge = 46 * u;
   // a phone with its browser bar in view has less height: everything stands a little closer
@@ -35,30 +38,31 @@ function spotPlacesUpright(W, H) {
     signs: { back: [edge + 4.6 * u, row], next: [W - edge - 4.6 * u, row], star: [W / 2, row], redraw: [W / 2, row, true], leave: [W / 2 - 83 * u, row], three: [W / 2 + 83 * u, row] } };
 }
 
-const spotLines = (P, card, x, y, far) => {
-  const start = halfName(card, 16) + 18.5, length = Math.min(50, far / P.u - start);
-  return length > 12 ? `<g transform="translate(${n2(x)} ${n2(y)}) scale(${n2(P.u)})">${nameLines(0, 0, start - 15, cardColour(card), 15, length)}</g>` : '';
+// a name and its lines are the card's: `size` is what they have there
+const PICK_NAME = 16, PICK_LINES = 1.27;
+const spotLines = (P, card, x, y, far, size = PICK_NAME) => {
+  const half = halfName(card, size), length = Math.min(50, far / P.u - half - 15);
+  return length > 12 ? `<g transform="translate(${n2(x)} ${n2(y)}) scale(${P.u.toFixed(4)})">${nameLines(0, 0, half, cardColour(card), 15, length)}</g>` : '';
 };
 // the largest step at which it fits its room
-function fitSize(els, sizes, u, fits) {
+function fitSize(els, sizes, u, lh, fits) {
   for (const s of sizes) {
-    els.forEach(e => { e.style.fontSize = px(s * u); });
+    els.forEach(e => { e.style.fontSize = px(s * u); e.style.lineHeight = px(Math.round(s * u * lh)); });
     if (fits(els.map(e => e.offsetHeight))) break;
   }
 }
 
 const spotAdd = (el, html, box) => { el.insertAdjacentHTML('beforeend', html); const added = /** @type {HTMLElement} */ (el.lastElementChild); setBox(added, box); return added; };
-const spotName = (el, P, card, x, y) => spotAdd(el, `<p class="sp-name" style="color:${cardColour(card)}">${nameHTML(card)}</p>`, { left: x, top: y, fontSize: 16 * P.u });
+const spotName = (el, P, card, x, y, size = PICK_NAME) => spotAdd(el, `<p class="sp-name" style="color:${cardColour(card)}">${nameHTML(card)}</p>`, { left: x, top: y, fontSize: size * P.u });
 // Each of these fills a face and gives back the lines beside the names in it.
 function spotQuestion(el, view, P) {
   let text = view.kind === 'none' ? 'Select at least one category.' : 'Intermezzo';
-  if (view.card) { spotName(el, P, view.card, P.W / 2, P.name); text = questionHTML(view.card.question); }
+  if (view.card) { spotName(el, P, view.card, P.W / 2, P.name, FACE[cardShape()].name); text = questionHTML(view.card.question); }
   const q = spotAdd(el, `<p class="q sp-q">${text}</p>`, { left: (P.W - P.width) / 2, width: P.width });
-  q.style.lineHeight = String(P.lh);
   q.style.textWrap = P.balance ? 'balance' : 'pretty';
-  fitSize([q], P.sizes, P.u, ([h]) => h <= P.q[1] - P.q[0]);
-  q.style.top = px((P.mid ?? (P.q[0] + P.q[1]) / 2) - q.offsetHeight / 2);
-  return view.card ? spotLines(P, view.card, P.W / 2, P.name, P.W / 2 - P.edge) : '';
+  fitSize([q], P.sizes, P.u, P.lh, ([h]) => h <= P.q[1] - P.q[0]);
+  q.style.top = px(Math.round((P.mid ?? (P.q[0] + P.q[1]) / 2) - q.offsetHeight / 2));
+  return view.card ? spotLines(P, view.card, P.W / 2, P.name, P.W / 2 - P.edge, FACE[cardShape()].name) : '';
 }
 function spotStart(el, view, P) {
   const box = spotAdd(el, `<div class="box start">${LOGO}<i class="shade"></i><p class="q">${START_LINES.join('<br>')}</p></div>`, { left: 0, width: P.W, top: P.q[0] - 30 * P.u, height: P.q[1] - P.q[0] + 30 * P.u });
@@ -71,11 +75,11 @@ const spotPick = (card, i) => `<button type="button" class="sp-pick q" data-act=
 function spotColumns(el, { options }, P) {
   const n = options.length, gap = (shape === 'wide' ? 40 : 36) * P.u, near = 20 * P.u, cw = (P.W - 2 * P.edge - (n - 1) * gap) / n, room = P.threeEnd - P.name;
   const picks = options.map((card, i) => spotAdd(el, spotPick(card, i), { width: cw - 32 * P.u, left: P.edge + i * (cw + gap) + 16 * P.u }));
-  fitSize(picks, P.three, P.u, hs => Math.max(...hs) + near <= room);
+  fitSize(picks, P.three, P.u, PICK_LINES, hs => Math.max(...hs) + near <= room);
   const y = P.name + Math.max(0, (room - near - Math.max(...picks.map(p => p.offsetHeight))) * .2);
   return options.map((card, i) => {
     const x = P.edge + i * (cw + gap) + cw / 2;
-    picks[i].style.top = px(y + near);
+    picks[i].style.top = px(Math.round(y + near));
     spotName(el, P, card, x, y);
     return spotLines(P, card, x, y, cw / 2);
   }).join('');
@@ -84,12 +88,12 @@ function spotColumns(el, { options }, P) {
 function spotRows(el, { options }, P) {
   const n = options.length, near = 20 * P.u, cw = Math.min(P.W - 2 * P.edge, 620 * P.u), width = cw - 26 * P.u, room = P.threeEnd - P.name, total = hs => hs.reduce((a, h) => a + h + near, 0);
   const picks = options.map((card, i) => spotAdd(el, spotPick(card, i), { width, left: (P.W - width) / 2 }));
-  fitSize(picks, P.three, P.u, hs => total(hs) + (n - 1) * 24 * P.u <= room);
+  fitSize(picks, P.three, P.u, PICK_LINES, hs => total(hs) + (n - 1) * 24 * P.u <= room);
   const hs = picks.map(p => p.offsetHeight), air = Math.min((room - total(hs)) / Math.max(1, n - 1), 110 * P.u);
   let y = P.name + Math.max(0, (room - total(hs) - air * (n - 1)) / 2);
   return options.map((card, i) => {
     const at = y;
-    picks[i].style.top = px(at + near);
+    picks[i].style.top = px(Math.round(at + near));
     spotName(el, P, card, P.W / 2, at);
     y += near + hs[i] + air;
     return spotLines(P, card, P.W / 2, at, cw / 2);
@@ -110,18 +114,20 @@ function spotFace(view, P) {
 
 function drawSpotCrown(view, P) {
   spot.colour = frameInk(view);
-  $('spCrown').innerHTML = `<g style="transform:${crownAs({ x: P.W / 2, y: P.crown, s: P.u })}">${crownAlone(spot.colour, (P.W / 2 - P.edge) / P.u, nextId())}</g>`;
+  $('spCrown').innerHTML = `<g class="cr-place" style="${poseStyle(crownPose({ x: P.W / 2, y: P.crown, s: P.u }))}">${crownAlone(GEO[cardShape()], spot.colour, (P.W / 2 - P.edge) / P.u, nextId())}</g>`;
 }
+const MIN_PRESS = 44;
 function placeSigns(view, P) {
   const el = $('spotlight'), one = view.kind === 'card', three = view.kind === 'three';
   el.style.setProperty('--u', String(n2(P.v)));
+  el.style.setProperty('--sign', px(2 * Math.round(Math.max(MIN_PRESS, 48 * P.v) / 2)));   // centred on its point: half of it is whole too
   el.style.setProperty('--cat', view.card ? cardColour(view.card) : INK.bright);
   const shown = { back: canGoBack() && !three && !hintIsTaught('back'), next: !three && view.kind !== 'none' && !hintIsTaught('next'), star: one, redraw: three, leave: shape !== 'side' || canTurnPicture(), three: !isFixedSet() && (one || three || view.kind === 'start' && shape !== 'side') };
   el.querySelectorAll('.sp-sign').forEach((/** @type {HTMLButtonElement} */ b) => {
     const at = P.signs[b.dataset.sign], on = !!at && shown[b.dataset.sign];
     b.classList.toggle('gone', !on);
     b.disabled = !on;
-    if (at) setBox(b, { left: at[0], top: at[1] });
+    if (at) setBox(b, { left: Math.round(at[0]), top: Math.round(at[1]) });
     b.classList.toggle('middle', !!at?.[2]);
     b.classList.toggle('new', shape === 'side' && b.dataset.sign === 'leave' && !hintIsTaught('leave'));
   });
@@ -133,7 +139,7 @@ function placeSigns(view, P) {
 
 /** @param {{ crown: any, parts: any } | null} [seen]  what the card shows, when Spotlight comes from it */
 function layoutSpotlight(seen = null) {
-  if (glide.way === 'out') { moveSpotlightOut(seenInSpotlight(), GLIDE.again, EASE.out); return; }   // the window changed on the way out
+  if (glide.way === 'out') { moveSpotlightOut(GLIDE.again, EASE.out); return; }   // the window changed on the way out
   if (!spotVisible()) return;
   const from = seen ?? (glide.way === 'in' && !glide.turned ? seenInSpotlight() : null);
   clearTimeout(spotSwap);   // a card still on its way in is drawn here, at once
@@ -161,9 +167,9 @@ function refreshSpotlight(view, isNew) {
   spotSwap = window.setTimeout(() => {
     spotSwap = 0;
     if (!spotVisible()) return;
-    const crown = $('spCrown').firstElementChild, was = getComputedStyle(crown).transform, isMoving = glide.way === 'in' && crown.getAnimations().length > 0;
+    const crown = $('spCrown').firstElementChild, pose = getComputedStyle(crown), was = Object.fromEntries(['--at-x', '--at-y', '--at-s'].map(k => [k, pose.getPropertyValue(k)])), isMoving = glide.way === 'in' && crown.getAnimations().length > 0;
     const now = tableView(), places = spotPlaces(), el = (drawSpotCrown(now, places), spotFace(now, places)), [rise, riseMs] = MOVE.rise;
-    if (isMoving) animate($('spCrown').firstElementChild, [{ transform: was, offset: 0 }], GLIDE.again);
+    if (isMoving) animate($('spCrown').firstElementChild, [{ ...was, offset: 0 }], GLIDE.again);
     if (calm) { fadeIn(el); return; }
     blades($('spCrown'), true, MOVE.open, EASE.out);
     animate($('spCrown').querySelector('.cr-tint'), [{ transform: 'scaleX(0)' }, { transform: 'none' }], 480, EASE.move, 40, 'backwards');
@@ -181,13 +187,14 @@ function wakeSpotlight() {
 /* ── Going in and coming out ── One movement, there and back. The crown, the category's name, the question, the star
    and the three cards are on the card and in Spotlight alike, so each travels from where it is seen to where it
    stands next; only what the other side doesn't have fades. The frame rolls up into the crown and runs down from it
-   again. On a turn the crown stands in its new place at once, the card hanging from it. Over an open sheet there is
+   again. What moves is always the drawing that will stay, with its twin on the other side hidden from the first
+   moment: so nothing is swapped when it arrives. On a turn the crown stands in its new place at once, the card hanging from it. Over an open sheet there is
    nothing to hold on to: everything fades. */
 const GLIDE = { ms: 420, again: 300, lines: 560, open: 900, roll: 250, turn: 180 };   // again: picked up after a change of window; roll: the frame going up; turn: the phone's own turn of the picture comes first
 const BAR_SHARE = .7;   // the part of the height that full screen gives which lies above the page: the bars at the top
 // moves: where things are, holds included; fades: what comes and goes. alone: a turn with Spotlight there before and after.
-const glide = { way: '', turned: false, alone: false, at: 0, height: 0, timer: 0, moves: [], fades: [], crossing: new Set() };
-const CROWN_Y = A + 1.65;   // the bright line's height in the card, its frame drawn that much in
+const glide = { way: '', turned: false, alone: false, at: 0, height: 0, timer: 0, moves: [], fades: [], crossing: new Set(), seen: null };   // seen: where everything was, and how far the crown's lines reached, when the window changed on the way out
+const CROWN_Y = A + FRAME_IN;     // the bright line's height in the card
 const cancelAll = list => list.splice(0).forEach(a => a.cancel());
 function endGlide() {
   clearTimeout(glide.timer);
@@ -195,6 +202,7 @@ function endGlide() {
   if (glide.way === 'in') cancelAll(glide.fades);   // on the way out the card's lines are still running
   glide.way = '';
   $('spotlight').classList.remove('leaving');
+  $('frame').style.clipPath = '';
 }
 function startGlide(way, turned, alone = false) {
   endGlide();
@@ -225,7 +233,7 @@ function sharedParts(face, marks, names, bodies) {
 const BOX_PARTS = '.box .q, .box .logo, .box .shade';
 const cardParts = () => sharedParts(currentFace(), currentFace(), '.name, .pick b', `${BOX_PARTS}, .pick .q`);
 const spotParts = () => sharedParts(spot.face, $('spSigns'), '.sp-name', `${BOX_PARTS}, .sp-q, .sp-pick`);
-const cardOwn = () => currentFace().querySelectorAll('.lines, .twist, .pick .arrow, .night, .wild, .card-id');
+const cardOwn = () => currentFace().querySelectorAll('.lines > :not(.beside), .twist, .pick .arrow, .night, .wild, .card-id');
 
 // Where a part is seen now: its middle, how far its own transform sets it off its point, its size, and for words how they break into lines.
 function placeOf(el) {
@@ -253,9 +261,12 @@ function travel(el, rest, from, to, ms, easing, delay = 0, late = 0) {
   glideBy(glide.moves, el, [step(from), step(to)], ms, easing, delay, late);
 }
 const crownAs = ({ x, y, s }) => `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${s.toFixed(4)})`;
+// Spotlight's own crown is drawn afresh on its way (styles.css, .cr-place): fine lines in a picture that shrinks go soft and then snap
+const crownPose = ({ x, y, s }) => ({ '--at-x': px(x), '--at-y': px(y), '--at-s': s.toFixed(4) });
+const poseStyle = pose => Object.entries(pose).map(([k, v]) => `${k}:${v}`).join(';');
 const cardCrown = () => ({ x: G.x + G.w / 2, y: G.top + CROWN_Y * G.k, s: G.k });
 function travelCrown(from, to, ms, easing) {
-  glideBy(glide.moves, $('spCrown').firstElementChild, [{ transform: crownAs(from) }, { transform: crownAs(to) }], ms, easing);
+  glideBy(glide.moves, $('spCrown').firstElementChild, [crownPose(from), crownPose(to)], ms, easing);
   hangCard(from, to, ms, easing);
 }
 // The card hangs from its crown, wherever that is.
@@ -263,20 +274,42 @@ function hangCard(from, to, ms, easing) {
   const home = cardCrown(), hung = at => ({ transform: crownAs({ x: at.x - home.x, y: at.y - home.y, s: at.s / home.s }) });
   glideBy(glide.moves, $('card'), [hung(from), hung(to)], ms, easing);
 }
-// The two lines beside the name go with it. In card and Spotlight alike they are one drawing the size of the screen.
+// The two lines beside the name go with it.
 function travelLines(rest, from, to, ms, easing, delay, late) {
   const lines = spot.face.querySelector('.lines');
   lines.style.transformOrigin = `${px(rest.x)} ${px(rest.y)}`;
   travel(lines, { ...rest, ownX: 0, ownY: 0 }, from, to, ms, easing, delay, late);
 }
-function seenInSpotlight() {
-  const m = new DOMMatrix(getComputedStyle($('spCrown').firstElementChild).transform), crown = { x: m.e, y: m.f, s: m.a }, parts = placesOf(spotParts());
+function travelCardLines(rest, from, ms, easing) {
+  const lines = currentFace().querySelector('.beside'), { W, nameY } = FACE[cardShape()], unit = p => ({ x: p.x / G.k, y: p.y / G.k, s: p.s, ownX: 0, ownY: 0 });
+  if (!lines) return;
+  lines.style.transformOrigin = `${W / 2}px ${nameY}px`;
+  travel(lines, unit(rest), unit(from), unit(rest), ms, easing);
+}
+function seenInSpotlight(parts = spotParts()) {
+  const m = new DOMMatrix(getComputedStyle($('spCrown').firstElementChild).transform), crown = { x: m.e, y: m.f, s: m.a }, places = placesOf(parts);
   // full screen moves the page itself up or down the phone: what is seen lies that much lower or higher in it
   const slid = touchOnly.matches ? (innerHeight - glide.height) * BAR_SHARE : 0;
-  [crown, ...Object.values(parts)].forEach(p => { p.y += slid; });
+  [crown, ...Object.values(places)].forEach(p => { p.y += slid; });
   glide.height = innerHeight;
-  return { crown, parts };
+  return { crown, parts: places };
 }
+// Before a changed window is laid out: on the way out it is the card's own parts that move.
+function holdGlide() {
+  if (glide.way === 'out') glide.seen = { ...seenInSpotlight(cardParts()), clip: getComputedStyle($('spCrown')).clipPath };
+}
+/* Of the two crowns only one is seen. The card's gives way by a hole in its frame, from HOLE to HOLE along the top;
+   Spotlight's by keeping only the ends of its lines, `out` to `inside` from the edge of the window. */
+const holeAt = () => Math.max(CORNER, GEO[cardShape()].straight) + 10;
+function holeInFrame() {
+  const { W, H } = FACE[cardShape()], left = (holeAt() + FRAME_IN) / W * 100, foot = (GEO[cardShape()].tip + FRAME_IN + 3) / H * 100;
+  return `polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, ${n2(left)}% 0, ${n2(left)}% ${n2(foot)}%, ${n2(100 - left)}% ${n2(foot)}%, ${n2(100 - left)}% 0, ${n2(left)}% 0)`;
+}
+const lineEnds = (out, inside) => {
+  const [o, i, far, end] = [px(out), px(inside), px(innerWidth - inside), px(innerWidth - out)];
+  return `polygon(${o} 0px, ${i} 0px, ${i} 100%, ${far} 100%, ${far} 0px, ${end} 0px, ${end} 100%, ${o} 100%)`;
+};
+const crownEdge = s => Math.max(0, innerWidth / 2 - (GEO[cardShape()].cx - holeAt()) * s);
 // The start card's logo has drawn itself and breathes: its twin goes on from there.
 function joinLogo() {
   const own = face => face.getAnimations({ subtree: true }).filter(a => a.animationName || a.id === 'colours'), there = own(currentFace());
@@ -285,6 +318,7 @@ function joinLogo() {
 const ROWS = ['brand', 'head', 'foot', 'rules'];
 const FRAME_LAYERS = ['frUnder', 'frOver', 'frColours'];
 const cornerAt = () => GEO[cardShape()].at.c1[0];
+const holeEdgeAt = () => GEO[cardShape()].at.c1[0] + 2 + CORNER - holeAt();
 
 function showSpotlight(turned, alone = false) {
   const el = $('spotlight'), seen = turned ? null : { crown: cardCrown(), parts: placesOf(cardParts()) };
@@ -302,11 +336,14 @@ function showSpotlight(turned, alone = false) {
 function cardLeaves() {
   const { turned, crossing } = glide, wait = turned ? GLIDE.turn : 0, away = 100;
   ROWS.forEach(id => (turned ? holdHidden($(id)) : fadeAway($(id), 150)));
-  FRAME_LAYERS.forEach(id => glide.fades.push(...runAlong($(id), [GLIDE.roll, wait], cornerAt(), true)));
+  $('frame').style.clipPath = holeInFrame();
+  FRAME_LAYERS.forEach(id => glide.fades.push(...runAlong($(id), [GLIDE.roll, wait], holeEdgeAt(), true)));
   fadeAway($('cardGround'), 260, wait + 40);
-  fadeAway($('frame'), 140, wait + GLIDE.ms - 140);
+  fadeAway($('frame'), 100, wait + GLIDE.roll);
   Object.entries(cardParts()).forEach(([key, part]) => (crossing.has(key) ? fadeAway(part, away, wait) : holdHidden(part)));
   cardOwn().forEach(part => fadeAway(part, away, wait));
+  const beside = currentFace().querySelector('.beside');
+  if (beside) holdHidden(beside);
 }
 /* A window can change more than once while Spotlight comes (a turn, full screen), and each time all of it is drawn
    anew: the movement goes on over the new drawing, from what was seen. */
@@ -324,7 +361,7 @@ function moveSpotlightIn(P, seen, isNewDrawing) {
     delete from.three;
   }
   if (!alone) glideBy(glide.fades, $('spGround'), [{ opacity: 0 }, { opacity: 0, offset: .99 }, { opacity: 1 }], wait + GLIDE.ms, EASE.leave, 0, late);
-  const cut = G.k ? Math.max(0, P.W / 2 - G.w / 2 * P.u / G.k) : 0;
+  const cut = G.k ? crownEdge(seen?.crown.s ?? P.u) : 0;
   glideBy(glide.fades, $('spCrown'), [{ clipPath: `inset(0 ${px(cut)})` }, { clipPath: 'inset(0 0px)' }], GLIDE.lines, EASE.move, wait, late);
   $('spSigns').getAnimations({ subtree: true }).forEach(a => a.cancel());   // which signs show changed while nobody saw it
   const parts = spotParts(), rest = placesOf(parts), isColumns = P.columns && !!parts.name1, words = wait + (alone ? -60 : 100);
@@ -355,10 +392,10 @@ function foldSignIn(delay, late) {
 // Called back while it still comes: every part goes back from how far it had got.
 function seenHalfway() {
   const age = performance.now() - glide.at, isHalf = glide.way === 'in' && !glide.turned && age < GLIDE.ms, start = cornerAt(), { end } = GEO[cardShape()];
-  const shown = new Map([...ROWS, 'cardGround', 'frame'].map(id => [id, isHalf ? +getComputedStyle($(id)).opacity : 0]));
+  const shown = new Map([...ROWS, 'cardGround'].map(id => [id, isHalf ? +getComputedStyle($(id)).opacity : 0]));
   const lit = new Map([...$('spSigns').children, ...Object.values(spotParts())].map(el => [el, +getComputedStyle(el).opacity])), { clipPath } = getComputedStyle($('spCrown'));
   const left = isHalf ? runCurve[Math.round(clamp(1 - age / GLIDE.roll, 0, 1) * RUN_STEPS)] : 0;
-  return { shown, lit, cut: clipPath === 'none' ? 'inset(0 0px)' : clipPath, front: start + left * (end - start) };
+  return { shown, lit, cut: parseFloat(clipPath.match(/^inset\(\S+ ([\d.]+)/)?.[1] ?? '0'), front: start + left * (end - start) };
 }
 function hideSpotlight(turned) {
   const el = $('spotlight'), calm = reducedMotion.matches, wait = turned ? GLIDE.turn : 0, isGlide = !turned && !calm && !sheetOpen();
@@ -383,32 +420,36 @@ function hideSpotlight(turned) {
     Object.entries(cardParts()).forEach(([key, part]) => { if (!key.startsWith('name')) fadeUp(part, 260, wait - 90); });
     return;
   }
-  fadeUp($('frame'), 140, 0, 0, shown.get('frame'));
-  glideBy(glide.fades, $('spCrown'), [{ clipPath: cut }, { clipPath: `inset(0 ${px(Math.max(0, innerWidth / 2 - G.w / 2))})` }], GLIDE.ms, EASE.move);
+  glide.seen = { ...seen, clip: lineEnds(cut, crownEdge(seen.crown.s)) };
   spotlightLeaves(lit);
-  moveSpotlightOut(seen, GLIDE.ms, EASE.move);
+  moveSpotlightOut(GLIDE.ms, EASE.move);
 }
 function spotlightLeaves(lit) {
   const parts = spotParts(), twins = cardParts(), rest = placesOf(parts), home = placesOf(twins), isColumns = !!parts.name1 && spotPlaces().columns, away = 100;
   Object.entries(parts).forEach(([key, el]) => {
-    if (!crosses(key, home[key], rest[key], isColumns)) return;
-    glide.crossing.add(key);
-    fadeAway(el, away, 0, lit.get(el));
-    if (twins[key]) fadeUp(twins[key], 260, 60);
+    if (crosses(key, home[key], rest[key], isColumns)) {
+      glide.crossing.add(key);
+      fadeAway(el, away, 0, lit.get(el));
+      if (twins[key]) fadeUp(twins[key], 260, 60);
+    } else if (home[key]) {
+      glideBy(glide.fades, el, [{ opacity: 0 }, { opacity: 0 }], 1, EASE.leave);
+      if (lit.get(el) < 1) fadeUp(twins[key], 260, 0, 0, lit.get(el));   // a sign that had sunk comes up again
+    }
   });
-  spot.face.querySelectorAll(parts.name1 ? '.lines, .night, .sp-pick .arrow' : '.night').forEach(el => fadeAway(el, away));
+  spot.face.querySelectorAll(parts.name1 ? '.night, .sp-pick .arrow' : '.night').forEach(el => fadeAway(el, away));
+  const lines = spot.face.querySelector('.lines');
+  if (parts.name1) fadeAway(lines, away); else if (lines) lines.style.visibility = 'hidden';
   [...$('spSigns').children].forEach(el => { if (!(el === parts.star && home.star) && !(el === parts.three && home.three)) fadeAway(el, 130, 0, lit.get(el)); });
 }
-function moveSpotlightOut(seen, ms, easing) {
+// The card's own parts travel home, in the card that hangs from the travelling crown.
+function moveSpotlightOut(ms, easing) {
   cancelAll(glide.moves);
-  const parts = spotParts(), twins = cardParts(), rest = placesOf(parts), home = placesOf(twins), isColumns = !!parts.name1 && spotPlaces().columns;
-  travelCrown(seen.crown, cardCrown(), ms, easing);
-  Object.entries(parts).forEach(([key, el]) => {
-    const isCrossing = glide.crossing.has(key);
-    if (home[key] && !(isColumns && isCrossing)) travel(el, rest[key], seen.parts[key], home[key], ms, easing);
-    if (home[key] && !isCrossing) holdHidden(twins[key]);
-  });
-  if (parts.name0 && !parts.name1) travelLines(rest.name0, seen.parts.name0, home.name0, ms, easing);
+  const { crown, parts, clip } = glide.seen, twins = cardParts(), home = placesOf(twins), to = cardCrown(), size = crown.s / to.s, inRows = !!parts.name1 && !spotPlaces().columns;   // of three in rows each goes with its own name
+  const inCard = p => ({ x: to.x + (p.x - crown.x) / size, y: to.y + (p.y - crown.y) / size, s: p.s / size });
+  Object.entries(twins).forEach(([key, el]) => { if (parts[key] && (inRows || !glide.crossing.has(key))) travel(el, home[key], inCard(parts[key]), home[key], ms, easing); });
+  if (parts.name0 && !parts.name1) travelCardLines(home.name0, inCard(parts.name0), ms, easing);
+  travelCrown(crown, to, ms, easing);
+  glideBy(glide.moves, $('spCrown'), [{ clipPath: clip }, { clipPath: lineEnds(crownEdge(to.s), crownEdge(to.s)) }], ms, easing);
 }
 function openSpotlight() {
   if (spot.open) return;
