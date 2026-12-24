@@ -24,7 +24,7 @@ open." Next reads Draw as long as no card is on the table, and Continue when a g
 **Around the card.** Above: the name with the logo in its lines, the deck's name with its sentence, the Menu, and on a computer
 Spotlight. Below: Spotlight on a phone, Back on a computer, the counter, Next. Until a card is up there is nothing to go back to or to
 show large, so Ways to play stands in that place; on a computer Draw then goes without its small line where Ways to play has no room for one. The counter shows a stone per card of the arc: gone, now, still to come;
-a longer arc shows the ten around the card. In Random there is no end to count to, so it shows only the cards that have been and flows on. On a computer four slants run from the rows to the window's edge, and the left and right of the card stay dark.
+a longer arc shows the ten around the card. In Random there is no end to count to, so it shows the cards that have been and one empty stone for the next, and flows on. On a computer four slants run from the rows to the window's edge, and the left and right of the card stay dark.
 
 **Back** goes to the first card of the game, through every arc before this one, also after the app was closed; the counter then shows the arc
 that card was in. Next walks forward through the same cards before it draws a new one. Three questions that were up wait where they were.

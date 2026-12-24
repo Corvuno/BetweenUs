@@ -18,6 +18,9 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 - **Turning a phone.** The crown and the category stand in their new place at once with the card hanging from them; then the same movement follows.
   Turning back, the lines run down into the card again. A window changes more than once during a turn: the movement goes on over the new
   drawing from the moment it had reached.
+- **The last card of an arc** comes like any other. Two seconds later the lights go down around the question (1.6s), and the light in the frame,
+  in Spotlight the crown, fades and swells every 6s until another card comes. Nothing else ends it, and every control works all the while.
+  The question never dims. Reduced motion: it sinks and lies still.
 - **A swipe** gives a little under the finger; the card never travels.
 - **On a computer** the next card moves as on a phone, with a longer and firmer light, because the frame lies far from the question. The lines beside the
   rows belong to that same light: those at the top answer when it leaves the crown, those at the foot when it gets there. The fine ones slip

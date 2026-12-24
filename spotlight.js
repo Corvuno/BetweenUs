@@ -209,7 +209,7 @@ function glideBy(list, el, frames, ms, easing, delay = 0, late = 0) {
   reached(a, late);
   list.push(a);
 }
-const fadeAway = (el, ms, delay = 0, from = 1) => glideBy(glide.fades, el, [{ opacity: from }, { opacity: 0 }], ms, EASE.leave, delay);
+const fadeAway = (el, ms, delay = 0, from = getComputedStyle(el).opacity) => glideBy(glide.fades, el, [{ opacity: from }, { opacity: 0 }], ms, EASE.leave, delay);
 const fadeUp = (el, ms, delay = 0, late = 0, from = 0) => glideBy(glide.fades, el, [{ opacity: from, offset: 0 }], ms, EASE.leave, delay, late);
 const holdHidden = el => glideBy(glide.moves, el, [{ opacity: 0 }, { opacity: 0 }], 1, EASE.leave);
 
@@ -296,6 +296,7 @@ function showSpotlight(turned, alone = false) {
   layoutSpotlight(seen);
   if (!alone && !sheetOpen() && !reducedMotion.matches) cardLeaves();
   joinLogo();
+  restTable();
   wakeSpotlight();
   keepAwake();
 }
@@ -372,6 +373,7 @@ function hideSpotlight(turned) {
   $('table').inert = sheetOpen();
   clearTimeout(spot.restTimer);
   letSleep();
+  restTable();
   if (calm) { fadeIn($('table')); return; }
   if (sheetOpen()) { ['table', 'sheet'].forEach(id => fadeIn($(id), 260, wait)); return; }
   // the lines are across the top already; they turn the corners and run down into the card

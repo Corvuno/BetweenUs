@@ -171,6 +171,15 @@ svg { display: block; overflow: visible; }
 .sp-sign.gone, .rest .sp-sign.gone { opacity: 0; pointer-events: none; }
 .wide .spotlight.rest { cursor: none; }
 
+/* ── Rest ── on the last card of an arc the lights go down around the question; what is pressed or read, less far (motion.js) */
+:root { --sunk: .22; --sunk-press: .42; --sunk-words: .65; --sunk-light: .3; }
+.spotlight { --sunk-light: .2; }   /* the crown is all the gold there is: it fades further */
+.brand, .head, .foot, .rules, .mark, .name, .sp-name, .twist, :is(.face, .sp-face) .lines { transition: opacity var(--dim, 0s) ease-in-out; }
+.resting :is(.brand, .rules, .mark) { opacity: var(--sunk); }
+.resting :is(.head, .foot) { opacity: var(--sunk-press); }
+.resting :is(.name, .sp-name, .twist, .lines) { opacity: var(--sunk-words); }
+@media (prefers-reduced-motion: reduce) { .resting :is(.frame, .sp-crown) { opacity: var(--sunk-light); } }
+
 /* ── THE SHEET ── The Deck, the Menu and its pages (sheet.js). 1rem = 100 units of the drawing. ── */
 .dim { position: fixed; inset: 0; z-index: 30; background: rgba(5, 4, 3, .58); opacity: 0; pointer-events: none; transition: opacity .22s ease-out; }
 .dim.open { opacity: 1; pointer-events: auto; transition-duration: .3s; }

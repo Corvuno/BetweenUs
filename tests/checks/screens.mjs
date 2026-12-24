@@ -110,6 +110,41 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await kind(page) === 'pause', 'a press as the pause came in went on');
   });
 
+  check('the row under the card ends in an empty stone while cards follow, in Random always, in an arc until its last card', {}, async page => {
+    // the stones after the current one, and how many stand in the row
+    const row = () => page.evaluate(() => { const all = [...document.querySelectorAll('#count svg > path')], now = all.findIndex(p => p.getAttribute('d').includes(' -10.8L')); return { after: all.length - now - 2, empty: all.at(-1).getAttribute('fill') === INK.empty, stones: all.length - 1 }; });
+    await page.evaluate(() => { state.randomMode = 'random'; rebuildHand(); });
+    for (let n = 1; n <= 13; n++) {
+      await next(page);
+      const { after, empty, stones } = await row();
+      assert(after === 1 && empty && stones === Math.min(n + 1, 10), `card ${n} in Random: ${after} after it, ${stones} in the row`);
+    }
+    for (let n = 1; n <= 3; n++) await page.keyboard.press('ArrowLeft');
+    assert((await row()).after >= 1 && (await row()).empty, 'going back lost the empty stone');
+    await page.evaluate(() => { state.randomMode = 'arc'; state.cardLimit = 20; rebuildHand(); });
+    for (let n = 1; n <= 20; n++) {
+      await next(page);
+      const { after, empty } = await row();
+      assert(n === 20 ? after === 0 : after >= 1 && empty, `card ${n} of 20: ${after} after it`);
+    }
+  });
+
+  check('the last card of an arc comes lit, then the lights go down around the question until another card comes; Random never rests', {}, async page => {
+    await page.evaluate(() => { MOVE.rest.after = 1200; MOVE.rest.sink = 100; state.cardLimit = 5; rebuildHand(); });
+    const lit = () => page.evaluate(() => ['.brand', '.head', '.foot', '.mark'].map(part => +getComputedStyle(document.querySelector(part)).opacity));
+    const isLit = async () => (await lit()).every(o => o === 1), isDown = async () => (await lit()).every(o => o < .5);
+    const question = () => page.evaluate(() => +getComputedStyle(document.querySelector('#faces .face:last-child .q')).opacity);
+    for (let n = 1; n <= 4; n++) await next(page);
+    await page.waitForTimeout(1600); assert(await isLit(), 'the fourth card of five came to rest');
+    await next(page); await page.waitForTimeout(900); assert(await isLit(), `the last card came in dimmed: ${await lit()}`);
+    await page.waitForTimeout(700); assert(await isDown() && await question() === 1, `the last card did not come to rest: ${await lit()}`);
+    await next(page); await page.waitForTimeout(900); assert(await isLit(), `the lights stayed down on the next card: ${await lit()}`);
+    await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(1600); assert(await isDown(), 'Back to the last card did not rest');
+    await page.evaluate(() => { state.randomMode = 'random'; rebuildHand(); });
+    for (let n = 1; n <= 5; n++) await next(page);
+    await page.waitForTimeout(1600); assert(await isLit(), 'a card in Random came to rest');
+  });
+
   check('Next goes on as soon after an arc as after any other card, and a double press there still draws one', { guard: true }, async page => {
     await page.evaluate(() => { state.cardLimit = 5; rebuildHand(); });
     const hand = () => page.evaluate(() => state.handNo);

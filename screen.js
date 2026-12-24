@@ -256,7 +256,7 @@ function renderDeckWords() {
 function measureDeckWords() { deckWordsWidth = Math.max(134, $('deckLine').offsetWidth / G.t, $('btnDeck').firstElementChild.offsetWidth / G.t); }
 
 /* What the counter counts: the arc or fixed set the card on the table belongs to. Random has no end to count to, so
-   there it is every card drawn in the game, and it flows on. */
+   there it is every card drawn in the game and one empty stone for the next, and it flows on. */
 const counterFlows = () => state.randomMode !== 'arc' && !orderedSoloLevel() && !state.queryDeckActive;
 function counted(view) {
   let at = state.currentIndex;
@@ -270,12 +270,19 @@ function counted(view) {
   if (lookingBack) at = lookingBack.place;
   return { cards: [...state.pastHands.flat(), ...state.visibleDeck.slice(0, state.reachedIdx + 1)], at: at < 0 ? at : at + before.flat().length };
 }
+/* The last card of an arc, where the screen comes to rest (motion.js); also when Back returns to it. Random and a
+   fixed set have no arc, and a card brought back from Played stands outside it. */
+function isLastOfArc(view) {
+  if (view.kind !== 'card' || broughtBack || state.randomMode !== 'arc' || orderedSoloLevel() || state.queryDeckActive) return false;
+  const { cards, at } = counted(view);
+  return at === cards.length - 1;
+}
 function counterWords(at, total) {
   if (counterFlows()) return at < 0 ? 'No card yet' : `Card ${at + 1}`;
   return at < 0 ? `${total} cards` : `Card ${Math.min(at + 1, total)} of ${total}`;
 }
 function renderCounter(view) {
-  const { cards, at } = counted(view), total = counterFlows() ? Math.max(cards.length, at + 1, 1) : cards.length || state.cardLimit;
+  const { cards, at } = counted(view), total = counterFlows() ? Math.max(cards.length, at + 1) + 1 : cards.length || state.cardLimit;   // in Random one more always follows
   $('count').innerHTML = counterSvg(total, at, i => cardColour(cards[i]), view.kind === 'card' && cards[at] ? cardColour(cards[at]) : INK.light);
   $('count').setAttribute('aria-label', counterWords(at, total));
   sizeCounter();
@@ -323,6 +330,7 @@ function refresh() {
     tableKind = view.kind;
     showOnTable(view, from);
   } else updateFace(view);
+  restTable();
   renderDeckWords();
   $('btnBack').disabled = !canGoBack();
   $('btnNext').disabled = view.kind === 'none';

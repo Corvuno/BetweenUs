@@ -35,7 +35,6 @@ settings (#157), the faint names (#168), a design mood board for controls and th
 
 ## Open with the user
 
-- A small signal that an arc has ended: wanted, its form is open.
 - On the new look: whether turning a phone and turning it back is a clear way in and out of Spotlight, what a press on Next
   should feel like, Twist's place on the card, gold for Three in a Custom deck.
 - The You–Us lean (#192) is live as About, a setting in The Deck ("the stops"):
