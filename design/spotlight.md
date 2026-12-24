@@ -13,6 +13,8 @@ Code: `spotlight.js`. The question alone under the card's crown, for reading out
 - Turning the picture needs full screen, so an installed app goes into it as well. An iPhone can't do it: there the sign is left out on its side.
 - A press on the left part of the screen goes back, anywhere else goes on. Two arrows show that to someone new, and stay away once both have
   been used.
+- On a computer only the question, the name and the crown grow with the window. The star and the three cards keep the size they have on the card, and
+  the other signs go with them; what can be pressed is larger than what is drawn.
 - The signs sink when nobody touches the screen. On a computer the mouse pointer goes as well.
 - Three questions stand beside each other where the window is wide enough, else under each other. A press beside them does nothing; Redraw gives three others.
 - An open sheet waits while a phone lies on its side, and stands there again when it is turned back.
