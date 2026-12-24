@@ -35,6 +35,7 @@ settings (#157), the faint names (#168), a design mood board for controls and th
 
 ## Open with the user
 
+- A small signal that an arc has ended: wanted, its form is open.
 - On the new look: whether turning a phone and turning it back is a clear way in and out of Spotlight, what a press on Next
   should feel like, Twist's place on the card, gold for Three in a Custom deck.
 - The You–Us lean (#192) is live as About, a setting in The Deck ("the stops"):
@@ -46,6 +47,5 @@ settings (#157), the faint names (#168), a design mood board for controls and th
 
 ## Noticed, not yet raised or settled
 
-- The Deck says "How many before a pause." under Cards, while hands run straight on without one.
 - Seven design connectors fail at the start of every session, and the five design-skill plugins
   named in the settings do not load in cloud sessions.

@@ -8,12 +8,14 @@ chosen stands left, what belongs to it right. Its top edge wears the deck's colo
 Light surfaces lie on the dark; where a part begins the gold dips to a point at its heading.
 
 **The Deck.** Ten decks, then the chapters with their categories, then how you play, then Select deck.
-- Every press works at once on the hand still to come; the card on the table stays. Select deck starts a fresh hand.
+- Every press works at once on the cards still to come; the card on the table stays. Select deck starts a fresh hand.
 - A chapter's name takes it in or out whole; its arrow opens it. The line under it shows how far it is in.
 - Everything and Balanced become Custom when edited; the other decks keep their name.
 - What plays outside the ten (Custom, a fixed set) gets a row of its own, only while it plays. On a phone the list moves with it, so
   nothing under the finger shifts.
-- A fixed set rests the settings. Arc has no All. Strangers and Coworkers have no Wildcards.
+- A fixed set rests the settings. Cards is the length of an arc, 5 to 30 in steps of five, so it is there only with Arc; its line reads on
+  from Shuffle's. Moved in the middle of an arc, the cards drawn so far stay and the rest follows the new length; an arc made shorter than
+  that still gets the card it ends on. Strangers and Coworkers have no Wildcards.
 - In a low window on a computer the settings' sentences go first, then the headings.
 
 **The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play and Show hints again. Press a question in Played to have it come next; Back returns to the

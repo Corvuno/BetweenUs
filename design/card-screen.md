@@ -22,8 +22,11 @@ open." It opens by a press, never by a swipe. A hand from the last visit waits u
 **A wildcard** has its name in gold and a large faint question mark. **After Dark** has a red glow from the foot and a faint star behind the question.
 
 **Around the card.** Above: the name with the logo in its lines, the deck's name with its sentence, the Menu, and on a computer
-Spotlight. Below: Spotlight on a phone, Back on a computer, the counter, Next. The counter shows a stone per card: gone, now, still to come;
-past ten it gives numbers. On a computer four slants run from the rows to the window's edge, and the left and right of the card stay dark.
+Spotlight. Below: Spotlight on a phone, Back on a computer, the counter, Next. The counter shows a stone per card of the arc: gone, now, still to come;
+a longer arc shows the ten around the card. In Random there is no end to count to, so it shows only the cards that have been and flows on. On a computer four slants run from the rows to the window's edge, and the left and right of the card stay dark.
+
+**Back** goes to the first card of the game, through every arc before this one, also after the app was closed; the counter then shows the arc
+that card was in. Next walks forward through the same cards before it draws a new one. Three questions that were up wait where they were.
 
 **The note** is one short line over the foot that says what just happened, with Undo where that can be undone. A new card or a new
 hand lets go of an Undo that would take it away.

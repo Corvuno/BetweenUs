@@ -37,7 +37,7 @@ serves the card or gets out of its way.
     _[colour · game]_
 12. **A way to keep the question as a favourite**, which also shows whether it is kept.
     _[control, action · around]_
-13. **Where you are in the hand**: how many cards are drawn, out of how many.
+13. **Where you are in the arc**: how many cards are drawn, out of how many; in Random, the cards that have been.
     _[information · game]_
 14. **A way to the next card**: the most used control. _[control · game]_
 15. **A way to show the question big**, for reading out or passing round. _[control, link · game]_
@@ -101,7 +101,7 @@ Where the deck is set: who it's for, what's in it, how it comes.
     own colour. _[control, deck choice · game]_
 13. **Shuffle**: Arc (deeper step by step, back up by the last card) or Random.
     _[control, setting · game]_
-14. **How many questions in a hand**: 5, 10, 20, or all with Random. _[control, setting · game]_
+14. **How many cards an arc takes**: 5 to 30 in steps of five, only with Arc. _[control, setting · game]_
 15. **Three** and **Twist**, each off or on. Twist: the question comes with a new angle on it.
     _[control, setting · game]_
 16. **Who the questions are about**, from You to Us, in steps. _[control, setting · game]_
@@ -118,7 +118,7 @@ stands now. _[menu]_
 2. **Played** and **Favourites**, each with how much is in it. _[control, link]_
 3. **Ways to play.** _[control, link]_
 4. **A way to show the hints again.** _[control, action]_
-5. **Intermezzo**, a pause after each hand, on or off: in the dev version only. _[control, setting]_
+5. **Intermezzo**, a pause after each arc, on or off: in the dev version only. _[control, setting]_
 6. **A way to close it.**
 
 ## 4. Played

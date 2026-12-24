@@ -27,7 +27,7 @@ export default ({ check, assert, openApp }) => {
     assert(r.us > r.mid * 2 && r.you < r.mid / 2 && r.you > 0, `lean did not weight the draw: ${JSON.stringify(r)}`);
   });
 
-  check('hand size: a hand of 5 is 5, All is every unseen card, and running out starts a fresh pass', {}, async page => {
+  check('hand size: a hand of 5 is 5, Random goes on in fives whatever an arc takes, and running out starts a fresh pass', {}, async page => {
     const r = await page.evaluate(() => {
     const keep = { lim: state.cardLimit, log: state.sessionLog, from: state.seenFrom, fo: intentFocus };
     intentFocus = 0.75;
@@ -39,14 +39,14 @@ export default ({ check, assert, openApp }) => {
     const logLen = state.sessionLog.length;
     initDeck(true);
     out.fresh = { size: state.visibleDeck.length, seenFrom: state.seenFrom, logLen, logKept: state.sessionLog.length === logLen };
-    state.cardLimit = null; seed(); initDeck(true); out.all = state.visibleDeck.length;
+    state.randomMode = 'wild'; state.cardLimit = 20; seed(); initDeck(true); out.wild = state.visibleDeck.length; state.randomMode = 'arc';
     state.cardLimit = keep.lim; state.sessionLog = keep.log; state.seenFrom = keep.from;
     intentFocus = keep.fo;
     return out;
   });
     assert(r.sizes.join() === '5,5,2', `hands of 5 from 12 unseen: got ${r.sizes.join()}`);
     assert(r.fresh.size === 5 && r.fresh.seenFrom === r.fresh.logLen && r.fresh.logKept, `fresh pass after the last unseen card: ${JSON.stringify(r.fresh)}`);
-    assert(r.all === 12, `All should be every unseen card (12), got ${r.all}`);
+    assert(r.wild === 5, `Random drew up ${r.wild}`);
   });
 
   check('Three inside a hand of 5: three different questions at the planned depth on every step, then the next hand offers three too', {}, async page => {
@@ -167,7 +167,7 @@ export default ({ check, assert, openApp }) => {
     assert(!r.logged && !r.next && r.after, JSON.stringify(r));
   });
 
-  check('a hand never stacks three of one category while others are unseen (Random 5, 10, 20, All; Arc 5; Three too)', {}, async page => {
+  check('a hand never stacks three of one category while others are unseen (Random and Arc in fives, longer runs of the spread; Three too)', {}, async page => {
     const r = await page.evaluate(() => {
     closePicker(); state.pickOptions = null;
     const out = { bad: 0, hands: 0, short: 0, worst: 0, threeBad: 0, threeTried: 0, cappedOnly: null };
@@ -183,7 +183,7 @@ export default ({ check, assert, openApp }) => {
       return keep.size;
     };
     const maxRun = (hand) => { let w = 0; for (let i = 0; i < hand.length; i += 5) { const m = {}; hand.slice(i, i + 5).forEach(c => { m[c.level] = (m[c.level] || 0) + 1; }); w = Math.max(w, ...Object.values(m)); } return w; };
-    for (const [mode, lim] of [['arc', 5], ['wild', 5], ['wild', 10]]) {
+    for (const [mode, lim] of [['arc', 5], ['wild', 5]]) {
       state.randomMode = mode; state.cardLimit = lim; pickMode = false;
       for (let i = 0; i < 150; i++) {
         const n = setPool([big, ...others], 2, 10);
@@ -219,14 +219,14 @@ export default ({ check, assert, openApp }) => {
     out.crowded = { hands: 0, avoidable: 0, short: 0 };
     intentFocus = 0; state.spiceMode = false; state.handOffered.clear();
     const shapes = [[3, 6, 6, 11, 4, 4], [8, 3, 3, 3, 3], [10, 3, 3, 3, 3, 3], [12, 12, 12, 12, 12, 12], [9, 9, 2, 2, 2]];
-    for (const mode of ['wild']) for (const lim of [null, 20]) for (const shape of shapes) for (let i = 0; i < 24; i++) {
-      state.randomMode = mode; state.cardLimit = lim;
+    for (const lim of [null, 20]) for (const shape of shapes) for (let i = 0; i < 24; i++) {
       const keep = new Set();
       lv.slice().sort(() => Math.random() - 0.5).slice(0, shape.length).forEach((l, j) => all.filter(c => c.level === l).slice(0, shape[j]).forEach(c => keep.add(c.question)));
       state.sessionLog = all.filter(c => !keep.has(c.question)).map(c => entryOf(c));
       state.seenFrom = 0; state.skippedSeen.clear(); state.sitOut = {}; state.handNo++;
-      const b = buildFullDeck(); const hand = sliceVisibleDeck(b.deck, b.unseen);
-      const counts = Object.values(Object.groupBy(b.deck.slice(0, b.unseen), c => c.level)).map(g => g.length);
+      const unseen = all.filter(c => keep.has(c.question)), size = Math.min(lim ?? Infinity, unseen.length);
+      const hand = _spreadRuns(orderUnseen(unseen, all), size, false).slice(0, size);
+      const counts = Object.values(Object.groupBy(unseen, c => c.level)).map(g => g.length);
       out.crowded.hands++;
       if (hand.length !== Math.min(lim ?? Infinity, keep.size)) out.crowded.short++;
       if (maxRun(hand) > 2 && fillable(counts, hand.length) >= hand.length) out.crowded.avoidable++;
@@ -259,13 +259,13 @@ export default ({ check, assert, openApp }) => {
     assert(r.cappedOnly.got === Math.min(10, r.cappedOnly.n), `two categories did not fill a hand: ${JSON.stringify(r.cappedOnly)}`);
   });
 
-  check('Arc opens on the lightest depth, peaks after the climb and ends on medium, at 5, 10 and 20; All is for Random only', {}, async page => {
+  check('Arc opens on the lightest depth, peaks after the climb and ends on medium, at every length from 5 to 30', {}, async page => {
     const r = await page.evaluate(() => {
     closePicker(); state.pickOptions = null; pickMode = false;
     const saved = new Set(state.activeToggles), keepIntent = intentFocus;
     const out = { hands: 0, len: 0, shape: 0, repeats: 0, deepMiddle: 0, tops: {} };
     const broad = Object.keys(CATEGORIES).filter(k => !CATEGORIES[k].optIn && !CATEGORIES[k].gate && k !== 'backup');
-    for (const sel of [saved, new Set(broad)]) for (const lim of [5, 10, 20]) for (let i = 0; i < 120; i++) {
+    for (const sel of [saved, new Set(broad)]) for (const lim of ARC_SIZES) for (let i = 0; i < 80; i++) {
       state.activeToggles = new Set(sel); state.randomMode = 'arc'; state.cardLimit = lim;
       state.sessionLog = []; state.seenFrom = 0; state.sitOut = {}; state.skippedSeen.clear(); state.handNo++;
       const b = buildFullDeck(); const h = sliceVisibleDeck(b.deck, b.unseen);
@@ -285,18 +285,16 @@ export default ({ check, assert, openApp }) => {
     out.single = [ALL_CARDS.find(c => !SPICY_LEVELS.includes(c.level)), ALL_CARDS.find(c => SPICY_LEVELS.includes(c.level))]
       .every(c => { const h = _arcRuns([c], 5); return h.length === 1 && h[0] === c; });
     state.activeToggles = saved; intentFocus = keepIntent;
-    /* All is for Random only: Arc with All picked lands on 20 */
-    state.randomMode = 'wild'; state.cardLimit = null; initDeck();
-    const wild = { lim: state.cardLimit, len: state.visibleDeck.length };
-    state.randomMode = 'arc'; initDeck();
+    /* an older game saved with every card in one hand lands on 20 */
+    state.randomMode = 'arc'; state.cardLimit = null; initDeck();
     const arc = { lim: state.cardLimit, len: state.visibleDeck.length };
-    return { out, wild, arc };
+    return { out, arc };
   });
     assert(r.out.tops[5] === 1 && r.out.tops[10] <= 2 && r.out.tops[20] <= 4, `too many of the deepest depth in a hand: ${JSON.stringify(r.out.tops)}`);
     assert(r.out.len === 0 && r.out.single, `${r.out.len} Arc hands came out short, a hand of one ${r.out.single ? 'is' : 'is not'} that card`);
     assert(r.out.shape === 0 && r.out.deepMiddle === 0, `${r.out.shape} of ${r.out.hands} hands lost the shape, ${r.out.deepMiddle} never reached the deepest`);
     assert(r.out.repeats === 0, `${r.out.repeats} back-to-back repeats of a category`);
-    assert(r.wild.lim === null && r.arc.lim === 20 && r.arc.len === 20, `All: ${JSON.stringify([r.wild, r.arc])}`);
+    assert(r.arc.lim === 20 && r.arc.len === 20, `All: ${JSON.stringify(r.arc)}`);
   });
 
   check('the look-ahead that spreads categories agrees with trying every possibility', {}, async page => {
