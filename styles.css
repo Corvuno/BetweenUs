@@ -12,8 +12,11 @@
   --bright: #e2c27e;        /* leads: what can be pressed */
   --dark: #a48047;          /* carries: outlines, signs at rest */
   --light: #efd9a6;         /* the crown's point, a wildcard */
-  --hover: #eed5a0;         /* a step up under the mouse, well below a press */
-  --pressed: #fff0cf;       /* a pressable thing while it is held */
+  --hover: #fff0cf;         /* under the mouse: the light of gold */
+  --pressed: #fff0cf;       /* under a finger the same light; under the mouse, where it is lit already, --deep */
+  --pressed-question: var(--bright);
+  --pressed-own: brightness(1.42);  /* what has a colour of its own */
+  --deep: #b38a4a;
   --dots: #75623f;          /* the dots that lead to a number */
   --hair: #39301f;          /* the thin line under a row */
   /* words */
@@ -488,46 +491,43 @@ svg { display: block; overflow: visible; }
 .note.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
 .note button { min-height: 44px; font: 400 16px/1 Federo, serif; text-transform: uppercase; letter-spacing: .06em; -webkit-text-stroke: .045em currentColor; color: var(--bright); }
 
+/* ── Under the mouse ── A pressable thing takes the full light, all of it and at once with its arrow: gold and grey go to the light
+   of gold, a question goes gold, what has a colour of its own gets much brighter in it. A press then takes that light away. */
 @media (hover: hover) and (pointer: fine) {
+  :root { --pressed: var(--deep); --pressed-question: var(--deep); --pressed-own: brightness(.8); }
   .go--next:not([disabled]):hover .arrow { transform: translateX(calc(4px * var(--t))); }
   .go--back:not([disabled]):hover .arrow { transform: translateX(calc(-4px * var(--t))); }
-  .go--back:not([disabled]):hover, .go--ways:hover { color: var(--bright); }
-  .go--next:not([disabled]):hover { color: var(--hover); }
-  .sign:hover svg { filter: brightness(1.25); }
-  .deck:not(.down):hover .press { filter: brightness(1.2); }
-  .deck:hover .deck-line { color: var(--lit); }
-  .mark:not(.on):hover, .sp-sign:not(.on):hover { filter: brightness(1.15); }
-  .pick:hover .q, .sp-pick:hover { color: #fffaf0; }
   .pick:hover .arrow, .sp-pick:hover .arrow { translate: calc(4px * var(--k)) 0; }
-  .it:not([disabled]):hover .gold, .to:hover .gold, .save:hover .gold, .dev button:hover .gold, .it:hover .ar { color: var(--hover); }
-  .op2 button:hover, .to.old:hover .list { color: var(--lit); }
-  .ev:hover .list { filter: brightness(1.12); }
-  .qq:hover .qt { color: #fffaf0; }
-  .st:hover .sg-star { stroke: var(--bright); }
-  .sheet button:not([disabled]):hover .press, .sh-sign:hover { color: var(--hover); }
-  .acts button:hover, .opts button:hover, .chap:not(.on) .nm:hover .list, .cat:not(.on):hover .list, .dk:not(.on):hover .list { color: var(--lit); }
-  .opts [aria-pressed="true"]:hover { color: var(--bright); }
-  .dk.on:hover .list, .chap.on .nm:hover .list, .cat.on:hover .list { filter: brightness(1.12); }
-  .op:hover .ar { color: var(--hover); }
+  .go:not([disabled]):hover, .sp-sign:hover, .sh-sign:hover, .note button:hover, .op2 button:hover .list, .acts button:hover .list, .opts button:hover, .chap:not(.on) .holds:has(.under:hover) .list,
+  .chap:not(.on) .nm:hover .list, .cat:not(.on):hover .list, .dk:not(.on):hover .list, .to.old:hover .list,
+  button:not(.deck):not([disabled]):hover :is(.press, .gold, .ar) { color: var(--hover); }
+  :is(.sign, .sp-sign):hover [fill^="#"]:not(mask *) { fill: var(--hover); }
+  :is(.sign, .sp-sign):hover [stroke^="#"]:not(mask *), button:hover :is(.sg-star, .sg-card) { stroke: var(--hover); }
+  button.on:hover :is(.sg-star, .sg-card) { fill: var(--hover); }
+  .spice:hover path { stroke: var(--hover); }
+  .spice.on:hover { filter: brightness(1.42); }
+  .pick:hover .q, .sp-pick:hover, .qq:hover .qt { color: var(--bright); }
+  .deck:hover .press, .dk.on:hover .list, .ev:hover .list, .chap.on .nm:hover .list, .cat.on:hover .list, .chap.on .holds:has(.under:hover) .list { filter: brightness(1.42); }
+  .deck:hover .deck-line { color: var(--cream); }
   .face:has(.pick:hover) .pick:not(:hover), .face:has(.pick:nth-of-type(1):hover) .lines g:not(:nth-of-type(1)), .face:has(.pick:nth-of-type(2):hover) .lines g:not(:nth-of-type(2)), .face:has(.pick:nth-of-type(3):hover) .lines g:not(:nth-of-type(3)) { opacity: .45; }
 }
-/* ── A press ── What is pressed is light the moment it is touched and lets go of it in a short fade, so it is still there when
-   the finger lifts. Nothing moves; press.js says what is down. Gold goes to the light of gold, a question from cream to gold; what has a colour of its own gets brighter in that colour. A press
-   outranks a hover, hence the !important. */
+/* ── A press ── What is pressed changes the moment it is touched and lets go of it in a short fade, so it is still to be seen when
+   the finger lifts. A finger brings the light; the mouse, which has already lit it, takes the light down. Nothing moves; press.js
+   says what is down. A press outranks a hover, hence the !important. */
 .sheet .press, .list, .ar, .sh-sign, .note button, .pick .q, .sp-pick, .qt { transition: color .24s ease, filter .24s ease, transform .2s; }
 .go { transition: color .24s ease, opacity .3s; }
 .sp-sign { transition: color .24s ease, opacity .38s var(--ease-out); }
 :is(.sign, .leave, .mark, .sp-sign, .st) :is(path, .sg-star, .sg-card) { transition: fill .24s ease, stroke .24s ease; }
-.deck, .deck .press { transition: filter .24s ease; }
+.deck .press { transition: filter .24s ease; }
 .deck-line { transition: color .24s ease; }
 button:not(.deck).down :is(.press, .gold, .cream, .ar), .go.down, .sp-sign.down, .sh-sign.down, .note button.down,
-:is(.acts, .opts, .op2) button.down .list, .chap:not(.on) .nm.down .list, .cat:not(.on).down .list, .dk:not(.on).down .list { color: var(--pressed) !important; transition-duration: 0s; }
+:is(.acts, .op2) button.down .list, .opts button.down, .chap:not(.on) .holds:has(.under.down) .list, .chap:not(.on) .nm.down .list, .cat:not(.on).down .list, .dk:not(.on).down .list { color: var(--pressed) !important; transition-duration: 0s; }
 :is(.sign, .sp-sign).down [fill^="#"]:not(mask *) { fill: var(--pressed) !important; transition-duration: 0s; }
 :is(.sign, .sp-sign).down [stroke^="#"]:not(mask *), button.down :is(.sg-star, .sg-card) { stroke: var(--pressed) !important; transition-duration: 0s; }
 button.on.down :is(.sg-star, .sg-card) { fill: var(--pressed) !important; }
-button.down :is(.qt, .q), .sp-pick.down { color: var(--bright) !important; transition-duration: 0s; }
-.deck.down, .dk.on.down .list, .ev.down .list, .chap.on .nm.down .list, .cat.on.down .list { filter: brightness(1.42) !important; transition-duration: 0s; }
-:is(.sign.down svg, .mark.down, .sp-sign.down) { filter: none !important; }
+.spice:not(.on).down path { stroke: var(--pressed) !important; transition-duration: 0s; }
+button.down :is(.qt, .q), .sp-pick.down { color: var(--pressed-question) !important; transition-duration: 0s; }
+.deck.down .press, .dk.on.down .list, .ev.down .list, .chap.on .nm.down .list, .cat.on.down .list, .chap.on .holds:has(.under.down) .list, .spice.on.down { filter: var(--pressed-own) !important; transition-duration: 0s; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms; }

@@ -437,12 +437,38 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
-  check('under the mouse the deck\'s name lights up, not only its arrow', { ...COMPUTER, hasTouch: false, isMobile: false }, async page => {
-    const name = page.locator('#btnDeck .press'), filter = () => name.evaluate(e => getComputedStyle(e).filter);
-    const before = await filter(); await name.hover(); await page.waitForTimeout(350);
-    assert(await filter() !== before, 'the name stays as it was');
+  check('every button in the app lights under the mouse, all of its words, and shows a press', { ...COMPUTER, hasTouch: false, isMobile: false, reducedMotion: 'reduce' }, async page => {
+    const dull = [];
+    // the diamond and the lines of a row say what is picked, so they stay as they are
+    const look = button => button.evaluate(async el => {
+      for (let n = 0; n < 3; n++) await new Promise(requestAnimationFrame);
+      const from = el.matches('.under') ? el.parentElement : el;
+      const words = [...from.querySelectorAll('.press, .list, .qt, .q, path')].filter(e => !e.closest('mask, .dia, .rl') && (el === from || !e.closest('button'))), seen = words.length ? words : [from];
+      const own = e => { const s = getComputedStyle(e); return s.color + s.fill + s.stroke + s.filter; };
+      return seen.map(e => { let all = own(e); for (let p = e; p !== from; p = p.parentElement) all += own(p.parentElement); return all; });
+    });
+    const go = async (where, buttons) => {
+      for (const button of await buttons.all()) {
+        if (!await button.isVisible() || !await button.isEnabled() || !await button.evaluate(el => !el.closest('[inert]'))) continue;
+        await page.mouse.move(2, 2); const rest = await look(button);
+        await button.hover(); const lit = await look(button);
+        await button.evaluate(el => el.classList.add('down')); const held = await look(button);
+        await button.evaluate(el => el.classList.remove('down'));
+        const name = `${where}: ${(await button.getAttribute('aria-label')) || (await button.innerText()).trim().split('\n')[0]}`;
+        if (lit.some((l, i) => l === rest[i])) dull.push(`${name} (mouse)`);
+        if (held.some((h, i) => h === lit[i])) dull.push(`${name} (press)`);
+      }
+    };
+    await go('start card', page.locator('button:not(#sheet button):not(#spotlight button)'));
+    await next(page); await next(page);
+    await go('card', page.locator('button:not(#sheet button):not(#spotlight button)'));
+    for (const name of ['deck', 'menu', 'played']) {
+      await page.evaluate(n => openSheet(n), name); await settle(page);
+      await go(name, page.locator('#sheet .page:last-child button'));
+      await page.evaluate(() => closeSheet()); await settle(page);
+    }
+    assert(!dull.length, dull.join('; '));
   });
-
   for (const [name, size] of [['a phone', PHONE], ['a small phone', { ...PHONE, viewport: { width: 320, height: 568 } }], ['a computer', COMPUTER]]) {
     check(`a game from the last visit goes on with Continue, and a new deck says Draw again: ${name}`, size, async page => {
       const word = () => page.locator('#nextWord').textContent();
