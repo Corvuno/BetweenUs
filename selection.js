@@ -1,36 +1,11 @@
 // ── SELECTION ────────────────────────────────────────────────────────────────
-// Category/preset selection: applyToggleUI/applyPreset, the category-count
-// display, and the listeners for the preset row and category grid — the event
-// wiring that's directly part of this domain. (Cross-cutting wiring and the
-// app's boot sequence live in ui.js.)
+// Which categories are in: decks (PRESETS), chapters and single categories, and After Dark's gate.
+// Nothing here touches the page: The Deck (deck-sheet.js) draws from these answers.
 
-function applyToggleUI() {
-  const preset = PRESETS[state.activePreset];
-  document.querySelectorAll('.toggle-btn').forEach(btn => {
-    const lvl = btn.dataset.level;
-    const on  = state.activeToggles.has(lvl);
-    btn.classList.toggle('on', on);
-    /* "you could also go here" — in this room, not yet chosen */
-    const suggested = !!preset && !on && !btn.classList.contains('hard-locked')
-                      && preset.available.includes(lvl);
-    btn.classList.toggle('suggested', suggested);
-  });
-  // category colors
-  document.querySelectorAll('.toggle-btn').forEach(btn => {
-    const lvl = btn.dataset.level;
-    if (!lvl) return;
-    const isOn = btn.classList.contains('on');
-    btn.style.color = isOn ? levelColor(lvl) : '';
-  });
-  if (typeof syncIntentUI === 'function') syncIntentUI();
-}
-
-
-// Colbert/The 36 are a fixed, ordered sequence — Twist (a random lens on
-// whatever card is showing), Full Screen's party/pick-3 flow, and Draw
-// Three (discard two of a random trio) all assume a hand you're mixing
-// or drawing from at random, which an ordered sequence never is.
+// Colbert and The 36 are a fixed, ordered sequence: Three and Twist assume a hand that is mixed, so both are
+// off while one of them plays.
 const FIXED_SEQ_PRESETS = ['colbertmode', 'aronmode'];
+const isFixedSet = () => FIXED_SEQ_PRESETS.includes(state.activePreset);
 
 // The categories a preset turns on, given the current After Dark state.
 // After Dark is opt-in: adult categories stay reachable but are never
@@ -50,57 +25,45 @@ function presetSelection(preset) {
 // The last preset applied. Going Custom keeps it, so undoing the edits can
 // bring the preset back; it is not saved with sessions.
 let _lastPreset = '';
-const CUSTOM_SUBTITLE = 'Off script.';
-// A preset's own line under the logo; no preset means a Custom deck.
-const showSubtitle = preset => {
-  const sub = document.getElementById('subtitle');
-  if (sub) sub.textContent = preset?.subtitle ?? CUSTOM_SUBTITLE;
-};
+const CUSTOM_NAME = 'Custom', CUSTOM_SUBTITLE = 'Off script.';
+const deckName = (preset = state.activePreset) => PRESETS[preset]?.name ?? CUSTOM_NAME;
+const deckSubtitle = () => PRESETS[state.activePreset]?.subtitle ?? CUSTOM_SUBTITLE;
 
-// The deck carries a preset's name only while the selection is exactly that
-// preset's set (the active one, or the last applied after going Custom);
-// any other selection is "Custom" (activePreset ''). After Dark categories
-// don't count, except the ones a preset lists in `customisedBy`: opening
-// After Dark is a safety switch, not a customisation. Fixed Sets are ordered
-// lists with no editable selection, so they keep their own behaviour.
+// Everything and Balanced promise a set of categories, so an edit makes them Custom, and undoing the edits
+// brings the name back. A deck for a kind of company keeps its name whatever is added or left out: Friends
+// without Attract is still for friends. After Dark categories don't count, except the ones a preset lists in
+// `customisedBy`: opening After Dark is a safety switch, not a customisation.
+const EXACT_PRESETS = ['open', 'balanced'];
 function syncActivePreset() {
-  if (FIXED_SEQ_PRESETS.includes(state.activePreset)) return;
-  const preset = FIXED_SEQ_PRESETS.includes(_lastPreset) ? undefined : PRESETS[_lastPreset];
-  const counts = l => !SAFE_BLOCKED_LEVELS.includes(l) || !!preset?.customisedBy?.includes(l);
-  const set = preset && [...presetSelection(preset)].filter(counts);
-  const current = [...state.activeToggles].filter(counts);
-  const matches = !!set && set.length === current.length && set.every(l => state.activeToggles.has(l));
-  state.activePreset = matches ? _lastPreset : '';
-  showSubtitle(matches ? preset : null);
-  document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-mode') === state.activePreset));
+  if (!EXACT_PRESETS.includes(_lastPreset)) { state.activePreset = isFixedSet() ? state.activePreset : _lastPreset; return; }
+  const preset = PRESETS[_lastPreset];
+  const counts = l => !SAFE_BLOCKED_LEVELS.includes(l) || !!preset.customisedBy?.includes(l);
+  const set = [...presetSelection(preset)].filter(counts), current = [...state.activeToggles].filter(counts);
+  state.activePreset = set.length === current.length && set.every(l => state.activeToggles.has(l)) ? _lastPreset : '';
 }
 
-// Which category buttons the sheet shows and which are locked behind After
-// Dark. A preset limits the sheet to its own on + available categories; the
-// limits belong to the last preset applied (_lastPreset), so going Custom
-// keeps them and only tapping another preset changes them.
-function syncCategoryButtons() {
+// A deck limits The Deck to its own on + available categories; the limits belong to the last preset applied,
+// so going Custom keeps them and only picking another deck changes them.
+function categoryShown(l) {
   const limits = PRESETS[_lastPreset];
-  document.querySelectorAll('.toggle-btn').forEach(btn => {
-    const lvl = btn.dataset.level;
-    if (!lvl) return;
-    const lockedOut = (MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(lvl);
-    const outsideLimits = !!limits && !limits.on.includes(lvl) && !limits.available.includes(lvl);
-    const hidden = lockedOut || outsideLimits || !DECK_LEVELS.has(lvl) || (lvl === 'backup' && !window.SHOW_BACKUP);
-    btn.style.display = hidden ? 'none' : '';
-    btn.classList.toggle('hard-locked', !hidden && state.safeMode && SAFE_BLOCKED_LEVELS.includes(lvl));
-  });
-  if (typeof updateGridScrollHint === 'function') updateGridScrollHint();
+  if (!DECK_LEVELS.has(l) || (l === 'backup' && !window.SHOW_BACKUP)) return false;
+  if ((MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(l)) return false;
+  return !limits || reachesLevel(limits, l);
 }
+const reachesLevel = (preset, l) => preset.on.includes(l) || preset.available.includes(l);
 
-let _prevSafeModeHS = null;   // remembers your After Dark state across hard-safe modes
+const CHAPTER_LEVELS = Object.fromEntries(Object.keys(CHAPTERS_META)
+  .map(id => [id, Object.keys(CATEGORIES).filter(l => CATEGORIES[l].chapter === id)]));
+const shownLevels = chapter => CHAPTER_LEVELS[chapter].filter(categoryShown);
+const levelsOn = levels => levels.filter(l => state.activeToggles.has(l) && !(state.safeMode && SAFE_BLOCKED_LEVELS.includes(l)));
+
+let _prevSafeModeHS = null;   // remembers your After Dark state across decks that lock it
 
 // The After Dark categories the player has switched on, kept across preset
 // changes. Only categories the outgoing preset could show are updated from the
 // selection; the ones it hid keep their remembered value, so they come back
 // when a preset that offers them returns.
 const _afterDarkOn = new Set();
-const reachesLevel = (preset, l) => preset.on.includes(l) || preset.available.includes(l);
 function rememberAfterDark() {
   const outgoing = PRESETS[_lastPreset];
   if (!outgoing || state.safeMode) return;
@@ -114,43 +77,22 @@ function carriedAfterDark(preset) {
   return [..._afterDarkOn].filter(l => DECK_LEVELS.has(l) && !OPT_IN_ONLY.includes(l) && reachesLevel(preset, l));
 }
 
+// After Dark's gate: opens it where this version allows it. Returns whether it is open.
+function openAfterDark() {
+  if (MASTER_SAFE || WORKPLACE_MODE) return false;
+  state.safeMode = false;
+  return true;
+}
+
 function applyPreset(mode) {
   const preset = PRESETS[mode];
   if (!preset) return;
   rememberAfterDark();
   state.activePreset = _lastPreset = mode;
-  const isFixedSeq = FIXED_SEQ_PRESETS.includes(mode);
-  document.body.classList.toggle('fixed-seq-mode', isFixedSeq);
-  if (isFixedSeq) {
-    // back out cleanly if either happened to already be on, through the
-    // same toggles the buttons themselves use, instead of just hiding the
-    // controls out from under an active state
-    const pt = document.getElementById('pickToggle');
-    if (pt && pt.classList.contains('on')) pt.click();
-    setTwist(false);
-  }
-  // Bring the active mode button into the centre of its own horizontal
-  // strip — scrolling that strip's element directly (.preset-wrap's own
-  // scrollLeft), not scrollIntoView(). scrollIntoView asks "make this
-  // visible," and the preset row now lives inside the Categories sheet
-  // (closed, position:fixed, off-screen until opened) — so it doesn't just
-  // scroll the strip, it scrolls the whole page trying to reveal a button
-  // that's deliberately hidden by app state, on every boot (applyPreset()
-  // runs at startup). Setting scrollLeft on the one specific container
-  // can't ever escape to the page, regardless of what's hiding it.
-  requestAnimationFrame(() => {
-    const activeBtn = document.querySelector(`.mode-btn[data-mode="${mode}"]`);
-    const strip = activeBtn && activeBtn.closest('.preset-wrap');
-    if (!strip) return;   // wrapped layouts (.preset-host) don't scroll — nothing to centre
-    try {
-      const target = activeBtn.offsetLeft - (strip.clientWidth - activeBtn.clientWidth) / 2;
-      strip.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
-    } catch { /* an old browser without smooth scrollTo: the strip just stays put */ }
-  });
+  if (isFixedSet()) pickMode = twistOn = false;
   // A mode is hard-safe when none of its categories — on or merely available —
   // ever reach adult territory; such a mode locks After Dark away.
-  const hasAfterDark = SAFE_BLOCKED_LEVELS.some(l => DECK_LEVELS.has(l) &&
-                        (preset.on.includes(l) || preset.available.includes(l)));
+  const hasAfterDark = SAFE_BLOCKED_LEVELS.some(l => DECK_LEVELS.has(l) && reachesLevel(preset, l));
   if (!hasAfterDark) {
     if (_prevSafeModeHS === null) _prevSafeModeHS = state.safeMode;
     state.safeMode = true;
@@ -158,68 +100,106 @@ function applyPreset(mode) {
     state.safeMode = _prevSafeModeHS;
     _prevSafeModeHS = null;
   }
-  showSubtitle(preset);
   state.activeToggles = presetSelection(preset);
   carriedAfterDark(preset).forEach(l => state.activeToggles.add(l));
-
-  syncCategoryButtons();
-
-  const glyphBtn = document.getElementById('spiceGlyphBtn');
-  const reachable = hasAfterDark && !state.safeMode && !MASTER_SAFE && !WORKPLACE_MODE;
-  const adBtn = document.getElementById('afterDarkToggle');
-  if (adBtn) adBtn.classList.toggle('hidden', !hasAfterDark);
-  /* the spice glyph is meaningless where no adult category exists */
-  if (glyphBtn) glyphBtn.classList.toggle('spice-hidden', !reachable);
-
-  updateAfterDarkBtn();
-  applyToggleUI();
 }
 
-
-// Presets
-document.querySelectorAll('.mode-btn').forEach(btn =>
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    applyPreset(btn.dataset.mode);
-    initDeck();   // a fixed set too: picking lights it, and Select deck starts it, as with every other pick
-  })
-);
-
-
-// ── The computer layout and the docked panel ─────────────────────────────────
-// The computer layout (styles.css "WIDE SCREENS"): The Deck and the menu are panels from the left.
-const isPCLayout = () => document.documentElement.classList.contains('pc');
-// Docked: the panel makes room beside the card instead of lying over it (styles.css "THE DECK AS A PANEL").
-const dockedQuery = matchMedia('(min-width:1280px) and (min-height:560px) and (min-aspect-ratio:5/4) and (hover:hover) and (pointer:fine)');
-
-// Categories are taps only: a long press must not open the browser's own menu on one.
-document.getElementById('chapters').addEventListener('contextmenu', e => { if (/** @type {HTMLElement} */ (e.target).closest('.toggle-btn')) e.preventDefault(); });
-
-// Category toggles (the buttons live in each chapter's panel inside #chapters)
-document.getElementById('chapters').addEventListener('click', e => {
-  const btn = /** @type {HTMLElement | null} */ (/** @type {HTMLElement} */ (e.target).closest('.toggle-btn'));
-  if (!btn) return;
-  if (btn.classList.contains('hard-locked')) {
-    // A locked After Dark category opens After Dark (same gate as its chapter row)
-    // and switches on only itself, not the rest of the chapter.
-    if (typeof openAfterDark !== 'function' || !openAfterDark()) return;
-    syncCategoryButtons();
-  }
-  const lvl = btn.dataset.level;
-  state.activeToggles[state.activeToggles.has(lvl) ? 'delete' : 'add'](lvl);
-  syncActivePreset();   // a tweak that leaves the preset's set makes the deck Custom
-  applyToggleUI();
-  initDeck();
-});
-
-function updateCatCounts() {
-  const counts = {};
-  ALL_CARDS.forEach(c => { counts[c.level] = (counts[c.level] || 0) + 1; });
-  document.querySelectorAll('.toggle-btn').forEach(btn => {
-    const lvl = btn.dataset.level;
-    if (!lvl) return;
-    btn.dataset.count = counts[lvl] || 0;          // count lives in the tooltip
+// ── What a press in The Deck does ──
+// Picking a deck: its categories, its place on About, and the hand still to come.
+function pickDeck(mode) {
+  applyPreset(mode);
+  intentFocus = PRESETS[mode].lean;
+  rebuildHand();
+}
+function selectionChanged() {
+  syncActivePreset();
+  rebuildHand();
+}
+function setLevels(levels, on) {
+  levels.forEach(l => {
+    if (!on) state.activeToggles.delete(l);
+    else if (!(state.safeMode && SAFE_BLOCKED_LEVELS.includes(l))) state.activeToggles.add(l);
   });
 }
+// A category that waits behind After Dark's gate opens it, and switches on only itself.
+function toggleCategory(l) {
+  if (state.safeMode && SAFE_BLOCKED_LEVELS.includes(l)) {
+    if (!openAfterDark()) return;
+    state.activeToggles.add(l);
+  } else state.activeToggles[state.activeToggles.has(l) ? 'delete' : 'add'](l);
+  selectionChanged();
+}
+// A chapter goes in whole, or out whole when all of it was in. Opt-in-only categories are never swept up.
+function toggleChapter(id) {
+  const levels = shownLevels(id), reachable = levels.filter(l => !OPT_IN_ONLY.includes(l));
+  const turningOn = levelsOn(reachable).length < reachable.length;
+  if (turningOn && id === 'afterdark' && !openAfterDark()) return;
+  setLevels(turningOn ? reachable : levels, turningOn);
+  selectionChanged();
+}
+// None empties the selection, Wildcards with it; All brings in every category this deck reaches.
+function selectNone() {
+  state.activeToggles.clear();
+  setWildcardSwitch(false);
+  selectionChanged();
+}
+function selectAll() {
+  const levels = Object.keys(CHAPTER_LEVELS).flatMap(shownLevels).filter(l => !OPT_IN_ONLY.includes(l));
+  if (levels.some(l => SAFE_BLOCKED_LEVELS.includes(l))) openAfterDark();
+  setLevels(levels, true);
+  selectionChanged();
+}
+const wildcardsOffered = () => !NO_WILDCARD_PRESETS.includes(state.activePreset) && !isFixedSet();
+function toggleWildcards() {
+  setWildcardSwitch(!state.wildcards);
+  rebuildHand();
+}
+function setShuffle(mode) {
+  state.randomMode = mode;
+  rebuildHand();
+}
+// About: -1 (you) to 1 (the two of you), in quarter steps.
+const LEAN_STEPS = 4;
+function setLean(steps) {
+  intentFocus = Math.max(-LEAN_STEPS, Math.min(LEAN_STEPS, steps)) / LEAN_STEPS;
+}
 
+// ── The deck's colours ── one for a named deck; a Custom deck shows up to three of its categories' colours,
+// picked at random and not near alike. A colour stays for as long as its category stays in: only a lost one
+// is replaced, so editing the deck never reshuffles them.
+const CUSTOM_COLOURS = 3, NEAR_ALIKE = .09;
+let _customLevels = [];
+function customLevels() {
+  const pool = Object.keys(CATEGORIES).filter(l => levelsOn([l]).length && DECK_LEVELS.has(l) && l !== 'backup');
+  _customLevels = _customLevels.filter(l => pool.includes(l));
+  const colour = l => labelColor(levelColor(l));
+  shuffle(pool.filter(l => !_customLevels.includes(l))).forEach(l => {
+    if (_customLevels.length < CUSTOM_COLOURS && _customLevels.every(k => colourGap(colour(k), colour(l)) > NEAR_ALIKE)) _customLevels.push(l);
+  });
+  return _customLevels;
+}
+// From left to right; empty when nothing is chosen.
+function deckColours() {
+  if (!state.activeToggles.size) return [];
+  const preset = PRESETS[state.activePreset];
+  return preset ? [preset.color] : customLevels().map(l => labelColor(levelColor(l)));
+}
+
+// A saved evening brings its deck back: the name, and the limits that go with it.
+function adoptPreset(mode) {
+  state.activePreset = PRESETS[mode] ? mode : '';
+  _lastPreset = state.activePreset || 'open';
+}
+
+// ── What the app opens on (config.js DEFAULT_SELECTION) ──
+function applyDefaultSelection() {
+  const d = window.DEFAULT_SELECTION || { mode: 'preset', preset: 'balanced' };
+  applyPreset(WORKPLACE_MODE ? 'work' : (d.mode === 'preset' ? d.preset : 'open'));
+  if (d.mode !== 'preset') {
+    state.activePreset = _lastPreset = '';   // a chapter set or everything is no deck of its own
+    state.activeToggles.clear();
+    if (d.mode === 'chapters') setLevels(d.chapters.flatMap(id => CHAPTER_LEVELS[id]).filter(l => DECK_LEVELS.has(l)), true);
+    else setLevels(Object.keys(CATEGORIES).filter(l => categoryShown(l) && !OPT_IN_ONLY.includes(l)), true);
+  }
+  intentFocus = d.lean ?? PRESETS[d.preset]?.lean ?? 0;
+}

@@ -1,7 +1,5 @@
 // ── LIBRARY ──────────────────────────────────────────────────────────────────
-// The favourites collection: load from localStorage and render its drawer
-// list. (Starring/unstarring the current card lives
-// in card.js — this file owns the saved collections, not the per-card toggle.)
+// The favourites: read from and kept in localStorage. The Menu (menu-sheet.js) draws the list.
 
 
 /* Saved list from localStorage, or [] when nothing usable is stored: missing,
@@ -39,23 +37,16 @@ function isFavouriteCard(c) { return favouriteIndex(c) >= 0; }
 
 function loadFavourites() {
   state.favourites = readSavedCards('bu-favourites');
-  updateStarUI();
 }
 
-
-// A drawn or starred card as a small card: its colour line on top, a faint wash of the colour, the name of
-// its group, the question, and a small star when it is starred. A tap brings the card back onto the card screen
-// (presentation.js); i is its place in the list it came from.
-function smallCardHTML(c, i) {
-  const colour = levelColor(c.level);
-  const star = isFavouriteCard(c) ? '<span class="play-star" aria-label="Starred">★</span>' : '';
-  return `<button type="button" class="play-card" data-i="${i}" style="--lvl:${colour}">${star}<span class="play-cat" style="color:${labelColor(colour)}">${LEVEL_LABELS[c.level] || esc(c.level)}</span><span class="play-q">${esc(c.question)}</span></button>`;
-}
-
-function renderFavourites() {
-  const el = document.getElementById('favsList');
-  el.classList.toggle('play-grid', state.favourites.length > 0);
-  el.innerHTML = state.favourites.length === 0
-    ? '<div class="play-empty">Nothing starred yet. Tap the star on a card.</div>'
-    : state.favourites.map(smallCardHTML).join('');
+// Stars or unstars a card. No argument: the card on the table.
+function toggleFavourite(forCard) {
+  const card = forCard ?? shownCard();
+  if (!card) return;
+  const at = favouriteIndex(card);
+  if (at >= 0) { state.favourites.splice(at, 1); state.handStarred.delete(card.id); }
+  else { state.favourites.push(entryOf(card)); state.handStarred.add(card.id); }
+  try { localStorage.setItem('bu-favourites', JSON.stringify(state.favourites)); }
+  catch (error) { console.warn('Could not save favourites:', error); }
+  refresh();
 }
