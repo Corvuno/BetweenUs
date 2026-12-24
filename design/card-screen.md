@@ -7,7 +7,7 @@ computer's height is what runs out. It takes the room the rows leave. Its frame 
 separate pieces from the crown down (`GEO`, `drawFrame`), so the colour can run along it.
 
 **On its face:** the category's name between two lines, the question, the star low on the left and the three cards low on the
-right. The question stands at the card's middle, at one size, and steps down only when it doesn't fit.
+right. On a computer these two keep the size of the signs in the rows, since the card there grows far more than its surroundings; what can be pressed is larger than the sign. The question stands at the card's middle, at one size, and steps down only when it doesn't fit.
 
 **Twist** stands on the card's foot under its own name, in dark gold, its sentence halfway between that
 name and the point of the frame. The question gets the room above it. A wildcard has no Twist.
@@ -17,7 +17,7 @@ computer the other two dim under the mouse. The frame then takes the deck's colo
 reads Redraw.
 
 **The start card** has the logo, which draws itself and then breathes in the deck's colour, over "Each question is a door, left slightly
-open." It opens by a press, never by a swipe. A hand from the last visit waits under it.
+open." Next reads Draw as long as no card is on the table. It opens by a press, never by a swipe. A hand from the last visit waits under it.
 
 **A wildcard** has its name in gold and a large faint question mark. **After Dark** has a red glow from the foot and a faint star behind the question.
 
