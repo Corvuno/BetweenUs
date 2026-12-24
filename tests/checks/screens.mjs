@@ -234,6 +234,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
 
   // The last moment of the movement and what then stays, laid over each other: how many pixels differ.
   // A few may, at the edge of a line; a crown that is another drawing, or arrives between the pixels, gives thousands.
+  // A phone here is as sharp as a real one: on a coarse screen the browser colours the edges of letters, but only while they stand still.
   const swapAtTheEnd = async (page, go) => {
     await go();
     await page.waitForFunction(() => document.getAnimations().length > 5);
@@ -270,8 +271,8 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   };
   const intoSpotlight = page => page.evaluate(() => openSpotlight()), outOfSpotlight = page => page.evaluate(() => closeSpotlight());
   for (const [label, screen, there, back] of [
-    ['a phone', {}, intoSpotlight, outOfSpotlight],
-    ['a phone that is turned', {}, page => page.setViewportSize({ width: 844, height: 390 }), page => page.setViewportSize({ width: 390, height: 844 })],
+    ['a phone', { deviceScaleFactor: 3 }, intoSpotlight, outOfSpotlight],
+    ['a phone that is turned', { deviceScaleFactor: 3 }, page => page.setViewportSize({ width: 844, height: 390 }), page => page.setViewportSize({ width: 390, height: 844 })],
     ['a phone with a sharp screen', { viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625 }, intoSpotlight, outOfSpotlight],
     ['a computer', COMPUTER, intoSpotlight, outOfSpotlight],
     ['a computer with a sharp screen', { ...COMPUTER, deviceScaleFactor: 2 }, intoSpotlight, outOfSpotlight],
