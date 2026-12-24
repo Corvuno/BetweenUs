@@ -8,9 +8,17 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
   the foot, over the old one. The question can be read after about a third of a second.
 - **The first card of a hand.** The frame draws itself from the crown down, then the words come (about 1.8s).
 - **A press during a movement** starts the next one from what is on the screen; the screen never waits.
-- **Turning a phone.** The crown and the category stay, the card fades, the lines stretch across, the question comes large. Turning back,
-  the lines run down into the card again. A window changes more than once during a turn: the movement goes on over the new drawing from the moment it had reached.
-- **Spotlight by its sign:** the crown glides from the card to its place.
+- **Into Spotlight and out again** is one movement, there and back (0.42s). What the card and Spotlight both have (the crown, the category, the
+  question, the star, the three cards) travels from where it is seen to where it stands next and never leaves the screen. The frame rolls up into
+  the crown on the way in and runs down from it on the way out; only what the other side doesn't have fades. A question that breaks into other
+  lines crosses over while it travels, and so do three questions that go from rows to columns. Called back half way, everything returns from where it is.
+- **Full screen** moves the page up under the phone's bars while Spotlight comes. The movement goes on from what was seen, by an estimate of how much
+  of the new height lies above the page (`BAR_SHARE`).
+- **Turning a phone.** The crown and the category stand in their new place at once with the card hanging from them; then the same movement follows.
+  Turning back, the lines run down into the card again. A window changes more than once during a turn: the movement goes on over the new
+  drawing from the moment it had reached.
 - **A swipe** gives a little under the finger; the card never travels.
-- **On a computer** the fine lines beside the rows slip behind the card and come out again with a run of light.
+- **On a computer** the next card moves as on a phone, with a longer and firmer light, because the frame lies far from the question. The lines beside the
+  rows belong to that same light: those at the top answer when it leaves the crown, those at the foot when it gets there. The fine ones slip
+  behind the card and come out with it.
 - **Reduced motion:** nothing travels; what is new fades in.

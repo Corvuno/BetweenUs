@@ -124,6 +124,25 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     }
   });
 
+  for (const [label, screen] of [['a phone', {}], ['a computer', COMPUTER]]) check(`going into Spotlight and out of it, nothing jumps on ${label}: crown, name and question start where they were seen`, screen, async page => {
+    await next(page); await page.waitForTimeout(2200);
+    const places = (name, q) => page.evaluate(([name, q]) => {
+      window.middles = (...parts) => parts.map(part => { const b = document.querySelector(part).getBoundingClientRect(); return [b.left + b.width / 2, b.top + b.height / 2, b.height]; });
+      return middles(name, q);
+    }, [name, q]);
+    const jump = (a, b) => Math.max(...a.flatMap((part, i) => part.slice(0, 2).map((v, j) => Math.abs(v - b[i][j]))));
+    const card = ['#faces .name', '#faces .q'], spotlight = ['#spFaces .sp-name', '#spFaces .q'], crowns = ['#frame .fr-mid', '#spCrown .fr-mid'];
+    const before = await places(...card), crown = await places(crowns[0], crowns[0]);
+    const into = await page.evaluate(parts => { openSpotlight(); return middles(...parts); }, [...spotlight, crowns[1]]);
+    assert(jump([...before, crown[0]], into) < 6, `in: ${JSON.stringify([before, crown[0], into])}`);
+    await page.waitForTimeout(1100);
+    const there = await places(...spotlight), crownThere = await places(crowns[1], crowns[1]);
+    const out = await page.evaluate(parts => { closeSpotlight(); return middles(...parts); }, [...spotlight, crowns[0]]);
+    assert(jump([...there, crownThere[0]], out) < 6, `out: ${JSON.stringify([there, crownThere[0], out])}`);
+    await page.waitForTimeout(1100);
+    assert(jump(before, await places(...card)) < 1 && await page.evaluate(() => getComputedStyle(document.getElementById('spotlight')).visibility === 'hidden' && [...document.querySelectorAll('#table, #card, #frame, #cardGround, #head, #foot, #faces .name, #faces .q, #faces .mark')].every(el => getComputedStyle(el).opacity === '1')), 'the card did not come back whole');
+  });
+
   check('turning the phone brings Spotlight, and turning back brings back what was there: the card, or Spotlight itself', {}, async page => {
     for (let i = 0; i < 3; i++) await next(page);
     await turn(page, 844, 390); assert(await page.evaluate(() => shape === 'side' && spotVisible()), 'no Spotlight on its side');

@@ -391,8 +391,9 @@ function layRules() {
     const bend = from + room * .34, mark = d => `<path class="mk" pathLength="1" d="${d}" fill="none" stroke="${INK.fine}" stroke-width="${n2(thin)}"/>`;
     return `<g opacity="${n2(ease01((room - 22 * t) / (12 * t)))}">${mark(`M${n2(slantAt(y))} ${n2(y)}H${n2(from)}`)}${mark(`M${n2(slantAt(y + drop))} ${n2(y + drop)}H${n2(bend + drop / tanDeg(25))}L${n2(bend)} ${n2(y)}`)}</g>`;
   };
-  const both = slant(1, top, [.72, .46]) + slant(-1, H - top - h, []);
-  $('rules').innerHTML = `<defs>${defs}</defs>${both}${wordMark($('btnBack'))}<g transform="translate(${W} 0) scale(-1 1)">${both}${wordMark($('btnNext'))}</g>`;
+  // where the light round the card comes by them, along the card's line from its middle
+  const from = n2((W / 2 - inner + half / RULE.tan) / k), above = `<g data-side="top" data-from="${from}">${slant(1, top, [.72, .46])}</g>`, below = mark => `<g data-side="foot" data-from="${from}">${slant(-1, H - top - h, [])}${mark}</g>`;
+  $('rules').innerHTML = `<defs>${defs}</defs>${above}${below(wordMark($('btnBack')))}<g transform="translate(${W} 0) scale(-1 1)">${above}${below(wordMark($('btnNext')))}</g>`;
 }
 
 // ── The note ── the one short line that says what just happened, and may offer to take it back. A new note

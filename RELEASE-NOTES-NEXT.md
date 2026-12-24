@@ -14,4 +14,6 @@ Rules:
 - The size label line ("**Medium update.**") is added by the script.
 -->
 
+- Going into Spotlight and back is now one flowing movement, on phone and computer.
+- Drawing a card on a computer now moves the way it does on a phone.
 - Smaller fixes throughout.
