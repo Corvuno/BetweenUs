@@ -2,6 +2,7 @@
 // The card screen: how it follows the window (layout), what lies on the table (faces) and refresh(), the
 // one call that shows the game's state after anything changed. The movement itself is in motion.js.
 
+/** @returns {any} */
 const $ = id => document.getElementById(id);
 const px = v => `${n2(v)}px`;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -125,7 +126,7 @@ function addColourLayer(colour) {
 const measurer = document.createElement('canvas').getContext('2d');
 const LABEL_TRACKING = .28;
 const isAfterDark = card => SPICY_LEVELS.includes(card.level);
-const plainName = level => (LEVEL_LABELS[level] || level).replace(/\s*✦/, '');
+const plainName = level => (LEVEL_LABELS[level] || level).replace('✦', '').trim();
 const nameHTML = card => esc(plainName(card.level)) + (isAfterDark(card) ? SIGN.spark : '');
 // half the width of a card's name as it is lettered, with After Dark's star
 function halfName(card, size) {
@@ -253,7 +254,9 @@ function measureDeckWords() { deckWordsWidth = Math.max(134, $('deckLine').offse
 
 function renderCounter(view) {
   const total = state.visibleDeck.length || state.cardLimit || 10;
-  const at = view.kind === 'start' || view.kind === 'none' ? -1 : view.kind === 'three' ? state.pickOptions.step : state.currentIndex;
+  let at = state.currentIndex;
+  if (view.kind === 'three') at = state.pickOptions.step;
+  else if (view.kind === 'start' || view.kind === 'none') at = -1;
   $('count').innerHTML = counterSvg(total, at, i => cardColour(state.visibleDeck[i]), view.kind === 'card' && hasCurrentCard() ? cardColour(state.visibleDeck[at]) : INK.light);
   $('count').setAttribute('aria-label', at < 0 ? `${total} cards` : `Card ${Math.min(at + 1, total)} of ${total}`);
   sizeCounter();
@@ -267,10 +270,8 @@ function sizeCounter() {
 // colours to the next at the faint point of a breath.
 const BREATH_MS = 3200;
 function deeper(hex) {
-  const [r, g, b] = hexRgb(hex).map(v => v / 255), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
-  const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
-  const h = !d ? 0 : max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
-  return `hsl(${n2(h * 60)} ${n2(s * 100)}% ${n2((l > .45 ? Math.max(.45, l - .07) : l) * 100)}%)`;
+  const [h, s, l] = hexHsl(hex);
+  return hslCss([h, s, l > .45 ? Math.max(.45, l - .07) : l]);
 }
 function glow(el) {
   const cols = (deckColours().length ? deckColours() : [INK.bright]).map(deeper), m = cols.length;
@@ -309,7 +310,7 @@ function refresh() {
   refreshSheet();
 }
 function buildFace(view) {
-  const el = document.createElement('div');
+  const el = /** @type {any} */ (document.createElement('div'));
   el.className = `face face--${view.kind}`;
   el.dataset.kind = view.kind;
   el.view = view;

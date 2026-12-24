@@ -211,7 +211,8 @@ function adoptPreset(mode) {
 // ── What the app opens on (config.js DEFAULT_SELECTION) ──
 function applyDefaultSelection() {
   const d = window.DEFAULT_SELECTION || { mode: 'preset', preset: 'balanced' };
-  applyPreset(WORKPLACE_MODE ? 'work' : (d.mode === 'preset' ? d.preset : 'open'));
+  const opens = d.mode === 'preset' ? d.preset : 'open';
+  applyPreset(WORKPLACE_MODE ? 'work' : opens);
   if (d.mode !== 'preset') {
     state.activePreset = _lastPreset = _listedPreset = '';   // a chapter set or everything is no deck of its own
     state.activeToggles.clear();

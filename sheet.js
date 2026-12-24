@@ -58,6 +58,7 @@ function sheetHead(title, line, { back = '', lines = 50 } = {}) {
 // ── Surfaces ── a light part lies over the dark sheet and catches a little more light toward the edge that lies on
 // top. Where a part begins, its edge makes the card's own sweep, half the size, and points at the part's heading.
 const LIP = '#292116', SWEEP = [35, 12.5], CROWN_SWEEP = [70, 25], POINT_REACH = 121.3;
+/** @type {(x: number, y: number, size: number[]) => string} */
 const sweep = (x, y, [half, deep]) => {
   const r = n2((half * half + deep * deep) / (2 * deep));
   return `L${n2(x - half)} ${n2(y)}A${r} ${r} 0 0 1 ${n2(x)} ${n2(y + deep)}A${r} ${r} 0 0 1 ${n2(x + half)} ${n2(y)}`;
@@ -84,8 +85,10 @@ function surfaceSide(w, h, { x, y, head, end, half = SWEEP[0] }) {
   const a = nextId(), b = nextId(), deep = SWEEP[1] * half / SWEEP[0], r = half ? n2((half * half + deep * deep) / (2 * deep)) : 0;
   const bend = half > 1 ? `V${n2(y - half)}A${r} ${r} 0 0 0 ${n2(x + deep)} ${n2(y)}A${r} ${r} 0 0 0 ${n2(x)} ${n2(y + half)}` : '';
   const from = Math.max(head + 3, y - POINT_REACH), to = Math.min(y + POINT_REACH, end - 2), runs = to - y - half > 34;
+  const tail = runs ? `<path d="M${n2(x)} ${n2(to)}l-.625 -12.2h1.25Z" fill="${INK.bright}"/>` : '', run = runs ? `V${n2(to - 12)}` : '';
+  const edge = `<path d="M${n2(x)} ${n2(from)}${bend}${run}" fill="none" stroke="${INK.bright}" stroke-width="1.25" stroke-miterlimit="12"/>${tail}`;
   return backdrop(w, h, `<defs>${fade(a, INK.surface, LIP, `x1="${n2(x - 90)}" x2="${n2(x)}" y1="0" y2="0"`)}${fade(b, INK.surface, '#221b12', `x1="0" x2="0" y1="${head - 40}" y2="${head}"`)}</defs><g class="cast"><path d="M0 0H${n2(w)}V${head}H0Z" fill="url(#${b})"/><path d="M0 ${head - .5}H${n2(x)}${bend}V${n2(h)}H0Z" fill="url(#${a})"/></g>`
-    + (bend ? `<path d="M${n2(x)} ${n2(from)}${bend}${runs ? `V${n2(to - 12)}` : ''}" fill="none" stroke="${INK.bright}" stroke-width="1.25" stroke-miterlimit="12"/>${runs ? `<path d="M${n2(x)} ${n2(to)}l-.625 -12.2h1.25Z" fill="${INK.bright}"/>` : ''}` : ''));
+    + (bend ? edge : ''));
 }
 // The sheet's top edge is the card's: dark gold outside, bright gold under it with the crown's sweep; in it the short
 // line in the deck's colour, where the finger pulls. A sheet narrower than the window has dark gold sides.
@@ -103,8 +106,8 @@ function morph(from, to) {
     const a = now[i];
     if (!a) { from.append(b); return; }
     if (a.nodeName !== b.nodeName || a.dataset?.key !== b.dataset?.key) { a.replaceWith(b); return; }
-    if (a.nodeType === Node.TEXT_NODE) { if (a.data !== b.data) a.data = b.data; return; }
     if (a.isEqualNode(b) || a.dataset?.own !== undefined) return;
+    if (a.nodeType === Node.TEXT_NODE) { a.data = b.data; return; }
     [...b.attributes].forEach(({ name, value }) => { if (a.getAttribute(name) !== value) a.setAttribute(name, value); });
     [...a.attributes].forEach(({ name }) => { if (!b.hasAttribute(name)) a.removeAttribute(name); });
     if (a instanceof SVGElement) { if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; } else morph(a, b);
@@ -164,7 +167,8 @@ const naturalHeight = el => [...el.children].filter(e => e.dataset.own === undef
   .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, 0) : e.offsetHeight), 0) / sheet.s;
 function settleSheet() {
   const natural = naturalHeight(pageEl()), fits = natural <= sheet.tall;
-  let seen = fits ? natural : sheet.tall - (sheet.raised ? 0 : sheet.low);
+  const upTo = sheet.tall - (sheet.raised ? 0 : sheet.low);
+  let seen = fits ? natural : upTo;
   if (onDesk() && sheetPage().desk.fills) seen = sheet.tall;
   sheetDown = sheet.tall - seen;
   $('sheet').style.setProperty('--tuck', rem(fits ? 0 : sheetDown));
@@ -296,7 +300,8 @@ $('dim').addEventListener('click', closeSheet);
 
 // ── Dragging ── the head follows the finger: down closes, up raises a sheet that has more to show.
 const PULL = { close: 90, raise: 24, flick: .55 };
-let pull = null;   // { y, t, id, by }
+/** @type {{ y: number, t: number, id: number, by: number } | null} */
+let pull = null;
 $('sheet').addEventListener('pointerdown', e => {
   if (onDesk() || !e.isPrimary || !(/** @type {Element} */ (e.target)).closest('.sh-head') || (/** @type {Element} */ (e.target)).closest('button')) return;
   pull = { y: e.clientY, t: performance.now(), id: e.pointerId, by: 0 };
@@ -305,7 +310,7 @@ $('sheet').addEventListener('pointerdown', e => {
 $('sheet').addEventListener('pointermove', e => {
   if (!pull || e.pointerId !== pull.id) return;
   const by = e.clientY - pull.y;
-  pull.by = by < 0 ? Math.max(by, -sheetDown * sheet.s) * (sheetDown ? 1 : 0) : by;
+  pull.by = Math.max(by, sheetDown ? -sheetDown * sheet.s : 0);   // up only as far as there is more to show
   $('sheet').classList.add('dragged');
   $('sheet').style.transform = `translateY(calc(${rem(sheetDown)} + ${px(pull.by)}))`;
 });

@@ -1,7 +1,7 @@
 // ── CONFIG ───────────────────────────────────────────────────────────────────
 // Build profile (?profile=), presets, helpers and the other app settings. The
-// categories, chapters, buckets and their lookups (colors/depth/labels) moved
-// to categories.js. No mutable state, no DOM. Loads right after it.
+// categories, chapters and their lookups (colors/depth/labels) are in
+// categories.js. No mutable state, no DOM. Loads right after it.
 
 (function () {
   // ╔══════════════════════════════════════════════════════════════════════╗

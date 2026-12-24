@@ -20,7 +20,7 @@ function timeOfDay(hour = new Date().getHours()) {
 // ── The decks ──
 function deckRow(id, name, colours, count, on, width, own = false) {
   const mixed = on && colours.length > 1;
-  const ink = mixed ? `background-image:linear-gradient(90deg,${colours})` : `color:${on ? colours[0] : soft(colours[0])}`;
+  const plain = on ? colours[0] : soft(colours[0]), ink = mixed ? `background-image:linear-gradient(90deg,${colours})` : `color:${plain}`;
   return `<button type="button" class="dk${on ? ' on' : ''}${own ? ' own' : ''}" data-key="${own ? 'own' : id}" ${own ? 'tabindex="-1"' : `data-do="pick" data-id="${id}"`} aria-pressed="${on}"><span class="ln"><span class="list${mixed ? ' mix' : ''}" style="${ink}">${name}</span>${DOTS}<span class="num">${count}</span></span>${on ? linePair(width, colours) : underline(width, '')}</button>`;
 }
 function deckRows() {
@@ -42,7 +42,7 @@ const chapterLine = body => `<div class="cl">${underline(deckPage.right, body)}<
 const catButton = (act, id, name, line, colour, on) => `<button type="button" class="cat${on ? ' on' : ''}" data-do="${act}" data-id="${id}" aria-pressed="${on}" style="--c:${mixHex(colour, '#ffffff', NAME_LIFT)};--l:${colour}"><span class="list">${typo(name)}</span><span class="say">${typo(line)}</span><i></i></button>`;
 function chapterHTML(id) {
   const { label, color, line } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), here = shownLevels(id), on = isFixedSet() ? [] : levelsOn(here), open = deckPage.open.has(id);
-  const whole = here.filter(l => !OPT_IN_ONLY.includes(l)).every(l => on.includes(l)), pressed = on.length ? (whole ? 'true' : 'mixed') : 'false';
+  const whole = here.filter(l => !OPT_IN_ONLY.includes(l)).every(l => on.includes(l)), some = whole ? 'true' : 'mixed', pressed = on.length ? some : 'false';
   return `<section class="chap${on.length ? ' on' : ''}" data-key="${id}" style="--c:${color}"><div class="row"><button type="button" class="nm" data-do="chapter" data-id="${id}" aria-pressed="${pressed}"><span class="ln"><span class="list">${label}</span>${id === 'afterdark' ? SIGN.spark : ''}${DOTS}</span><span class="say">${typo(line)}</span></button><button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
     + chapterLine(on.length ? lineShare(deckPage.right, on.length / all.length, color) : lineOut(deckPage.right))
     + fold(open, here.map(l => catButton('category', l, plainName(l), CATEGORIES[l].desc, labelColor(levelColor(l)), on.includes(l))).join('')) + '</section>';
@@ -67,7 +67,7 @@ function leanHTML() {
   const at = Math.round(intentFocus * LEAN_STEPS);
   const stops = Array.from({ length: 2 * LEAN_STEPS + 1 }, (_, i) => {
     const step = i - LEAN_STEPS, lit = at > 0 ? step > 0 && step < at : step < 0 && step > at;
-    return `<i class="${step ? '' : 'zero'}${step === at ? ' at' : lit ? ' lit' : ''}" style="left:${i * 12.5}%"></i>`;
+    return `<i class="${step ? '' : 'zero'}${step === at ? ' at' : ''}${lit && step !== at ? ' lit' : ''}" style="left:${i * 12.5}%"></i>`;
   }).join('');
   return `<div class="set lean" role="group" aria-label="About"><span class="sn">About</span><span class="gap"></span><div class="opts"><span class="list end${at < 0 ? ' on' : ''}">You</span><span class="stops">${stops}<input type="range" min="${-LEAN_STEPS}" max="${LEAN_STEPS}" step="1" value="${at}" aria-label="Who the questions are about, from you to the two of you"></span><span class="list end${at > 0 ? ' on' : ''}">Us</span></div><p class="say">The one answering, or the two of you.</p></div>`;
 }
@@ -114,7 +114,10 @@ const DESK_HEAD = 84;
 function measureDeck() {
   if (!onDesk()) { Object.assign(deckPage, { col: 157, right: 334.5 }); return; }
   const inner = sheet.W - 2 * sheet.margin, col = Math.round(clamp(150 + (inner - 560) * .2, 150, 215)), low = sheet.tall < 530, mid = !low && sheet.tall < 650;
-  const foot = low ? 99 : mid ? 146 : 185, pad = low ? 12 : 16, row = clamp((sheet.tall - DESK_HEAD - foot - pad - 9) / 11, 23.5, 33);
+  let foot = 185;
+  if (low) foot = 99;
+  else if (mid) foot = 146;
+  const pad = low ? 12 : 16, row = clamp((sheet.tall - DESK_HEAD - foot - pad - 9) / 11, 23.5, 33);
   Object.assign(deckPage, { col, low, left: sheet.margin + col + 20, half: Math.min(SWEEP[0], pad + row / 2 - 2) });
   deckPage.right = sheet.W - sheet.margin - deckPage.left - 30;
   const el = $('sheet');
@@ -157,7 +160,8 @@ function showFold(button) {
   setTimeout(() => {
     const list = button.closest('.scroll'), chap = button.closest('.chap');
     if (!list || !chap) return;
-    const box = list.getBoundingClientRect(), at = chap.getBoundingClientRect(), foot = onDesk() ? 20 * sheet.s : pageEl().querySelector('.sh-foot').offsetHeight + 12 * sheet.s;
+    const phoneFoot = /** @type {HTMLElement | null} */ (pageEl().querySelector('.sh-foot'));
+    const box = list.getBoundingClientRect(), at = chap.getBoundingClientRect(), foot = onDesk() ? 20 * sheet.s : phoneFoot.offsetHeight + 12 * sheet.s;
     const over = at.bottom + foot - (onDesk() ? box.bottom : innerHeight), room = at.top - box.top - 12 * sheet.s;
     if (over > 0) list.scrollBy({ top: Math.min(over, room), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }, FOLD_MS + 10);

@@ -31,6 +31,24 @@ const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const rgbHex = a => '#' + a.map(v => Math.round(v).toString(16).padStart(2, '0')).join('');
 const mixHex = (from, to, share) => rgbHex(hexRgb(from).map((v, i) => v + (hexRgb(to)[i] - v) * share));
 
+const hexHsl = hex => {
+  const [r, g, b] = hexRgb(hex).map(v => v / 255), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min, l = (max + min) / 2;
+  if (!d) return [0, 0, l];
+  let h = (r - g) / d + 4;
+  if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+  else if (max === g) h = (b - r) / d + 2;
+  return [h * 60, d / (1 - Math.abs(2 * l - 1)), l];
+};
+const hslCss = ([h, s, l]) => `hsl(${n2(h)} ${n2(s * 100)}% ${n2(l * 100)}%)`;
+// A category's colour as it is written in: a deep one (Carnal) is lifted, in its own hue, until it reads on the dark.
+const READABLE_FROM = .34;
+function labelColor(hex) {
+  const [h, s, l] = hexHsl(hex);
+  if (l >= READABLE_FROM) return hex;
+  const S = Math.max(.35, s * .72), a = S * .49, channel = n => { const k = (n + h / 30) % 12; return 255 * (.51 - a * clamp(Math.min(k - 3, 9 - k), -1, 1)); };
+  return rgbHex([channel(0), channel(8), channel(4)]);
+}
+
 // OKLab, so a colour gets lighter or darker without changing hue
 const toLinear = v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
 const toGamma = v => 255 * clamp(v <= .0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - .055, 0, 1);
@@ -265,18 +283,19 @@ function counterSvg(total, cur, colourAt, current) {
 
 // ---- signs ----
 const icon = (body, size = 26) => `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${body}</svg>`;
+const twice = half => icon(`${half}<g transform="rotate(180 13 13)">${half}</g>`);   // the same corner, turned round the middle
 const STAR_PATH = 'M12 2.2L14.38 9.32L21.89 9.39L15.85 13.85L18.11 21.01L12 16.65L5.89 21.01L8.15 13.85L2.11 9.39L9.62 9.32Z';
 const SPARK_PATH = 'M0 -12L2.6 -2.6L12 0L2.6 2.6L0 12L-2.6 2.6L-12 0L-2.6 -2.6Z';
 const VEE = 'M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z';
 const THREE_CARDS = ['M1 7.33L9.94 3.35L15.52 15.87L6.57 19.85Z', 'M7.11 3.95H16.89V17.66H7.11Z', 'M14.06 3.35L23 7.33L17.43 19.85L8.48 15.87Z'];
 const SIGN = {
-  menu: icon([[2.4, 7, INK.bright], [7.6, 13, INK.dark], [12.8, 19, INK.dark]].map(([x, y, c]) => fill(`M${x} ${y - .875}H24V${y + .875}H${x + 4.2}Z`, c)).join('')),
-  spotlight: icon((half => half + `<g transform="rotate(180 13 13)">${half}</g>`)(
-    stroke('M12.6 3.35H22.65V13.4', 1.5, INK.dark) + fill('M13.6 12.4L15.12 7.98L21.52 4.48Z', INK.bright) + fill('M13.6 12.4L18.02 10.88L21.52 4.48Z', INK.dark))),
+  menu: icon([{ x: 2.4, y: 7, c: INK.bright }, { x: 7.6, y: 13, c: INK.dark }, { x: 12.8, y: 19, c: INK.dark }].map(({ x, y, c }) => fill(`M${x} ${y - .875}H24V${y + .875}H${x + 4.2}Z`, c)).join('')),
+  spotlight: twice(
+    stroke('M12.6 3.35H22.65V13.4', 1.5, INK.dark) + fill('M13.6 12.4L15.12 7.98L21.52 4.48Z', INK.bright) + fill('M13.6 12.4L18.02 10.88L21.52 4.48Z', INK.dark)),
   leave: (() => {
     const c = Math.SQRT1_2, p = (a, b) => `${n2(22.65 + (-a - b) * c)} ${n2(3.35 + (a - b) * c)}`;
     const half = stroke('M14.4 2.6V11.6H23.4', 1.5, INK.dark) + fill(`M${p(0, 0)}L${p(4.2, 2.05)}L${p(9.5, 0)}Z`, INK.bright) + fill(`M${p(0, 0)}L${p(4.2, -2.05)}L${p(9.5, 0)}Z`, INK.dark);
-    return icon(half + `<g transform="rotate(180 13 13)">${half}</g>`);
+    return twice(half);
   })(),
   star: icon(`<path class="sg-star" d="${STAR_PATH}" stroke-width="1.5" stroke-miterlimit="12"/>`, 24),
   // three cards, each one lying over the one before it; lit, a dark seam keeps them apart

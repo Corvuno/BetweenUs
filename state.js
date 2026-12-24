@@ -1,14 +1,13 @@
 // ── STATE ────────────────────────────────────────────────────────────────────
 // The app's mutable, cross-cutting variables: the `state` object plus the few
 // loose globals read/written from more than one other file (the You–Us
-// lean, shuffleModeIdx). Feature-local
+// lean). Feature-local
 // mutable variables (twistLine, pickMode, …) stay declared
 // next to the feature that owns them, in that feature's own file.
 
 let intentFocus = 0;   /* the You–Us lean, -1 (about you) … 1 (about the two of you); 0 = no lean (deck.js) */
 
 
-// ── STATE ─────────────────────────────────────────────────────────────────────
 const state = {
   activeToggles: new Set(),
   activePreset: '',       // tracks current preset so we avoid DOM queries
@@ -27,7 +26,6 @@ const state = {
   visibleDeck: [],
   drawUnseen: undefined,  // how many of fullDeck this session hasn't shown yet; set by buildFullDeck()
   currentIndex: -1,
-  partyMode: false,
   sessionLog: [],               // {id, level, question} per card drawn
   seenFrom: 0,                  // index into sessionLog: cards logged from here on count as "seen" this pass (a fresh pass moves it to the end; the log itself is never wiped)
   loggedQuestions: new Set(),   // question numbers; per-round guard against duplicate log entries
@@ -49,10 +47,6 @@ const state = {
                            // autoSaveSession() so opening a test link never overwrites a
                            // real in-progress saved session.
 };
-
-let shuffleModeIdx = SHUFFLE_MODES.indexOf(state.randomMode);
-
-
 
 // ── HINTS ─────────────────────────────────────────────────────────────────────
 // Spotlight's two arrows show someone new where to press. Each goes for good, on this device, once its own

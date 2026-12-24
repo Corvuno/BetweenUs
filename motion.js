@@ -33,22 +33,27 @@ const runCurve = Array.from({ length: RUN_STEPS + 1 }, (_, i) => bezier(.45, 0, 
 
 /* Draws the pieces under `root` as a front runs from the crown to the foot, or from `start` on, with what lies
    before it already there. Each piece carries data-at, the stretch of the bright line it lies along. */
+/** @param {Element} root  @param {number[]} time  duration and delay  @param {number} [start] */
 function runAlong(root, [duration, delay], start = 0) {
   const end = GEO[cardShape()].end;
-  root.querySelectorAll('[data-at]').forEach(el => {
+  root.querySelectorAll('[data-at]').forEach((/** @type {SVGElement} */ el) => {
     const [from, to] = el.dataset.at.split(' ').map(Number);
     const share = p => clamp((start + p * (end - start) - from) / (to - from), 0, 1);
     const isRun = el.classList.contains('fr-run'), isTop = el.classList.contains('fr-top');
-    const look = v => (isRun ? { strokeDasharray: '1 1', strokeDashoffset: String(n2(1 - v)), visibility: v ? 'visible' : 'hidden' } : isTop ? { transform: `scaleX(${n2(v)})` } : { opacity: n2(v) });
+    const look = v => {
+      if (isRun) return { strokeDasharray: '1 1', strokeDashoffset: String(n2(1 - v)), visibility: v ? 'visible' : 'hidden' };
+      return isTop ? { transform: `scaleX(${n2(v)})` } : { opacity: n2(v) };
+    };
     // only the samples where this piece changes, so a long run stays a handful of keyframes
     const shares = runCurve.map(share), frames = [];
     shares.forEach((v, i) => { if (!i || i === RUN_STEPS || v !== shares[i - 1] || v !== shares[i + 1]) frames.push({ ...look(v), offset: i / RUN_STEPS }); });
     el.animate(frames, { duration, delay, fill: 'backwards', easing: 'linear' });
   });
 }
+/** @param {number[]} time  duration and delay */
 function runLight([duration, delay]) {
   const length = GEO[cardShape()].length;
-  $('frame').querySelectorAll('.fr-light').forEach(el => {
+  $('frame').querySelectorAll('.fr-light').forEach((/** @type {SVGElement} */ el) => {
     const long = +el.dataset.len;
     el.animate([{ visibility: 'visible', strokeDasharray: `${long} 9999`, strokeDashoffset: long }, { visibility: 'visible', strokeDasharray: `${long} 9999`, strokeDashoffset: long - length - 160 }], { duration, delay, easing: EASE.move });
   });
@@ -147,7 +152,7 @@ function firstIn(view) {
 // ── The lines beside the rows (wide) ── the fine ones slip behind the card and come out again with one run of light.
 function passRules(dir) {
   if (shape !== 'wide' || reducedMotion.matches) return;
-  $('rules').querySelectorAll('.run, .fine, .mk').forEach(el => {
+  $('rules').querySelectorAll('.run, .fine, .mk').forEach((/** @type {SVGElement} */ el) => {
     const at = `translate(${el.style.getPropertyValue('--x')},${el.style.getPropertyValue('--y')})`, home = 'translate(0px,0px)', go = 'cubic-bezier(.22,.8,.3,1)';
     if (el.matches('.mk')) el.animate([{ strokeDasharray: '1 1', strokeDashoffset: 1 }, { strokeDasharray: '1 1', strokeDashoffset: 0 }], { duration: 420, delay: 140, easing: go, fill: 'backwards' });
     else if (el.matches('.run')) el.animate([{ transform: home, opacity: 1 }, { transform: at, opacity: 1 }], { duration: 480, delay: 60, easing: 'cubic-bezier(.3,.45,.5,1)', direction: dir > 0 ? 'normal' : 'reverse' });

@@ -9,23 +9,26 @@ const SPOT_BACK_SHARE = .28;    // the left part of the screen that goes back
 const SPOT_REST_MS = 2800;      // after the last touch the signs sink to a third of their strength; they keep working
 
 // Where everything stands. u: one unit of the drawing; reach: how far the crown's lines run, in units.
-function spotPlaces() {
-  const W = innerWidth, H = innerHeight;
-  if (shape === 'side') {
-    const u = clamp(W / 844, .78, 1.2), tall = H > 350 * u, edge = 46 * u, crown = (tall ? 42 : 30) * u, name = (tall ? 96 : 80) * u, row = H - (tall ? 44 : 34) * u;
-    const q = [name + (tall ? 18 : 14) * u, H - (tall ? 32 : 22) * u], mid = (q[0] + q[1]) / 2;
-    return { W, H, u, v: u, edge, crown, name, q, width: Math.min(656 * u, W - 2 * (edge + 40 * u)), sizes: tall ? [46, 42, 38, 34, 31, 27, 23] : [42, 38, 34, 30, 27, 24, 20], lh: 1.2, balance: true,
-      columns: true, three: tall ? [21, 19, 17, 15] : [20, 18, 16, 14], threeEnd: row - 24 * u,
-      signs: { back: [edge + 5 * u, mid], next: [W - edge - 5 * u, mid], star: [edge + 11 * u, row], redraw: [edge, row], three: [W - edge - 12 * u, row] } };
-  }
-  if (shape === 'wide') {
-    const u = Math.min(W / 844, H / 400), v = Math.max(u, .9), edge = 46 * u, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
-    const crown = 42 * u + spare * .07, name = crown + 54 * u, row = H - Math.max(44 * u, 30) - spare * .02, q = [name + 18 * u, row - 32 * v], mid = (q[0] + q[1]) / 2 - spare * .02;
-    const columns = W / H > 1.15, steps = from => Array.from({ length: 14 }, (_, i) => from * .94 ** i);
-    return { W, H, u, v, edge, crown, name, q, mid, width: Math.min(W - 2 * (edge + 48 * u), 760 * u), sizes: steps(46 * (1 + .35 * tall)), lh: 1.2, balance: true,
-      columns, three: steps((columns ? 24 : 21) * (1 + (columns ? .25 : .6) * tall)), threeEnd: row - 34 * v,
-      signs: { back: [edge + 4.6 * v, mid], next: [W - edge - 4.6 * v, mid], star: [edge + 11.5 * v, row], redraw: [edge, row], leave: [W / 2, row], three: [W - edge - 11.5 * v, row] } };
-  }
+const SPOT_PLACES = { side: spotPlacesSide, wide: spotPlacesWide, upright: spotPlacesUpright };
+const spotPlaces = () => SPOT_PLACES[shape](innerWidth, innerHeight);
+function spotPlacesSide(W, H) {
+  const u = clamp(W / 844, .78, 1.2), tall = H > 350 * u, edge = 46 * u;
+  // a phone with its browser bar in view has less height: everything stands a little closer
+  const [crown, name, up, air, foot] = (tall ? [42, 96, 44, 18, 32] : [30, 80, 34, 14, 22]).map(v => v * u), row = H - up, q = [name + air, H - foot], mid = (q[0] + q[1]) / 2;
+  return { W, H, u, v: u, edge, crown, name, q, width: Math.min(656 * u, W - 2 * (edge + 40 * u)), sizes: tall ? [46, 42, 38, 34, 31, 27, 23] : [42, 38, 34, 30, 27, 24, 20], lh: 1.2, balance: true,
+    columns: true, three: tall ? [21, 19, 17, 15] : [20, 18, 16, 14], threeEnd: row - 24 * u,
+    signs: { back: [edge + 5 * u, mid], next: [W - edge - 5 * u, mid], star: [edge + 11 * u, row], redraw: [edge, row], three: [W - edge - 12 * u, row] } };
+}
+function spotPlacesWide(W, H) {
+  const u = Math.min(W / 844, H / 400), v = Math.max(u, .9), edge = 46 * u, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
+  const crown = 42 * u + spare * .07, name = crown + 54 * u, row = H - Math.max(44 * u, 30) - spare * .02, q = [name + 18 * u, row - 32 * v], mid = (q[0] + q[1]) / 2 - spare * .02;
+  const columns = W / H > 1.15, steps = from => Array.from({ length: 14 }, (_, i) => from * .94 ** i);
+  const three = columns ? 24 * (1 + .25 * tall) : 21 * (1 + .6 * tall);
+  return { W, H, u, v, edge, crown, name, q, mid, width: Math.min(W - 2 * (edge + 48 * u), 760 * u), sizes: steps(46 * (1 + .35 * tall)), lh: 1.2, balance: true,
+    columns, three: steps(three), threeEnd: row - 34 * v,
+    signs: { back: [edge + 4.6 * v, mid], next: [W - edge - 4.6 * v, mid], star: [edge + 11.5 * v, row], redraw: [edge, row], leave: [W / 2, row], three: [W - edge - 11.5 * v, row] } };
+}
+function spotPlacesUpright(W, H) {
   const u = Math.min(W / 390, H / 750), spare = H - 750 * u, edge = 27.75 * u, crown = 68 * u + spare * .1, name = crown + 57 * u, row = H - 58 * u - spare * .1;
   return { W, H, u, v: u, edge, crown, name, q: [name + 17 * u, row - 64 * u], width: Math.min(W - 2 * edge, 480 * u), sizes: [42, 38, 34, 31, 29, 26, 23], lh: 1.23, balance: false,
     columns: false, three: [22, 20, 18, 16], threeEnd: row - 60 * u,
@@ -44,43 +47,62 @@ function fitSize(els, sizes, u, fits) {
   }
 }
 
+const spotAdd = (el, html, box) => { el.insertAdjacentHTML('beforeend', html); const added = /** @type {HTMLElement} */ (el.lastElementChild); setBox(added, box); return added; };
+const spotName = (el, P, card, x, y) => spotAdd(el, `<p class="sp-name" style="color:${cardColour(card)}">${nameHTML(card)}</p>`, { left: x, top: y, fontSize: 16 * P.u });
+// Each of these fills a face and gives back the lines beside the names in it.
+function spotQuestion(el, view, P) {
+  let text = view.kind === 'none' ? 'Select at least one category.' : 'Intermezzo';
+  if (view.card) { spotName(el, P, view.card, P.W / 2, P.name); text = questionHTML(view.card.question); }
+  const q = spotAdd(el, `<p class="q sp-q">${text}</p>`, { left: (P.W - P.width) / 2, width: P.width });
+  q.style.lineHeight = String(P.lh);
+  q.style.textWrap = P.balance ? 'balance' : 'pretty';
+  fitSize([q], P.sizes, P.u, ([h]) => h <= P.q[1] - P.q[0]);
+  q.style.top = px((P.mid ?? (P.q[0] + P.q[1]) / 2) - q.offsetHeight / 2);
+  return view.card ? spotLines(P, view.card, P.W / 2, P.name, P.W / 2 - P.edge) : '';
+}
+function spotStart(el, view, P) {
+  const box = spotAdd(el, `<div class="box start">${LOGO}<i class="shade"></i><p class="q">${START_LINES.join('<br>')}</p></div>`, { left: 0, width: P.W, top: P.q[0] - 30 * P.u, height: P.q[1] - P.q[0] + 30 * P.u });
+  box.style.setProperty('--k', String(P.u * (shape === 'side' ? .82 : 1.05)));
+  glow(el);
+  return '';
+}
+const spotPick = (card, i) => `<button type="button" class="sp-pick q" data-act="pick" data-i="${i}" style="--c:${cardColour(card)}"><span>${questionHTML(card.question)}</span>${SIGN.arrow(1)}</button>`;
+// three questions, beside each other where the window is wide enough
+function spotColumns(el, { options }, P) {
+  const n = options.length, gap = (shape === 'wide' ? 40 : 36) * P.u, near = 20 * P.u, cw = (P.W - 2 * P.edge - (n - 1) * gap) / n, room = P.threeEnd - P.name;
+  const picks = options.map((card, i) => spotAdd(el, spotPick(card, i), { width: cw - 32 * P.u, left: P.edge + i * (cw + gap) + 16 * P.u }));
+  fitSize(picks, P.three, P.u, hs => Math.max(...hs) + near <= room);
+  const y = P.name + Math.max(0, (room - near - Math.max(...picks.map(p => p.offsetHeight))) * .2);
+  return options.map((card, i) => {
+    const x = P.edge + i * (cw + gap) + cw / 2;
+    picks[i].style.top = px(y + near);
+    spotName(el, P, card, x, y);
+    return spotLines(P, card, x, y, cw / 2);
+  }).join('');
+}
+// or under each other
+function spotRows(el, { options }, P) {
+  const n = options.length, near = 20 * P.u, cw = Math.min(P.W - 2 * P.edge, 620 * P.u), width = cw - 26 * P.u, room = P.threeEnd - P.name, total = hs => hs.reduce((a, h) => a + h + near, 0);
+  const picks = options.map((card, i) => spotAdd(el, spotPick(card, i), { width, left: (P.W - width) / 2 }));
+  fitSize(picks, P.three, P.u, hs => total(hs) + (n - 1) * 24 * P.u <= room);
+  const hs = picks.map(p => p.offsetHeight), air = Math.min((room - total(hs)) / Math.max(1, n - 1), 110 * P.u);
+  let y = P.name + Math.max(0, (room - total(hs) - air * (n - 1)) / 2);
+  return options.map((card, i) => {
+    const at = y;
+    picks[i].style.top = px(at + near);
+    spotName(el, P, card, P.W / 2, at);
+    y += near + hs[i] + air;
+    return spotLines(P, card, P.W / 2, at, cw / 2);
+  }).join('');
+}
 function spotFace(view, P) {
   const el = document.createElement('div');
   el.className = 'sp-face';
   $('spFaces').append(el);
-  const add = (html, box) => { el.insertAdjacentHTML('beforeend', html); const e = /** @type {HTMLElement} */ (el.lastElementChild); setBox(e, box); return e; };
-  const nameAt = (card, x, y) => add(`<p class="sp-name" style="color:${cardColour(card)}">${nameHTML(card)}</p>`, { left: x, top: y, fontSize: 16 * P.u });
-  let art = '';
-  if (view.kind === 'three') {
-    const n = view.options.length, gap = (shape === 'wide' ? 40 : 36) * P.u, near = 20 * P.u;
-    const cw = P.columns ? (P.W - 2 * P.edge - (n - 1) * gap) / n : Math.min(P.W - 2 * P.edge, 620 * P.u), qw = P.columns ? cw - 32 * P.u : cw - 26 * P.u;
-    const picks = view.options.map((card, i) => add(`<button type="button" class="sp-pick q" data-act="pick" data-i="${i}" style="--c:${cardColour(card)}"><span>${questionHTML(card.question)}</span>${SIGN.arrow(1)}</button>`,
-      { width: qw, left: P.columns ? P.edge + i * (cw + gap) + (cw - qw) / 2 : (P.W - qw) / 2 }));
-    const room = P.threeEnd - P.name, total = hs => hs.reduce((a, h) => a + h + near, 0);
-    fitSize(picks, P.three, P.u, hs => (P.columns ? Math.max(...hs) + near <= room : total(hs) + (n - 1) * 24 * P.u <= room));
-    const hs = picks.map(p => p.offsetHeight), air = P.columns ? 0 : Math.min((room - total(hs)) / Math.max(1, n - 1), 110 * P.u);
-    let y = P.columns ? P.name + Math.max(0, (room - near - Math.max(...hs)) * .2) : P.name + Math.max(0, (room - total(hs) - air * (n - 1)) / 2);
-    picks.forEach((p, i) => {
-      const x = P.columns ? P.edge + i * (cw + gap) + cw / 2 : P.W / 2, card = view.options[i];
-      nameAt(card, x, y);
-      art += spotLines(P, card, x, y, cw / 2);
-      p.style.top = px(y + near);
-      if (!P.columns) y += near + hs[i] + air;
-    });
-  } else if (view.kind === 'start') {
-    const box = add(`<div class="box start">${LOGO}<i class="shade"></i><p class="q">${START_LINES.join('<br>')}</p></div>`, { left: 0, width: P.W, top: P.q[0] - 30 * P.u, height: P.q[1] - P.q[0] + 30 * P.u });
-    box.style.setProperty('--k', String(P.u * (shape === 'side' ? .82 : 1.05)));
-    glow(el);
-  } else {
-    if (view.card) { nameAt(view.card, P.W / 2, P.name); art = spotLines(P, view.card, P.W / 2, P.name, P.W / 2 - P.edge); }
-    const text = view.card ? questionHTML(view.card.question) : view.kind === 'none' ? 'Select at least one category.' : 'Intermezzo';
-    const q = add(`<p class="q sp-q">${text}</p>`, { left: (P.W - P.width) / 2, width: P.width });
-    q.style.lineHeight = String(P.lh);
-    q.style.textWrap = P.balance ? 'balance' : 'pretty';
-    fitSize([q], P.sizes, P.u, ([h]) => h <= P.q[1] - P.q[0]);
-    q.style.top = px((P.mid ?? (P.q[0] + P.q[1]) / 2) - q.offsetHeight / 2);
-  }
-  el.insertAdjacentHTML('afterbegin', `<svg class="lines" aria-hidden="true">${art}</svg>`);
+  let fillFace = spotQuestion;
+  if (view.kind === 'start') fillFace = spotStart;
+  else if (view.kind === 'three') fillFace = P.columns ? spotColumns : spotRows;
+  el.insertAdjacentHTML('afterbegin', `<svg class="lines" aria-hidden="true">${fillFace(el, view, P)}</svg>`);
   if (view.card && isAfterDark(view.card)) el.insertAdjacentHTML('afterbegin', '<div class="night" aria-hidden="true"></div>');
   spot.face = el;
   return el;
@@ -95,7 +117,7 @@ function placeSigns(view, P) {
   el.style.setProperty('--u', String(n2(P.v)));
   el.style.setProperty('--cat', view.card ? cardColour(view.card) : INK.bright);
   const shown = { back: canGoBack() && !three && !hintIsTaught('back'), next: !three && view.kind !== 'none' && !hintIsTaught('next'), star: one, redraw: three, leave: shape !== 'side', three: !isFixedSet() && (one || three || view.kind === 'start' && shape !== 'side') };
-  el.querySelectorAll('.sp-sign').forEach(b => {
+  el.querySelectorAll('.sp-sign').forEach((/** @type {HTMLButtonElement} */ b) => {
     const at = P.signs[b.dataset.sign], on = !!at && shown[b.dataset.sign];
     b.classList.toggle('gone', !on);
     b.disabled = !on;
@@ -213,7 +235,7 @@ function closeSpotlight() {
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   if (shape === 'side') return;
   hideSpotlight(false);
-  document.querySelector('[data-act="spotlight"]:not([hidden])')?.focus({ preventScroll: true });
+  document.querySelectorAll('#table [data-act="spotlight"]').forEach((/** @type {HTMLElement} */ b) => b.focus({ preventScroll: true }));   // the one this shape shows takes it
 }
 
 // The window became another of the three screens (layout, screen.js).
@@ -224,8 +246,9 @@ function shapeChanged(from) {
   settleOnTable(view);
   // the measures follow in this same pass (layout), so the movement starts after it
   queueMicrotask(() => {
-    if (shape === 'side') { if (!spot.open) showSpotlight(true); setSheetAside(true); }
-    else if (from === 'side') { if (!spot.open) hideSpotlight(true); setSheetAside(false); }
+    if (shape !== 'side' && from !== 'side') return;
+    if (!spot.open) (shape === 'side' ? showSpotlight : hideSpotlight)(true);
+    setSheetAside(shape === 'side');
   });
 }
 

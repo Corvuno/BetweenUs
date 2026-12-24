@@ -47,7 +47,7 @@ const questionActs = {
 
 // ── The Menu ──
 function menuItem(name, say, { to = '', act = '', count = null, off = false, done = false } = {}) {
-  const ink = off ? 'rest' : done ? 'cream' : 'gold';
+  const live = done ? 'cream' : 'gold', ink = off ? 'rest' : live;
   return `<button type="button" class="it" ${to ? `data-do="go" data-to="${to}"` : `data-do="${act}"`} ${off || done ? 'disabled' : ''}><span class="ln"><span class="list ${ink}">${name}</span>${done ? diamond(true) : ''}${to ? DOTS : ''}${count === null ? '' : `<span class="num y">${count}</span>`}${to ? RIGHT : ''}</span><span class="say">${say}</span></button>`;
 }
 function menuHTML() {
@@ -56,27 +56,30 @@ function menuHTML() {
     + menuItem('Favourites', 'The ones you starred.', { to: 'favourites', count: state.favourites.length })
     + menuItem(saved ? 'Saved' : 'Save', drawn ? 'Find it again in Played.' : 'Once a card is drawn.', { act: 'save', off: !drawn, done: saved && drawn > 0 })
     + menuItem('Start over', touched ? 'All cards back, new list.' : 'Every card is still in.', { act: 'startOver', off: !touched });
-  const dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', state.intermezzo ? 'On: a pause after each hand.' : 'Off: hands run on.', { act: 'intermezzo' }) : '';
+  const pause = state.intermezzo ? 'On: a pause after each hand.' : 'Off: hands run on.', dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', pause, { act: 'intermezzo' }) : '';
   return `${sheetHead('Menu')}<div class="scroll"><div class="leaf">${BG}<div class="items">${items}</div></div><div class="dark"><h3 class="label">How it works</h3><div class="items two">${menuItem('Ways to play', 'Six ways round the table.', { to: 'ways' })}${menuItem('Show hints again', 'The small tips, once more.', { act: 'hints' })}${dev}</div></div></div>`;
 }
 
 // ── Played ──
+// what a game holds so far, and whether it is kept
+const soFar = (n, saved) => (saved ? `${cardsWord(n)}. New ones are kept too.` : `${cardsWord(n)} so far.`);
 function playedHTML() {
   const drawn = state.sessionLog, saved = !!state.activeSessionId, count = savedGames().length;
-  const say = !drawn.length ? 'Nothing drawn yet.' : saved ? `${cardsWord(drawn.length)}. New ones are kept too.` : `${cardsWord(drawn.length)} so far.`;
-  const save = !drawn.length ? '' : saved ? `<span class="num y">Saved</span>${diamond(true)}` : `<button type="button" class="save" data-do="save"><span class="list gold">Save</span>${diamond(false)}</button>`;
+  const say = drawn.length ? soFar(drawn.length, saved) : 'Nothing drawn yet.';
+  const keep = saved ? `<span class="num y">Saved</span>${diamond(true)}` : `<button type="button" class="save" data-do="save"><span class="list gold">Save</span>${diamond(false)}</button>`, save = drawn.length ? keep : '';
   return `${sheetHead('Played', '', { back: 'menu' })}<div class="scroll"><div class="leaf">${BG}<div class="now"><div class="set"><span class="sn" style="color:${deckColours()[0] ?? INK.stone}">${deckName()}</span>${DOTS}${save}<p class="say">${say}</p></div><button type="button" class="ln to" data-do="go" data-to="saved"><span class="list gold">Saved games</span>${DOTS}<span class="num y">${count}</span>${RIGHT}</button></div></div>`
     + (drawn.length ? `<div class="dark"><h3 class="label">Questions</h3><p class="say mid">${HINT_BACK}</p>${[...drawn].reverse().map(questionRow).join('')}</div>` : '<div class="dark none"></div>') + '</div>';
 }
 
 // ── A saved game ──
-const gameRow = (g, on) => `<button type="button" class="ev${on ? ' on' : ''}" data-key="${g.id}" data-do="game" data-id="${g.id}" aria-pressed="${on}"><span class="ln"><span class="list" style="color:${on ? g.colour : soft(g.colour)}">${g.deck}</span>${DOTS}<span class="num">${g.cards.length}</span></span><span class="say">${esc(onDesk() && g.playing ? (g.saved ? 'Playing now, saved' : 'Playing now') : g.title)}</span>${on ? linePair(menuPage.col, [g.colour]) : underline(menuPage.col, '')}</button>`;
+const gameSay = g => { const now = g.saved ? 'Playing now, saved' : 'Playing now'; return onDesk() && g.playing ? now : g.title; };
+const gameRow = (g, on) => `<button type="button" class="ev${on ? ' on' : ''}" data-key="${g.id}" data-do="game" data-id="${g.id}" aria-pressed="${on}"><span class="ln"><span class="list" style="color:${on ? g.colour : soft(g.colour)}">${g.deck}</span>${DOTS}<span class="num">${g.cards.length}</span></span><span class="say">${esc(gameSay(g))}</span>${on ? linePair(menuPage.col, [g.colour]) : underline(menuPage.col, '')}</button>`;
 /* What can be done with a game. Renaming turns the row into the name itself: Enter or leaving it keeps the new name,
    Escape the old one. */
 function gameActs(g) {
   if (!g.cards.length && !g.saved) return '<p class="say">Nothing drawn yet.</p>';
-  if (!g.saved) return `<div class="act"><button type="button" class="save" data-do="save"><span class="press">Save</span>${diamond(false)}</button></div><p class="say">${cardsWord(g.cards.length)} so far.</p>`;
-  const say = `<p class="say">${g.playing ? `${cardsWord(g.cards.length)}. New ones are kept too.` : 'These questions won’t come again.'}</p>`;
+  if (!g.saved) return `<div class="act"><button type="button" class="save" data-do="save"><span class="press">Save</span>${diamond(false)}</button></div><p class="say">${soFar(g.cards.length, false)}</p>`;
+  const say = `<p class="say">${g.playing ? soFar(g.cards.length, true) : 'These questions won’t come again.'}</p>`;
   if (menuPage.renaming) return `<div class="act" data-key="rename"><input class="sn" type="text" maxlength="80" value="${esc(g.name)}" aria-label="The name of this game" autocomplete="off" enterkeyhint="done"></div>${say}`;
   return `<div class="act">${g.playing ? '<span class="sn">Playing now</span>' : '<button type="button" data-do="playOn"><span class="press">Play on</span></button>'}<span class="op2">${listButton('rename', 'Rename', '')}${listButton('delete', 'Delete', '')}</span></div>${say}`;
 }
@@ -93,12 +96,13 @@ function savedHTML() {
   const games = savedGames(), g = pickedGame(), head = sheetHead('Saved games', '', { back: 'played', lines: 42 });
   if (!g) return `${head}<div class="scroll"><div class="dark none"><p class="say mid">Nothing saved yet. Save is in Played.</p>${openFileRow()}</div></div>`;
   const row = x => gameRow(x, x.id === g.id), older = games.slice(GAMES_SHOWN);
-  const more = older.length ? `<button type="button" class="ln to old" data-do="older" aria-expanded="${menuPage.older}"><span class="list">Older</span>${DOTS}<span class="num">${older.length}</span>${DOWN}</button>${menuPage.older ? `<div class="evs">${older.map(row).join('')}</div>` : ''}` : '';
+  const olderOnes = menuPage.older ? `<div class="evs">${older.map(row).join('')}</div>` : '';
+  const more = older.length ? `<button type="button" class="ln to old" data-do="older" aria-expanded="${menuPage.older}"><span class="list">Older</span>${DOTS}<span class="num">${older.length}</span>${DOWN}</button>${olderOnes}` : '';
   return `${head}<div class="scroll"><div class="leaf">${BG}<div class="games"><div class="evs">${games.slice(0, GAMES_SHOWN).map(row).join('')}</div>${more}</div></div><div class="dark"><h3 class="label name-of">${esc(g.playing ? 'Playing now' : g.title)}</h3>${gameHTML(g)}</div></div>`;
 }
 function deskPlayedHTML() {
-  const games = deskGames(), g = pickedGame(), [now, ...rest] = games;
-  return `${BG}${sheetHead('Played', HINT_BACK, { back: 'menu' })}<div class="body"><div class="left scroll-left">${gameRow(now, g.id === now.id)}<h3 class="label">Saved games</h3>${rest.length ? rest.map(x => gameRow(x, x.id === g.id)).join('') : `<p class="say">${now.saved ? 'No others yet.' : 'Nothing saved yet.'}</p>`}${openFileRow()}</div><div class="right scroll" data-key="${g.id}">${gameHTML(g)}</div></div>`;
+  const games = deskGames(), g = pickedGame(), [now, ...rest] = games, none = now.saved ? 'No others yet.' : 'Nothing saved yet.';
+  return `${BG}${sheetHead('Played', HINT_BACK, { back: 'menu' })}<div class="body"><div class="left scroll-left">${gameRow(now, g.id === now.id)}<h3 class="label">Saved games</h3>${rest.length ? rest.map(x => gameRow(x, x.id === g.id)).join('') : `<p class="say">${none}</p>`}${openFileRow()}</div><div class="right scroll" data-key="${g.id}">${gameHTML(g)}</div></div>`;
 }
 const GAME_ACTS = {
   ...questionActs,
@@ -137,7 +141,7 @@ const GAME_ACTS = {
 function endRename(keep) {
   if (!menuPage.renaming) return;
   menuPage.renaming = false;
-  if (keep) renameStoredSession(pickedGame().id, pageEl().querySelector('.act input').value);
+  if (keep) renameStoredSession(pickedGame().id, /** @type {HTMLInputElement} */ (pageEl().querySelector('.act input')).value);
   refreshSheet();
 }
 $('sheet').addEventListener('keydown', e => {
