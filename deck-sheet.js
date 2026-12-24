@@ -223,7 +223,6 @@ PAGES.deck = {
       if (deckPage.saved) putBackSavedData(deckPage.saved);
       setActiveSessionId('');
       closeSheet();
-      startFreshTable();
       dropBroughtBack();
       startCovered = false;
       startNewHand();

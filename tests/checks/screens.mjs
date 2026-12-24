@@ -197,6 +197,22 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(jump(before, await places(...card)) < 1 && await page.evaluate(() => getComputedStyle(document.getElementById('spotlight')).visibility === 'hidden' && [...document.querySelectorAll('#table, #card, #frame, #cardGround, #head, #foot, #faces .name, #faces .q, #faces .mark')].every(el => getComputedStyle(el).opacity === '1')), 'the card did not come back whole');
   });
 
+  check('the first card leaves the frame where it lies, from the start card and from a newly chosen deck', {}, async page => {
+    const frameMoves = go => page.evaluate(async go => {
+      (0, eval)(go);
+      let gone = 0;
+      for (let i = 0; i < 20; i++) {
+        await new Promise(done => { setTimeout(done, 20); });
+        const gold = [...document.querySelectorAll('#frUnder [data-at], #frOver [data-at]')];
+        gone += [document.getElementById('frame'), ...gold].filter(el => el.getAnimations().length || getComputedStyle(el).opacity !== '1').length;
+      }
+      return gone;
+    }, go);
+    assert(await frameMoves('nextCard()') === 0 && await kind(page) === 'card', 'the frame drew itself again after the start card');
+    await settle(page); await page.evaluate(() => openSheet('deck')); await settle(page);
+    assert(await frameMoves("document.querySelector('[data-do=select]').click()") === 0, 'the frame drew itself again for a new deck');
+  });
+
   check('turning the phone brings Spotlight, and turning back brings back what was there: the card, or Spotlight itself', {}, async page => {
     for (let i = 0; i < 3; i++) await next(page);
     await turn(page, 844, 390); assert(await page.evaluate(() => shape === 'side' && spotVisible()), 'no Spotlight on its side');

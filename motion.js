@@ -7,7 +7,6 @@ const EASE = { out: 'cubic-bezier(.23,1,.32,1)', move: 'cubic-bezier(.45,0,.25,1
 const MOVE = {
   leave: 105, fold: 130,                                                     // the old words go, the crown shuts
   open: 340, colour: [620, 40], light: [680, 40], wide: { colour: [740, 40], light: [800, 40] }, name: 200, question: 280, rise: [9, 420],   // the next card
-  first: { heart: 420, open: [620, 240], gold: [1250, 420], colour: [1250, 520], light: [1330, 420], name: [320, 760], question: [460, 950], rise: [10, 640] },
   calm: 150,
 };   // wide: a card the size of a computer's window takes the colour a little longer to go round
 
@@ -82,23 +81,17 @@ function leaveWords(el, ms) {
 
 let pendingCard = 0;       // the crown is shutting: another press only changes which card comes
 let pendingView = null;
-let firstOfHand = false;   // Select deck starts a hand on a fresh table (deck-sheet.js)
-function startFreshTable() { firstOfHand = true; }
 
 function showOnTable(view, from) {
   pendingView = view;
-  const isFirst = view.kind !== 'start' && view.kind !== 'none' && (from === 'start' || firstOfHand);
-  if (view.kind !== 'start') firstOfHand = false;
   if (!from) { settleOnTable(view); return; }                   // the app opens: nothing was there to move from
   if (pendingCard) return;
   const old = [...$('faces').children], calm = reducedMotion.matches, fold = calm ? 80 : MOVE.fold;
   old.forEach(el => leaveWords(el, calm ? 80 : MOVE.leave));
   if (!calm) blades($('frColours').lastElementChild, false, MOVE.fold, EASE.move);
-  if (isFirst && !calm) animate($('frame'), [{ opacity: 1 }, { opacity: 0 }], MOVE.fold, EASE.leave, 0, 'none');
   pendingCard = window.setTimeout(() => {
     pendingCard = 0;
     if (calm) calmIn(pendingView);
-    else if (isFirst) firstIn(pendingView);
     else nextIn(pendingView);
   }, fold);
 }
@@ -135,22 +128,6 @@ function nextIn(view) {
   marksOf(el).forEach(e => fadeIn(e, MOVE.question));
   el.querySelectorAll('.q').forEach(e => animate(e, [{ transform: `translateY(${rise}px)` }, { transform: 'none' }], riseMs, EASE.out, 0, 'backwards'));
   passRules(light);
-}
-// The first card of a hand: the whole frame draws itself out of the crown.
-function firstIn(view) {
-  const M = MOVE.first, [rise, riseMs, riseDelay] = [M.rise[0], M.rise[1], M.question[1]];
-  $('frColours').replaceChildren();
-  const layer = layColour(view), el = buildFace(view);
-  animate($('frOver').querySelector('.fr-mid'), [{ transform: 'scale(.72)', opacity: 0 }, { transform: 'none', opacity: 1 }], M.heart, EASE.out, 0, 'backwards');
-  blades(layer, true, M.open[0], EASE.out, M.open[1]);
-  runAlong($('frUnder'), M.gold);
-  runAlong($('frOver'), M.gold);
-  runAlong(layer, M.colour);
-  runLight(M.light);
-  wordsOf(el).forEach(e => fadeIn(e, ...M.name));
-  [...bodyOf(el), ...marksOf(el)].forEach(e => fadeIn(e, ...M.question));
-  el.querySelectorAll('.q').forEach(e => animate(e, [{ transform: `translateY(${rise}px)` }, { transform: 'none' }], riseMs, EASE.out, riseDelay, 'backwards'));
-  passRules(M.light);
 }
 
 // ── The lines beside the rows (wide) ── The light that goes round the card lights them as it passes: those at the top

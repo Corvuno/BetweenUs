@@ -6,7 +6,8 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 
 - **The next card.** The words go, the crown folds shut (130ms), opens in the next card's colour, and that colour runs down both sides of the frame to
   the foot, over the old one. The question can be read after about a third of a second.
-- **The first card of a hand.** The frame draws itself from the crown down, then the words come (about 1.8s).
+- **The first card, from the start card or a newly chosen deck,** comes like any other: the card lies there already, so its frame stays, and only
+  the logo and its sentence give way to the name and the question.
 - **A press during a movement** starts the next one from what is on the screen; the screen never waits.
 - **Into Spotlight and out again** is one movement, there and back (0.42s). What the card and Spotlight both have (the crown, the category, the
   question, the star, the three cards) travels from where it is seen to where it stands next and never leaves the screen. The frame rolls up into
