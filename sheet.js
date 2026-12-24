@@ -27,7 +27,7 @@ const typo = text => esc(text).replace(/&#39;|'/g, '’').replace(/ —/g, '\u00
 const DOTS = '<b class="dots"></b>';
 const DOWN = drawing(11, 5.41, '<path d="M0 0V2L5.5 5.41L11 2V0L5.5 3.41Z" fill="currentColor"/>', 'ar down');
 const RIGHT = drawing(5.41, 11, '<path d="M0 0H2L5.41 5.5L2 11H0L3.41 5.5Z" fill="currentColor"/>', 'ar right');
-const diamond = on => `<svg class="dia${on ? ' full' : ''}" ${sized(12, 12)} viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-5 0L0 -5L5 0L0 5Z" stroke-width="1.25"/></svg>`;
+const diamond = (on, size = 12) => `<svg class="dia${on ? ' full' : ''}" ${sized(size, size)} viewBox="-6 -6 12 12" aria-hidden="true"><path d="M-5 0L0 -5L5 0L0 5Z" stroke-width="1.25"/></svg>`;
 const soft = colour => mixHex(INK.stone, colour, .68);          // a colour that is not picked: most of itself, calmer
 const LINE_BOX = w => `0 -5 ${n2(w)} 10`;
 const SHALLOW = 20.4 / 37;                                      // the card's shallow slant
