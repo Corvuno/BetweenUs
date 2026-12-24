@@ -1,5 +1,5 @@
 // ── SESSION ──────────────────────────────────────────────────────────────────
-// The session log (addToLog/renderLog), the ephemeral autosave slot, and the
+// The session log (addToLog), the ephemeral autosave slot, and the
 // multi-slot "Sessions" store: separate saved sessions (e.g. one per person/
 // pairing you play with) that each keep their own deck/position/settings and
 // don't overwrite each other. serializeSession()/restoreSessionData() are the
@@ -14,17 +14,8 @@ function addToLog(card) {
   /* Three can set a card already seen this pass beside the unseen ones; if it is
      picked it is already in the history and counted as seen — no second entry */
   if (state.sessionLog.slice(Math.max(state.seenFrom || 0, 0)).some(c => c.id === card.id)) return;
+  retireNote();   // an Undo would take this card away again
   state.sessionLog.push(entryOf(card));
-  if (state.sessionLog.length === 3) spotlightBrightenOnce();
-  renderLog();
-}
-
-function renderLog() {
-  const el = document.getElementById('logList');
-  el.classList.toggle('play-grid', state.sessionLog.length > 0);
-  el.innerHTML = state.sessionLog.length === 0
-    ? '<div class="play-empty">Nothing drawn yet.</div>'
-    : state.sessionLog.map((c, i) => smallCardHTML(c, i)).reverse().join('');
 }
 
 /* What a saved evening holds: cards by their question number (deckIds, fullDeckIds, skippedSeen, sitOut), the
@@ -35,7 +26,7 @@ function serializeSession() {
     deckIds: state.visibleDeck.map(c=>c.id),
     fullDeckIds: state.fullDeck.map(c=>c.id),
     position: state.currentIndex, toggles:[...state.activeToggles],
-    safeMode: state.safeMode, spiceMode: state.spiceMode, randomMode: state.randomMode, cardLimit: state.cardLimit,
+    safeMode: state.safeMode, randomMode: state.randomMode, cardLimit: state.cardLimit,
     activePreset: state.activePreset,
     sessionLog: window.LOG_PERSIST ? state.sessionLog : undefined,
     seenFrom: window.LOG_PERSIST ? state.seenFrom : undefined,
@@ -86,22 +77,17 @@ function liveHand(refs, position) {
 }
 
 // Shared by the silent boot-time resume and openStoredSession() — puts a
-// serializeSession() snapshot back into state and the DOM. True when it came back, false when it could not.
+// serializeSession() snapshot back into state and shows it. True when it came back, false when it could not.
 function restoreSessionData(data) {
   if (!data) return false;
   retireNote();
   try {
-    state.safeMode=data.safeMode||false; state.spiceMode=data.spiceMode||false;
+    state.safeMode=data.safeMode||false; state.spiceMode=SPICE_MODE;
     state.randomMode=data.randomMode||'wild'; state.cardLimit=data.cardLimit;
-    shuffleModeIdx=SHUFFLE_MODES.indexOf(state.randomMode); if(shuffleModeIdx<0) shuffleModeIdx=7;
-    updateShuffleDisplay();
     // ignore keys that no longer exist (e.g. a retired category like "abyss")
     state.activeToggles=new Set((data.toggles||[]).filter(l => Object.prototype.hasOwnProperty.call(CATEGORIES, l)));
     if (MASTER_SAFE) SAFE_BLOCKED_LEVELS.forEach(l => state.activeToggles.delete(l));
-    // restore preset highlight
-    state.activePreset = data.activePreset || '';
-    showSubtitle(PRESETS[state.activePreset]);
-    document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === state.activePreset));
+    adoptPreset(data.activePreset);
     // restore session log
     if (window.LOG_PERSIST && Array.isArray(data.sessionLog)) {
       state.sessionLog = data.sessionLog.filter(c => typeof c?.question === 'string' && typeof c?.level === 'string').map(currentEntry);
@@ -110,27 +96,22 @@ function restoreSessionData(data) {
       state.skippedSeen = new Set(skippedSeenIds(data.skippedSeen));
       state.handNo = Math.max(+data.handNo || 0, 0);
       state.sitOut = sitOutById(data.sitOut);
-      renderLog();
     }
-    // sync spice glyph
-    if (window.syncSpiceGlyph) window.syncSpiceGlyph();
-    updateAfterDarkBtn(); applyToggleUI();
     const hand = liveHand(data.deckIds ?? data.deckQuestions ?? [], data.position);
     state.visibleDeck=hand.cards;
     state.fullDeck=liveHand(data.fullDeckIds ?? data.fullDeckQuestions ?? data.deckIds ?? data.deckQuestions ?? []).cards;
     state.currentIndex=hand.position;
     state.reachedIdx=state.currentIndex;
-    syncLimitButtons();
-    updateDeckInfo(); renderProgress();
-    setCardDisplay(state.currentIndex>=0 ? state.visibleDeck[state.currentIndex] : null);
-    updateDrawMore();   // after the face is set: the button's words follow the card now on screen
-    renderShell();
+    closePicker();
+    dropBroughtBack();
+    startCovered = false;
+    refresh();
     return true;
   } catch(e) { console.error('restoreSessionData:',e); return false; }
 }
 
 // ═══════════════════════════════════════════════════════════
-// AUTO-SAVE — called from flipToCard on every card advance
+// AUTO-SAVE — called on every card advance (deck.js)
 // ═══════════════════════════════════════════════════════════
 function autoSaveSession() {
   if (state.queryDeckActive) return;   // a ?Q= test deck never touches the real saved session
@@ -148,7 +129,6 @@ function autoSaveSession() {
         entry.data = data;
         entry.savedAt = data.savedAt;
         saveStoredSessions(list);
-        renderSessionsList();
       } else {
         setActiveSessionId('');   // bound slot was deleted elsewhere
       }
@@ -195,13 +175,6 @@ function setActiveSessionId(id) {
     else localStorage.removeItem('bu-active-session-id');
   } catch { /* storage blocked: only this visit remembers */ }
 }
-// A preset button's name: its words, without the count (or the line) that sits beside them in The Deck.
-const presetButtonName = btn => (btn.querySelector('.pick-word') ?? btn).textContent.trim();
-function presetDisplayName(preset) {
-  if (preset === 'colbertmode') return 'Colbert';
-  const btn = document.querySelector('.mode-btn[data-mode="' + preset + '"]');
-  return btn ? presetButtonName(btn) : (preset || 'Custom');
-}
 // The evening's name: the saved one it is playing, or the name Save for later would give it.
 function eveningName() {
   const saved = state.activeSessionId && getStoredSessions().find(s => s.id === state.activeSessionId);
@@ -209,7 +182,7 @@ function eveningName() {
 }
 function autoSessionName() {
   const dateStr = new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-  return presetDisplayName(state.activePreset) + ' · ' + dateStr;
+  return deckName() + ' · ' + dateStr;
 }
 
 // Stores what's currently live as a named slot. If a slot is already bound
@@ -232,7 +205,6 @@ function storeCurrentSession(customName) {
     setActiveSessionId(id);
   }
   saveStoredSessions(list);
-  renderSessionsList();
   return id;
 }
 
@@ -243,7 +215,6 @@ function renameStoredSession(id, name) {
   if (!entry) return;
   entry.name = name.trim();
   saveStoredSessions(list);
-  renderSessionsList();
 }
 
 // Returns what Delete's Undo needs to put the evening back: the entry, its place in the list, and whether it was playing now.
@@ -255,7 +226,6 @@ function deleteStoredSession(id) {
   const wasActive = state.activeSessionId === id;
   saveStoredSessions(all.filter(s => s.id !== id));
   if (wasActive) setActiveSessionId('');
-  renderSessionsList();
   return { entry, at, wasActive };
 }
 
@@ -265,7 +235,15 @@ function putBackStoredSession({ entry, at, wasActive }) {
   list.splice(Math.min(at, list.length), 0, entry);
   saveStoredSessions(list);
   if (wasActive) setActiveSessionId(entry.id);
-  renderSessionsList();
+}
+
+// Select deck starts a fresh hand: the saved game that was playing goes back to how it was when The Deck opened,
+// before its presses reached it.
+function putBackSavedData({ id, data }) {
+  const list = getStoredSessions(), entry = list.find(s => s.id === id);
+  if (!entry) return;
+  Object.assign(entry, { data, savedAt: data.savedAt });
+  saveStoredSessions(list);
 }
 
 // Loads a stored slot into the live view and binds it as active — from here
@@ -276,24 +254,4 @@ function openStoredSession(id) {
   if (!entry) return;
   restoreSessionData(entry.data);
   setActiveSessionId(id);
-  renderSessionsList();
-}
-
-function renderSessionsList() {
-  const el = document.getElementById('sessionsList');
-  if (!el) return;
-  const list = getStoredSessions().slice().sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
-  el.innerHTML = list.length === 0
-    ? '<div class="play-empty">Nothing saved yet.</div>'
-    : list.map(s => {
-        const isActive = s.id === state.activeSessionId;
-        const when = new Date(s.savedAt).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-        return `<div class="play-save${isActive ? ' now' : ''}" data-id="${esc(s.id)}">
-          <button type="button" class="play-save-main" data-action="open">
-            <span class="play-save-name">${esc(s.name)}${isActive ? '<span class="play-save-now">playing now</span>' : ''}</span>
-            <span class="play-save-meta">Saved ${when}</span>
-          </button>
-          <div class="play-save-act"><button type="button" data-action="rename">Rename</button><button type="button" data-action="delete">Delete</button></div>
-        </div>`;
-      }).join('');
 }

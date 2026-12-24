@@ -1,10 +1,7 @@
 // ── DECK ─────────────────────────────────────────────────────────────────────
-// Building, filtering, shuffling and advancing through the deck: from the
-// You–Us lean's weighting and getFilteredCards() through applyRandomMode's
-// shuffle modes, initDeck/applyLimit, and the nextCard/prevCard
-// advance logic. No rendering beyond the couple of DOM calls advancing a card
-// inherently needs (renderEndMessage, flipToCard calls) — the actual card-face
-// rendering lives in card.js.
+// Building, filtering, shuffling and advancing through the deck: the You–Us lean's weighting,
+// getFilteredCards(), Arc and Random, building a hand, Three's options, and what Next and Back do.
+// Nothing here draws: when the table changes, refresh() (screen.js) shows it.
 
 
 /* The You–Us lean: intentFocus, -1 (about you) … 1 (about the two of you),
@@ -137,29 +134,17 @@ function setWildcardSwitch(on) {
 }
 loadWildcardSwitch();
 
-/* Intermezzo: the pause after each hand (the message, the card back, the hand's list behind it). Off unless the
-   players turn it on in the Menu: how many questions an evening holds varies widely, so a pause at a fixed count
-   mostly comes at the wrong moment. Off, the last card of a hand goes straight on into the next hand's first card;
-   the hand still shapes the Arc, and every drawn card stays in Played. A device preference, like Wildcards. */
+/* Intermezzo: the pause after each hand, in the dev version only. Off, the last card of a hand goes straight on
+   into the next hand's first card; the hand still shapes the Arc, and every drawn card stays in Played. */
 const INTERMEZZO_KEY = 'bu.intermezzo';
 function loadIntermezzoSwitch() {
-  try { state.intermezzo = localStorage.getItem(INTERMEZZO_KEY) === '1'; } catch { /* storage blocked: off */ }
+  try { state.intermezzo = !!window.SHOW_CARD_ID && localStorage.getItem(INTERMEZZO_KEY) === '1'; } catch { /* storage blocked: off */ }
 }
 function setIntermezzo(on) {
   state.intermezzo = on;
   try { localStorage.setItem(INTERMEZZO_KEY, on ? '1' : '0'); } catch { /* private mode: only this visit remembers */ }
-  updateDrawMore();   // the last card's word follows ("End of hand" only with the pause on)
 }
 loadIntermezzoSwitch();
-
-/* Mirrors state.cardLimit onto the limit-button row's active class. All is
-   Wild-only: Arc hides it, since an arc needs a set length. */
-function syncLimitButtons() {
-  /** @type {NodeListOf<HTMLElement>} */ (document.querySelectorAll('.limit-btn')).forEach(b => {
-    b.classList.toggle('active', b.dataset.limit === (state.cardLimit === null ? 'all' : String(state.cardLimit)));
-    if (b.dataset.limit === 'all') b.hidden = state.randomMode === 'arc';
-  });
-}
 
 /* Arc has no All: arriving in Arc with All picked (switched over from Wild,
    a saved session, a profile default) lands on 20. Colbert / The 36 played
@@ -167,25 +152,20 @@ function syncLimitButtons() {
 const ARC_ALL_FALLBACK = 20;
 function _arcLimit() {
   if (state.randomMode === 'arc' && state.cardLimit === null && !orderedSoloLevel()) state.cardLimit = ARC_ALL_FALLBACK;
-  syncLimitButtons();
 }
 
-function initDeck(isContinuation) {
-  // isContinuation: true only from startNewHand() (Draw more / Next hand),
-  // which draws a fresh hand under the SAME settings — the draw animation is
-  // reserved for a hand that starts because something actually changed.
-  state.skipDrawAnim = !!isContinuation;
+/* A fresh hand for the selection and settings as they are, nothing drawn yet. State only: whoever
+   calls this draws a card or calls refresh() (screen.js) to show the result. */
+function initDeck() {
   state.loggedQuestions.clear();
   state.handStarred.clear();
   _newHandBookkeeping();
   if (orderedSoloLevel()) {
     if (state.colbertPrevLimit === null) state.colbertPrevLimit = state.cardLimit;   // remember to restore later
     state.cardLimit = null;
-    syncLimitButtons();
-  } else if (state.colbertPrevLimit !== null) {                          // leaving Colbert-solo: restore
+  } else if (state.colbertPrevLimit !== null) {                          // leaving a fixed set: restore
     if (state.cardLimit === null) state.cardLimit = state.colbertPrevLimit;
     state.colbertPrevLimit = null;
-    syncLimitButtons();
   }
   _arcLimit();
   _startFreshPassIfSpent();
@@ -194,14 +174,34 @@ function initDeck(isContinuation) {
   state.drawUnseen = built.unseen;
   state.currentIndex = -1;
   state.visibleDeck = sliceVisibleDeck(state.fullDeck, state.drawUnseen);
-  renderProgress();
-  if (isContinuation) clearCardFace(); else setCardDisplay(null);
-  updateDeckInfo();
-  updateDrawMore();
-  document.getElementById('c-accent')?.classList.remove('accent-bloom');   // the face itself was cleared above
-  renderShell();
 }
 
+/* The deck or a setting changed. Before the first card that is simply another hand. With a card on the table
+   that card stays, with the ones before it, and what is still to come is drawn the new way: the fresh hand
+   fills the places after it. A fixed set plays from its own first card, so there only the card on the table
+   stays in front of it. Three options that were up are offered again from the new selection. */
+function rebuildHand() {
+  if (startCovered) { startCovered = false; state.currentIndex = -1; }   // a hand from the last visit still waiting under the start card gives way
+  const played = state.visibleDeck.slice(0, state.currentIndex + 1), at = Math.min(state.currentIndex, state.visibleDeck.length - 1);
+  const offering = state.pickerOpen, wasFixed = state.colbertPrevLimit !== null;
+  const logged = new Set(state.loggedQuestions), starred = new Set(state.handStarred);
+  dropBroughtBack();
+  initDeck();
+  if (at >= 0) {
+    const kept = wasFixed || orderedSoloLevel() ? played.slice(-1) : played, ids = new Set(kept.map(c => c.id));
+    const fresh = state.visibleDeck.filter(c => !ids.has(c.id));
+    state.visibleDeck = [...kept, ...(orderedSoloLevel() ? fresh : fresh.slice(kept.length))];
+    state.currentIndex = state.reachedIdx = kept.length - 1;
+    state.loggedQuestions = logged;
+    state.handStarred = starred;
+  }
+  if (offering && state.visibleDeck.length) {
+    if (pickMode && state.currentIndex + 1 < state.visibleDeck.length) drawStep(state.currentIndex + 1);
+    else if (at < 0) drawFirstCard();
+  }
+  autoSaveSession();
+  refresh();
+}
 
 /* Draw vs session: a draw comes from what this pass hasn't seen.
    "Seen" = the session log from state.seenFrom onward, plus the cards an older
@@ -242,8 +242,7 @@ function _newHandBookkeeping(){
   state.reachedIdx = -1;
   state.handOffered.clear();
   Object.keys(state.sitOut).forEach(q => { if (state.sitOut[q] <= state.handNo) delete state.sitOut[q]; });
-  if (state.pickerOpen) closePicker();
-  state.pickOptions = null;
+  closePicker();
 }
 function _sittingOut(c){ return (state.sitOut[c.id] || 0) > state.handNo; }
 
@@ -496,21 +495,10 @@ function _arcHand(hand){
   return hand;
 }
 
-function applyLimit() {
-  state.skipDrawAnim = false;   // a card-limit change is a settings change, not a continuation
-  state.loggedQuestions.clear();
-  _newHandBookkeeping();
-  _startFreshPassIfSpent();
-  const built = buildFullDeck();
-  state.fullDeck = built.deck;
-  state.drawUnseen = built.unseen;
-  state.visibleDeck = sliceVisibleDeck(state.fullDeck, state.drawUnseen);
-  state.currentIndex = -1;
-  renderProgress();
-  setCardDisplay(null);
-  updateDeckInfo();
-  updateDrawMore();
-  renderShell();
+// How many cards a hand has: null is every card.
+function setCardLimit(limit) {
+  state.cardLimit = limit;
+  rebuildHand();
 }
 
 
@@ -541,159 +529,48 @@ function applyQueryDeck() {
   if (!cards.length) return false;
 
   state.queryDeckActive = true;
-  state.skipDrawAnim = false;
   state.loggedQuestions.clear();
   state.fullDeck = cards;
   state.drawUnseen = cards.length;
   state.cardLimit = cards.length;
   state.visibleDeck = cards;
   state.currentIndex = -1;
-  syncLimitButtons();
-  renderProgress();
-  setCardDisplay(null);
-  updateDeckInfo();
-  updateDrawMore();
-  state.categoriesCollapsed = true;
-  document.getElementById('toggles')?.classList.add('collapsed');
-  const ca = document.getElementById('catArrow');
-  if (ca) ca.textContent = '▶';
-  renderShell();
   _nextCardBase();
   return true;
 }
 
 
-function drawMore() {
-  /* Draw a FRESH hand at the chosen limit rather than growing the current one.
-     The hand is always the size you picked (5) — it never becomes 10 or 15.
-     initDeck() draws unseen cards first, so a new hand doesn't repeat what this
-     session already showed. Same behaviour as Continue on the end screen. */
-  startNewHand();
-  updateDeckInfo();
-  updateDrawMore();
-  renderProgress();
-}
-
-
-
-// ── CARD DISPLAY ──────────────────────────────────────────────────────────────
-// Shared by every "we've reached the end of this hand" case (out of fresh
-// cards, ...): swap the card face for an end message on the same
-// 175ms beat flipToCard() uses, so different endings don't each reinvent the
-// same DOM sequence with their own copy of the timing.
-function renderEndMessage(html) {
-  const el = document.getElementById('card');
-  el.classList.add('flipping');
-  setTimeout(() => {
-    document.getElementById('card-level').className   = 'card-level';
-    document.getElementById('card-level').textContent = '';
-    document.getElementById('card-question').innerHTML = html;
-    el.classList.remove('flipping');
-    updateDrawMore();
-  }, 175);
-}
-
-/* The message after the last card of a hand (in the card, and in fullscreen): it stays up long enough
-   to read, then the card closes into Intermezzo (styles.css "The card closes"): the message fades,
-   the back's lattice and frame draw in over it, and showHandSummary() takes over once the back is up.
-   Timers are kept so a new card or hand shown in the meantime (next hand, Back, a settings
-   change) cancels the pending closing — hideHandSummary() calls clearEndTimers(). */
-const END_MSG_READ_MS = { 1: 1100, 2: 1900 };   // from the start of the swap to the start of the closing
-const TURN_MID_MS = 420, TURN_END_MS = 870;     // the sideways turn (Intermezzo and the list): 0.84s, edge-on at 420ms (matches styles.css cardTurn)
-const CLOSE_HANDOVER_MS = 700;                  // the back is opaque and the message gone; the face is painted
-const CLOSE_END_MS = 3600;                      // the mark is drawn: the closing is over (styles.css: lead .85s + the mark's 2.7s)
-let _endTimers = [];
-let _endMsgLines = 1;
-// Drops the pending closing and everything it put on the card, so a card shown meanwhile is clean.
-function clearEndTimers() {
-  _endTimers.forEach(clearTimeout); _endTimers = [];
-  document.getElementById('card')?.classList.remove('mv-build', 'mv-keep', 'mv-live');
-  document.getElementById('card-question')?.classList.remove('mv-fade');
-}
-function endMessageToIntermezzo() {
-  clearEndTimers();
-  const wait = END_MSG_READ_MS[_endMsgLines] ?? END_MSG_READ_MS[1];
-  _endTimers.push(setTimeout(() => {
-    const card = document.getElementById('card');
-    const question = document.getElementById('card-question');
-    // mv-live: the closing is still drawing (settleClosing only acts then)
-    applyIntermezzoBack(card, true);   // a new hand end, a new pick
-    card?.classList.add('mv-build', 'mv-keep', 'mv-live', 'is-start', 'is-intermezzo');   // the back comes up over the message
-    question?.classList.add('mv-fade');
-    document.querySelector('#party-question .end-msg')?.classList.add('out');
-    _endTimers.push(setTimeout(() => {
-      card?.classList.remove('mv-keep');
-      question?.classList.remove('mv-fade');
-      showHandSummary({ closing: true });
-    }, CLOSE_HANDOVER_MS));
-    _endTimers.push(setTimeout(() => card?.classList.remove('mv-live'), CLOSE_END_MS));
-  }, wait));
-}
-
-// The last card is behind: the end-of-hand message, on the card and in Spotlight.
-function showEndMessage() {
-  state.currentIndex = state.visibleDeck.length; // sentinel: prevents re-trigger on repeat tap
-  const fresh = _unseenCount(state.fullDeck);
-  /* Each line is its own block. Unseen cards left in the selection: one line.
-     Nothing unseen left: two lines, with M = the whole selection (fullDeck),
-     not the hand. */
-  const n = state.visibleDeck.length;
-  const lines = fresh > 0
-    ? [`Th${n===1?'at was':'ose were'} your ${n} ${n===1?'card':'cards'}.`]
-    : [`You've drawn all ${state.fullDeck.length} cards in your selection.`, `Add categories to keep going.`];
-  _endMsgLines = lines.length;
-  setPauseColour();   // this hand's last card colour, before the message and the button show it (presentation.js)
-  const lineStyle = (i) => (i ? 'display:block;margin-top:1.4em' : 'display:block');
-  const lineHtml = lines.map((l, i) => '<span style="' + lineStyle(i) + '">' + l + '</span>').join('');
-  const html = `<span class="end-msg">${lineHtml}</span>`;
-  renderEndMessage(html);
-  // fullscreen: the same message, centred in the fullscreen card
-  const pq = document.getElementById('party-question');
-  const pl = document.getElementById('party-level');
-  if (pl) { pl.textContent = ''; pl.style.color = ''; }
-  if (pq) { pq.innerHTML = html; pq.classList.add('is-end-msg'); }
+// The last card is behind and Intermezzo is on (dev): the pause, until the next hand is drawn.
+function showPause() {
+  state.currentIndex = state.visibleDeck.length;
+  refresh();
 }
 
 function _nextCardBase() {
   if (!state.visibleDeck.length) return;
   if (state.currentIndex < state.visibleDeck.length - 1) {
-    // The draw animation marks a new hand actually starting from a settings
-    // change — not "Draw more"/next hand, which extends play with the
-    // same settings and should feel like a plain next card, not a re-draw.
-    // initDeck(isContinuation) sets skipDrawAnim accordingly on every reset.
-    const isFirstDraw = state.currentIndex === -1 && !state.skipDrawAnim;
     state.currentIndex++;
     state.reachedIdx = Math.max(state.reachedIdx, state.currentIndex);
-    flipToCard(state.visibleDeck[state.currentIndex], isFirstDraw);
     addToLog(state.visibleDeck[state.currentIndex]);
-    updateStarUI();
-    if (state.currentIndex === state.visibleDeck.length - 1) updateDrawMore();
+    autoSaveSession();
+    refresh();
   } else {
-    showEndMessage();
+    showPause();
   }
 }
-// nextCard is defined below (APP SHELL section) — it wraps _nextCardBase with
-// the double-press guard and post-advance hooks (party/session summary).
-
 function prevCard() {
   if (startCovered) return;   // the opening start card waits for a tap forward
   if (dismissBroughtBack()) return;   // Back from a card brought back from Played or Favourites: the hand's own view
-  /* Three options on screen: Back leaves them (no pick, nothing sits out) and
-     is the card behind them again — the card of the step before. */
-  if (state.pickerOpen && state.currentIndex < 0) return;   // first card of a hand: no card behind the options, they stay
-  if (state.pickerOpen) { closePicker(); state.pickOptions = null; updateDrawMore(); return; }
-  /* The hand's list is up: Back turns the card over to Intermezzo (nothing else). */
-  if (state.handSide === 'list') { showHandIntermezzo(); return; }
+  /* Three options on screen: Back leaves them (no pick, nothing sits out) and is the card behind them again.
+     On the first card of a hand there is no card behind the options: they stay. */
+  if (state.pickerOpen) { if (state.currentIndex >= 0) { closePicker(); refresh(); } return; }
   if (state.currentIndex > 0) {
     state.currentIndex--;
-    flipToCard(state.visibleDeck[state.currentIndex]);
-    updateStarUI();
+    autoSaveSession();
+    refresh();
   }
 }
 
-// ═══════════════════════════════════════════════════════════
-// nextCard — advances the deck and runs post-advance hooks (party/session summary)
-// ═══════════════════════════════════════════════════════════
 // Pure: given the current state, decide what a "next" press should do. No
 // DOM reads, no DOM writes, no side effects — so this decision can be
 // reasoned about (or tested) on its own, separately from executing it.
@@ -725,11 +602,10 @@ function drawStep(step) {
   else openPicker(options, step);
 }
 
-/* Same settings, next hand (next hand and Draw more), drawn straight
-   into its first card — no draw animation, no blank card. With Three on that
-   first card is offered as three like every other step. */
+/* Same settings, next hand, drawn straight into its first card. With Three on that first card is offered as
+   three like every other step. */
 function startNewHand() {
-  initDeck(true);
+  initDeck();
   drawFirstCard();
 }
 
@@ -759,8 +635,8 @@ let _nextLockedUntil = 0;
 
 function nextCard() {
   if (performance.now() < _nextLockedUntil) return;
-  if (uncoverStartBack()) { _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw; return; }   // the opening start card lifts, nothing is drawn
-  dismissBroughtBack();   // Draw carries on the hand where it was
+  if (uncoverStart()) { _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw; return; }   // the opening start card lifts, nothing is drawn
+  dropBroughtBack();   // Next carries on the hand where it was
   const action = decideNextCardAction();
   _nextLockedUntil = performance.now() + (action.type === 'advance' && action.wasAtEnd ? NEXT_GUARD_MS.pause : NEXT_GUARD_MS.draw);
   switch (action.type) {
@@ -776,9 +652,6 @@ function nextCard() {
     case 'advance':
       if (action.wasAtEnd && !state.intermezzo) { carryOnIntoNextHand(); return; }
       _nextCardBase();
-      if (action.wasAtEnd) {
-        endMessageToIntermezzo();   // message, fade, then the card turns to Intermezzo (both surfaces)
-      }
       return;
   }
 }
@@ -901,15 +774,36 @@ function choosePick(chosen, options, step, noConsequence) {
   state.currentIndex = step;
   state.reachedIdx = Math.max(state.reachedIdx, step);
   closePicker();
-  state.pickOptions = null;
-  flipToCard(chosen);
-  if (state.partyMode) updatePartyDisplay(chosen);
   addToLog(chosen);
-  updateStarUI();
-  updateDeckInfo();
-  renderProgress();
-  updateDrawMore();
+  autoSaveSession();
+  refresh();
 }
 
-// Pick toggle
-
+/* Three: the setting, and the options for a step while they are on the table. */
+let pickMode = false;
+function openPicker(options, step) {
+  state.pickOptions = { options, step, planned: state.visibleDeck[step] };
+  state.pickerOpen = true;
+  refresh();
+}
+function closePicker() {
+  state.pickerOpen = false;
+  state.pickOptions = null;
+}
+/* Three is a layer on the hand, not a different hand: it never touches the card count or restarts anything.
+   On: the very next step is offered as three straight away, when a hand is being played and has a next step.
+   Off: with the options up, the card the hand had planned takes the step and the other two go back. */
+// `later`: only the cards still to come change (The Deck); by its sign on the card it opens at once.
+function setThree(on, { later = false } = {}) {
+  if (on === pickMode || FIXED_SEQ_PRESETS.includes(state.activePreset)) return;
+  pickMode = on;
+  if (on && !later && state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
+    uncoverStart();
+    dropBroughtBack();
+    _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw;
+    drawStep(state.currentIndex + 1);
+  } else if (!on && state.pickOptions) {
+    const { planned, options, step } = state.pickOptions;
+    choosePick(planned, options, step, true);
+  } else refresh();
+}

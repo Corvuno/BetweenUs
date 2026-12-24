@@ -4,7 +4,7 @@
 <!-- One shell for every version — config.js reads ?profile= from the URL
      (public/work/editor) and falls back to "public" with none given. -->
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Between Us</title>
 <meta name="description" content="Between Us — a deck of questions for the conversations that don't happen on their own.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20200%20200%22%3E%3Crect%20width=%22200%22%20height=%22200%22%20rx=%2244%22%20fill=%22%230e0c0a%22/%3E%3Cdefs%3E%3ClinearGradient%20id=%22fM%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%220%22%20y1=%220%22%20x2=%22200%22%20y2=%22200%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23e8c97a%22/%3E%3Cstop%20offset=%22.3%22%20stop-color=%22%23c9a84c%22/%3E%3Cstop%20offset=%22.5%22%20stop-color=%22%23a67537%22/%3E%3Cstop%20offset=%22.72%22%20stop-color=%22%23e8c97a%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23c9a84c%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22fH%22%20gradientUnits=%22userSpaceOnUse%22%20x1=%220%22%20y1=%220%22%20x2=%22200%22%20y2=%220%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23fff%22%20stop-opacity=%220%22/%3E%3Cstop%20offset=%22.22%22%20stop-color=%22%23fff%22/%3E%3Cstop%20offset=%22.78%22%20stop-color=%22%23fff%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23fff%22%20stop-opacity=%220%22/%3E%3C/linearGradient%3E%3Cmask%20id=%22fK%22%20maskUnits=%22userSpaceOnUse%22%20x=%220%22%20y=%220%22%20width=%22200%22%20height=%22200%22%3E%3Crect%20width=%22200%22%20height=%22200%22%20fill=%22url%28%23fH%29%22/%3E%3C/mask%3E%3C/defs%3E%3Cg%20transform=%22translate%28100%20100%29%20scale%280.94%29%20translate%28-100%20-100%29%22%3E%3Cpath%20d=%22M74%20100L100%2074L126%20100L100%20126Z%22%20fill=%22%23e8c97a%22/%3E%3Cpath%20d=%22M54%20100L90%2064L126%20100L90%20136ZM74%20100L110%2064L146%20100L110%20136Z%22%20fill=%22none%22%20stroke=%22url%28%23fM%29%22%20stroke-width=%223.4%22%20stroke-linejoin=%22miter%22/%3E%3Cg%20mask=%22url%28%23fK%29%22%20fill=%22none%22%20stroke=%22url%28%23fM%29%22%3E%3Cpath%20d=%22M4%20100H54M146%20100H196M20%2082H72M128%2082H180M20%20118H72M128%20118H180M36%2064H90M110%2064H164M36%20136H90M110%20136H164%22%20stroke-width=%222.2%22/%3E%3Cpath%20d=%22M44%2091H66M134%2091H156M44%20109H66M134%20109H156%22%20stroke-width=%221.2%22%20opacity=%22.6%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E">
@@ -15,565 +15,81 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Between Us">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Poiret+One&family=Jost:wght@200;300;400;500;600&family=Bodoni+Moda:ital,wght@1,400&family=Federo&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Jost:wght@400..500&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..700&family=Federo&display=swap" rel="stylesheet">
 <!-- ?v= busts GitHub Pages' / the browser's cache on CSS/JS — no build step
      rewrites these, so bump the date+letter by hand whenever styles.css,
      questions.js, or any of the app modules change, or a fix can sit
      invisible in an already-open tab or a cached edge response indefinitely. -->
-<script>
-/* Which layout: html.pc for the computer layout, none for the phone's. A computer window gets the computer layout unless
-   it is phone-shaped (under 720px across and at least 1.6 times as tall as it is wide) or too narrow for it to fit at
-   all: under 500px across, or under 820px across and under 500px tall, where its card would be too small to read
-   (under 820px its logo takes a row of its own, styles.css). A touch screen gets the computer layout
-   only when it is a tablet held wide (at least 900px across, its screen's short side at least 600px). */
-(function(){
-  var root=document.documentElement, touch=matchMedia('(hover:none) and (pointer:coarse)');
-  function decide(){
-    var pc=touch.matches ? innerWidth>=900 && Math.min(screen.width,screen.height)>=600
-      : innerWidth>=500 && (innerWidth>=720 || innerHeight<innerWidth*1.6) && (innerWidth>=820 || innerHeight>=500);
-    root.classList.toggle('pc-stack',pc && stackWins());
-    if(root.classList.contains('pc')===pc) return;
-    root.classList.toggle('pc',pc);
-    dispatchEvent(new Event('layoutchange'));
-  }
-  /* Computer layout: the two stacks of words stand beside the card. They go on the sheet above it only when the room beside the
-     card is too tight: when keeping them beside would take more than a tenth off the card the window's height allows, and
-     above gives the larger card (a narrow, square or tall window). The sizes follow styles.css "WIDE SCREENS"
-     (--k, --plane-in, --plane-x, --pc-side, --pc-chrome, --pcW). */
-  function stackWins(){
-    var W=innerWidth, H=innerHeight; if(W<820) return true;
-    var k=Math.max(0.62,Math.min(1,Math.min(W/1920,H/1080)*1.08)), cl=function(a,v,b){return Math.max(a,Math.min(b,v));};
-    var pin=cl(16,W*.024,40), px=cl(16,W*.018,32), base=196*k+84*k+28;
-    var tall=function(above){return Math.max(240,(H-base-above)*556/360);};
-    var card=function(side,above){return Math.min(W-2*side,tall(above));};
-    var beside=card(214+pin+px,34*k);
-    return beside < tall(34*k)*0.9 && card(pin+cl(40,W*.06,96),130*k) > beside;
-  }
-  decide();
-  addEventListener('resize',decide);
-  touch.addEventListener('change',decide);
-})();
-</script>
-<link rel="stylesheet" href="styles.css?v=20261212b">
+<link rel="stylesheet" href="styles.css?v=20261224a">
 </head>
-<body class="before-first-card">
-<div class="app">
+<body>
 
-  <!-- HEADER -->
-  <div class="header" id="hdr">
-    <div class="title">Between Us</div>
-    <div class="title-rule" aria-hidden="true">
-      <svg class="tr-svg" viewBox="0 3 400 38" fill="none" focusable="false" aria-hidden="true"><defs><linearGradient id="trP" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="0"><stop offset="0.5" style="stop-color:var(--preset-a,var(--preset,var(--gold)))"/><stop offset="0.5" style="stop-color:var(--preset-b,var(--preset,var(--gold)))"/></linearGradient></defs><path d="M23.33 22A19.58 19.58 0 0 1 50.54 22" class="tr-hair"/><path d="M23.33 22A19.58 19.58 0 0 0 50.54 22" class="tr-hair"/><path d="M376.67 22A19.58 19.58 0 0 0 349.46 22" class="tr-hair"/><path d="M376.67 22A19.58 19.58 0 0 1 349.46 22" class="tr-hair"/><path d="M58.29 22A29.24 29.24 0 0 1 97.4 22" class="tr-hair"/><path d="M58.29 22A29.24 29.24 0 0 0 97.4 22" class="tr-hair"/><path d="M341.71 22A29.24 29.24 0 0 0 302.6 22" class="tr-hair"/><path d="M341.71 22A29.24 29.24 0 0 1 302.6 22" class="tr-hair"/><path d="M108.07 22A20.63 20.63 0 0 1 142.81 22" class="tr-hair"/><path d="M108.07 22A20.63 20.63 0 0 0 142.81 22" class="tr-hair"/><path d="M291.93 22A20.63 20.63 0 0 0 257.19 22" class="tr-hair"/><path d="M291.93 22A20.63 20.63 0 0 1 257.19 22" class="tr-hair"/><path d="M61 17H177.49" class="tr-deck"/><circle cx="61" cy="17" r="1.6" class="tr-dot tr-dot--deck"/><path d="M61 27H177.49" class="tr-deck"/><circle cx="61" cy="27" r="1.6" class="tr-dot tr-dot--deck"/><path d="M339 17H222.51" class="tr-deck"/><circle cx="339" cy="17" r="1.6" class="tr-dot tr-dot--deck"/><path d="M339 27H222.51" class="tr-deck"/><circle cx="339" cy="27" r="1.6" class="tr-dot tr-dot--deck"/><path d="M22.33 22H175.24M224.76 22H377.67" class="tr-spine"/><circle cx="22.33" cy="22" r="2.2" class="tr-dot"/><circle cx="377.67" cy="22" r="2.2" class="tr-dot"/><circle cx="54.41" cy="22" r="3.87" class="tr-orb"/><circle cx="54.41" cy="22" r="1.2" class="tr-dot"/><circle cx="345.59" cy="22" r="3.87" class="tr-orb"/><circle cx="345.59" cy="22" r="1.2" class="tr-dot"/><circle cx="102.74" cy="22" r="5.33" class="tr-orb"/><circle cx="102.74" cy="22" r="2.71" class="tr-hair"/><circle cx="102.74" cy="22" r="1.68" class="tr-dot"/><circle cx="297.26" cy="22" r="5.33" class="tr-orb"/><circle cx="297.26" cy="22" r="2.71" class="tr-hair"/><circle cx="297.26" cy="22" r="1.68" class="tr-dot"/><circle cx="149.81" cy="22" r="7" class="tr-orb"/><circle cx="149.81" cy="22" r="3.54" class="tr-hair"/><circle cx="149.81" cy="22" r="2.16" class="tr-dot"/><circle cx="250.19" cy="22" r="7" class="tr-orb"/><circle cx="250.19" cy="22" r="3.54" class="tr-hair"/><circle cx="250.19" cy="22" r="2.16" class="tr-dot"/><path d="M127 4H179.42A23 23 0 0 0 171.54 16M171.54 28A23 23 0 0 0 179.42 40H127" class="tr-thin"/><path d="M273 4H220.58A23 23 0 0 1 228.46 16M228.46 28A23 23 0 0 1 220.58 40H273" class="tr-thin"/><circle cx="127" cy="4" r="1.2" class="tr-dot"/><circle cx="127" cy="40" r="1.2" class="tr-dot"/><circle cx="273" cy="4" r="1.2" class="tr-dot"/><circle cx="273" cy="40" r="1.2" class="tr-dot"/><path d="M106.75 7H180.51A20 20 0 0 0 174.66 16M174.66 28A20 20 0 0 0 180.51 37H106.75" class="tr-deck tr-deck--arch"/><path d="M293.25 7H219.49A20 20 0 0 1 225.34 16M225.34 28A20 20 0 0 1 219.49 37H293.25" class="tr-deck tr-deck--arch"/><path d="M85.6 10H181.7A17 17 0 0 0 181.7 34H85.6" class="tr-band"/><path d="M314.4 10H218.3A17 17 0 0 1 218.3 34H314.4" class="tr-band"/><path d="M83 11.3L85.6 8.7H86.2V11.3Z" class="tr-solid"/><path d="M83 32.7L85.6 35.3H86.2V32.7Z" class="tr-solid"/><path d="M317 11.3L314.4 8.7H313.8V11.3Z" class="tr-solid"/><path d="M317 32.7L314.4 35.3H313.8V32.7Z" class="tr-solid"/><path d="M105 7.88L106.75 6.13H107.35V7.88Z" class="tr-dot tr-dot--deck"/><path d="M105 36.13L106.75 37.88H107.35V36.13Z" class="tr-dot tr-dot--deck"/><path d="M295 7.88L293.25 6.13H292.65V7.88Z" class="tr-dot tr-dot--deck"/><path d="M295 36.13L293.25 37.88H292.65V36.13Z" class="tr-dot tr-dot--deck"/><path d="M178.24 22L195.24 5L212.24 22L195.24 39ZM187.76 22L204.76 5L221.76 22L204.76 39Z" class="tr-logo"/><path d="M187.76 22L200 9.76L212.24 22L200 34.24Z" class="tr-heart"/></svg>
-    </div>
-    <div class="subtitle" id="subtitle">Everything on the table</div>
+<!-- THE CARD SCREEN. Everything on it is placed by layout() and filled by refresh() (screen.js). -->
+<div class="table" id="table">
+  <svg class="rules" id="rules" aria-hidden="true"></svg>
+  <header class="brand" id="brand">
+    <h1 class="title" id="title">Between Us</h1>
+    <div id="divider" aria-hidden="true"></div>
+  </header>
+  <nav class="head" id="head">
+    <button type="button" class="deck" id="btnDeck" data-act="deck" aria-haspopup="dialog"><span class="press"><span id="deckName"></span><svg class="caret" viewBox="0 0 11 5.41" aria-hidden="true"><path d="M0 0V2L5.5 5.41L11 2V0L5.5 3.41Z" fill="currentColor"/></svg></span><span class="deck-line" id="deckLine"></span></button>
+    <span class="signs"><button type="button" class="sign only-wide" data-act="spotlight" data-sign="spotlight" aria-label="Spotlight"></button><button type="button" class="sign" id="btnMenu" data-act="menu" data-sign="menu" aria-label="Menu" aria-haspopup="dialog"></button></span>
+  </nav>
+  <main class="card" id="card">
+    <div class="card-ground" id="cardGround"></div>
+    <svg class="frame" id="frame" aria-hidden="true"></svg>
+    <div id="faces" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <div class="foot" id="foot">
+    <button type="button" class="sign only-upright" data-act="spotlight" data-sign="spotlight" aria-label="Spotlight"></button>
+    <button type="button" class="press go go--back only-wide" id="btnBack" data-act="back"><svg class="arrow" viewBox="0 0 6.84 14" aria-hidden="true"><path transform="translate(6.84 0) rotate(90)" d="M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z" fill="currentColor"/></svg>Back</button>
+    <div class="count" id="count" role="img"></div>
+    <button type="button" class="press go go--next" id="btnNext" data-act="next"><span id="nextWord">Next</span><svg class="arrow" viewBox="0 0 6.84 14" aria-hidden="true"><path transform="translate(0 14) rotate(-90)" d="M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z" fill="currentColor"/></svg></button>
   </div>
+</div>
 
-
-  <!-- TOKEN LINE — the active preset, in its own colour -->
-  <div class="tok-line" id="tokLine">
-    <button class="tok tok-preset" id="tokCats"><span class="tok-lbl">Selected deck<span class="tok-hint" id="tokHint"><span class="tok-dot"> &middot; </span>tap to change</span></span><span class="tok-val-row"><span class="tok-rule tok-rule--l"></span><span class="tok-val" id="valCats">Balanced</span><span class="tok-rule tok-rule--r"></span></span></button>
-    <button class="quiet-word" id="btn-menu" aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h6"/></svg><span class="row-lbl">Menu</span></button>
+<!-- SPOTLIGHT (spotlight.js) -->
+<div class="spotlight" id="spotlight" role="region" aria-label="Spotlight" aria-hidden="true" tabindex="-1">
+  <div class="sp-ground" id="spGround"></div>
+  <svg class="sp-crown" id="spCrown" aria-hidden="true"></svg>
+  <div id="spFaces" aria-live="polite" aria-atomic="true"></div>
+  <div id="spSigns">
+    <button type="button" class="sp-sign sp-sign--arrow" data-act="back" data-sign="back" aria-label="Back"></button>
+    <button type="button" class="sp-sign sp-sign--arrow" data-act="next" data-sign="next" aria-label="Next"></button>
+    <button type="button" class="sp-sign" data-act="star" data-sign="star" aria-label="Star this card"></button>
+    <button type="button" class="sp-sign press" data-act="redraw" data-sign="redraw">Redraw</button>
+    <button type="button" class="sp-sign" data-act="leave" data-sign="leave" aria-label="Leave Spotlight"></button>
+    <button type="button" class="sp-sign" data-act="three" data-sign="three" aria-label="Three questions to choose from"></button>
   </div>
+</div>
 
-  <!-- PRESET ROW -->
-  <div class="preset-outer" id="preset-outer">
-    <div class="preset-wrap" id="modeBarWrap">
-      <div class="preset-row" id="modeBar">
-        <button class="mode-btn" data-mode="open">Everything</button>
-        <button class="mode-btn active" data-mode="balanced">Balanced</button>
-        <button class="mode-btn" data-mode="newpeople">Strangers</button>
-        <button class="mode-btn" data-mode="work">Coworkers</button>
-        <button class="mode-btn" data-mode="friends">Friends</button>
-        <button class="mode-btn" data-mode="latenight">Close friends</button>
-        <button class="mode-btn" data-mode="dating">Date</button>
-        <button class="mode-btn" data-mode="partner">Partner</button>
-        <button class="mode-btn" data-mode="family_p">Family</button>
-        <button class="mode-btn" data-mode="solo">Yourself</button>
-      </div>
-    </div>
-  </div>
+<!-- THE SHEET: The Deck, the Menu and what opens from it (sheet.js) -->
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" tabindex="-1" inert></div>
 
-  <!-- CATEGORIES -->
-  <div class="cat-area" id="cat-area" role="dialog" aria-modal="true" aria-label="The Deck" tabindex="-1">
-    <div class="cat-sheet-handle"></div>
-    <div class="cat-sheet-head">
-      <div class="drawer-title cat-sheet-name">The Deck</div>
-      <div class="cat-sheet-head-title" id="playLeadFirst">What kind of evening?</div>
-      <button class="cat-close" id="catClose">&#10005;</button>
-    </div>
-
-    <!-- Hidden (display:none in styles.css) but still wired: preset and
-         hard-safe-mode logic read and toggle these controls. -->
-    <div class="cat-topbar cat-topbar--legacy">
-      <button class="cat-toggle-lbl" id="catLabel">
-        <span class="cat-chevron" id="catArrow">&#9660;</span>
-        <span>Categories</span>
-      </button>
-      <div class="cat-controls">
-        <span class="cat-count-lbl" id="deckCount"></span>
-        <button class="after-dark-btn" id="afterDarkToggle">&#10022; After Dark</button>
-      </div>
-    </div>
-
-    <div class="pane pane-play on" id="panePlay">
-      <div class="play-sect play-sect--1">
-        <div class="sect-lbl" id="chaptersLbl"><span>Chapters</span><button type="button" class="deselect-btn" id="deselectAll"><span class="hold-word" data-w="None">None</span></button><button type="button" class="deselect-btn" id="foldAll"><span class="hold-word" data-w="Close all">Open all</span></button></div>
-        <div class="list-mode-note" id="listModeNote"></div>
-        <!-- #toggles-wrap is kept as a plain wrapper: openCats/toggleCategories still read it. -->
-        <div class="cat-grid-wrap chapter-wrap open" id="toggles-wrap">
-        <div class="chapters" id="chapters">
-          <div class="chapter-group" data-group="warmup">
-            <div class="chapter" data-chapter="warmup">
-              <div class="ch-main">
-                <div class="ch-title"><button type="button" class="ch-hit"><span class="ch-name">Arrive</span></button></div>
-                <span class="ch-desc">Get comfortable. Start talking.</span>
-              </div>
-              <button type="button" class="ch-fold" aria-expanded="false" aria-label="Show Arrive categories"><span class="ch-ct"></span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            </div>
-            <div class="chapter-panel" data-chapter="warmup"></div>
-          </div>
-          <div class="chapter-group" data-group="surface">
-            <div class="chapter" data-chapter="surface">
-              <div class="ch-main">
-                <div class="ch-title"><button type="button" class="ch-hit"><span class="ch-name">The Surface</span></button></div>
-                <span class="ch-desc">What's easy to see, easy to say.</span>
-              </div>
-              <button type="button" class="ch-fold" aria-expanded="false" aria-label="Show The Surface categories"><span class="ch-ct"></span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            </div>
-            <div class="chapter-panel" data-chapter="surface"></div>
-          </div>
-          <div class="chapter-group" data-group="findout">
-            <div class="chapter" data-chapter="findout">
-              <div class="ch-main">
-                <div class="ch-title"><button type="button" class="ch-hit"><span class="ch-name">Beneath the Surface</span></button></div>
-                <span class="ch-desc">Where curiosity becomes connection.</span>
-              </div>
-              <button type="button" class="ch-fold" aria-expanded="false" aria-label="Show Beneath the Surface categories"><span class="ch-ct"></span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            </div>
-            <div class="chapter-panel" data-chapter="findout"></div>
-          </div>
-          <div class="chapter-group" data-group="deeper">
-            <div class="chapter" data-chapter="deeper">
-              <div class="ch-main">
-                <div class="ch-title"><button type="button" class="ch-hit"><span class="ch-name">Into the Deep</span></button></div>
-                <span class="ch-desc">When the conversation asks something of you.</span>
-              </div>
-              <button type="button" class="ch-fold" aria-expanded="false" aria-label="Show Into the Deep categories"><span class="ch-ct"></span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            </div>
-            <div class="chapter-panel" data-chapter="deeper"></div>
-          </div>
-          <div class="chapter-group" data-group="aboutus">
-            <div class="chapter" data-chapter="aboutus">
-              <div class="ch-main">
-                <div class="ch-title"><button type="button" class="ch-hit"><span class="ch-name">Between Us</span></button></div>
-                <span class="ch-desc">What's true only between the people at the table.</span>
-              </div>
-              <button type="button" class="ch-fold" aria-expanded="false" aria-label="Show Between Us categories"><span class="ch-ct"></span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            </div>
-            <div class="chapter-panel" data-chapter="aboutus"></div>
-          </div>
-          <div class="chapter-group" data-group="afterdark">
-            <div class="chapter chapter--afterdark" data-chapter="afterdark">
-              <div class="ch-main">
-                <div class="ch-title"><button type="button" class="ch-hit"><span class="ch-name">After Dark</span></button>
-              <button type="button" class="spice-glyph spice-glyph--inline" id="spiceGlyphBtn" title="A little more, once After Dark is open">&#10022;</button></div>
-                <span class="ch-desc">When desire enters the conversation.</span>
-              </div>
-              <button type="button" class="ch-fold" aria-expanded="false" aria-label="Show After Dark categories"><span class="ch-ct"></span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            </div>
-            <div class="chapter-panel" data-chapter="afterdark"></div>
-          </div>
-          <!-- Wildcards: a switch, not a fold. Sits above Fixed Sets in the same row shape; its state takes the chevron's place (ui.js). -->
-          <div class="chapter-group chapter-group--switch" data-group="wildcards">
-            <button type="button" class="ch-fold ch-fold--row" id="wildcardToggle" role="switch" aria-checked="true"><span class="ch-name">Wildcards</span><span class="ch-desc">Ask your own question</span><span class="wc-state" id="wildcardState"><span class="hold-word" data-w="Off">On</span></span></button>
-          </div>
-          <!-- Fixed sets: the last foldable row. The whole row is the fold; the two buttons
-               inside are presets (same behaviour as before). -->
-          <div class="chapter-group chapter-group--fixed" data-group="fixed">
-            <button type="button" class="ch-fold ch-fold--row" id="fixedSeqToggle" aria-expanded="false"><span class="ch-name">Fixed Sets</span><span class="ch-desc">Start to finish</span><svg class="ch-chev" viewBox="0 0 14 9" width="14" height="9" aria-hidden="true"><path d="M1.5 1.8 7 7.2l5.5-5.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/></svg></button>
-            <div class="chapter-panel fixed-seq-options" id="fixedSeqOptions">
-              <button class="mode-btn mode-btn--list fixed-seq-btn" data-mode="colbertmode" style="--list-col:#f3c33c">Colbert Questionnaire</button>
-              <button class="mode-btn mode-btn--list fixed-seq-btn" data-mode="aronmode" style="--list-col:#e75783">The 36</button>
-            </div>
-          </div>
-        </div>
-        </div>
-      </div>
-
-      <div class="play-sect play-sect--2">
-        <!-- The plate: Shuffle, Cards and Three, a row each, with a hint under its choices until it is used. -->
-        <div class="seg-row">
-          <div class="seg">
-            <div class="seg-head"><span>Shuffle</span></div>
-            <div class="shuffle-toggle" id="shuffleToggle">
-              <button class="shuffle-toggle-opt" data-mode="arc">Arc</button>
-              <button class="shuffle-toggle-opt" data-mode="wild">Random</button>
-            </div>
-            <p class="seg-hint" data-hint="shuffle">Arc lets the questions go deeper step by step and come back up by the last card. Random: any order.</p>
-          </div>
-          <div class="seg">
-            <div class="seg-head"><span>Cards</span></div>
-            <div class="limit-row limit-row--drawer" id="limitBtnsDrawer">
-              <button class="limit-btn" data-limit="5">5</button>
-              <button class="limit-btn" data-limit="10">10</button>
-              <button class="limit-btn" data-limit="20">20</button>
-              <button class="limit-btn" data-limit="all">All</button>
-            </div>
-            <p class="seg-hint" data-hint="cards">how many questions in a hand</p>
-          </div>
-          <div class="seg">
-            <div class="seg-head"><span>Three</span></div>
-            <div class="three-toggle" id="pickToggle" title="pick one of three">
-              <button class="three-opt active" data-pick="off">Off</button>
-              <button class="three-opt" data-pick="on">On</button>
-            </div>
-            <p class="seg-hint" data-hint="three">Each draw shows three questions; you pick the one you ask or answer.</p>
-          </div>
-          <div class="seg">
-            <div class="seg-head"><span>About</span></div>
-            <!-- The You–Us lean, as the stops: nine dots between You and Us. ui.js draws the dots and lights them. -->
-            <div class="lean" id="lean">
-              <span class="lean-word" data-end="you" aria-hidden="true">You</span>
-              <div class="lean-stops">
-                <input type="range" id="leanSlider" min="-4" max="4" step="1" value="0" aria-label="Who the questions are about, from you to the two of you">
-              </div>
-              <span class="lean-word" data-end="us" aria-hidden="true">Us</span>
-            </div>
-            <p class="seg-hint" data-hint="lean">Towards You: more questions about the one answering. Towards Us: more about the two of you.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="cat-go-bar">
-      <button class="cat-go-btn" id="catGoBtn">Select deck</button>
-    </div>
-  </div>
-
-  <!-- CARD -->
-  <div class="card-wrap" id="card-wrap">
-    <div class="card-area">
-      <div class="card" id="card">
-        <div class="c-accent" id="c-accent"><i class="c-lift" id="c-lift"></i></div>
-        <button class="card-star" id="cardStar">&#9733;</button>
-        <div class="card-id" id="cardId" aria-hidden="true"></div>
-        <div class="card-ad-mark" id="cardAdMark" aria-hidden="true">&#10022;</div>
-        <div class="wc-mark" aria-hidden="true">?</div>
-        <i class="card-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></i>
-        <div class="card-body-inner">
-          <div class="card-level" id="card-level"></div>
-          <div class="card-question" id="card-question" aria-live="polite" aria-atomic="true">Draw a card to begin.</div>
-          <div class="twist-sentence" id="twistSentence"></div><!-- inside the body, so a question too long for the card scrolls together with its Twist -->
-        </div>
-        <!-- START CARD: the card's back, shown only before the first draw
-             (card.js setStartBack): one of seven drawings from backs.js on the start card (.cb-streams,
-             filled at runtime), and on the Intermezzo either two great circles in amethyst (.cb-circles; .cb-edge holds the
-             eye window's two edge lines, .cb-fill the rest) or one of two drawings from backs.js (.cb-ornament, filled at
-             runtime, its .cb-fill grows in with the closing ring). Each drawing comes in a phone and a computer density
-             (.cb-ph, .cb-dk). Decorative — the live text is still in
-             #card-question for screen readers. -->
-        <div class="card-back" id="cardBack" aria-hidden="true">
-          <span class="cb-art cb-streams"></span>
-          <span class="cb-art cb-circles">
-            <span class="cb-edge">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1000" class="cb-ph" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M260 500A650 650 0 0 1 1380 500A650 650 0 0 1 260 500Z" stroke-opacity="0.62" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.77" style="stroke:var(--gold);"/><path d="M283.3436854000505 500A630 630 0 0 1 1356.6563145999494 500A630 630 0 0 1 283.3436854000505 500Z" stroke-opacity="0.35" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5389999999999999" style="stroke:var(--gold);"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1000" class="cb-dk" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M260 500A650 650 0 0 1 1380 500A650 650 0 0 1 260 500Z" stroke-opacity="0.62" fill="none" vector-effect="non-scaling-stroke" stroke-width="1.0499999999999998" style="stroke:var(--gold);"/><path d="M283.3436854000505 500A630 630 0 0 1 1356.6563145999494 500A630 630 0 0 1 283.3436854000505 500Z" stroke-opacity="0.35" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.7349999999999999" style="stroke:var(--gold);"/></svg>
-            </span>
-            <span class="cb-fill">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1000" class="cb-ph" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><clipPath id="cc0"><path clip-rule="evenodd" d="M0 0H1640V1000H0Z M260 500A650 650 0 0 1 1380 500A650 650 0 0 1 260 500Z"/></clipPath>
-    <radialGradient id="cc0gA" gradientUnits="userSpaceOnUse" cx="820" cy="830" r="1410"><stop offset="0.5" stop-opacity="0" style="stop-color:var(--amethyst);"/><stop offset="1" stop-opacity=".26" style="stop-color:var(--amethyst);"/></radialGradient>
-    <radialGradient id="cc0gB" gradientUnits="userSpaceOnUse" cx="820" cy="170" r="1410"><stop offset="0.5" stop-opacity="0" style="stop-color:var(--amethyst);"/><stop offset="1" stop-opacity=".26" style="stop-color:var(--amethyst);"/></radialGradient></defs><g clip-path="url(#cc0)"><rect width="1640" height="1000" fill="url(#cc0gA)"/><rect width="1640" height="1000" fill="url(#cc0gB)"/><path d="M172.5 773.3L-1172.4 655.7" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M172.5 226.7L-1172.4 344.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M192.1 661.8L-1111.9 312.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M192.1 338.2L-1111.9 687.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M230.9 555.3L-992.6 -15.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M230.9 444.7L-992.6 1015.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M287.6 457.2L-818.3 -317.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M287.6 542.8L-818.3 1317.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M360.4 370.4L-594.2 -584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M360.4 629.6L-594.2 1584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M447.2 297.6L-327.2 -808.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M447.2 702.4L-327.2 1808.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M545.3 240.9L-25.2 -982.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M545.3 759.1L-25.2 1982.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M651.8 202.1L302.4 -1101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M651.8 797.9L302.4 2101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M763.3 182.5L645.7 -1162.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M763.3 817.5L645.7 2162.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M876.7 182.5L994.3 -1162.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M876.7 817.5L994.3 2162.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M988.2 202.1L1337.6 -1101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M988.2 797.9L1337.6 2101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1094.7 240.9L1665.2 -982.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1094.7 759.1L1665.2 1982.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1192.8 297.6L1967.2 -808.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1192.8 702.4L1967.2 1808.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1279.6 370.4L2234.2 -584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1279.6 629.6L2234.2 1584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1352.4 457.2L2458.3 -317.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1352.4 542.8L2458.3 1317.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1409.1 555.3L2632.6 -15.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1409.1 444.7L2632.6 1015.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1447.9 661.8L2751.9 312.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1447.9 338.2L2751.9 687.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1467.5 773.3L2812.4 655.7" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><path d="M1467.5 226.7L2812.4 344.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.42350000000000004" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="731" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="704" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="731" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="704" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="119.9" cy="756.4" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="119.9" cy="243.6" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="187.2" cy="521.4" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="187.2" cy="478.6" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="331.0" cy="323.6" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="331.0" cy="676.4" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="533.7" cy="186.9" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="533.7" cy="813.1" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="770.9" cy="127.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="770.9" cy="872.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1014.0" cy="153.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1014.0" cy="846.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1233.8" cy="260.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1233.8" cy="739.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1403.6" cy="436.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1403.6" cy="563.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1503.1" cy="659.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1503.1" cy="340.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820" cy="830" r="758" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="758" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="66.2" cy="750.8" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="66.2" cy="249.2" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="138.7" cy="497.7" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="138.7" cy="502.3" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="293.4" cy="284.7" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="293.4" cy="715.3" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="511.7" cy="137.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="511.7" cy="862.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="767.1" cy="73.8" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="767.1" cy="926.2" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1028.9" cy="101.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1028.9" cy="898.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1265.5" cy="216.8" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1265.5" cy="783.2" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1448.4" cy="406.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1448.4" cy="593.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1555.5" cy="646.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1555.5" cy="353.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820" cy="830" r="812" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="812" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="12.4" cy="745.1" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="12.4" cy="254.9" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="90.2" cy="474.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="90.2" cy="526.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="255.9" cy="245.9" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="255.9" cy="754.1" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="489.7" cy="88.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="489.7" cy="911.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="763.4" cy="20.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="763.4" cy="980.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1043.8" cy="49.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1043.8" cy="950.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1297.3" cy="173.1" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1297.3" cy="826.9" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1493.2" cy="375.9" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1493.2" cy="624.1" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1607.9" cy="633.6" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1607.9" cy="366.4" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820" cy="830" r="893" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="866" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="893" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="866" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="-41.3" cy="739.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="-41.3" cy="260.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="41.6" cy="450.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="41.6" cy="549.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="218.4" cy="207.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="218.4" cy="792.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="467.8" cy="38.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="467.8" cy="961.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="759.6" cy="-33.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="759.6" cy="1033.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1058.7" cy="-2.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1058.7" cy="1002.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1329.0" cy="129.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1329.0" cy="870.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1537.9" cy="345.7" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1537.9" cy="654.3" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1660.3" cy="620.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1660.3" cy="379.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820" cy="830" r="920" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="920" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="974" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="974" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1055" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1028" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1055" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1028" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1082" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1082" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1136" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1136" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1217" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1190" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1217" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1190" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1244" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1244" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1298" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1298" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1379" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1352" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1379" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1352" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1406" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1406" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1460" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1460" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1541" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1514" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1541" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1514" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1568" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1568" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1622" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1622" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1703" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1676" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1703" fill="none" stroke-opacity=".09" stroke-width="54" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1676" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1730" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1730" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/></g><path d="M254.0 466L254.0 534L0.0 534L0.0 466Z" style="fill:var(--card-bg)"/><path d="M186.0 476.0L0.0 476.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5389999999999999" style="stroke:var(--gold);"/><path d="M186.0 500.0L0.0 500.0" stroke-opacity="0.38" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.77" style="stroke:var(--gold);"/><path d="M186.0 524.0L0.0 524.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5389999999999999" style="stroke:var(--gold);"/><path d="M260 500L260.0 574.0A74 74 0 0 1 260.0 426.0Z" style="fill:var(--card-bg)"/><path d="M260 500L260.0 574.0A74 74 0 0 1 260.0 426.0Z" fill-opacity=".06" stroke-opacity="0.4" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="fill:var(--gold);stroke:var(--gold);"/><path d="M260.0 544.4A44.4 44.4 0 0 1 260.0 455.6" stroke-opacity="0.27999999999999997" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><path d="M244.8 541.7L234.7 569.5" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M231.5 534.0L212.4 556.7" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M221.5 522.2L195.9 537.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M216.3 507.7L187.1 512.8" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M216.3 492.3L187.1 487.2" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M221.5 477.8L195.9 463.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M231.5 466.0L212.4 443.3" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M244.8 458.3L234.7 430.5" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><circle cx="260" cy="500" r="11.84" fill-opacity=".45" style="fill:var(--gold);"/><path d="M258.0 491.0L264.8 500.0L258.0 509.0L251.3 500.0Z" fill-opacity="0.95" style="fill:var(--petrol);"/><circle cx="100.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="30.0" cy="500" r="6" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="-40.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/><path d="M1386.0 466L1386.0 534L1640.0 534L1640.0 466Z" style="fill:var(--card-bg)"/><path d="M1454.0 476.0L1640.0 476.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5389999999999999" style="stroke:var(--gold);"/><path d="M1454.0 500.0L1640.0 500.0" stroke-opacity="0.38" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.77" style="stroke:var(--gold);"/><path d="M1454.0 524.0L1640.0 524.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5389999999999999" style="stroke:var(--gold);"/><path d="M1380 500L1380.0 426.0A74 74 0 0 1 1380.0 574.0Z" style="fill:var(--card-bg)"/><path d="M1380 500L1380.0 426.0A74 74 0 0 1 1380.0 574.0Z" fill-opacity=".06" stroke-opacity="0.4" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6160000000000001" style="fill:var(--gold);stroke:var(--gold);"/><path d="M1380.0 455.6A44.4 44.4 0 0 1 1380.0 544.4" stroke-opacity="0.27999999999999997" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.46199999999999997" style="stroke:var(--gold);"/><path d="M1395.2 458.3L1405.3 430.5" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1408.5 466.0L1427.6 443.3" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1418.5 477.8L1444.1 463.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1423.7 492.3L1452.9 487.2" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1423.7 507.7L1452.9 512.8" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1418.5 522.2L1444.1 537.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1408.5 534.0L1427.6 556.7" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><path d="M1395.2 541.7L1405.3 569.5" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.385" style="stroke:var(--gold);"/><circle cx="1380" cy="500" r="11.84" fill-opacity=".45" style="fill:var(--gold);"/><path d="M1382.0 491.0L1388.8 500.0L1382.0 509.0L1375.3 500.0Z" fill-opacity="0.95" style="fill:var(--petrol);"/><circle cx="1540.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="1610.0" cy="500" r="6" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="1680.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/></svg>
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 1000" class="cb-dk" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><clipPath id="cc1"><path clip-rule="evenodd" d="M0 0H1640V1000H0Z M260 500A650 650 0 0 1 1380 500A650 650 0 0 1 260 500Z"/></clipPath>
-    <radialGradient id="cc1gA" gradientUnits="userSpaceOnUse" cx="820" cy="830" r="1410"><stop offset="0.5" stop-opacity="0" style="stop-color:var(--amethyst);"/><stop offset="1" stop-opacity=".26" style="stop-color:var(--amethyst);"/></radialGradient>
-    <radialGradient id="cc1gB" gradientUnits="userSpaceOnUse" cx="820" cy="170" r="1410"><stop offset="0.5" stop-opacity="0" style="stop-color:var(--amethyst);"/><stop offset="1" stop-opacity=".26" style="stop-color:var(--amethyst);"/></radialGradient></defs><g clip-path="url(#cc1)"><rect width="1640" height="1000" fill="url(#cc1gA)"/><rect width="1640" height="1000" fill="url(#cc1gB)"/><path d="M170.9 796.0L-1177.3 725.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M170.9 204.0L-1177.3 274.7" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M178.0 728.3L-1155.4 517.1" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M178.0 271.7L-1155.4 482.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M192.1 661.8L-1111.9 312.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M192.1 338.2L-1111.9 687.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M213.2 597.1L-1047.2 113.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M213.2 402.9L-1047.2 886.7" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M240.8 534.9L-962.0 -78.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M240.8 465.1L-962.0 1078.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M274.9 476.0L-857.3 -259.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M274.9 524.0L-857.3 1259.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M314.9 420.9L-734.3 -428.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M314.9 579.1L-734.3 1428.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M360.4 370.4L-594.2 -584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M360.4 629.6L-594.2 1584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M410.9 324.9L-438.6 -724.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M410.9 675.1L-438.6 1724.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M466.0 284.9L-269.3 -847.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M466.0 715.1L-269.3 1847.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M524.9 250.8L-88.0 -952.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M524.9 749.2L-88.0 1952.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M587.1 223.2L103.3 -1037.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M587.1 776.8L103.3 2037.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M651.8 202.1L302.4 -1101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M651.8 797.9L302.4 2101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M718.3 188.0L507.1 -1145.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M718.3 812.0L507.1 2145.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M786.0 180.9L715.3 -1167.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M786.0 819.1L715.3 2167.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M854.0 180.9L924.7 -1167.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M854.0 819.1L924.7 2167.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M921.7 188.0L1132.9 -1145.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M921.7 812.0L1132.9 2145.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M988.2 202.1L1337.6 -1101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M988.2 797.9L1337.6 2101.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1052.9 223.2L1536.7 -1037.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1052.9 776.8L1536.7 2037.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1115.1 250.8L1728.0 -952.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1115.1 749.2L1728.0 1952.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1174.0 284.9L1909.3 -847.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1174.0 715.1L1909.3 1847.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1229.1 324.9L2078.6 -724.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1229.1 675.1L2078.6 1724.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1279.6 370.4L2234.2 -584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1279.6 629.6L2234.2 1584.2" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1325.1 420.9L2374.3 -428.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1325.1 579.1L2374.3 1428.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1365.1 476.0L2497.3 -259.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1365.1 524.0L2497.3 1259.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1399.2 534.9L2602.0 -78.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1399.2 465.1L2602.0 1078.0" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1426.8 597.1L2687.2 113.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1426.8 402.9L2687.2 886.7" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1447.9 661.8L2751.9 312.4" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1447.9 338.2L2751.9 687.6" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1462.0 728.3L2795.4 517.1" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1462.0 271.7L2795.4 482.9" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1469.1 796.0L2817.3 725.3" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><path d="M1469.1 204.0L2817.3 274.7" stroke-opacity="0.1" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5774999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="704" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="686" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="704" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="686" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="137.8" cy="758.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="137.8" cy="241.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="167.6" cy="618.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="167.6" cy="382.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="225.9" cy="487.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="225.9" cy="513.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="310.2" cy="371.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="310.2" cy="629.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="416.8" cy="275.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="416.8" cy="725.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="541.0" cy="203.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="541.0" cy="796.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="677.4" cy="159.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="677.4" cy="841.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820.0" cy="144.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820.0" cy="856.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="962.6" cy="159.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="962.6" cy="841.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1099.0" cy="203.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1099.0" cy="796.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1223.2" cy="275.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1223.2" cy="725.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1329.8" cy="371.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1329.8" cy="629.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1414.1" cy="487.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1414.1" cy="513.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1472.4" cy="618.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1472.4" cy="382.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1502.2" cy="758.3" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1502.2" cy="241.7" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820" cy="830" r="722" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="722" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="102.0" cy="754.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="102.0" cy="245.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="133.3" cy="606.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="133.3" cy="393.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="194.7" cy="469.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="194.7" cy="531.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="283.4" cy="346.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="283.4" cy="653.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="395.6" cy="245.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="395.6" cy="754.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="526.3" cy="170.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="526.3" cy="829.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="669.9" cy="123.8" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="669.9" cy="876.2" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820.0" cy="108.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820.0" cy="892.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="970.1" cy="123.8" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="970.1" cy="876.2" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1113.7" cy="170.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1113.7" cy="829.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1244.4" cy="245.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1244.4" cy="754.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1356.6" cy="346.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1356.6" cy="653.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1445.3" cy="469.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1445.3" cy="531.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1506.7" cy="606.9" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1506.7" cy="393.1" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1538.0" cy="754.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1538.0" cy="245.5" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820" cy="830" r="758" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="758" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="66.2" cy="750.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="66.2" cy="249.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="99.1" cy="595.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="99.1" cy="404.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="163.6" cy="451.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="163.6" cy="549.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="256.7" cy="322.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="256.7" cy="677.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="374.5" cy="216.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="374.5" cy="783.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="511.7" cy="137.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="511.7" cy="862.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="662.4" cy="88.6" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="662.4" cy="911.4" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820.0" cy="72.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820.0" cy="928.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="977.6" cy="88.6" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="977.6" cy="911.4" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1128.3" cy="137.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1128.3" cy="862.5" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1265.5" cy="216.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1265.5" cy="783.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1383.3" cy="322.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1383.3" cy="677.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1476.4" cy="451.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1476.4" cy="549.0" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1540.9" cy="595.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1540.9" cy="404.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1573.8" cy="750.8" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="1573.8" cy="249.2" r="2.4" fill-opacity="0.3" style="fill:var(--gold);"/><circle cx="820" cy="830" r="812" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="794" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="812" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="794" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="30.3" cy="747.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="30.3" cy="253.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="64.9" cy="584.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="64.9" cy="415.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="132.4" cy="433.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="132.4" cy="567.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="229.9" cy="298.7" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="229.9" cy="701.3" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="353.3" cy="187.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="353.3" cy="812.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="497.1" cy="104.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="497.1" cy="895.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="654.9" cy="53.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="654.9" cy="946.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820.0" cy="36.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820.0" cy="964.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="985.1" cy="53.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="985.1" cy="946.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1142.9" cy="104.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1142.9" cy="895.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1286.7" cy="187.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1286.7" cy="812.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1410.1" cy="298.7" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1410.1" cy="701.3" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1507.6" cy="433.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1507.6" cy="567.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1575.1" cy="584.6" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1575.1" cy="415.4" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1609.7" cy="747.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="1609.7" cy="253.0" r="4" fill-opacity="0.45" style="fill:var(--gold);"/><circle cx="820" cy="830" r="830" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="830" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="866" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="866" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="920" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="902" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="920" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="902" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="938" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="938" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="974" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="974" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1028" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1010" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1028" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1010" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1046" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1046" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1082" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1082" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1136" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1118" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1136" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1118" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1154" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1154" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1190" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1190" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1244" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1226" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1244" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1226" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1262" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1262" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1298" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1298" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1352" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1334" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1352" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1334" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1370" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1370" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1406" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1406" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1460" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1442" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1460" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1442" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1478" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1478" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1514" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1514" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1568" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1550" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1568" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1550" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1586" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1586" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1622" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1622" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1676" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="830" r="1658" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1676" fill="none" stroke-opacity=".09" stroke-width="36" style="stroke:var(--amethyst);"/><circle cx="820" cy="170" r="1658" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1694" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1694" stroke-opacity="0.15" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="830" r="1730" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/><circle cx="820" cy="170" r="1730" stroke-opacity="0.30400000000000005" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="stroke:var(--gold);"/></g><path d="M254.0 466L254.0 534L0.0 534L0.0 466Z" style="fill:var(--card-bg)"/><path d="M204.0 476.0L0.0 476.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.7349999999999999" style="stroke:var(--gold);"/><path d="M204.0 500.0L0.0 500.0" stroke-opacity="0.38" fill="none" vector-effect="non-scaling-stroke" stroke-width="1.0499999999999998" style="stroke:var(--gold);"/><path d="M204.0 524.0L0.0 524.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.7349999999999999" style="stroke:var(--gold);"/><path d="M260 500L260.0 556.0A56 56 0 0 1 260.0 444.0Z" style="fill:var(--card-bg)"/><path d="M260 500L260.0 556.0A56 56 0 0 1 260.0 444.0Z" fill-opacity=".06" stroke-opacity="0.4" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="fill:var(--gold);stroke:var(--gold);"/><path d="M260.0 533.6A33.6 33.6 0 0 1 260.0 466.4" stroke-opacity="0.27999999999999997" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><path d="M248.5 531.6L240.8 552.6" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M238.4 525.7L224.0 542.9" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M230.9 516.8L211.5 528.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M226.9 505.8L204.9 509.7" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M226.9 494.2L204.9 490.3" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M230.9 483.2L211.5 472.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M238.4 474.3L224.0 457.1" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M248.5 468.4L240.8 447.4" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><circle cx="260" cy="500" r="8.96" fill-opacity=".45" style="fill:var(--gold);"/><path d="M258.0 491.0L264.8 500.0L258.0 509.0L251.3 500.0Z" fill-opacity="0.95" style="fill:var(--petrol);"/><circle cx="110.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="50.0" cy="500" r="6" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="-10.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/><path d="M1386.0 466L1386.0 534L1640.0 534L1640.0 466Z" style="fill:var(--card-bg)"/><path d="M1436.0 476.0L1640.0 476.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.7349999999999999" style="stroke:var(--gold);"/><path d="M1436.0 500.0L1640.0 500.0" stroke-opacity="0.38" fill="none" vector-effect="non-scaling-stroke" stroke-width="1.0499999999999998" style="stroke:var(--gold);"/><path d="M1436.0 524.0L1640.0 524.0" stroke-opacity="0.26599999999999996" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.7349999999999999" style="stroke:var(--gold);"/><path d="M1380 500L1380.0 444.0A56 56 0 0 1 1380.0 556.0Z" style="fill:var(--card-bg)"/><path d="M1380 500L1380.0 444.0A56 56 0 0 1 1380.0 556.0Z" fill-opacity=".06" stroke-opacity="0.4" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.8399999999999999" style="fill:var(--gold);stroke:var(--gold);"/><path d="M1380.0 466.4A33.6 33.6 0 0 1 1380.0 533.6" stroke-opacity="0.27999999999999997" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.6299999999999999" style="stroke:var(--gold);"/><path d="M1391.5 468.4L1399.2 447.4" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1401.6 474.3L1416.0 457.1" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1409.1 483.2L1428.5 472.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1413.1 494.2L1435.1 490.3" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1413.1 505.8L1435.1 509.7" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1409.1 516.8L1428.5 528.0" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1401.6 525.7L1416.0 542.9" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><path d="M1391.5 531.6L1399.2 552.6" stroke-opacity="0.22000000000000003" fill="none" vector-effect="non-scaling-stroke" stroke-width="0.5249999999999999" style="stroke:var(--gold);"/><circle cx="1380" cy="500" r="8.96" fill-opacity=".45" style="fill:var(--gold);"/><path d="M1382.0 491.0L1388.8 500.0L1382.0 509.0L1375.3 500.0Z" fill-opacity="0.95" style="fill:var(--petrol);"/><circle cx="1530.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="1590.0" cy="500" r="6" fill-opacity=".5" style="fill:var(--gold);"/><circle cx="1650.0" cy="500" r="3.5" fill-opacity=".5" style="fill:var(--gold);"/></svg>
-            </span>
-          </span>
-          <span class="cb-art cb-ornament"><span class="cb-fill"></span></span>
-          <div class="cb-plate">
-            <svg class="cb-mark" viewBox="0 56 200 88" fill="none" stroke="currentColor" focusable="false"><defs><linearGradient id="cbmH" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".22" stop-color="#fff"/><stop offset=".78" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="cbmK" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200"><rect width="200" height="200" fill="url(#cbmH)"/></mask></defs><path class="lg-dm" d="M74 100L100 74L126 100L100 126Z" fill="var(--gold-l)" stroke="none"/><path class="lg-a" pathLength="1" d="M54 100L90 64L126 100L90 136Z" stroke-width="3.4"/><path class="lg-b" pathLength="1" d="M74 100L110 64L146 100L110 136Z" stroke-width="3.4"/><g class="lg-fl" mask="url(#cbmK)" stroke-width="2.2"><path pathLength="1" d="M54 100H4"/><path pathLength="1" d="M146 100H196"/><path pathLength="1" d="M72 82H20"/><path pathLength="1" d="M128 82H180"/><path pathLength="1" d="M72 118H20"/><path pathLength="1" d="M128 118H180"/><path pathLength="1" d="M90 64H36"/><path pathLength="1" d="M110 64H164"/><path pathLength="1" d="M90 136H36"/><path pathLength="1" d="M110 136H164"/><path pathLength="1" d="M66 91H44" stroke-width="1.2" opacity=".6"/><path pathLength="1" d="M134 91H156" stroke-width="1.2" opacity=".6"/><path pathLength="1" d="M66 109H44" stroke-width="1.2" opacity=".6"/><path pathLength="1" d="M134 109H156" stroke-width="1.2" opacity=".6"/></g></svg>
-            <!-- End of a hand (presentation.js, #card.is-intermezzo): the pause mark and its word
-                 take the window in place of the logo and the "begin" text. -->
-            <svg class="cb-mark cb-fermata" viewBox="0 0 200 110" fill="none" stroke="currentColor" focusable="false"><path class="a1" pathLength="1" stroke-width="2.2" d="M40 96A60 60 0 0 1 160 96"/><path class="a2" pathLength="1" stroke-width="1.2" opacity=".55" d="M56 96A44 44 0 0 1 144 96"/><path class="dm" d="M100 70L112 82L100 94L88 82Z" stroke="none"/><g class="fl" stroke-width="1.2" opacity=".6"><path d="M4 96H34M166 96H196"/></g></svg>
-            <span class="cb-rule"></span>
-            <span class="cb-text" id="cardBackText"></span>
-            <span class="cb-caption">Intermezzo</span>
-          </div>
-        </div>
-      </div>
-      <div class="end-hint" id="endHint">Next hand</div>
-      <!-- Pick-3 overlay — sibling of #card, covers it without z-index conflict -->
-      <div class="card-picker" id="cardPicker">
-        <div class="picker-options" id="pickerOptions"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTROLS -->
-  <div class="controls-wrap" id="controls-wrap">
-    <div class="ticker" id="ticker">
-      <div class="progress" id="progress"></div>
-      <div class="prog-count" id="progCount">
-        <span class="prog-count-rule"></span>
-        <span class="prog-count-num" id="progCountNum"></span>
-        <span class="prog-count-rule"></span>
-      </div>
-    </div>
-    <!-- The card screen's controls (design/card-screen.md): the hand ticker, Back, Next card as a gold word, Menu, and Spotlight's place below; styles.css places them on the one plane -->
-    <div class="nav-row">
-      <button class="quiet-word" id="btn-prev" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M21 12H10"/><path d="M13 6 4 12l9 6z" fill="currentColor"/></svg><span class="row-lbl">Back</span></button>
-      <button class="btn-draw" id="btn-next">Draw Card</button>
-    </div>
-    <!-- Spotlight's place: Ways to play before the first card, Spotlight with a card up, Save at the end of a hand (body.before-first-card and body.showing-hand-summary swap them; words on the phone, words top right on a computer, between Three and Twist, which only a computer shows; Ways to play has no icon) -->
-    <div class="screen-row" id="screenRow">
-      <button class="quiet-word" id="btnPick" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="2" y="7" width="5.5" height="13"/><rect x="9.2" y="4" width="5.5" height="16"/><rect x="16.5" y="7" width="5.5" height="13"/></svg><span class="row-lbl">Three</span><span class="row-hint">pick one of three</span></button>
-      <button class="quiet-word" id="btnWays" type="button" aria-haspopup="dialog"><span class="row-lbl">Ways to play</span><span class="row-hint">six ways round the table</span></button>
-      <button class="quiet-word" id="btnParty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><rect x="8" y="8" width="8" height="8"/></svg><span class="row-lbl">Spotlight</span><span class="row-hint">the question takes the stage</span></button>
-      <button class="quiet-word" id="btnSave" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M6 4 12 10 18 4M6 9 12 15 18 9"/><path d="M4 20H20"/></svg><span class="row-lbl">Save</span><span class="row-hint" id="saveHint">take this evening with you</span></button>
-      <button class="quiet-word" id="btnTwist" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 2 22 12 12 22 2 12z"/></svg><span class="row-lbl">Twist</span><span class="row-hint">same question, new angle</span></button>
-    </div>
-    <button class="draw-more-btn" id="drawMoreBtn">+ Draw 10 more</button>
-    <div class="deck-info" id="deckInfo" style="display:none;"></div>
-  </div>
-
-</div><!-- /app -->
-
-<div class="cat-scrim" id="catScrim"></div>
-
-<!-- OVERLAY -->
-<div class="overlay" id="overlay"></div>
-<!-- The note: the one short line that says what just happened (design/note-line.md) -->
+<!-- THE NOTE: the one short line that says what just happened -->
 <div class="note" id="note" role="status" aria-live="polite" inert><span id="noteText"></span><button type="button" id="noteUndo" hidden>Undo</button></div>
 
-<!-- MAIN MENU: the phone drawer, and on a computer with a mouse (the condition The Deck is docked by) the side panel.
-     Both show the same lines; ui.js/presentation.js fill the [data-menu-state] spans each time the menu opens. -->
-<div class="drawer" id="menuDrawer" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" aria-hidden="true">
-  <div class="drawer-handle"><div class="handle-bar"></div></div>
-  <div class="drawer-body menu-lines">
-    <div class="menu-head">How you play</div>
-    <button class="menu-line" type="button" id="d-cats" data-menu="cats" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="3" y="8" width="13" height="13"/><path d="M8 8V3h13v13h-5"/></svg></span><span class="menu-label">The Deck</span><span class="menu-state" data-menu-state="cats"></span><span class="menu-act">Change</span></button>
-    <button class="menu-line" type="button" id="d-three" data-menu="three"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="2" y="7" width="5.5" height="13"/><rect x="9.2" y="4" width="5.5" height="16"/><rect x="16.5" y="7" width="5.5" height="13"/></svg></span><span class="menu-label">Three</span><span class="menu-state">pick one of three</span><span class="menu-act" id="threeAct"><span class="hold-word" data-w="Off">Off</span></span></button>
-    <button class="menu-line" type="button" id="d-twist" data-menu="twist"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M12 2 22 12 12 22 2 12z"/></svg></span><span class="menu-label">Twist</span><span class="menu-state">same question, new angle</span><span class="menu-act" id="twistAct"><span class="hold-word" data-w="Off">Twist</span></span></button>
-    <button class="menu-line" type="button" id="d-intermezzo" data-menu="intermezzo"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M3 18a9 9 0 0 1 18 0"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 14.5 14 17 12 19.5 10 17z"/></svg></span><span class="menu-label">Intermezzo</span><span class="menu-state">a pause after each hand</span><span class="menu-act" id="intermezzoAct"><span class="hold-word" data-w="Off">Off</span></span></button>
-    <div class="menu-rule"></div>
-    <div class="menu-head">Tonight</div>
-    <button class="menu-line" type="button" id="d-reshuffle" data-menu="start"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M20 10V4H4v16h16v-5"/><path d="M14.5 10H20"/></svg></span><span class="menu-label">Start over</span><span class="menu-state" data-menu-state="start"></span><span class="menu-act">Shuffle</span></button>
-    <button class="menu-line" type="button" id="d-save" data-menu="save" hidden><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="M6 4 12 10 18 4M6 9 12 15 18 9"/><path d="M4 20H20"/></svg></span><span class="menu-label">Save</span><span class="menu-state">take this evening with you</span><span class="menu-act">Save</span></button>
-    <div class="menu-rule"></div>
-    <div class="menu-head">Yours</div>
-    <button class="menu-line" type="button" id="d-played" data-menu="played" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M12 7v5h5"/></svg></span><span class="menu-label">Played</span><span class="menu-state" data-menu-state="played"></span><span class="menu-act">Open</span></button>
-    <button class="menu-line" type="button" id="d-favs" data-menu="favs" aria-haspopup="dialog" aria-expanded="false"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><path d="m12 2.5 2.9 6.3 6.6.6-5 4.6 1.5 6.7L12 17.3l-6 3.4 1.5-6.7-5-4.6 6.6-.6Z"/></svg></span><span class="menu-label">Favourites</span><span class="menu-state" data-menu-state="favs"></span><span class="menu-act">Open</span></button>
-    <div class="menu-foot"><div class="menu-foot-item"><button type="button" id="d-help" data-menu="help" aria-haspopup="dialog">Ways to play</button><span class="menu-hint">six ways round the table</span></div><span class="menu-sep" aria-hidden="true"></span><button type="button" id="d-hints" data-menu="hints">Show hints again</button></div>
-  </div>
-</div>
-
-<div class="side-drawer" id="menuSideDrawer" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1" aria-hidden="true">
-  <div class="side-head"><span class="side-title">Menu</span><button class="side-close" type="button" data-menu="close" aria-label="Close">&#10005;</button></div>
-  <div class="menu-lines">
-    <div class="menu-head">How you play</div>
-    <div class="chapter"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="cats" aria-haspopup="dialog" aria-expanded="false"><span class="ch-name">The Deck</span></button></div><span class="ch-desc">Change who it’s for, and what’s in it</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="cats"></span></div></div>
-    <div class="chapter" id="s-three"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="three"><span class="ch-name">Three</span></button></div><span class="ch-desc">Pick one of three</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="three"></span></div></div>
-    <div class="chapter" id="s-twist"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="twist"><span class="ch-name">Twist</span></button></div><span class="ch-desc">Same question, new angle</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="twist"></span></div></div>
-    <div class="chapter" id="s-intermezzo"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="intermezzo"><span class="ch-name">Intermezzo</span></button></div><span class="ch-desc">A pause after each hand</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="intermezzo"></span></div></div>
-    <div class="menu-head">Tonight</div>
-    <div class="chapter"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="start"><span class="ch-name">Start over</span></button></div><span class="ch-desc">Every card back in, freshly shuffled</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="start"></span></div></div>
-    <div class="chapter" id="s-save" hidden><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="save"><span class="ch-name">Save</span></button></div><span class="ch-desc">Take this evening with you</span></div><div class="ch-fold"><span class="ch-ct">Save</span></div></div>
-    <div class="menu-head">Yours</div>
-    <div class="chapter"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="played" aria-haspopup="dialog" aria-expanded="false"><span class="ch-name">Played</span></button></div><span class="ch-desc">What you drew, what you saved, export</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="played"></span></div></div>
-    <div class="chapter"><div class="ch-main"><div class="ch-title"><button type="button" class="ch-hit" data-menu="favs" aria-haspopup="dialog" aria-expanded="false"><span class="ch-name">Favourites</span></button></div><span class="ch-desc">Cards you’ve starred</span></div><div class="ch-fold"><span class="ch-ct" data-menu-state="favs"></span></div></div>
-    <div class="menu-foot"><div class="menu-foot-item"><button type="button" data-menu="help" aria-haspopup="dialog">Ways to play</button><span class="menu-hint">six ways round the table</span></div><span class="menu-sep" aria-hidden="true"></span><button type="button" data-menu="hints">Show hints again</button></div>
-  </div>
-</div>
-
-<!-- Truly fixed to the viewport — must live outside any transformed ancestor (the drawers all use transform) -->
-
-<!-- PLAYED: what was saved for later (and the button to save this one), then the cards drawn so far with the
-     tools for the list on top of them. A sheet on the phone; where the menu is a side panel, the same panel. -->
-<div class="sub-drawer sheet-side" id="playedDrawer" role="dialog" aria-modal="true" aria-label="Played" tabindex="-1" aria-hidden="true">
-  <div class="drawer-handle"><div class="handle-bar"></div></div>
-  <button class="drawer-close" id="closePlayed" aria-label="Close">&#10005;</button>
-  <div class="drawer-title">Played</div>
-  <div class="menu-head">Saved</div>
-  <button type="button" class="play-add" id="storeSessionBtn">Save for later</button>
-  <div class="play-shelf" id="sessionsList"></div>
-  <div class="menu-head">Drawn so far</div>
-  <div class="play-foot">
-    <button type="button" id="btnExport">Download the list</button>
-    <button type="button" id="btnImport">Open a list</button>
-    <button type="button" id="btnClearLog" class="quiet">Clear the list</button>
-  </div>
-  <div id="logList"></div>
-</div>
-
-<!-- FAVOURITES: the starred cards, as the same small cards -->
-<div class="sub-drawer sheet-side" id="favsDrawer" role="dialog" aria-modal="true" aria-label="Favourites" tabindex="-1" aria-hidden="true">
-  <div class="drawer-handle"><div class="handle-bar"></div></div>
-  <button class="drawer-close" id="closeFavs" aria-label="Close">&#10005;</button>
-  <div class="drawer-title">Favourites</div>
-  <div id="favsList"></div>
-</div>
-
-<!-- HELP DRAWER -->
-<div class="sub-drawer" id="helpDrawer" role="dialog" aria-modal="true" aria-label="Ways to play" tabindex="-1" aria-hidden="true">
-  <div class="drawer-handle"><div class="handle-bar"></div></div>
-  <button class="drawer-close" id="closeHelp">&#10005;</button>
-  <div class="drawer-title">Ways to play</div>
-  <div class="help-content">
-    <p class="hp-lead">This isn't a quiz. It's a door, left slightly open.</p>
-
-    <h4>Ways to play</h4>
-    <div class="hp-ways">
-
-      <div class="hp-tile">
-        <svg viewBox="0 0 120 70" role="img" aria-label="Five people around a single card in the middle; everyone answers it in turn.">
-          <ellipse cx="60" cy="38" rx="46" ry="27" fill="none" stroke="currentColor" stroke-width="1" opacity=".16" stroke-dasharray="3 5"/>
-          <circle cx="60" cy="65" r="4.5" fill="currentColor" opacity=".8"/>
-          <circle cx="16" cy="46" r="4.5" fill="currentColor" opacity=".8"/>
-          <circle cx="30" cy="14" r="4.5" fill="currentColor" opacity=".8"/>
-          <circle cx="90" cy="14" r="4.5" fill="currentColor" opacity=".8"/>
-          <circle cx="104" cy="46" r="4.5" fill="currentColor" opacity=".8"/>
-          <rect x="52" y="24" width="16" height="22" rx="2" fill="rgba(201,168,76,.14)" stroke="#c9a84c" stroke-width="1.2"/>
-        </svg>
-        <span class="hp-name">Round the table</span>
-        <p>One card, and everyone answers it in turn. Then the next person draws. Even, unhurried, the easiest one to start with.</p>
-      </div>
-
-      <div class="hp-tile">
-        <svg viewBox="0 0 120 70" role="img" aria-label="A card is put to one person, who answers and then puts the next card to someone else.">
-          <rect x="6" y="6" width="16" height="22" rx="2" fill="rgba(201,168,76,.14)" stroke="#c9a84c" stroke-width="1.2"/>
-          <circle cx="14" cy="56" r="4.5" fill="currentColor" opacity=".55"/>
-          <circle cx="38" cy="56" r="4.5" fill="currentColor" opacity=".28"/>
-          <circle cx="62" cy="56" r="4.5" fill="currentColor" opacity=".55"/>
-          <circle cx="86" cy="56" r="4.5" fill="currentColor" opacity=".28"/>
-          <circle cx="110" cy="56" r="4.5" fill="currentColor" opacity=".55"/>
-          <path d="M16 46 Q38 32 58 45" fill="none" stroke="#c9a84c" stroke-width="1.2" opacity=".75"/>
-          <polygon points="60,47 54,44 58,40" fill="#c9a84c" opacity=".75"/>
-          <path d="M66 45 Q86 32 106 45" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4" stroke-dasharray="3 3"/>
-          <polygon points="108,47 102,44 106,40" fill="currentColor" opacity=".4"/>
-        </svg>
-        <span class="hp-name">Ask someone</span>
-        <p>Put the question to one person. They answer, then draw the next card and choose who answers that one. Nobody knows who's next.</p>
-      </div>
-
-      <div class="hp-tile">
-        <svg viewBox="0 0 120 70" role="img" aria-label="The deck moves along a row of people; each person draws and answers their own card.">
-          <rect x="8" y="10" width="16" height="22" rx="2" fill="rgba(201,168,76,.14)" stroke="#c9a84c" stroke-width="1.2"/>
-          <rect x="52" y="10" width="16" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".35" stroke-dasharray="3 3"/>
-          <rect x="96" y="10" width="16" height="22" rx="2" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".35" stroke-dasharray="3 3"/>
-          <line x1="28" y1="21" x2="46" y2="21" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
-          <polygon points="48,21 43,18.6 43,23.4" fill="currentColor" opacity=".45"/>
-          <line x1="72" y1="21" x2="90" y2="21" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
-          <polygon points="92,21 87,18.6 87,23.4" fill="currentColor" opacity=".45"/>
-          <circle cx="16" cy="54" r="4.5" fill="currentColor" opacity=".55"/>
-          <circle cx="60" cy="54" r="4.5" fill="currentColor" opacity=".55"/>
-          <circle cx="104" cy="54" r="4.5" fill="currentColor" opacity=".55"/>
-        </svg>
-        <span class="hp-name">Pass the deck</span>
-        <p>Draw, answer it yourself, then hand the deck on. Everyone gets their own question. The quickest one &mdash; it keeps moving.</p>
-      </div>
-
-      <div class="hp-tile">
-        <svg viewBox="0 0 120 70" role="img" aria-label="Two people either side of one card; both answer it.">
-          <circle cx="16" cy="35" r="5.5" fill="currentColor" opacity=".55"/>
-          <circle cx="104" cy="35" r="5.5" fill="currentColor" opacity=".55"/>
-          <rect x="52" y="24" width="16" height="22" rx="2" fill="rgba(201,168,76,.14)" stroke="#c9a84c" stroke-width="1.2"/>
-          <line x1="46" y1="35" x2="30" y2="35" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/>
-          <polygon points="28,35 33,32.6 33,37.4" fill="#c9a84c" opacity=".7"/>
-          <line x1="74" y1="35" x2="90" y2="35" stroke="#c9a84c" stroke-width="1.2" opacity=".7"/>
-          <polygon points="92,35 87,32.6 87,37.4" fill="#c9a84c" opacity=".7"/>
-        </svg>
-        <span class="hp-name">Both of you</span>
-        <p>For two: take turns drawing, and you both answer every card. The second answer is usually the honest one.</p>
-      </div>
-
-      <div class="hp-tile">
-        <svg viewBox="0 0 120 70" role="img" aria-label="Three cards offered; the middle one is taken and the other two are discarded.">
-          <rect x="8" y="24" width="24" height="32" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".22"/>
-          <rect x="88" y="24" width="24" height="32" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".22"/>
-          <rect x="46" y="12" width="28" height="38" rx="2.5" fill="rgba(201,168,76,.16)" stroke="#c9a84c" stroke-width="1.3"/>
-          <line x1="12" y1="60" x2="28" y2="60" stroke="currentColor" stroke-width="1" opacity=".22"/>
-          <line x1="92" y1="60" x2="108" y2="60" stroke="currentColor" stroke-width="1" opacity=".22"/>
-          <circle cx="60" cy="58" r="2.4" fill="#c9a84c" opacity=".8"/>
-        </svg>
-        <span class="hp-name">Choose your card</span>
-        <p>Switch on <span class="ui">Draw three</span> and every draw offers three questions &mdash; take one, and the other two are gone for good.</p>
-      </div>
-
-      <div class="hp-tile">
-        <svg viewBox="0 0 120 70" role="img" aria-label="One person, one card, no audience.">
-          <circle cx="42" cy="35" r="5.5" fill="currentColor" opacity=".55"/>
-          <rect x="62" y="24" width="16" height="22" rx="2" fill="rgba(201,168,76,.14)" stroke="#c9a84c" stroke-width="1.2"/>
-          <text x="90" y="26" text-anchor="middle" font-family="'Jost',sans-serif" font-size="13" fill="#c9a84c" opacity=".8">&#9733;</text>
-        </svg>
-        <span class="hp-name">On your own</span>
-        <p>Solo, five cards, no audience. Answer out loud or write them down, and star the ones that don't leave you alone.</p>
-      </div>
-
-    </div>
-    <p class="hp-note">There are more ways than these &mdash; invent your own. The deck doesn't mind, as long as everyone is playing the same one.</p>
-
-    <p class="hp-close">No winners, no right answers &mdash; the deck only holds the door open.<br>Whoever walks through first sets the depth for everyone.</p>
-  </div>
-</div>
-
-<!-- FULLSCREEN OVERLAY -->
-<div class="party-overlay" id="partyOverlay">
-  <div class="party-card">
-    <div class="party-c-accent" id="party-accent"></div>
-    <div class="party-frame" aria-hidden="true"><i></i><i></i><i></i><i></i><b class="wc-mark">?</b></div>
-
-    <div class="party-top party-chrome">
-      <button class="party-twist" id="partyBtnTwist" type="button" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt"><rect x="4" y="4" width="16" height="16"/><path d="M12 2 22 12 12 22 2 12z"/></svg>
-        <span class="row-lbl tt-label">Twist</span>
-      </button>
-      <span class="party-count-wrap"><i class="pc-rule"></i><span class="party-count" id="party-count"></span><i class="pc-rule pc-rule--r"></i><button class="party-star" id="partyStar" aria-label="Star">&#9733;</button></span>
-      <button class="party-pick" id="partyPick" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt"><rect x="2" y="7" width="5.5" height="13"/><rect x="9.2" y="4" width="5.5" height="16"/><rect x="16.5" y="7" width="5.5" height="13"/></svg><span class="row-lbl">Three</span></button>
-    </div>
-
-    <div class="party-zone-prev" id="party-zone-prev"></div>
-    <div class="party-zone-next" id="party-zone-next"></div>
-
-    <div class="party-inner">
-      <div class="party-level" id="party-level"></div>
-      <div class="party-question" id="party-question">Tap to begin.</div>
-      <i class="twist-div" aria-hidden="true"></i>
-      <div class="party-number" id="party-number"></div><!-- Twist text only -->
-    </div>
-
-    <div class="party-bottom party-chrome">
-      <div class="party-end-hint" id="partyEndHint" aria-hidden="true"></div>
-      <button class="party-prev-btn" id="partyPrevBtn" aria-label="Previous">&#8592;</button>
-      <button class="party-exit" id="partyExit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" stroke-linecap="butt" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><rect x="8" y="8" width="8" height="8"/></svg><span class="row-lbl">Close</span></button>
-      <button class="party-next-btn" id="partyNext" aria-label="Next">&#8594;</button>
-    </div>
-
-    <div class="card-picker party-picker" id="partyPicker">
-      <div class="picker-options" id="partyPickerOptions"></div>
-    </div>
-  </div>
-
-  <!-- Phone only (see styles.css's "FULLSCREEN — PHONE" block): a manual
-       mirror of device orientation, for anyone whose phone is orientation-
-       locked and can't just turn it. Reports the live state as much as it
-       sets it — see ui.js's setPartyOrientation(). -->
-  <div class="party-orient" id="partyOrient" data-land="0">
-    <button type="button" class="party-orient-btn" id="partyOrientBtn" aria-label="Turn the screen sideways" aria-pressed="false"><i class="ln"></i><span class="tx"><span data-s="p">Sideways</span><span data-s="l">Upright</span></span><i class="ln"></i></button>
-  </div>
-</div>
-
-<script src="questions.js?v=20261212b"></script>
-<script src="categories.js?v=20261212b"></script>
-<script src="config.js?v=20261212b"></script>
-<script src="gilt.js?v=20261212b"></script>
-<script src="state.js?v=20261212b"></script>
-<script src="deck.js?v=20261212b"></script>
-<script src="backs.js?v=20261212b"></script>
-<script src="card.js?v=20261212b"></script>
-<script src="library.js?v=20261212b"></script>
-<script src="session.js?v=20261212b"></script>
-<script src="selection.js?v=20261212b"></script>
-<script src="presentation.js?v=20261212b"></script>
-<script src="ui.js?v=20261212b"></script>
+<script src="questions.js?v=20261224a"></script>
+<script src="categories.js?v=20261224a"></script>
+<script src="config.js?v=20261224a"></script>
+<script src="frame.js?v=20261224a"></script>
+<script src="state.js?v=20261224a"></script>
+<script src="deck.js?v=20261224a"></script>
+<script src="card.js?v=20261224a"></script>
+<script src="library.js?v=20261224a"></script>
+<script src="session.js?v=20261224a"></script>
+<script src="selection.js?v=20261224a"></script>
+<script src="files.js?v=20261224a"></script>
+<script src="motion.js?v=20261224a"></script>
+<script src="screen.js?v=20261224a"></script>
+<script src="spotlight.js?v=20261224a"></script>
+<script src="sheet.js?v=20261224a"></script>
+<script src="deck-sheet.js?v=20261224a"></script>
+<script src="menu-sheet.js?v=20261224a"></script>
+<script src="ui.js?v=20261224a"></script>
 <script>
 // Installable + offline (see sw.js). Only on http(s): the downloaded single-file
 // copies open from file:// and skip this.
@@ -584,45 +100,30 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 // A new version is picked up while the app stays open. On open and whenever the
 // app comes back to the front (online only, at most once a minute) the page is
 // fetched fresh and its ?v= stamp compared with the running one. A newer version
-// is put in while nobody is looking: when the app goes to the background between
-// hands (start screen, Intermezzo, hand list, nothing else open), or at the moment
-// it opens or comes back to the front between hands. The player lands on the same
-// screen. Never as a hand ends (the reload would cut through the Intermezzo
-// drawing itself), never mid-hand, never offline, never twice for the same
-// version, and never without sessionStorage (it holds the loop guard).
+// is put in while nobody is looking: when the app goes to the background on the
+// start screen with nothing open, or at the moment it comes back to the front there. Never mid-hand, never offline, never
+// twice for the same version, and never without sessionStorage (it holds the
+// loop guard).
 const updateStore = (() => {
   try { sessionStorage.setItem('bu-probe', '1'); sessionStorage.removeItem('bu-probe'); return sessionStorage; } catch { return null; }
 })();
 if (updateStore && /^https?:$/.test(location.protocol)) {
   const CHECK_EVERY_MS = 60000;
   const RELOADED_KEY = 'bu-reloaded-for';
-  const SIDE_KEY = 'bu-reload-side';
   const THREE_KEY = 'bu-reload-three';   // Three is not part of the saved session; only this reload carries it
   const stampOf = text => text.match(/styles\.css\?v=([\w.-]+)/)?.[1];
   const running = stampOf(document.querySelector('link[href^="styles.css"]')?.href ?? '');
-  const somethingOpen = () => document.querySelector('.drawer.open, .sub-drawer.open, .cat-area.sheet-open')
-    || document.activeElement?.matches('input, textarea, select, [contenteditable]');
-  const betweenHands = () => !somethingOpen()
-    && (state.handSide !== null || (state.currentIndex < 0 && !state.pickerOpen && !state.partyMode));
+  const betweenHands = () => tableView().kind === 'start' && !sheetOpen() && !spotVisible();
   let pending = null;
   let lastCheck = 0;
 
-  // The hand has ended: the app comes back on the Intermezzo or the list it was on.
-  const side = updateStore.getItem(SIDE_KEY);
-  updateStore.removeItem(SIDE_KEY);
   const threeWasOn = updateStore.getItem(THREE_KEY) === '1';
   updateStore.removeItem(THREE_KEY);
-  if (side && state.visibleDeck.length && state.currentIndex === state.visibleDeck.length - 1) {
-    state.currentIndex = state.visibleDeck.length;
-    showHandSummary();
-    if (side === 'list') flipHandList();
-  }
-  if (threeWasOn) setPickMode(true);
+  if (threeWasOn) setThree(true);
 
   const reloadIfBetweenHands = () => {
     if (!pending || !navigator.onLine || !betweenHands()) return;
     updateStore.setItem(RELOADED_KEY, pending);
-    if (state.handSide) updateStore.setItem(SIDE_KEY, state.handSide);
     if (pickMode) updateStore.setItem(THREE_KEY, '1');
     location.reload();
   };

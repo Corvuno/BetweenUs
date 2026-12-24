@@ -17,12 +17,12 @@ pull requests (`.github/workflows/checks.yml`).
 Running by hand what GitHub runs anyway is only waste, so a build runs what its change can reach
 and a small smoke run, and GitHub does the rest.
 
-GitHub runs the full browser suite (about 100 checks, 15 minutes) and the type check + lint on
+GitHub runs the full browser suite (about 80 checks, a few minutes) and the type check + lint on
 every push to main. A build never runs those by hand. Locally it runs only:
 
-- **The smoke run:** `node tests/run.mjs --smoke` (7 core checks, about 10 seconds: load, draw,
-  advance, menu, Spotlight, end of hand, no page errors).
-- **The checks for its own addition:** a new or changed check in `tests/run.mjs` is run with
+- **The smoke run:** `node tests/run.mjs --smoke` (5 core checks, a few seconds: load, draw,
+  a whole hand, the menu, Spotlight, no page errors).
+- **The checks for its own addition:** a new or changed check in `tests/checks/` is run with
   `node tests/run.mjs --smoke --only=word` (a word from its name). A new check for a bug fix is
   also run once against the old code, to show it fails there.
 - **Looks only** (font, colour, spacing, a line): the smoke run and before/after screenshots.
@@ -33,7 +33,7 @@ every push to main. A build never runs those by hand. Locally it runs only:
 The push lock below still runs the type check + lint by itself on every push to main (about 10
 seconds, nobody has to start it): faults it finds never reach the live site.
 
-**After landing:** `main` is live on the website at once, and GitHub's run takes about 15
+**After landing:** `main` is live on the website at once, and GitHub's run takes a few
 minutes. **Small changes don't wait**: a commit labelled `Change: small`, or one with no app change
 (docs, notes, tests), lands and reports straight away. **Every session starts with GitHub's last
 result on main** (`.claude/hooks/keeper-main-checks.sh`, run by the SessionStart hook, prints it):
@@ -51,9 +51,6 @@ so editing a file does not make old findings look new). New and changed code mus
 
 When old findings are cleaned up, `npm run check:baseline` rewrites the list smaller; the check
 prints a hint when it notices fixed ones. Never run it to hide a new finding.
-
-Known false positive in the baseline: names a file publishes with `window.x = x` inside a
-wrapper (e.g. `giltRail`) show up as "Cannot find name" in the files that use them.
 
 ## Limits (honest notes)
 

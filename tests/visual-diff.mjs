@@ -127,44 +127,24 @@ async function steadyShot(page) {
 // A second press within half a second of a draw is ignored (NEXT_GUARD_MS in deck.js): the steps wait it out.
 const NEXT_PAUSE_MS = 600;
 const waitCard = (page, n) => page.waitForFunction(i => state.currentIndex + 1 === i, n, { timeout: 5000 });
-async function drawFirst(page) { await page.locator('#btn-next').click(); await waitCard(page, 1); }
-// A hand of 5 with nothing seen and Three off, the way run.mjs sets up a fresh hand.
-async function smallHand(page) {
-  await page.evaluate(() => {
-    closePicker(); state.pickOptions = null; setTwist(false);
-    state.randomMode = 'arc'; state.cardLimit = 5; syncLimitButtons();
-    state.sessionLog = []; state.seenFrom = 0; state.skippedSeen.clear(); state.sitOut = {};
-    renderLog(); initDeck(); renderShell();
-  });
-  await page.waitForTimeout(250);
-}
+async function drawFirst(page) { await page.locator('#btnNext').click(); await waitCard(page, 1); }
+// A hand of 5 with nothing seen, Three and Twist off.
+const smallHand = page => page.evaluate(() => {
+  setTwist(false);
+  pickMode = false;
+  Object.assign(state, { randomMode: 'arc', cardLimit: 5, sessionLog: [], seenFrom: 0, sitOut: {} });
+  initDeck();
+});
+const sheetOpens = page => page.waitForFunction(() => sheetOpen(), null, { timeout: 3000 });
 
-// Each moment leaves the page in the state to photograph. Selectors and steps are the ones run.mjs uses.
+// Each moment leaves the page in the state to photograph.
 const MOMENTS = [
   { name: 'the start card before the first draw', run: async () => {} },
-  { name: 'a card in a hand', run: async page => { await smallHand(page); await drawFirst(page); await page.waitForTimeout(NEXT_PAUSE_MS); await page.locator('#btn-next').click(); await waitCard(page, 2); } },
-  { name: 'The Deck sheet open', run: async page => {
-    await page.locator('#tokCats').click({ force: true });
-    await page.waitForFunction(() => document.getElementById('cat-area').classList.contains('sheet-open'), null, { timeout: 3000 });
-  } },
-  { name: 'the menu open', run: async page => {
-    await page.locator('#btn-menu').click();
-    await page.waitForFunction(() => document.querySelector('#menuDrawer.open, #menuSideDrawer.open') !== null, null, { timeout: 3000 });
-  } },
-  { name: 'Spotlight open', run: async page => {
-    await drawFirst(page);
-    await page.locator('#btnParty').click();
-    await page.waitForFunction(() => document.getElementById('partyOverlay').classList.contains('open'), null, { timeout: 3000 });
-  } },
-  { name: 'the end of a hand', run: async page => {
-    await smallHand(page);
-    for (let i = 0; i < 20 && !(await page.evaluate(() => state.currentIndex >= state.visibleDeck.length)); i++) {
-      await page.locator('#card').click();
-      await page.waitForTimeout(NEXT_PAUSE_MS);
-    }
-    await page.waitForFunction(() => state.handSide === 'intermezzo', null, { timeout: 8000 });
-    await page.waitForTimeout(1000);
-  } },
+  { name: 'a card in a hand', run: async page => { await smallHand(page); await drawFirst(page); await page.waitForTimeout(NEXT_PAUSE_MS); await page.locator('#btnNext').click(); await waitCard(page, 2); } },
+  { name: 'three questions to choose from', run: async page => { await smallHand(page); await page.evaluate(() => { pickMode = true; nextCard(); }); } },
+  { name: 'The Deck open', run: async page => { await page.locator('#btnDeck').click(); await sheetOpens(page); } },
+  { name: 'the menu open', run: async page => { await page.locator('#btnMenu').click(); await sheetOpens(page); } },
+  { name: 'Spotlight open', run: async page => { await drawFirst(page); await page.evaluate(() => openSpotlight()); } },
 ].filter(m => !ONLY || m.name.toLowerCase().includes(ONLY));
 
 // ── comparison, inside a browser page ──────────────────────────────────────────────────────────────────────

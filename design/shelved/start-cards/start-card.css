@@ -1,0 +1,298 @@
+/* The start card's rules, copied out of styles.css, with the frame and the logo's movement. */
+/* Colour changes in the chrome ease (~.6s), never snap (DESIGN-SYSTEM.md). Gradients and
+   color-mix() can only ease when built from registered custom properties, so these are registered:
+   --im-color (the pause colour, set on <body>), the rails' three stops, the gold button's two. */
+@property --im-color{syntax:'<color>';inherits:true;initial-value:#c9a84c;}
+@property --rail-d{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --rail-m{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --rail-l{syntax:'<color>';inherits:true;initial-value:transparent;}
+@property --bd-a{syntax:'<color>';inherits:false;initial-value:#c9a84c;}
+@property --bd-b{syntax:'<color>';inherits:false;initial-value:#a07830;}
+:root{
+  --bg:#0e0c0a;--surface:#161310;--card-bg:#1a1612;
+  --gold:#c9a84c;--gold-l:#e8c97a;--cream:#f0e8d8;
+  --petrol:#2a7a78;--amethyst:#7a4a9e;   /* the card backs' colours (start card, Intermezzo) */
+  --muted:#7a6e60;   /* the empty star and the disabled state only */
+  /* The text set (DESIGN-SYSTEM.md "Text"): every piece of text takes its size, spacing and colour from these names. */
+  --fs-1:.75rem;--fs-2:.8rem;--fs-3:.9rem;--fs-4:.95rem;--fs-5:1.0125rem;--fs-6:1.15rem;--fs-7:1.3rem;   /* 12, 12.8, 14.4, 15.2, 16.2, 18.4, 20.8px */
+  --track-1:.09em;--track-2:.16em;--track-3:.24em;--track-text:.03em;   /* capitals: three spacings; small words: one */
+  --sand:#d2c9b8;--stone:#b5a892;--muted-l:#9c8f7e;--text-helper:#8c8071;   /* with --cream: five creams and browns, light to dark */
+  --celadon-dim:#819689;   /* the dim line under a tappable row; --celadon is the tappable word */
+  --ad-red:#7a1620;--dim:rgba(201,168,76,0.12);--border:rgba(201,168,76,0.22);
+  --border-strong:rgba(201,168,76,0.38);--title-stroke:.017em;--frame-line:80%;--frame-rest:38%;   /* how much of its colour the frame's inner line keeps at the end of a hand */
+  /* motion: strong ease-out for things entering or responding (starts fast, settles soft); --ease-sheet is the
+     fast-start, soft-settle curve of drawers and sheets sliding in */
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-sheet:cubic-bezier(.32,.72,0,1);
+  /* the card's own larger moves (the closing into Intermezzo): slow start, long soft settle */
+  --ease-move:cubic-bezier(.45,0,.25,1);
+  /* the drawn card's own deck-identity marking (corners/border, After Dark's
+     also a wash + watermark) — separate from --ad-red above, which the
+     existing mode-toggle button already owns; kept apart so this doesn't
+     change that button's colour. */
+  --mark-afterdark:#c1272d;
+
+  /* design-system tokens (see DESIGN-SYSTEM.md)
+     --dim / --border / --border-strong are the 3-tier line system, gold only:
+     every hairline, card edge and divider reads off one of the three.
+     --stone is the one resting colour for every plain text-button (Three,
+     Full Screen, Twist, Change, Save, After Dark, All/None, Explore
+     categories…); they go to --gold on hover/active. */
+  --metal:linear-gradient(in oklab 90deg,transparent 0%,#7d6426 8%,#c9a84c 30%,#f1dc9c 50%,#c9a84c 70%,#7d6426 92%,transparent 100%);   /* the metal line: the top of The Deck and the menu, the menu's divider */
+  /* the bottom of the screen (see DESIGN-SYSTEM.md "Frame colours"):
+     copper = the deck's own frame, celadon = the play-style row,
+     --preset = the active preset's colour (set from renderShell). */
+  --copper:#C67B28;--celadon:#A9C7B6;--celadon-bright:#eef7f1;
+  --gold-btn-h:34px;   /* the gold button's height: Next card under the card and Draw Cards in The Deck */
+  --preset:var(--gold);
+  --preset-deep:var(--preset); /* a shade deeper, for filled areas (start-card diamond + rule); set in renderShell */
+}
+/* ── CARD ── */
+.card-wrap{width:100%;opacity:0;transform:translateY(10px);transition:opacity .38s .05s var(--ease-out),transform .38s .05s var(--ease-out);}
+.card-wrap.in{opacity:1;transform:none;}
+/* .card itself is the ratio'd box (in normal flow, no inset:0), so
+   aspect-ratio acts as a *default* height that a flex column grows past when a
+   long question + Twist text needs more room; .card-area, an unstyled wrapper,
+   just follows along. */
+.card-area{width:100%;position:relative;--u:1px;}   /* the card's unit: 1px on a tablet, 1.3px from 1024px (the old corner-bracket steps, 20px and 26px), 1/376 of the card's width on a phone (the phone block after the .hd-list rules) */
+.card{
+  position:relative;width:100%;aspect-ratio:12/7;background:var(--card-bg);border:1px solid var(--border);
+  box-shadow:0 4px 32px rgba(0,0,0,.44),0 1px 4px rgba(0,0,0,.3);
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  -webkit-touch-callout:none;touch-action:manipulation;
+}
+.card:active{transform:scale(.997);}
+.card{--bracket-inset:calc(20 * var(--u));--text-gap:8px;}   /* the question's side padding = bracket inset + gap (28px on a 412px phone; phones scale it with the card, see the phone block after the .hd-list rules): it uses the width between the corner lines, with a margin (owner, 2026-11-05) */
+/* The card face (#159, design/card-face.md): a double hairline frame with a stepped square at each corner, and the category's name standing
+   free at the top between two pairs of fading stripes. Sizes are numbers of --u; the computer re-sets them in cqw. */
+.card{
+  --frame-o:calc(9 * var(--u));--frame-i:calc(13 * var(--u));--frame-e:calc(3.5 * var(--u));   /* outer and inner line from the sides and the bottom; how far a corner square sticks out past them */
+  --frame-o-top:calc(12 * var(--u));--frame-i-top:calc(16 * var(--u));   /* the top edge keeps more room, for the name's line */
+  --name-size:.9rem;   /* the old label sizes (.8, .95, 1, 1.05, 1.1rem) grown by an eighth, as the phone's 16 became 18 */
+  --body-top:calc(47 * var(--u));--body-bottom:calc(24 * var(--u));
+}
+.card-frame{position:absolute;inset:0;z-index:6;pointer-events:none;--frame-ground:var(--card-bg);}   /* above the card back (z 5): the back wears the same frame, so it stays put through the first draw and the end of a hand */
+/* one frame for the card and for Spotlight (.party-frame): each sets the --frame-* sizes and the ground its corner squares cover */
+.card-frame::before,.card-frame::after,.party-frame::before,.party-frame::after{content:'';position:absolute;border:1px solid var(--border-strong);}
+.card-frame::before,.party-frame::before{inset:var(--frame-o-top) var(--frame-o) var(--frame-o);}
+.card-frame::after,.party-frame::after{inset:var(--frame-i-top) var(--frame-i) var(--frame-i);border-color:color-mix(in srgb,var(--cat,var(--gold)) var(--frame-line),transparent);transition:border-color .5s ease;}   /* the category's colour, set by card.js applyCardMark; gold on a Wildcard */
+.card.mark-full .card-frame::after,.party-frame.mark-full::after{border-color:color-mix(in srgb,var(--mark) var(--frame-line),transparent);}
+/* the end of a hand (the Intermezzo and the list, on the card and in Spotlight): the coloured line steps back */
+body.showing-hand-summary :is(.card-frame,.party-frame)::after{border-color:color-mix(in srgb,color-mix(in srgb,var(--cat,var(--gold)) var(--frame-line),transparent) var(--frame-rest),transparent);}
+body.showing-hand-summary :is(.card.mark-full .card-frame,.party-frame.mark-full)::after{border-color:color-mix(in srgb,color-mix(in srgb,var(--mark) var(--frame-line),transparent) var(--frame-rest),transparent);}
+.card-frame i,.party-frame i{position:absolute;z-index:1;width:calc(var(--frame-i) - var(--frame-o) + 2 * var(--frame-e));   /* a square: the top and the sides differ by the same amount */
+  aspect-ratio:1;border:1px solid var(--border-strong);background:var(--frame-ground);}
+:is(.card-frame,.party-frame) i:nth-of-type(1){top:calc(var(--frame-o-top) - var(--frame-e));left:calc(var(--frame-o) - var(--frame-e));}
+:is(.card-frame,.party-frame) i:nth-of-type(2){top:calc(var(--frame-o-top) - var(--frame-e));right:calc(var(--frame-o) - var(--frame-e));}
+:is(.card-frame,.party-frame) i:nth-of-type(3){bottom:calc(var(--frame-o) - var(--frame-e));left:calc(var(--frame-o) - var(--frame-e));}
+:is(.card-frame,.party-frame) i:nth-of-type(4){bottom:calc(var(--frame-o) - var(--frame-e));right:calc(var(--frame-o) - var(--frame-e));}
+/* Deck-identity marking, set via --mark and a class from card.js:
+   .mark-full  — After Dark cards: frame line + border tint + radial wash + watermark
+   .mark-border — Colbert / The 36: border tint only, no wash/watermark (their frame line is the category colour like any other) */
+.card.mark-full,.card.mark-border{
+  border-color:color-mix(in srgb, var(--mark) 40%, transparent);
+}
+.card.mark-full{
+  background:
+    radial-gradient(120% 100% at 50% 100%, color-mix(in srgb, var(--mark) 9%, transparent), transparent 62%),
+    var(--card-bg);
+}
+.card-ad-mark{
+  display:none;
+  position:absolute;inset:0;z-index:0;
+  align-items:center;justify-content:center;
+  font-size:9rem;color:var(--mark);opacity:.055;
+  line-height:1;pointer-events:none;
+}
+.card.mark-full .card-ad-mark{display:flex;}
+.wc-mark{display:none;position:absolute;inset:0;z-index:0;align-items:center;justify-content:center;
+  font:italic 400 9rem/1 'Bodoni Moda','Cormorant Garamond',serif;color:var(--gold);opacity:.1;pointer-events:none;}
+/* Wildcard (#76): the card stays dark; its title is lettered like Intermezzo and set in light gold, a second
+   hairline frame sits inside the first (the card face's own frame on the main card), and a faint "?" stands behind the text. Same on Spotlight (the
+   mark class sits on .party-frame there). Its rail is plain gold: levelColor's fallback. */
+.card.mark-wildcard{border-color:var(--border-strong);}
+.card.mark-wildcard .wc-mark,.party-frame.mark-wildcard .wc-mark{display:flex;}
+.card.mark-wildcard .card-level,.party-card:has(.mark-wildcard) .party-level{
+  font-family:'Federo','Jost',sans-serif;font-weight:400;letter-spacing:.32em;color:var(--gold-l);}
+.card.mark-wildcard .card-level{font-size:calc(var(--name-size) * 17 / 18);}
+.party-frame.mark-wildcard .wc-mark{font-size:min(55vh,48vw);opacity:.08;}
+.party-card:has(.mark-wildcard) .party-level{font-size:19px;}
+@media (min-width:768px){.card.mark-wildcard .wc-mark{font-size:24rem;opacity:.08;}}
+.c-accent{
+  position:absolute;top:0;left:0;right:0;height:3px;z-index:3;opacity:.85;
+  background:linear-gradient(in oklab 100deg,var(--rail-d) 0%,var(--rail-m) 34%,var(--rail-l) 50%,var(--rail-m) 66%,var(--rail-d) 100%);
+  transition:--rail-d .6s ease,--rail-m .6s ease,--rail-l .6s ease;
+  -webkit-mask:linear-gradient(to right,transparent 0%,black 14% 86%,transparent 100%);
+  mask:linear-gradient(to right,transparent 0%,black 14% 86%,transparent 100%);
+}
+/* the swap's flare (card.js playSwapOut): the rail's own light stop (gilt `light`, lightened 45% toward white as in the chosen preview) over its centre, so it follows the phone rail's and the PC top line's
+   height and ends; it reads the rail's colour through the inheriting --rail-l */
+.c-lift{position:absolute;inset:0;opacity:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,color-mix(in oklab,var(--rail-l) 45%,#fff) 50%,transparent);}
+.accent-bloom{animation:accentReveal 1s ease forwards;}
+@keyframes accentReveal{0%{opacity:0;transform:scaleX(.2);}55%{opacity:.65;transform:scaleX(1);}100%{opacity:.85;}}
+.card-id{   /* dev build only (SHOW_CARD_ID): the card's place and question number, empty everywhere else */
+  position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:1;white-space:nowrap;pointer-events:none;
+  font-family:'Federo','Jost',sans-serif;font-size:var(--fs-2);letter-spacing:var(--track-text);color:var(--text-helper);}
+.card-id:empty,.card.is-start .card-id,.card.is-hand-list .card-id,.card:has(.end-msg) .card-id{display:none;}
+.card-star{
+  position:absolute;top:calc(14 * var(--u));right:calc(12 * var(--u));z-index:4;
+  background:none;border:none;cursor:pointer;font-size:.9rem;color:var(--muted);padding:10px;transition:color .2s;
+}
+@media (hover:hover) and (pointer:fine){.card-star:hover{color:var(--gold);}}.card-star.active{color:var(--gold);}
+
+/* ── START CARD ── the back of the card, shown before the first draw
+   (card.js setStartBack toggles .is-start on #card).
+   Owner's round-8 backs (#175): gold streams in petrol on the start card, two great circles in amethyst on the
+   Intermezzo, each drawn as one SVG that fills the frame's inner line, stretched, its lines keeping their weight.
+   The window is the shape the drawing leaves; the plate sits in it. Sizes scale off the card's height (cqh).
+   Decorative only — clicks pass through. */
+.card-back{
+  position:absolute;inset:0;z-index:5;overflow:hidden;
+  container-type:size;background:var(--card-bg);color:var(--gold);pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;
+}
+/* dissolves in and out (opacity), so the first draw doesn't cut from the back to the face */
+.card.is-start .card-back{opacity:1;visibility:visible;transition:opacity .45s ease;}
+.card.is-start .card-body-inner,.card.is-start .card-star{visibility:hidden;}
+/* first draw: the start back is an exit that must be gone before the question shows (card.js swaps at 775ms,
+   the dissolve starts at 150ms), or old and new smudge together */
+.card.drawing-in .card-back{transition:opacity .55s ease-in,visibility 0s linear .55s;}
+@media (prefers-reduced-motion:reduce){.card.drawing-in .card-back{transition:opacity .1s ease-in,visibility 0s linear .1s;}}
+/* The drawings fill the frame's inner line. The start card shows one of seven from backs.js (picked per page load), the
+   Intermezzo the amethyst circles or one of two from backs.js (.cb-ornament, picked per hand end); each has a lighter
+   drawing for a phone and a denser one from 400px of card height. */
+.cb-art{position:absolute;inset:var(--frame-i-top) var(--frame-i) var(--frame-i);display:none;}
+.card.is-start:not(.is-intermezzo) .cb-streams,.card.is-start.is-intermezzo:not(.im-ornament) .cb-circles,.card.is-start.is-intermezzo.im-ornament .cb-ornament{display:block;}
+.cb-edge,.cb-fill{position:absolute;inset:0;display:block;}
+.cb-art svg{display:block;width:100%;height:100%;}   /* the drawing fills its field, stretched (preserveAspectRatio none) */
+.cb-art .cb-dk{display:none;}
+@container (min-height:400px){.cb-art .cb-ph{display:none;}.cb-art .cb-dk{display:block;}}
+/* Arrival of the start back: its lines (.d, ordered by --i, outer first) draw in from the frame toward the door,
+   then its areas (.a) fade in. It restarts each time the back is shown. The Intermezzo's drawings stay still: they
+   come in with the closing ring. */
+@keyframes backDraw{to{stroke-dashoffset:0;}}
+@keyframes backFade{to{opacity:1;}}
+@media (prefers-reduced-motion:no-preference){
+  .cb-streams .d{stroke-dasharray:1;stroke-dashoffset:1;animation:backDraw 1.3s calc((10 - var(--i)) * 60ms + .1s) var(--ease-out) forwards;}
+  .cb-streams .a{opacity:0;animation:backFade .8s calc(.8s + (10 - var(--i)) * 30ms) var(--ease-out) forwards;}
+  /* a start back that comes back while the deck sheet is still open waits with the logo (card.js logo-wait) */
+  .card.logo-wait .cb-streams :is(.d,.a){animation-play-state:paused;}
+}
+.cb-plate{
+  --d:58cqh;
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--d)*.05);
+}
+.cb-mark{display:block;width:calc(var(--d)*.45);height:auto;overflow:visible;color:var(--gold);}
+.cb-rule{width:calc(var(--d)*.5);height:2px;background:linear-gradient(90deg,transparent,var(--preset-deep),transparent);}
+.cb-mark path[fill]{fill:var(--preset-deep);}
+.cb-text{
+  font-family:'Bodoni Moda','Cormorant Garamond',serif;font-style:italic;font-weight:400;font-size-adjust:0.36;
+  font-size:calc(var(--d)*.135);line-height:1.25;text-align:center;color:var(--cream);
+  white-space:nowrap;
+}
+.card-body-inner{position:relative;z-index:1;flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:var(--body-top) calc(var(--bracket-inset) + var(--text-gap)) var(--body-bottom);}
+.card-level{
+  position:absolute;top:calc(27 * var(--u));left:calc(46 * var(--u));right:calc(46 * var(--u));display:flex;align-items:center;gap:calc(11 * var(--u));   /* centred by the flex row, so the swap can still lift it with a transform */
+  font-family:'Jost',sans-serif;font-size:var(--name-size);font-weight:600;letter-spacing:.26em;line-height:1;text-transform:uppercase;white-space:nowrap;
+  opacity:0;transition:color .5s ease,opacity .35s ease;}
+/* the two pairs of hairline stripes either side of the name, in the name's own colour, fading outward .
+   Drawn as borders, like the frame's lines, and at the frame line's strength, so every coloured line on the card is equally sharp and strong.
+   The mask's upper half fades the long stripe outward; its lower half keeps the inner 58% of the short one. */
+.card-level::before,.card-level::after{content:'';flex:1;height:calc(7 * var(--u));
+  border:solid color-mix(in srgb,currentColor var(--frame-line),transparent);border-width:1px 0;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:100% 50%;mask-size:100% 50%;-webkit-mask-position:0 0,0 100%;mask-position:0 0,0 100%;}
+.card-level::before{--stripes:linear-gradient(to right,transparent,#000 50%),linear-gradient(to right,transparent 42%,rgba(0,0,0,.84) 42%,#000 50%);-webkit-mask-image:var(--stripes);mask-image:var(--stripes);}
+.card-level::after{margin-left:-.26em;--stripes:linear-gradient(to left,transparent,#000 50%),linear-gradient(to left,transparent 42%,rgba(0,0,0,.84) 42%,#000 50%);-webkit-mask-image:var(--stripes);mask-image:var(--stripes);}   /* the last letter's trailing space */
+.card-level.in{opacity:.95;}
+/* Phones: the card is a real playing card laid on its side (the owner's reference
+   card, 556×360) and never grows. Text is sized
+   so every normal card fits; anything longer (The 36) scrolls inside the
+   card instead of stretching it. overflow:hidden on .card is what stops
+   aspect-ratio's automatic min-height from growing it past the ratio;
+   "safe center" keeps an overflowing question scrollable from its top.
+   Every phone shows the card exactly as a 412px phone does (owner, 2026-11-05, #112): .card-area is the
+   container and --u is 1px on that reference card (376px wide), so everything on the card is a number of
+   --u: the whole card scales with its width, never with the question's length, and every question breaks
+   into the same lines on every phone. Hairlines (borders, frame lines, the top bar) stay 1px/3px.
+   It sits here, after the hand list and Twist rules, so it wins over their plain sizes. */
+@media (max-width:559px),(orientation:landscape) and (max-height:500px){
+  .card-area{container-type:inline-size;--u:calc(100cqw / 376);}
+  .card{aspect-ratio:556/360;overflow:hidden;--text-gap:calc(8 * var(--u));--name-size:calc(18 * var(--u));}
+  .card-id{top:calc(12 * var(--u));font-size:calc(var(--fs-2) * var(--u));}
+  .card-star{padding:calc(10 * var(--u));font-size:calc(14.4 * var(--u));}
+  .card-ad-mark,.wc-mark{font-size:calc(144 * var(--u));}
+  .card-body-inner{min-height:0;overflow-y:auto;justify-content:safe center;overscroll-behavior:contain;
+    /* the card's 1px border does not scale, so the sides give back (u - 1px): the text area is then exactly 312 * u wide, which keeps the line breaks the same */
+    padding-inline:calc(var(--bracket-inset) + var(--text-gap) + var(--u) - 1px);}
+  .card-question{font-size:calc(26.496 * var(--u));}
+  .card .end-msg{font-size:calc(16 * var(--u));}
+  .card .twist-sentence{padding-inline:calc(48 * var(--u) - var(--bracket-inset) - var(--text-gap) - var(--u) + 1px);}   /* 48u from the card's sides with the body's padding: the line stops short of the frame's corner squares */
+  /* A question longer than the card scrolls inside it (with its Twist). The edge it carries on past fades, as the hand list's
+     edges do, and the fade ends before the frame's inner line, so no letter is ever cut by the frame and a cut line never
+     reads as the question's end. card.js markCardOverflow sets the two classes. */
+  .card-body-inner{--fade-top:0px;--fade-bottom:0px;}
+  .card-body-inner.more-above{--fade-top:calc(var(--frame-i-top) + 30 * var(--u));}
+  .card-body-inner.more-below{--fade-bottom:calc(var(--frame-i) + 30 * var(--u));}
+  .card:not(.is-hand-list) .card-body-inner:is(.more-above,.more-below){
+    -webkit-mask-image:linear-gradient(transparent var(--frame-i-top),#000 var(--fade-top),#000 calc(100% - var(--fade-bottom)),transparent calc(100% - var(--frame-i)));
+    mask-image:linear-gradient(transparent var(--frame-i-top),#000 var(--fade-top),#000 calc(100% - var(--fade-bottom)),transparent calc(100% - var(--frame-i)));}
+  .card .twist-sentence.twist{font-size:calc(var(--fs-4) * var(--u));}
+}
+/* Motion (mockup b3): the card fades to its back, the two arches draw in one after the
+   other, the diamond appears, the flanking hairlines fade in, the diamond keeps breathing.
+   Plays whenever Intermezzo appears (the animation names only apply while it shows). On
+   return from the list (.im-still / .still) the finished mark shows and only breathes. */
+@keyframes imDraw{to{stroke-dashoffset:0;}}
+@keyframes imFade{to{opacity:.9;}}
+@keyframes imBreathe{0%,100%{opacity:.9;}50%{opacity:.45;}}
+/* the bar under the mark echoes the diamond: same timing, half the dip */
+@keyframes imEcho{0%,100%{opacity:.9;}50%{opacity:.675;}}
+:is(.card.is-start.is-intermezzo:not(.im-still),.party-overlay.open .im-wrap:not(.still)) .cb-fermata :is(.a1,.a2){stroke-dasharray:1;stroke-dashoffset:1;animation:imDraw 1.4s calc(var(--lead,0s) + .5s) ease-out forwards;}
+:is(.card.is-start.is-intermezzo:not(.im-still),.party-overlay.open .im-wrap:not(.still)) .cb-fermata .a2{animation-delay:calc(var(--lead,0s) + .8s);}
+:is(.card.is-start.is-intermezzo:not(.im-still),.party-overlay.open .im-wrap:not(.still)) .cb-fermata .dm{opacity:0;animation:imFade .6s calc(var(--lead,0s) + 1.7s) ease-out forwards,imBreathe 3.2s calc(var(--lead,0s) + 2.4s) ease-in-out infinite;}
+:is(.card.is-start.is-intermezzo:not(.im-still),.party-overlay.open .im-wrap:not(.still)) .cb-fermata .fl{opacity:0;animation:imFade .8s calc(var(--lead,0s) + 1.9s) forwards;}
+:is(.card.is-start.is-intermezzo.im-still,.party-overlay.open .im-wrap.still) .cb-fermata .dm{animation:imBreathe 3.2s ease-in-out infinite;}
+:is(.card.is-start.is-intermezzo.im-still,.party-overlay.open .im-wrap.still) .cb-fermata .fl{opacity:.9;}
+/* the start card's logo: draws itself, then its diamond breathes — every time that back appears */
+.card.is-start:not(.is-intermezzo) .cb-mark:not(.cb-fermata) :is(.lg-a,.lg-b,.lg-fl path){stroke-dasharray:1;stroke-dashoffset:1;animation:imDraw 1.4s .5s ease-out forwards;}
+.card.is-start:not(.is-intermezzo) .cb-mark:not(.cb-fermata) .lg-b{animation-delay:.8s;}
+.card.is-start:not(.is-intermezzo) .cb-mark:not(.cb-fermata) .lg-fl path{animation-duration:1s;animation-delay:1.4s;}
+.card.is-start:not(.is-intermezzo) .cb-mark:not(.cb-fermata) .lg-dm{opacity:0;animation:imFade .6s 1.7s ease-out forwards,imBreathe 3.2s 2.4s ease-in-out infinite;}
+/* the bar under the mark appears with the diamond and breathes in step with it (softer): start card, pause card, Spotlight */
+:is(.card.is-start:not(.is-intermezzo),.card.is-start.is-intermezzo:not(.im-still)) .cb-rule,.party-overlay.open .im-wrap:not(.still) .im-rule{opacity:0;animation:imFade .6s calc(var(--lead,0s) + 1.7s) ease-out forwards,imEcho 3.2s calc(var(--lead,0s) + 2.4s) ease-in-out infinite;}
+:is(.card.is-start.is-intermezzo.im-still .cb-rule,.party-overlay.open .im-wrap.still .im-rule){animation:imEcho 3.2s ease-in-out infinite;}
+.card.is-start.logo-wait:not(.is-intermezzo) .cb-rule{animation:none;}
+/* deck sheet still closing: hold the mark undrawn, so the draw-in plays whole once it is gone */
+.card.is-start.logo-wait:not(.is-intermezzo) .cb-mark:not(.cb-fermata) :is(.lg-a,.lg-b,.lg-fl path,.lg-dm){animation:none;}
+/* the card turns over on its side, like a real card: 0.84s, soft perspective, a slight dip in size at
+   the edge. Edge-on at 420ms is the face swap (the JS swaps then, never at another moment); it slows
+   in to the edge and eases out of it. The back is there instantly at the edge (no fade of the drawing).
+   One shared turn: message to Intermezzo and Intermezzo to list use cardTurn, back to Intermezzo
+   turns the other way (cardTurnBack). */
+@keyframes cardTurn{0%{transform:perspective(1600px) rotateY(0) scale(1);animation-timing-function:cubic-bezier(.45,0,.75,.4);}49.9%{transform:perspective(1600px) rotateY(90deg) scale(.94);}50%{transform:perspective(1600px) rotateY(-90deg) scale(.94);animation-timing-function:cubic-bezier(.25,.6,.55,1);}100%{transform:perspective(1600px) rotateY(0) scale(1);}}
+@keyframes cardTurnBack{0%{transform:perspective(1600px) rotateY(0) scale(1);animation-timing-function:cubic-bezier(.45,0,.75,.4);}49.9%{transform:perspective(1600px) rotateY(-90deg) scale(.94);}50%{transform:perspective(1600px) rotateY(90deg) scale(.94);animation-timing-function:cubic-bezier(.25,.6,.55,1);}100%{transform:perspective(1600px) rotateY(0) scale(1);}}
+.card.turning,.party-card.turning{animation:cardTurn .84s linear both;}
+.card.turning-back,.party-card.turning-back{animation:cardTurnBack .84s linear both;}
+.card.turning .card-back,.card.turning-back .card-back{transition:none;}
+@media (prefers-reduced-motion:reduce){
+  .card.turning,.card.turning-back,.party-card.turning,.party-card.turning-back{animation:none;}
+  .cb-fermata :is(.a1,.a2),.cb-mark :is(.lg-a,.lg-b,.lg-fl path){animation:none !important;stroke-dasharray:none !important;stroke-dashoffset:0 !important;}
+  .cb-fermata .dm,.cb-mark .lg-dm{animation:none !important;opacity:.9 !important;}
+  .cb-fermata .fl{animation:none !important;opacity:.9 !important;}
+  .cb-rule,.im-rule{animation:none !important;opacity:.9 !important;}
+}
+/* ── END OF HAND: INTERMEZZO ── (presentation.js; hooks listed there)
+   Side 1: the card's back with the pause mark and INTERMEZZO in the window
+   (#card.is-start.is-intermezzo). Side 2: the hand's list on the card face
+   (#card.is-hand-list). --im-color is the last drawn card's category colour. */
+.cb-fermata,.cb-caption{display:none;}
+.card.is-intermezzo .cb-mark:not(.cb-fermata),.card.is-intermezzo .cb-text{display:none;}
+.card.is-intermezzo .cb-fermata{display:block;width:calc(var(--d)*.62);}
+.card.is-intermezzo .cb-caption{
+  display:block;font-family:'Federo',sans-serif;font-size:calc(var(--d)*.075);letter-spacing:.32em;
+  text-transform:uppercase;color:var(--muted-l);margin-top:calc(var(--d)*.02);white-space:nowrap;
+}
+.cb-fermata .dm,.im-wrap .dm{fill:var(--im-color);stroke:none;}
+.card.is-intermezzo .cb-rule{background:linear-gradient(90deg,transparent,var(--im-color),transparent);}

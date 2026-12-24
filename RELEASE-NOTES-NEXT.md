@@ -14,4 +14,8 @@ Rules:
 - The size label line ("**Medium update.**") is added by the script.
 -->
 
+- A whole new look, on every screen, made for phone, tablet and computer.
+- Turn your phone on its side and the question has the screen to itself. Turn it back and you're where you were.
+- The Deck works as you press: decks, chapters and settings change the cards still to come, and the card you're on stays.
+- Press a question in Played and it comes next. Saved games are there too, and one can move to another device.
 - Ways to play no longer limits follow-up questions. Ask as many as you like.

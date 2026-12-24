@@ -6,7 +6,7 @@ import js from '@eslint/js';
 // (see between-us.html). So: sourceType "script", and no-undef / cross-file unused-name
 // checks are left to the type check (jsconfig.json), which sees all files together.
 export default [
-  { ignores: ['node_modules/**', 'tests/**', 'dist/**', 'scripts/**', '**/*.mjs', '.claude/**'] },
+  { ignores: ['node_modules/**', 'design/**', 'tests/**', 'dist/**', 'scripts/**', '**/*.mjs', '.claude/**'] },
   js.configs.recommended,
   sonarjs.configs.recommended,
   {
@@ -14,6 +14,8 @@ export default [
     languageOptions: { ecmaVersion: 2023, sourceType: 'script', globals: { ...globals.browser } },
     rules: {
       'no-undef': 'off',
+      // The screens and their drawings are written as markup in template strings, parts inside parts.
+      'sonarjs/no-nested-template-literals': 'off',
       // Top-level names shared between the script files are the design, not an accident.
       'sonarjs/no-implicit-global': 'off',
       // Math.random only shuffles cards; nothing security-related.
@@ -22,8 +24,6 @@ export default [
     },
   },
   { files: ['sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
-  // The card backs' drawing code is geometry, long sums of coordinates in one pass; it is not split into smaller functions.
-  { files: ['backs.js'], rules: { 'sonarjs/cognitive-complexity': 'off' } },
   // The question text is data, not logic.
   { files: ['questions.js'], rules: { 'sonarjs/no-duplicate-string': 'off' } },
 ];

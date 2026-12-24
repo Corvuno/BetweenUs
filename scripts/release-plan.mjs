@@ -57,7 +57,7 @@ const IGNORED = [/\.md$/i, /^questions\//, /^tests\//, /^\.github\//, /^\.claude
 
 const AREAS = [
   { name: 'Cards', test: (f) => f === 'questions.js' },
-  { name: 'Look & feel', test: (f) => f === 'styles.css' || f === 'gilt.js' },
+  { name: 'Look & feel', test: (f) => f === 'styles.css' || f === 'frame.js' },
   { name: 'Build & tooling', test: (f) => f.startsWith('scripts/') },
   { name: 'App', test: () => true },
 ];

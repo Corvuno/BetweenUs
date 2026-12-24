@@ -1,0 +1,247 @@
+// The card screen and Spotlight: what a press, a swipe, a key or a turned phone does, and that everything fits.
+
+export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
+  const TURN_MS = 1100, SETTLE_MS = 700;
+  const settle = page => page.waitForTimeout(SETTLE_MS);
+  const next = page => page.locator('#btnNext').click();
+  const at = page => page.evaluate(() => state.currentIndex + 1);
+  const kind = page => page.evaluate(() => tableView().kind);
+  const size = (width, height) => ({ viewport: { width, height } });
+  const turn = async (page, width, height) => { await page.setViewportSize({ width, height }); await page.waitForTimeout(TURN_MS); };
+  const swipe = (page, on, dx, ms = 60) => page.evaluate(async ({ on, dx, ms }) => {
+    const el = document.querySelector(on), box = el.getBoundingClientRect(), y = box.top + box.height / 2, from = box.left + box.width / 2;
+    const send = (type, x) => { const touch = new Touch({ identifier: 1, target: el, clientX: x, clientY: y }); el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [touch], changedTouches: [touch] })); };
+    send('touchstart', from); send('touchmove', from + dx / 2); send('touchmove', from + dx);
+    await new Promise(done => { setTimeout(done, ms); });
+    send('touchend', from + dx);
+  }, { on, dx, ms });
+
+  check('the app opens on the start card, in the deck it is set to, and a swipe does not open it', {}, async page => {
+    assert(await kind(page) === 'start' && /Each question is a door/.test(await page.locator('#faces').textContent()), 'no start card');
+    assert((await page.locator('#deckName').textContent()) === 'Balanced', 'not the deck the app opens on');
+    await swipe(page, '#card', -200);
+    assert(await kind(page) === 'start', 'a swipe opened the start card');
+  });
+
+  check('a press on the card draws; Next, the keys and swipes go on and back', {}, async page => {
+    await page.locator('#card').click({ position: { x: 150, y: 220 } });
+    assert(await at(page) === 1, 'a press on the card drew nothing');
+    await next(page); assert(await at(page) === 2, 'Next');
+    await page.keyboard.press('ArrowRight'); assert(await at(page) === 3, 'ArrowRight');
+    await page.keyboard.press(' '); assert(await at(page) === 4, 'Space');
+    await page.keyboard.press('ArrowLeft'); assert(await at(page) === 3, 'ArrowLeft');
+    await swipe(page, '#card', -200); assert(await at(page) === 4, 'a swipe to the left');
+    await swipe(page, '#card', 200); assert(await at(page) === 3, 'a swipe to the right');
+    await swipe(page, '#card', -30, 500); assert(await at(page) === 3, 'a small slow move counted as a swipe');
+    await settle(page);
+    const r = await page.evaluate(() => ({ q: document.querySelector('#faces .face .q').textContent.replace(/\s+/g, ' '), card: shownCard().question, count: document.getElementById('count').getAttribute('aria-label') }));
+    assert(r.q === r.card.replace(/\s+/g, ' ') && /3/.test(r.count) && /5/.test(r.count), JSON.stringify(r));
+  });
+
+  check('on a computer Back goes a card back, and has nothing to do on the first', COMPUTER, async page => {
+    await next(page); await next(page); await page.locator('#btnBack').click();
+    assert(await at(page) === 1, 'Back did not go back');
+    assert(await page.evaluate(() => { prevCard(); return state.currentIndex === 0; }), 'Back went past the first card');
+  });
+
+  check('past the last card the next hand runs on, and Played keeps every card', {}, async page => {
+    await page.evaluate(() => setCardLimit(5));
+    const hand = await page.evaluate(() => state.handNo);
+    for (let i = 0; i < 6; i++) await next(page);
+    const r = await page.evaluate(() => ({ hand: state.handNo, at: state.currentIndex, played: state.sessionLog.length, kind: tableView().kind }));
+    assert(r.hand === hand + 1 && r.at === 0 && r.played === 6 && r.kind === 'card', JSON.stringify(r));
+  });
+
+  check('with the pause on, a hand ends in one, and one press starts the next', { query: '?profile=editor' }, async page => {
+    await page.evaluate(() => { setIntermezzo(true); setCardLimit(5); });
+    for (let i = 0; i < 6; i++) await next(page);
+    assert(await kind(page) === 'pause', `after the last card: ${await kind(page)}`);
+    await next(page);
+    assert(await kind(page) === 'card' && await at(page) === 1, 'one press did not start the next hand');
+  });
+
+  check('a double press draws one card, and the tail of one never runs through the pause', { guard: true, query: '?profile=editor' }, async page => {
+    await page.evaluate(() => { setIntermezzo(true); setCardLimit(5); });
+    for (let n = 1; n <= 5; n++) { await page.locator('#btnNext').dblclick(); assert(await at(page) === n, `press ${n} came to card ${await at(page)}`); await page.waitForTimeout(560); }
+    await page.locator('#btnNext').dblclick(); await page.waitForTimeout(600); await next(page);
+    assert(await kind(page) === 'pause', 'a press as the pause came in went on');
+  });
+
+  check('however fast you press, one card is left on the table and nothing keeps moving', {}, async page => {
+    for (let i = 0; i < 9; i++) { await next(page); await page.waitForTimeout(40 * (i % 4)); }
+    await page.waitForTimeout(1600);
+    const r = await page.evaluate(() => ({ faces: document.querySelectorAll('#faces .face').length, colours: document.querySelectorAll('#frColours > g').length, moving: document.getAnimations().filter(a => a.playState === 'running').length, q: document.querySelector('#faces .face .q').textContent.replace(/\s+/g, ' ') === shownCard().question.replace(/\s+/g, ' ') }));
+    assert(r.faces === 1 && r.colours === 1 && r.moving === 0 && r.q, JSON.stringify(r));
+  });
+
+  check('the star, Three and Twist on the card do their own thing and never draw', {}, async page => {
+    await next(page); await settle(page);
+    await page.locator('#faces [data-act="star"]').click();
+    assert(await page.evaluate(() => isFavouriteCard(shownCard()) && state.currentIndex === 0) && (await page.locator('#faces [data-act="star"]').getAttribute('aria-pressed')) === 'true', 'the star');
+    await page.locator('#faces [data-act="star"]').click();
+    assert(await page.evaluate(() => !state.favourites.length), 'the star did not come off');
+    await page.keyboard.press('t'); await settle(page);
+    assert(await page.evaluate(() => twistOn && twistLine && document.getElementById('faces').textContent.replace(/\s+/g, ' ').includes(twistLine)) && await at(page) === 1, 'Twist is not on the card');
+  });
+
+  check('nothing chosen: the card says so, and Next draws nothing', {}, async page => {
+    await page.evaluate(() => { selectNone(); nextCard(); }); await settle(page);
+    assert(await page.locator('#btnNext').isDisabled() && await kind(page) === 'none' && /at least one category/.test(await page.locator('#faces').textContent()), 'no word about it');
+  });
+
+  check('a card brought back from Played lies over the hand, and Next carries the hand on where it was', {}, async page => {
+    for (let i = 0; i < 3; i++) await next(page);
+    const r = await page.evaluate(() => { const old = state.visibleDeck[0], log = state.sessionLog.length; bringBackCard(old); return { shown: shownCard() === old, at: state.currentIndex, log: state.sessionLog.length === log }; });
+    assert(r.shown && r.at === 2 && r.log, JSON.stringify(r));
+    await page.keyboard.press('ArrowLeft'); assert(await page.evaluate(() => !broughtBack && state.currentIndex === 2), 'back did not return to the hand');
+    await page.evaluate(() => bringBackCard(state.visibleDeck[1])); await next(page);
+    assert(await at(page) === 4, 'Next did not carry the hand on');
+  });
+
+  check('the dev version names the card on the card screen; the public and work versions show nothing', { query: '?profile=editor&q=friendship-7' }, async page => {
+    const line = async p => { await next(p); await settle(p); return p.evaluate(() => { const el = document.querySelector('#faces .card-id'); return { text: el?.textContent ?? '', want: `Friendship 7 · Question ${shownCard().id}` }; }); };
+    const dev = await line(page); assert(dev.text === dev.want, JSON.stringify(dev));
+    for (const profile of ['public', 'work']) {
+      const other = await openApp({ query: `?profile=${profile}&q=friendship-7` }), r = await line(other);
+      await other.context().close();
+      assert(r.text === '', `${profile} shows "${r.text}"`);
+    }
+  });
+
+  check('Spotlight opens by its sign, plays on, and leaves by its own sign, Escape and the phone\'s back button', {}, async page => {
+    await next(page); await settle(page);
+    await page.locator('#foot [data-act="spotlight"]').click(); await page.waitForTimeout(1000);
+    const words = () => page.evaluate(() => document.querySelector('#spFaces .sp-face:last-child .q').textContent.replace(/\s+/g, ' ') === shownCard().question.replace(/\s+/g, ' '));
+    assert(await page.evaluate(() => spotVisible() && document.getElementById('table').inert) && await words(), 'Spotlight does not show the card');
+    await page.touchscreen.tap(300, 300); await settle(page); assert(await at(page) === 2 && await words(), 'a press on the right');
+    await page.touchscreen.tap(40, 300); await settle(page); assert(await at(page) === 1 && await words(), 'a press on the left');
+    await swipe(page, '#spotlight', -200); assert(await at(page) === 2, 'a swipe');
+    await page.locator('#spotlight [data-sign="star"]').click(); assert(await page.evaluate(() => state.favourites.length === 1 && state.currentIndex === 1), 'the star');
+    await page.locator('#spotlight [data-sign="leave"]').click(); await settle(page); assert(await page.evaluate(() => !spotVisible() && !document.getElementById('table').inert), 'its own sign');
+    for (const leave of [() => page.keyboard.press('Escape'), () => page.goBack()]) {
+      await page.evaluate(() => openSpotlight()); await settle(page); await leave(); await settle(page);
+      assert(await page.evaluate(() => !spotVisible()) && page.url() === page.url0, 'Spotlight stayed open, or the app was left');
+    }
+  });
+
+  check('turning the phone brings Spotlight, and turning back brings back what was there: the card, or Spotlight itself', {}, async page => {
+    for (let i = 0; i < 3; i++) await next(page);
+    await turn(page, 844, 390); assert(await page.evaluate(() => shape === 'side' && spotVisible()), 'no Spotlight on its side');
+    await page.touchscreen.tap(600, 180); await settle(page); assert(await at(page) === 4, 'a press on its side drew nothing');
+    await turn(page, 390, 844); assert(await page.evaluate(() => !spotVisible() && !document.getElementById('table').inert), 'the card did not come back');
+    await page.evaluate(() => openSpotlight()); await turn(page, 844, 390); await turn(page, 390, 844);
+    assert(await page.evaluate(() => spotVisible()), 'Spotlight, opened by its sign, was closed by turning');
+  });
+
+  check('a phone turned while a card is on its way in leaves one card', {}, async page => {
+    await next(page); await settle(page);
+    await page.evaluate(() => { nextCard(); }); await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(TURN_MS);
+    await page.evaluate(() => { nextCard(); }); await turn(page, 390, 844);
+    assert(await page.evaluate(() => document.querySelectorAll('#faces .face').length === 1 && document.querySelectorAll('#spFaces .sp-face').length <= 1), 'two cards on the table');
+  });
+
+  check('three questions in Spotlight: opened with them up nothing is drawn, one press takes one', {}, async page => {
+    await page.evaluate(() => setThree(true)); await next(page); await settle(page);
+    await page.locator('#foot [data-act="spotlight"]').click(); await page.waitForTimeout(1000);
+    assert(await page.evaluate(() => state.currentIndex === -1 && state.pickerOpen) && await page.locator('#spotlight .sp-pick').count() === 3, 'the three are not in Spotlight');
+    await page.touchscreen.tap(195, 60); assert(await page.evaluate(() => state.pickerOpen), 'a press beside them took one');
+    const id = await page.evaluate(() => state.pickOptions.options[1].id);
+    await page.locator('#spotlight .sp-pick').nth(1).click(); await settle(page);
+    assert(await page.evaluate(want => shownCard().id === want && !state.pickerOpen, id), 'the one pressed is not the card');
+  });
+
+  check('reduced motion: nothing travels, and every step still arrives', { reducedMotion: 'reduce' }, async page => {
+    await next(page); await page.waitForTimeout(60);
+    const moves = await page.evaluate(() => document.getAnimations().filter(a => a instanceof Animation && a.effect.getKeyframes().some(k => k.transform || k.clipPath || k.strokeDashoffset)).length);
+    assert(moves === 0, `${moves} things travel`);
+    await page.evaluate(() => openSpotlight()); await settle(page); await next2(page); await settle(page);
+    assert(await at(page) === 2 && await page.locator('#spFaces .sp-face').count() === 1, 'Spotlight did not follow');
+  });
+  const next2 = page => page.keyboard.press('ArrowRight');
+
+  // What stands on the card screen, in any window: inside it, the words inside the card, and nothing over anything else.
+  const misfits = page => page.evaluate(() => {
+    const out = [], box = el => el.getBoundingClientRect(), seen = el => { const b = box(el); return b.width > 0 && b.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+    const over = (a, b) => Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 1;
+    const inside = (el, name, hold = { left: 0, top: 0, right: innerWidth, bottom: innerHeight }) => { const b = box(el); if (b.left < hold.left - 1 || b.top < hold.top - 1 || b.right > hold.right + 1 || b.bottom > hold.bottom + 1) out.push(`${name} sticks out (${[b.left, b.top, b.right, b.bottom].map(Math.round)})`); };
+    const spot = spotVisible(), parts = [...document.querySelectorAll(spot ? '#spotlight .sp-sign:not(.gone)' : '#title, #btnDeck, #head .sign, #foot > *')].filter(seen);
+    parts.forEach(el => inside(el, el.id || el.dataset.sign));
+    const words = [...document.querySelectorAll(spot ? '#spFaces .q, #spFaces .sp-name' : '#faces .q, #faces .name')].filter(seen), hold = spot ? undefined : box(document.getElementById('card'));
+    words.forEach(el => inside(el, `"${el.textContent.slice(0, 20)}"`, hold));
+    words.forEach((a, i) => words.slice(i + 1).forEach(b => { if (!a.contains(b) && !b.contains(a) && over(box(a), box(b))) out.push(`"${a.textContent.slice(0, 20)}" over "${b.textContent.slice(0, 20)}"`); }));
+    if (!spot) { inside(document.getElementById('card'), 'the card'); parts.forEach(el => { if (over(box(el), hold)) out.push(`${el.id || el.dataset.sign} over the card`); }); }
+    else parts.forEach(s => words.forEach(w => { if (over(box(s), box(w))) out.push(`${s.dataset.sign} over "${w.textContent.slice(0, 20)}"`); }));
+    if (document.documentElement.scrollWidth > innerWidth || document.documentElement.scrollHeight > innerHeight) out.push('the page scrolls');
+    return out;
+  });
+  const longest = page => page.evaluate(() => {
+    const long = l => ALL_CARDS.filter(c => l(c)).sort((a, b) => b.question.length - a.question.length)[0];
+    const card = long(c => c.level !== 'aron');
+    state.visibleDeck = [card, long(c => c.level === 'aron')]; state.fullDeck = [...state.visibleDeck]; state.currentIndex = -1; startCovered = false;
+    nextCard();
+  });
+  for (const [label, screen] of [['a small phone', { ...PHONE, ...size(360, 640) }], ['a phone', { ...PHONE, ...size(390, 750) }], ['a large phone', { ...PHONE, ...size(430, 932) }],
+    ['a phone on its side, with its browser bar', { ...PHONE, ...size(844, 320) }], ['a phone on its side', { ...PHONE, ...size(844, 390) }], ['a tablet', { ...PHONE, ...size(768, 1024) }], ['a tablet on its side', { ...PHONE, ...size(1024, 768) }],
+    ['a low laptop', size(1280, 620)], ['a computer', size(1440, 900)], ['a large screen', size(1920, 1080)], ['half a window', size(800, 600)], ['a narrow window', size(500, 900)]]) {
+    check(`everything fits on ${label}: start card, the longest questions, three questions, Spotlight`, screen, async page => {
+      const fits = async what => { await page.waitForTimeout(1000); const bad = await misfits(page); assert(!bad.length, `${what}: ${bad.join('; ')}`); };
+      await fits('start card');
+      await page.evaluate(() => { twistOn = true; }); await longest(page); await fits('the longest question with Twist');
+      await page.evaluate(() => { twistOn = false; nextCard(); }); await fits('the longest of The 36');
+      await page.evaluate(() => { if (shape !== 'side') openSpotlight(); }); await fits('Spotlight');
+      await page.evaluate(() => { initDeck(); pickMode = true; nextCard(); }); await fits('three questions in Spotlight');
+      await page.evaluate(() => closeSpotlight()); await fits('three questions');
+    });
+  }
+
+  check('every press on a phone has room for a finger: 44 pixels each way', {}, async page => {
+    const small = () => page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !b.disabled && !b.closest('[inert], .gone')).map(b => {
+      // the room is the button with what it adds around itself (::before / ::after)
+      const box = b.getBoundingClientRect(), grown = ['::before', '::after'].map(p => getComputedStyle(b, p)).filter(s => s.content !== 'none' && s.position === 'absolute');
+      const w = Math.max(box.width, ...grown.map(s => parseFloat(s.width) || 0)), h = Math.max(box.height, ...grown.map(s => parseFloat(s.height) || 0));
+      return { name: b.id || b.dataset.sign || b.dataset.act || b.textContent.trim().slice(0, 20), w: Math.round(w), h: Math.round(h) };
+    }).filter(b => b.w < 44 || b.h < 44));
+    await next(page); await settle(page);
+    let bad = await small(); assert(!bad.length, `card screen: ${JSON.stringify(bad)}`);
+    await page.evaluate(() => openSpotlight()); await page.waitForTimeout(1000);
+    bad = await small(); assert(!bad.length, `Spotlight: ${JSON.stringify(bad)}`);
+  });
+
+  // ── A new version, picked up while the app stays open ──
+  const versioned = async (options = {}) => {
+    const page = await openApp(options), served = { stamp: null };
+    await page.route(page.url0, async route => {
+      const response = await route.fetch(), body = await response.text();
+      await route.fulfill({ response, body: route.request().resourceType() === 'fetch' && served.stamp ? body.replace(/\?v=[\w.-]+/g, `?v=${served.stamp}`) : body });
+    });
+    const show = how => page.evaluate(hidden => {
+      if (hidden) Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+      else { const t = Date.now(); Date.now = () => t + 6e7; }   // a minute later
+      document.dispatchEvent(new Event('visibilitychange'));
+      delete document.visibilityState;
+    }, how === 'away');
+    const stays = async why => { await page.waitForTimeout(700); assert(await page.evaluate(() => window.same === true).catch(() => false), `reloaded ${why}`); };
+    const reloads = () => page.waitForFunction(() => window.same !== true && document.readyState === 'complete' && typeof tableView === 'function', null, { timeout: 5000 });
+    const mark = () => page.evaluate(() => { window.same = true; });
+    await mark();
+    return { page, served, show, stays, reloads, mark, close: async () => { await page.unrouteAll({ behavior: 'ignoreErrors' }); await page.context().close(); } };
+  };
+  check('a new version goes in only on the start card with nothing open, never offline, never twice; Three stays on', {}, async () => {
+    const { page, served, show, stays, reloads, mark, close } = await versioned();
+    await show('front'); await stays('although nothing changed');
+    served.stamp = 'NEWER';
+    await next(page); await show('front'); await stays('in the middle of a hand');
+    await page.evaluate(() => { startOver(); setThree(true); openSheet('menu'); }); await show('away'); await stays('with the menu open');
+    await page.evaluate(() => closeSheet()); await page.context().setOffline(true); await show('away'); await stays('while offline');
+    await page.context().setOffline(false); await show('away'); await reloads();
+    assert(await page.evaluate(() => pickMode && tableView().kind === 'start' && sessionStorage.getItem('bu-reloaded-for') === 'NEWER'), 'after the reload Three was off, or it was not the start card');
+    await mark(); await show('front'); await stays('twice for the same version');
+    await close();
+  });
+  check('without a place to remember the reload, no new version is looked for', { init: () => Object.defineProperty(window, 'sessionStorage', { get() { throw new Error('blocked'); } }) }, async page => {
+    let fetched = 0;
+    page.on('request', r => { if (r.resourceType() === 'fetch') fetched++; });
+    await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await page.waitForTimeout(400);
+    assert(fetched === 0, 'it looked for one');
+  });
+};

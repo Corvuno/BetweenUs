@@ -1,0 +1,170 @@
+// The Deck and the Menu, with what opens from it.
+
+export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
+  const SLIDE_MS = 380;
+  const page$ = '#sheet .page:not(.leaving)';
+  const wait = page => page.waitForTimeout(SLIDE_MS);
+  const draw = async (page, n) => { for (let i = 0; i < n; i++) await page.locator('#btnNext').click(); };
+  const open = async (page, name, ...to) => {
+    await page.locator(name === 'deck' ? '#btnDeck' : '#btnMenu').click(); await wait(page);
+    for (const t of to) { await page.locator(`${page$} [data-to="${t}"]`).first().click(); await wait(page); }
+  };
+  const act = async (page, what) => { await page.locator(`${page$} ${what}`).first().click(); await page.waitForTimeout(120); };
+  const text = page => page.locator(page$).textContent();
+  const facts = page => page.evaluate(() => ({ open: sheetOpen(), name: sheet.name, deck: deckName(), kind: tableView().kind, at: state.currentIndex }));
+
+  check('the Menu opens and closes by Escape, a press beside it and the phone\'s back button, one step at a time', {}, async page => {
+    await open(page, 'menu', 'ways'); await page.keyboard.press('Escape'); await wait(page);
+    let r = await facts(page); assert(r.open && r.name === 'menu', `Escape on Ways to play: ${JSON.stringify(r)}`);
+    await page.keyboard.press('Escape'); await wait(page); assert(!(await facts(page)).open, 'Escape on the Menu');
+    await open(page, 'menu', 'played'); await page.goBack(); await wait(page);
+    r = await facts(page); assert(r.open && r.name === 'menu', `back on Played: ${JSON.stringify(r)}`);
+    await page.goBack(); await wait(page); assert(!(await facts(page)).open && page.url() === page.url0, 'back on the Menu');
+    await open(page, 'menu'); await page.locator('#dim').click({ position: { x: 20, y: 20 } }); await wait(page);
+    assert(!(await facts(page)).open && (await facts(page)).kind === 'start', 'a press beside the Menu');
+    await open(page, 'menu'); await page.keyboard.press('Escape'); await wait(page);
+    const depth = await page.evaluate(() => [history.state?.buLayer ?? false, sheetOpen()].join());
+    assert(depth === 'false,false', `closing by its own control left a step behind: ${depth}`);
+  });
+
+  check('while a sheet is open the card screen rests, and focus returns to what opened it', COMPUTER, async page => {
+    await open(page, 'menu');
+    assert(await page.evaluate(() => document.getElementById('table').inert && document.getElementById('sheet').contains(document.activeElement)), 'focus is not in the sheet');
+    await page.keyboard.press('ArrowRight'); assert((await facts(page)).at === -1, 'an arrow key drew a card behind the sheet');
+    await page.keyboard.press('Escape'); await wait(page);
+    assert(await page.evaluate(() => document.activeElement?.id) === 'btnMenu', 'focus did not return');
+  });
+
+  check('The Deck: a deck, a chapter, a category, None and All work at once and leave the card on the table', {}, async page => {
+    await draw(page, 2); const card = await page.evaluate(() => shownCard().id);
+    await open(page, 'deck');
+    await act(page, '[data-do="pick"][data-id="friends"]'); assert((await facts(page)).deck === 'Friends', 'the deck');
+    const on = l => page.evaluate(k => state.activeToggles.has(k), l);
+    await act(page, '[data-do="fold"][data-id="surface"]'); await wait(page);
+    const id = await page.locator(`${page$} [data-key="surface"] [data-do="category"]`).first().getAttribute('data-id'), before = await on(id);
+    await act(page, `[data-do="category"][data-id="${id}"]`); assert(await on(id) !== before, 'the category');
+    await act(page, '[data-do="pick"][data-id="balanced"]'); await act(page, '[data-do="none"]');
+    assert(await page.evaluate(() => state.activeToggles.size === 0) && await page.locator(`${page$} [data-do="select"]`).isDisabled(), 'None');
+    await act(page, '[data-do="all"]'); assert((await facts(page)).deck === 'Custom' && /Custom/.test(await text(page)), 'All');
+    assert(await page.evaluate(() => shownCard().id) === card, 'the card on the table changed');
+    assert(await page.evaluate(() => state.visibleDeck.slice(state.currentIndex + 1).every(c => state.activeToggles.has(c.level) || c.level === WILDCARD_LEVEL)), 'the hand still to come is not from the deck');
+  });
+
+  check('The Deck: the settings each do what they say, and Arc has no All', {}, async page => {
+    await open(page, 'deck');
+    const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());
+    await act(page, '[data-do="shuffle"][data-v="arc"]'); await act(page, '[data-do="cards"][data-v="10"]'); await act(page, '[data-do="three"][data-v="1"]'); await act(page, '[data-do="twist"][data-v="1"]');
+    assert(await has() === 'arc,10,true,true' && await page.locator(`${page$} [data-do="cards"][data-v=""]`).count() === 0, await has());
+    await act(page, '[data-do="shuffle"][data-v="wild"]'); await act(page, '[data-do="cards"][data-v=""]'); await act(page, '[data-do="three"][data-v="0"]'); await act(page, '[data-do="twist"][data-v="0"]');
+    assert(await has() === 'wild,,false,false', await has());
+    await page.locator(`${page$} input[type="range"]`).focus(); await page.keyboard.press('ArrowRight');
+    assert(await page.evaluate(() => intentFocus) === .25, 'About did not follow');
+    await page.keyboard.press('Escape'); await wait(page); assert(!(await facts(page)).open, 'Escape on the slider');
+  });
+
+  check('Three in The Deck waits for the next card and leaves the one on the table', {}, async page => {
+    await draw(page, 2); const now = () => page.evaluate(() => `${shownCard()?.id} ${state.currentIndex} ${state.sessionLog.length}`), before = await now();
+    await open(page, 'deck'); await act(page, '[data-do="three"][data-v="1"]'); assert(await now() === before, 'On changed the card');
+    await act(page, '[data-do="three"][data-v="0"]'); assert(await now() === before, 'Off changed the card');
+    await act(page, '[data-do="three"][data-v="1"]'); await page.keyboard.press('Escape'); await wait(page); await draw(page, 1);
+    assert((await facts(page)).kind === 'three', 'the next card is not a choice of three');
+  });
+
+  check('a window that changes while a game is renamed keeps the name', { ...COMPUTER }, async page => {
+    await draw(page, 1); await page.evaluate(() => storeCurrentSession('Old')); await open(page, 'menu', 'played');
+    await act(page, '[data-do="rename"]'); await page.keyboard.type('New'); await page.setViewportSize({ width: 500, height: 900 }); await page.waitForTimeout(400);
+    assert(await page.evaluate(() => getStoredSessions()[0].name === 'New' && !document.querySelector('.act input')) , 'the name is lost, or the field stayed');
+  });
+
+  check('Select deck closes The Deck and lays the first card of a fresh hand; Played goes on', {}, async page => {
+    await draw(page, 3); await open(page, 'deck');
+    await act(page, '[data-do="pick"][data-id="dating"]'); await act(page, '[data-do="select"]'); await wait(page);
+    const r = await page.evaluate(() => ({ open: sheetOpen(), played: state.sessionLog.length, at: state.currentIndex, deck: state.activePreset, word: document.getElementById('deckName').textContent }));
+    assert(!r.open && r.played === 4 && r.at === 0 && r.deck === 'dating' && r.word === 'Date', JSON.stringify(r));
+  });
+
+  check('The Deck on a phone: the row for a deck outside the ten never moves what you press', {}, async page => {
+    await open(page, 'deck'); await page.waitForTimeout(200);
+    const name = page.locator(`${page$} [data-key="surface"] .nm`), y = () => name.evaluate(el => el.getBoundingClientRect().top);
+    await name.scrollIntoViewIfNeeded(); await page.waitForTimeout(200);
+    const before = await y(); await name.click(); await page.waitForTimeout(200); const after = await y();
+    assert(/Custom/.test(await text(page)) && Math.abs(after - before) < 2, `it moved ${after - before} pixels`);
+    await name.click(); await page.waitForTimeout(200); assert(Math.abs(await y() - before) < 2, 'it moved as the deck got its name back');
+  });
+
+  check('a fixed set takes the settings out of play until another deck is picked', {}, async page => {
+    await open(page, 'deck');
+    await act(page, '[data-do="fold"][data-id="fixed"]'); await wait(page); await act(page, '[data-do="pick"][data-id="aronmode"]'); await wait(page);
+    assert(await page.locator(`${page$} .sets`).evaluate(el => el.inert), 'the settings still work');
+    await act(page, '[data-do="pick"][data-id="friends"]');
+    assert(!await page.locator(`${page$} .sets`).evaluate(el => el.inert), 'the settings stayed off');
+  });
+
+  check('Played, newest last: a question pressed there comes after the card on the table, and Back returns to it', {}, async page => {
+    await draw(page, 4); const now = await page.evaluate(() => shownCard().id);
+    await open(page, 'menu', 'played');
+    const want = await page.evaluate(() => state.sessionLog[0].id), q = page.locator(`${page$} .qu`);
+    assert(await q.count() === 4, `${await q.count()} questions listed`);
+    const index = await page.evaluate(id => [...document.querySelectorAll('#sheet .page:not(.leaving) .qu')].findIndex(el => el.textContent.replace(/\s+/g, ' ').includes(CARDS_BY_ID.get(id).question.replace(/\s+/g, ' '))), want);
+    await q.nth(index).locator('.qq').click(); await wait(page);
+    assert(await page.evaluate(id => shownCard().id === id && !sheetOpen(), want), 'the question did not come up');
+    await page.keyboard.press('ArrowLeft'); assert(await page.evaluate(() => shownCard().id) === now, 'Back did not return to the card');
+  });
+
+  check('Favourites: a question unstarred stays in the list until the sheet closes', {}, async page => {
+    await draw(page, 1); await page.evaluate(() => toggleFavourite()); await open(page, 'menu', 'favourites');
+    await act(page, '.st');
+    assert(await page.evaluate(() => !state.favourites.length) && await page.locator(`${page$} .qu`).count() === 1, 'it left the list at once');
+    await act(page, '.st'); assert(await page.evaluate(() => state.favourites.length === 1), 'it could not be starred again');
+    await act(page, '.st'); await page.keyboard.press('Escape'); await wait(page); await page.keyboard.press('Escape'); await wait(page);
+    await open(page, 'menu', 'favourites'); assert(await page.locator(`${page$} .qu`).count() === 0, 'it was still there later');
+  });
+
+  check('an open sheet waits while the phone lies on its side, and is there again as it was', {}, async page => {
+    await draw(page, 1); await open(page, 'menu', 'played');
+    await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(1100);
+    await page.touchscreen.tap(600, 180); await page.waitForTimeout(300);
+    assert((await facts(page)).at === 1, 'the cards could not be played on its side');
+    await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(1100);
+    const r = await facts(page); assert(r.open && r.name === 'played' && await page.locator(`${page$} .qu`).count() === 2, JSON.stringify(r));
+  });
+
+  check('a sheet comes down by dragging its head, and springs back from a small pull', {}, async page => {
+    const drag = by => page.evaluate(async dy => {
+      const head = document.querySelector('#sheet .page:not(.leaving) .sh-head'), box = head.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + 14, el = document.elementFromPoint(x, y);
+      const send = (type, at) => { const t = new Touch({ identifier: 1, target: el, clientX: x, clientY: at }); el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [t], changedTouches: [t] })); el.dispatchEvent(new PointerEvent({ touchstart: 'pointerdown', touchmove: 'pointermove', touchend: 'pointerup' }[type], { bubbles: true, cancelable: true, pointerId: 1, pointerType: 'touch', isPrimary: true, clientX: x, clientY: at })); };
+      send('touchstart', y);
+      for (let i = 1; i <= 8; i++) { send('touchmove', y + dy * i / 8); await new Promise(r => { setTimeout(r, 25); }); }
+      send('touchend', y + dy);
+    }, by);
+    await open(page, 'menu'); await drag(20); await wait(page); assert((await facts(page)).open, 'a small pull closed it');
+    await drag(330); await wait(page); assert(!(await facts(page)).open, 'a long pull did not close it');
+  });
+
+  for (const [label, screen] of [['a small phone', { ...PHONE, viewport: { width: 360, height: 640 } }], ['a phone', PHONE], ['a tablet', { ...PHONE, viewport: { width: 768, height: 1024 } }], ['a low laptop', { viewport: { width: 1280, height: 620 } }], ['a computer', COMPUTER], ['a large screen', { viewport: { width: 1920, height: 1080 } }]]) {
+    check(`the sheets fit on ${label}: nothing runs off the side or out of its button`, screen, async page => {
+      await draw(page, 3); await page.evaluate(() => { toggleFavourite(); storeCurrentSession('A long name for one of the evenings, to see what it does'); });
+      for (const [name, ...to] of [['deck'], ['menu'], ['menu', 'played'], ['menu', 'favourites'], ['menu', 'ways']]) {
+        await open(page, name, ...to);
+        if (name === 'deck') { await act(page, '[data-do="foldAll"]'); await wait(page); }
+        const bad = await page.evaluate(() => {
+          const page = document.querySelector('#sheet .page:not(.leaving)'), hold = document.getElementById('sheet').getBoundingClientRect(), out = [];
+          if (hold.left < -1 || hold.right > innerWidth + 1 || hold.top < -1) out.push('the sheet itself');
+          page.querySelectorAll('button, h2, h3, p, .list, .say').forEach(el => { const b = el.getBoundingClientRect(); if (b.width && (b.left < hold.left - 1 || b.right > hold.right + 1)) out.push(`"${el.textContent.trim().slice(0, 24)}" off the side`); });
+          page.querySelectorAll('.scroll').forEach(el => { if (el.scrollWidth > el.clientWidth + 1) out.push('a list scrolls sideways'); });
+          return out;
+        });
+        assert(!bad.length, `${[name, ...to].join(' > ')}: ${bad.slice(0, 5).join('; ')}`);
+        await page.evaluate(() => closeSheet()); await wait(page);
+      }
+    });
+  }
+
+  check('Intermezzo is a line in the dev version only', { query: '?profile=editor' }, async page => {
+    const line = async p => { await open(p, 'menu'); return /Intermezzo/.test(await text(p)); };
+    assert(await line(page), 'the dev version has no line for it');
+    const other = await openApp(), shown = await line(other), on = await other.evaluate(() => state.intermezzo);
+    await other.context().close();
+    assert(!shown && !on, 'the public version has it');
+  });
+};

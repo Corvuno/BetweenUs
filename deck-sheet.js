@@ -1,0 +1,221 @@
+// ── THE DECK ─────────────────────────────────────────────────────────────────
+// The sheet that says who is at the table and what may come up: ten decks, the chapters with their categories,
+// and how you play. Every press works at once, on the hand still to come; the card on the table stays. Select
+// deck starts fresh. The rules of picking are in selection.js.
+
+const DECK_ORDER = ['open', 'balanced', 'newpeople', 'work', 'friends', 'latenight', 'dating', 'partner', 'family_p', 'solo'];
+const FIXED_INK = '#d9cfbb';                 // Fixed Sets, while one plays
+const NAME_LIFT = .12;                       // a category's name stands a little lighter than its line
+const HAND_SIZES = [5, 10, 20, null];        // null: all of them, which an Arc never plays
+const KEEP_ROW = 32;                         // the height of the row a deck outside the ten gets on a phone
+
+const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, leanTimer: 0, saved: null };
+
+function timeOfDay(hour = new Date().getHours()) {
+  if (hour >= 5 && hour < 12) return 'morning';
+  if (hour >= 12 && hour < 17) return 'afternoon';
+  return hour >= 17 && hour < 22 ? 'evening' : 'night';
+}
+
+// ── The decks ──
+function deckRow(id, name, colours, count, on, width, own = false) {
+  const mixed = on && colours.length > 1;
+  const plain = on ? colours[0] : soft(colours[0]), ink = mixed ? `background-image:linear-gradient(90deg,${colours})` : `color:${plain}`;
+  return `<button type="button" class="dk${on ? ' on' : ''}${own ? ' own' : ''}" data-key="${own ? 'own' : id}" ${own ? 'tabindex="-1"' : `data-do="pick" data-id="${id}"`} aria-pressed="${on}"><span class="ln"><span class="list${mixed ? ' mix' : ''}" style="${ink}">${name}</span>${DOTS}<span class="num">${count}</span></span>${on ? linePair(width, colours) : underline(width, '')}</button>`;
+}
+function deckRows() {
+  const none = !state.activeToggles.size, active = none ? null : state.activePreset;
+  const rows = DECK_ORDER.map(id => {
+    const { name, color } = PRESETS[id], on = id === active;
+    return deckRow(id, name, [color], cardCount(on ? levelsPicked() : [...presetSelection(PRESETS[id])]), on, deckPage.col);
+  }).join('');
+  // Custom, or a fixed set: a row of its own, only while it plays
+  if (none || DECK_ORDER.includes(active)) return rows + (deckPage.row && !onDesk() ? '<span class="dk own" data-key="room"></span>' : '');
+  return rows + deckRow('own', deckName(), deckColours(), cardCount(isFixedSet() ? [...state.activeToggles] : levelsPicked()), true, onDesk() ? deckPage.col : deckPage.right, true);
+}
+
+// ── The chapters ──
+const allOpen = () => chaptersShown().every(id => deckPage.open.has(id));
+const chaptersShown = () => Object.keys(CHAPTERS_META).filter(id => shownLevels(id).length);
+const fold = (open, inside) => `<div class="fold${open ? ' up' : ''}"><div><div class="cats">${inside}</div></div></div>`;
+const chapterLine = body => `<div class="cl">${underline(deckPage.right, body)}</div>`;
+const catButton = (act, id, name, line, colour, on) => `<button type="button" class="cat${on ? ' on' : ''}" data-do="${act}" data-id="${id}" aria-pressed="${on}" style="--c:${mixHex(colour, '#ffffff', NAME_LIFT)};--l:${colour}"><span class="list">${typo(name)}</span><span class="say">${typo(line)}</span><i></i></button>`;
+function chapterHTML(id) {
+  const { label, color, line } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), here = shownLevels(id), on = isFixedSet() ? [] : levelsOn(here), open = deckPage.open.has(id);
+  const whole = here.filter(l => !OPT_IN_ONLY.includes(l)).every(l => on.includes(l)), some = whole ? 'true' : 'mixed', pressed = on.length ? some : 'false';
+  return `<section class="chap${on.length ? ' on' : ''}" data-key="${id}" style="--c:${color}"><div class="row"><button type="button" class="nm" data-do="chapter" data-id="${id}" aria-pressed="${pressed}"><span class="ln"><span class="list">${label}</span>${id === 'afterdark' ? SIGN.spark : ''}${DOTS}</span><span class="say">${typo(line)}</span></button><button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
+    + chapterLine(on.length ? lineShare(deckPage.right, on.length / all.length, color) : lineOut(deckPage.right))
+    + fold(open, here.map(l => catButton('category', l, plainName(l), CATEGORIES[l].desc, labelColor(levelColor(l)), on.includes(l))).join('')) + '</section>';
+}
+function wildcardsHTML() {
+  if (!wildcardsOffered()) return '';
+  const on = state.wildcards && !isFixedSet() && !!state.activeToggles.size;
+  return `<section class="chap${on ? ' on' : ''}" data-key="wild" style="--c:${INK.bright}"><div class="row"><button type="button" class="nm" data-do="wild" aria-pressed="${on}"><span class="ln"><span class="list">Wildcards</span>${DOTS}${diamond(on)}</span><span class="say">Ask your own question</span></button></div>${chapterLine(on ? lineIn(deckPage.right, INK.bright) : lineOut(deckPage.right))}</section>`;
+}
+function fixedSetsHTML() {
+  const on = isFixedSet(), open = deckPage.open.has('fixed');
+  return `<section class="chap${on ? ' on' : ''}" data-key="fixed" style="--c:${FIXED_INK}"><div class="row"><button type="button" class="nm" data-do="fold" data-id="fixed" aria-expanded="${open}"><span class="ln"><span class="list">Fixed Sets</span>${DOTS}${DOWN}</span><span class="say">Start to finish</span></button></div>${chapterLine(on ? lineIn(deckPage.right, FIXED_INK) : lineOut(deckPage.right))}`
+    + fold(open, FIXED_SEQ_PRESETS.map(id => catButton('pick', id, PRESETS[id].name, CATEGORIES[PRESETS[id].on[0]].desc, PRESETS[id].color, state.activePreset === id)).join('')) + '</section>';
+}
+const chaptersActs = () => `<div class="acts"><button type="button" data-do="${levelsPicked().length && !isFixedSet() ? 'none' : 'all'}"><span class="list">${levelsPicked().length && !isFixedSet() ? 'None' : 'All'}</span></button><button type="button" data-do="foldAll"><span class="list">${allOpen() ? 'Close all' : 'Open all'}</span></button></div>`;
+const chapters = () => chaptersShown().map(chapterHTML).join('') + wildcardsHTML() + fixedSetsHTML();
+
+// ── How you play ──
+const setting = (name, options, say) => `<div class="set" role="group" aria-label="${name}"><span class="sn">${name}</span>${DOTS}<div class="opts">${options.map(([word, act, value, on]) => `<button type="button" class="list" data-do="${act}" data-v="${value}" aria-pressed="${on}">${word}</button>`).join('')}</div><p class="say">${say}</p></div>`;
+const offOn = (act, on) => [['Off', act, 0, !on], ['On', act, 1, on]];
+function leanHTML() {
+  const at = Math.round(intentFocus * LEAN_STEPS);
+  const stops = Array.from({ length: 2 * LEAN_STEPS + 1 }, (_, i) => {
+    const step = i - LEAN_STEPS, lit = at > 0 ? step > 0 && step < at : step < 0 && step > at;
+    return `<i class="${step ? '' : 'zero'}${step === at ? ' at' : ''}${lit && step !== at ? ' lit' : ''}" style="left:${i * 12.5}%"></i>`;
+  }).join('');
+  return `<div class="set lean" role="group" aria-label="About"><span class="sn">About</span><span class="gap"></span><div class="opts"><span class="list end${at < 0 ? ' on' : ''}">You</span><span class="stops">${stops}<input type="range" min="${-LEAN_STEPS}" max="${LEAN_STEPS}" step="1" value="${at}" aria-label="Who the questions are about, from you to the two of you"></span><span class="list end${at > 0 ? ' on' : ''}">Us</span></div><p class="say">The one answering, or the two of you.</p></div>`;
+}
+function settingsHTML() {
+  const arc = state.randomMode === 'arc', sizes = arc ? HAND_SIZES.filter(Boolean) : HAND_SIZES;
+  return `<div class="sets${isFixedSet() ? ' no' : ''}" ${isFixedSet() ? 'inert' : ''}>`
+    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], 'Goes deeper, then comes back up.')
+    + setting('Cards', sizes.map(n => [n ?? 'All', 'cards', n ?? '', state.cardLimit === n]), 'How many before a pause.')
+    + setting('Three', offOn('three', pickMode), 'Pick one of three questions.')
+    + setting('Twist', offOn('twist', twistOn), 'Same question, new angle.') + leanHTML() + '</div>';
+}
+// Select deck wears the picked deck's pair on both sides, run out to the edges
+function wayOn(dir) {
+  const w = 95, e = w - 26 - 5 / SHALLOW, span = 2 * w + 132, [ink, defs] = inks(deckColours(), dir > 0 ? w - span : span, dir > 0 ? w : 0);
+  const lead = `M0 -.8H${w - 12}L${w} 0L${w - 12} .8H0Z`, under = dir > 0 ? `M0 5H${n2(e)}L${n2(e + 5 / SHALLOW)} .4` : `M${w} 5H${n2(w - e)}L${n2(w - e - 5 / SHALLOW)} .4`;
+  return drawing(w, 12, `${defs}<path ${dir < 0 ? `transform="matrix(-1 0 0 1 ${w} 0)"` : ''} d="${lead}" fill="${INK.bright}"/><path d="${under}" fill="none" stroke="${ink}" stroke-width="1.25"/>`, '', `0 -3 ${w} 12`);
+}
+const selectHTML = () => `<div class="select${state.activeToggles.size ? '' : ' no'}">${wayOn(-1)}<button type="button" data-do="select" ${state.activeToggles.size ? '' : 'disabled'}><span class="press">Select deck</span></button>${wayOn(1)}</div>`;
+
+const BG = '<i class="bg" data-own></i>';
+function deckHTML() {
+  const head = sheetHead('The Deck', `What kind of ${timeOfDay()}?`), chaptersTitle = '<h3 class="label">Chapters</h3>', play = '<h3 class="label">How you play</h3>';
+  if (onDesk()) return `${BG}${head}<div class="body"><div class="left">${deckRows()}</div><div class="right">${chaptersTitle}${chaptersActs()}<div class="scroll what">${chapters()}</div></div></div><div class="sh-foot">${BG}${play}${settingsHTML()}${selectHTML()}</div>`;
+  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="decks">${deckRows()}</div></div><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><div class="leaf up${isFixedSet() ? ' no' : ''}">${BG}${play}${settingsHTML()}</div></div><div class="sh-foot">${BG}${selectHTML()}</div>`;
+}
+
+// ── Place ── on the desk everything but the chapters is always in view: in a lower window the settings' sentences go
+// first, then the two headings, and the rows of the list stand closer.
+function placeDeck(el) {
+  el.querySelector('input').value = String(Math.round(intentFocus * LEAN_STEPS));   // once touched, a slider no longer follows its attribute
+  const s = sheet.s, bgs = el.querySelectorAll('.bg');
+  if (!onDesk()) {
+    const [leaf, up] = el.querySelectorAll('.leaf');
+    bgs[0].innerHTML = surfaceDown(sheet.W, leaf.offsetHeight / s);
+    bgs[1].innerHTML = surfaceUp(sheet.W, up.offsetHeight / s);
+    bgs[2].innerHTML = surfaceUp(sheet.W, el.querySelector('.sh-foot').offsetHeight / s, { plain: true });
+  } else {
+    const foot = el.querySelector('.sh-foot').offsetHeight / s;
+    bgs[1].innerHTML = surfaceUp(sheet.W, foot, { plain: deckPage.low });
+    pointAtDeck(el, true);
+  }
+}
+const DESK_HEAD = 84;
+function measureDeck() {
+  if (!onDesk()) { Object.assign(deckPage, { col: 157, right: 334.5 }); return; }
+  const inner = sheet.W - 2 * sheet.margin, col = Math.round(clamp(150 + (inner - 560) * .2, 150, 215)), low = sheet.tall < 530, mid = !low && sheet.tall < 650;
+  let foot = 185;
+  if (low) foot = 99;
+  else if (mid) foot = 146;
+  const pad = low ? 12 : 16, row = clamp((sheet.tall - DESK_HEAD - foot - pad - 9) / 11, 23.5, 33);
+  Object.assign(deckPage, { col, low, left: sheet.margin + col + 20, half: Math.min(SWEEP[0], pad + row / 2 - 2) });
+  deckPage.right = sheet.W - sheet.margin - deckPage.left - 30;
+  const el = $('sheet');
+  el.classList.toggle('low', low);
+  el.classList.toggle('mid', mid);
+  Object.entries({ '--col': rem(col), '--row': rem(row), '--pad': rem(pad), '--left': rem(deckPage.left), '--n': String(deckPage.right > 420 ? 3 : 2) }).forEach(([name, value]) => el.style.setProperty(name, value));
+}
+// The gold point on the island's edge stands level with the picked deck and travels when another is picked.
+let pointRun = 0;
+function pointAtDeck(el, moves) {
+  cancelAnimationFrame(pointRun);
+  const row = el.querySelector('.left .dk.on'), end = sheet.tall - el.querySelector('.sh-foot').offsetHeight / sheet.s, { half, left } = deckPage;
+  const draw = (y, open = 1) => { deckPage.pointY = y; el.querySelector('.bg').innerHTML = surfaceSide(sheet.W, sheet.tall, { x: left, y, head: DESK_HEAD, end, half: half * open }); };
+  if (!row) { draw(deckPage.pointY ?? DESK_HEAD + 60, 0); deckPage.pointY = null; return; }
+  const to = clamp(DESK_HEAD + (row.offsetTop + row.offsetHeight / 2) / sheet.s, DESK_HEAD + half + 2, end - half - 2), from = deckPage.pointY;
+  if (from === null || !moves || reducedMotion.matches || Math.abs(to - from) < 1) { draw(to); return; }
+  const start = performance.now(), step = now => {
+    const p = Math.min(1, (now - start) / 240);
+    draw(from + (to - from) * (1 - (1 - p) ** 3));
+    if (p < 1) pointRun = requestAnimationFrame(step);
+  };
+  pointRun = requestAnimationFrame(step);
+}
+
+// ── Presses ──
+/* On a phone the row for a deck outside the ten comes above what is being pressed. The list is moved by the row's
+   height in the same frame, so nothing under the finger shifts; the room then stays until a deck is picked. */
+function keepPlace(change) {
+  const scroll = pageEl().querySelector('.scroll'), before = !!pageEl().querySelector('.dk.own'), had = deckPage.row;
+  change();
+  deckPage.row = !onDesk() && (had || !!pageEl().querySelector('.dk.own'));
+  if (onDesk() || before || !deckPage.row) return;
+  sheet.shifted = KEEP_ROW * sheet.s;
+  scroll.scrollTop += sheet.shifted;
+}
+// a chapter that opens past the foot of the list comes up into view
+const FOLD_MS = 260;
+function showFold(button) {
+  setTimeout(() => {
+    const list = button.closest('.scroll'), chap = button.closest('.chap');
+    if (!list || !chap) return;
+    const phoneFoot = /** @type {HTMLElement | null} */ (pageEl().querySelector('.sh-foot'));
+    const box = list.getBoundingClientRect(), at = chap.getBoundingClientRect(), foot = onDesk() ? 20 * sheet.s : phoneFoot.offsetHeight + 12 * sheet.s;
+    const over = at.bottom + foot - (onDesk() ? box.bottom : innerHeight), room = at.top - box.top - 12 * sheet.s;
+    if (over > 0) list.scrollBy({ top: Math.min(over, room), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+  }, FOLD_MS + 10);
+}
+PAGES.deck = {
+  title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
+  desk: { width: 600, height: 760, fills: true },
+  opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
+  closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
+  acts: {
+    pick: d => {
+      if (d.id === state.activePreset && state.activeToggles.size) return;
+      if (!FIXED_SEQ_PRESETS.includes(d.id)) {
+        deckPage.row = false;
+        deckPage.open.delete('fixed');
+        pickDeck(d.id);
+        if (onDesk()) pageEl().querySelector('.what').scrollTop = 0;
+      } else keepPlace(() => pickDeck(d.id));
+    },
+    chapter: d => keepPlace(() => toggleChapter(d.id)),
+    category: d => keepPlace(() => toggleCategory(d.id)),
+    none: () => keepPlace(selectNone),
+    all: () => keepPlace(selectAll),
+    wild: () => { if (!isFixedSet() && state.activeToggles.size) toggleWildcards(); },
+    fold: (d, button) => {
+      const opens = !deckPage.open.delete(d.id);
+      if (opens) deckPage.open.add(d.id);
+      refreshSheet();
+      if (opens) showFold(button);
+    },
+    foldAll: () => { const open = !allOpen(); chaptersShown().forEach(id => deckPage.open[open ? 'add' : 'delete'](id)); refreshSheet(); },
+    shuffle: d => setShuffle(d.v),
+    cards: d => setCardLimit(d.v ? +d.v : null),
+    three: d => setThree(d.v === '1', { later: true }),
+    twist: d => setTwist(d.v === '1'),
+    select: () => {
+      clearTimeout(deckPage.leanTimer);
+      if (deckPage.saved) putBackSavedData(deckPage.saved);
+      setActiveSessionId('');
+      closeSheet();
+      startFreshTable();
+      dropBroughtBack();
+      startCovered = false;
+      initDeck();
+      drawFirstCard();
+    },
+  },
+};
+// About is dragged: the stops follow at once, the hand is drawn anew once it rests.
+const LEAN_REST_MS = 350;
+$('sheet').addEventListener('input', e => {
+  const range = /** @type {HTMLInputElement} */ (e.target);
+  if (range.type !== 'range') return;
+  setLean(+range.value);
+  refreshSheet();
+  clearTimeout(deckPage.leanTimer);
+  deckPage.leanTimer = window.setTimeout(rebuildHand, LEAN_REST_MS);
+});

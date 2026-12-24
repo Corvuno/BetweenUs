@@ -41,7 +41,7 @@ const PROFILES = {
 
 // Load order matters (each depends on globals the previous ones declare) —
 // keep this in sync with the <script> tags in between-us.html.
-const APP_MODULES = ['categories', 'config', 'gilt', 'state', 'deck', 'backs', 'card', 'library', 'session', 'selection', 'presentation', 'ui'];
+const APP_MODULES = ['categories', 'config', 'frame', 'state', 'deck', 'card', 'library', 'session', 'selection', 'files', 'motion', 'screen', 'spotlight', 'sheet', 'deck-sheet', 'menu-sheet', 'ui'];
 
 // A current desktop Chrome user agent, so Google Fonts answers with woff2.
 const FONT_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36';
@@ -104,6 +104,7 @@ async function buildOne(profile) {
   html = html.replace(fontLinkRe, () => `<style>\n${fontCss}\n</style>`);
 
   // Point at files that don't travel with a single file.
+  html = html.replace(/<link rel="preconnect" [^>]*>\n?/g, '');
   html = html.replace(/<link rel="manifest" href="[^"]*">\n?/, '');
   html = html.replace(/<link rel="apple-touch-icon" href="[^"]*">\n?/, '');
 
