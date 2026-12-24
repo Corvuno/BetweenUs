@@ -73,7 +73,8 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await now() === `false,false,${card}` && await star.getAttribute('aria-pressed') === 'false', `at the start: ${await now()}`);
     await star.click(); assert(await now() === `true,false,${card}` && await star.getAttribute('aria-pressed') === 'true', `the star took more with it than itself: ${await now()}`);
     await act(page, '[data-key="afterdark"] .under'); assert(await now() === `true,true,${card}`, `the name beside it: ${await now()}`);
-    const share = () => page.evaluate(() => { let dark = 0, all = 0; for (let i = 0; i < 60; i++) { rebuildHand(); state.visibleDeck.slice(state.currentIndex + 1).forEach(c => { all++; dark += SPICY_LEVELS.includes(c.level); }); } return dark / all; });
+    // the same draws every run: chance is set to a fixed row of numbers
+    const share = () => page.evaluate(() => { let seed = 7, dark = 0, all = 0; Math.random = () => { seed = (seed * 48271) % 2147483647; return seed / 2147483647; }; for (let i = 0; i < 400; i++) { rebuildHand(); state.visibleDeck.slice(state.currentIndex + 1).forEach(c => { all++; dark += SPICY_LEVELS.includes(c.level); }); } return dark / all; });
     await page.evaluate(() => { state.randomMode = 'wild'; state.sessionLog = []; });
     const lit = await share(); await star.click(); const plain = await share();
     assert(lit > .25 && lit > plain * 1.4, `on ${lit.toFixed(2)}, off ${plain.toFixed(2)}`);
