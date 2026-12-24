@@ -359,12 +359,13 @@ svg { display: block; overflow: visible; }
 .more .what { --to: 34px; }
 .desk .page--deck .sh-foot { padding: 0 var(--m); }
 .desk .page--deck .sh-foot > .label { position: relative; padding-top: .22rem; }
-.desk .sets { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; column-gap: .08rem; padding-top: .09rem; transition: opacity .2s; }
+.desk .sets { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; column-gap: .06rem; padding-top: .09rem; transition: opacity .2s; }
 .desk .sets.no, .desk .sh-foot:has(.sets.no) > .label { opacity: .3; }
 .desk .set { text-align: center; }
 .desk .set .sn { display: block; }
 .desk .set .dots, .desk .set .gap { display: none; }
-.desk .set .say { min-width: .92rem; max-width: 1.18rem; margin: .06rem auto 0; text-wrap: balance; }
+.desk .set .say { min-width: .94rem; max-width: 1.18rem; margin: .06rem auto 0; text-wrap: balance; }
+.desk .set:first-child .say { min-width: 1.1rem; }   /* its longest line, with a little over: letters come out wider on some computers */
 .desk .opts { justify-content: center; margin-inline: -.08rem; height: .22rem; margin-top: .02rem; }
 .desk :is(.lean, .length) .opts { margin-inline: 0; }
 .desk .opts button { height: .28rem; min-width: .28rem; margin: 0; padding: 0 .08rem; }
