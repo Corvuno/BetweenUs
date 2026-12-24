@@ -98,6 +98,7 @@ const SLANT = 20.4 / 37;            // the one slope of the look: feet, line end
 
 // ---- the frame ----
 // out / a / b: the dark gold, the bright gold and the colour line, from the edge inwards
+const FRAME_IN = 1.65;              // how far the whole frame is drawn in from the card's edge
 const OUT = 6.1, A = 12, B = 18.6, SCOOP = 26, CORNER = A + SCOOP, SIDE = 27, SIDE_IN = 24.6, SIDE_OUT = 7;
 const FRAMES = {
   upright: { W: 346.7, H: 486.7, sweep: 70, tip: 37, rays: 3, foot: 37, straight: 60.35 },
@@ -159,9 +160,11 @@ function crownFan(g, id) {
     + `<g clip-path="url(#${id}in)">${stroke(poly([[cx - sweep - 4, OUT - 4 * SLANT], [cx - sweep + lead + 1, A + SLANT]]), 1.5, INK.dark)}</g>`;
 }
 
+const railGradient = ({ H }, id) => `<linearGradient id="${id}rail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">${RAIL.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+
 function frameDefs(g, id) {
   const { W, H, cy } = g, bend = k => poly([[A, cy - k * (SIDE + 7)], [A, cy - k * SIDE], [SIDE_IN, cy]]);
-  return `<defs><linearGradient id="${id}rail" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${H}">${RAIL.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`
+  return `<defs>${railGradient(g, id)}`
     + `<clipPath id="${id}in"><path d="M0 ${OUT - .75}H${W}V${H - OUT - .75}H0Z"/></clipPath>`
     + `<mask id="${id}cross" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><path d="M0 0H${W}V${H}H0Z" fill="#fff"/><path d="${bend(1) + bend(-1)}" fill="none" stroke="#000" stroke-width="2.45" stroke-miterlimit="12"/></mask></defs>`;
 }
@@ -177,24 +180,39 @@ function frameUnder(g, id) {
     + piece('point', at.point, fill(poly([[B, cy - yc], [SIDE_IN, cy], [B, cy + yc], [SIDE_OUT, cy]], 1), INK.facetDark)));
 }
 
+// ---- the crown ---- each of its parts is drawn here once, for the card's frame and for Spotlight alike
+// the colour line swells from the corner to the crown; Spotlight's comes from further out, `from`, and ends in a slant
+const TOP_STEPS = 24;
+function topLine({ straight, crown }, id, from = straight) {
+  const end = crown[0].t[0], xAt = i => straight + (end - straight) * i / TOP_STEPS, half = i => (1.15 + .6 * smooth(Math.min(1, i / TOP_STEPS / .82))) / 2, steps = [...Array(TOP_STEPS + 1)].map((_, i) => i);
+  const out = from < straight ? [[from + 9, B - half(0)]] : [], back = from < straight ? [[from, B + half(0)]] : [];
+  return fill(poly([...out, ...steps.map(i => [xAt(i), B - half(i)]), [end + 4, B - half(TOP_STEPS)], [end + 4, B + half(TOP_STEPS)], ...steps.reverse().map(i => [xAt(i), B + half(i)]), ...back], 1), `url(#${id}top)`);
+}
+const topGradient = ({ straight, crown }, colour, id) => `<linearGradient id="${id}top" gradientUnits="userSpaceOnUse" x1="${n2(straight)}" y1="0" x2="${n2(crown[0].t[0])}" y2="0">${[...Array(TOP_STEPS + 1)].map((_, i) => `<stop offset="${n2(i / TOP_STEPS)}" stop-color="${shineAt(colour, i / TOP_STEPS)}"/>`).join('')}</linearGradient>`;
+function crownBlades({ cx, root, crown }, colour) {
+  const hot = shineAt(colour, 1), wash = washOf(colour);
+  return crown.slice(0, 2).map((k, i) => `<g class="fr-blade" data-fold="${[39, 19.25][i]}" style="transform-origin:${n2(cx)}px ${n2(root[1])}px">${facet(k, wash) + fineLine(poly([k.o, k.t]))
+    + (i ? edge(poly([k.l, k.t, k.r]), hot) + edge(poly([root, k.l]), INK.bright) : edge(poly([root, k.l, k.t, k.r]), hot))}</g>`).join('');
+}
+// The bright sweep, one half of it. It starts a little past the middle, so that the two halves close in one sharp point.
+function sweepHalf({ cx, tip, sweep, R }, width) {
+  const turn = Math.asin(sweep / R), past = width / 2 * Math.tan(turn);
+  return `M${(cx + past * Math.cos(turn)).toFixed(3)} ${(tip + past * Math.sin(turn)).toFixed(3)}L${cx} ${tip}A${n2(R)} ${n2(R)} 0 0 0 ${n2(cx - sweep)} ${A}`;
+}
+const RAIL_WIDTH = 1.75;
+
 function frameColour(g, colour, id) {
-  const { W, H, cx, cy, y, at, straight, root, crown } = g, { q, s0, s1 } = CORNER_BLADES;
-  const hot = shineAt(colour, 1), wash = washOf(colour), line = d => edge(d, colour), yc = SIDE * (1 - (B - A) / (SIDE_IN - A));
-  // the top line swells from the corner to the crown
-  const N = 24, end = crown[0].t[0], xAt = t => straight + (end - straight) * t, half = t => (1.15 + .6 * smooth(Math.min(1, t / .82))) / 2;
-  const up = [...Array(N + 1)].map((_, i) => [xAt(i / N), B - half(i / N)]), back = [...Array(N + 1)].map((_, i) => [xAt(1 - i / N), B + half(1 - i / N)]);
-  const top = fill(poly([...up, [end + 4, B - half(1)], [end + 4, B + half(1)], ...back], 1), `url(#${id}top)`);
+  const { W, H, cx, cy, y, at, straight } = g, { q, s0, s1 } = CORNER_BLADES;
+  const line = d => edge(d, colour), yc = SIDE * (1 - (B - A) / (SIDE_IN - A));
   const corner = facet(s0) + facet(s1) + fineLine(poly([s0.o, s0.t]) + poly([s1.o, s1.t]))
     + line(poly([[B, Math.max(straight, s0.l[1] + 1.5)], s0.l, s0.t, s0.r]) + poly([s0.l, q]) + poly([[Math.max(straight, s1.r[0] + 1.5), B], s1.r, s1.t, s1.l]) + poly([s1.r, q]));
-  const blades = crown.slice(0, 2).map((k, i) => `<g class="fr-blade" data-fold="${[39, 19.25][i]}" style="transform-origin:${n2(cx)}px ${n2(root[1])}px">${facet(k, wash) + fineLine(poly([k.o, k.t]))
-    + (i ? edge(poly([k.l, k.t, k.r]), hot) + edge(poly([root, k.l]), INK.bright) : edge(poly([root, k.l, k.t, k.r]), hot))}</g>`).join('');
-  return `<defs><linearGradient id="${id}top" gradientUnits="userSpaceOnUse" x1="${n2(straight)}" y1="0" x2="${n2(end)}" y2="0">${[...Array(N + 1)].map((_, i) => `<stop offset="${n2(i / N)}" stop-color="${shineAt(colour, i / N)}"/>`).join('')}</linearGradient></defs>`
-    + mirror(W, `<g class="fr-top" data-at="${at.top.map(n2).join(' ')}" style="transform-origin:${n2(end)}px 0">${top}</g>`
+  return `<defs>${topGradient(g, colour, id)}</defs>`
+    + mirror(W, `<g class="fr-top" data-at="${at.top.map(n2).join(' ')}" style="transform-origin:${n2(g.crown[0].t[0])}px 0">${topLine(g, id)}</g>`
       + piece('corner', at.c1, corner) + piece('corner', at.c2, toFoot(H, corner))
       + runLine('side', at.side, `M${B} ${n2(straight)}V${n2(cy - yc)}L${SIDE_OUT} ${cy}L${B} ${n2(cy + yc)}V${n2(H - straight)}`, 1.15, colour)
       + runLine('base', at.base, `M${n2(straight)} ${y(B)}H${n2(cx - g.foot + (B - A) / SLANT + 3)}L${pt(g.footSide.l)}`, 1.15, colour)
       + piece('foot', at.foot, facet(g.footSide) + fineLine(poly([g.footSide.o, g.footSide.t])) + line(poly([g.footSide.o, g.footSide.l, g.footSide.t, g.footSide.r])))
-      + blades);
+      + crownBlades(g, colour));
 }
 
 // the crown's middle blade, in light gold on every card
@@ -205,8 +223,8 @@ function crownMiddle(g) {
 }
 
 function frameOver(g, id) {
-  const { W, H, cx, cy, y, at } = g, { mid } = CORNER_BLADES, r = n2(g.R), wide = g.foot + (A - OUT) / SLANT, gold = `url(#${id}rail)`;
-  const rail = `M${cx} ${g.tip}A${r} ${r} 0 0 0 ${n2(cx - g.sweep)} ${A}H${CORNER}A${SCOOP} ${SCOOP} 0 0 1 ${A} ${CORNER}V${cy - SIDE}L${SIDE_IN} ${cy}L${A} ${cy + SIDE}V${H - CORNER}A${SCOOP} ${SCOOP} 0 0 1 ${CORNER} ${H - A}H${n2(cx - g.foot)}`;
+  const { W, H, cx, cy, y, at } = g, { mid } = CORNER_BLADES, wide = g.foot + (A - OUT) / SLANT, gold = `url(#${id}rail)`;
+  const railOf = width => `${sweepHalf(g, width)}H${CORNER}A${SCOOP} ${SCOOP} 0 0 1 ${A} ${CORNER}V${cy - SIDE}L${SIDE_IN} ${cy}L${A} ${cy + SIDE}V${H - CORNER}A${SCOOP} ${SCOOP} 0 0 1 ${CORNER} ${H - A}H${n2(cx - g.foot)}`;
   const corner = facet(mid) + fineLine(poly([mid.o, mid.t])) + edge(poly([mid.o, mid.l, mid.t, mid.r, mid.o]), INK.light);
   return mirror(W, piece('corner', at.c1, corner) + piece('corner', at.c2, toFoot(H, corner))
       + piece('point', at.point, fill(`M15.8 ${n2(cy - 5.4)}L18.5 ${cy}L15.8 ${n2(cy + 5.4)}L13.1 ${cy}Z`, INK.light)))
@@ -214,27 +232,23 @@ function frameOver(g, id) {
       + edge(poly([g.footMid.o, g.footMid.l, g.footMid.t, g.footMid.r, g.footMid.o]), INK.light)
       + `<g clip-path="url(#${id}in)">${stroke(`M${n2(cx - wide - 4)} ${n2(y(OUT) + 4 * SLANT)}L${cx} ${n2(y(g.footTip))}L${n2(cx + wide + 4)} ${n2(y(OUT) + 4 * SLANT)}`, 1.75, gold)}</g>`)
     + `<g class="fr-mid" style="transform-origin:${n2(cx)}px ${n2(g.root[1])}px">${crownMiddle(g)}</g>`
-    + mirror(W, runLine('rail', [0, g.length], rail, 1.75, gold)
-      + RUN_LIGHTS[g === GEO.wide ? 'wide' : 'upright'].map(([len, o, w]) => `<path class="fr-light" data-len="${len}" d="${rail}" fill="none" stroke="#fff3d2" stroke-opacity="${o}" stroke-width="${w}"/>`).join(''));
+    + mirror(W, runLine('rail', [0, g.length], railOf(RAIL_WIDTH), RAIL_WIDTH, gold)
+      + RUN_LIGHTS[g === GEO.wide ? 'wide' : 'upright'].map(([len, o, w]) => `<path class="fr-light" data-len="${len}" d="${railOf(w)}" fill="none" stroke="#fff3d2" stroke-opacity="${o}" stroke-width="${w}"/>`).join(''));
 }
 
-// ---- the crown alone: Spotlight ---- 0,0 is the middle, on the bright line. The lines run out to
-// `reach` on both sides; the dark and the colour keep their share of it.
+// ---- the crown alone: Spotlight ---- the card's own crown, 0,0 being the middle on the bright line. Its lines run
+// on to `reach` on both sides instead of turning a corner; the dark and the colour keep their share of it.
 const CROWN_REACH = 167.25;
-function crownAlone(colour, reach, id) {
-  const g = GEO.upright, dark = 150 * reach / CROWN_REACH, tint = 112 * reach / CROWN_REACH, hot = shineAt(colour, 1);
-  const cut = (x0, x1, y, t, c, k, rising) => fill(`M${n2(x0)} ${n2(y - t / 2)}H${n2(rising ? x1 : x1 - k)}L${n2(rising ? x1 - k : x1)} ${n2(y + t / 2)}H${n2(x0)}Z`, c);
-  const right = s => `<g transform="scale(-1 1)">${s}</g>`, both = s => s + right(s), centred = s => `<g transform="translate(${-g.cx} ${-A})">${s}</g>`;
-  const blades = g.crown.slice(0, 2).map((k, i) => `<g class="fr-blade" data-fold="${[39, 19.25][i]}" style="transform-origin:${n2(g.cx)}px ${n2(g.root[1])}px">${facet(k, washOf(colour)) + fineLine(poly([k.o, k.t]))
-    + (i ? edge(poly([k.l, k.t, k.r]), hot) + edge(poly([g.root, k.l]), INK.bright) : edge(poly([g.root, k.l, k.t, k.r]), hot))}</g>`).join('');
-  return `<defs><linearGradient id="${id}run" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="${n2(tint)}" y2="0"><stop offset="0" stop-color="${hot}"/><stop offset="1" stop-color="${colour}"/></linearGradient>`
-    + `<clipPath id="${id}in"><path d="M0 ${OUT - .75}H${g.W}V${g.H}H0Z"/></clipPath></defs>`
-    + centred(mirror(g.W, crownFan(g, id)))
-    + both(stroke(`M0 5L-16.98 -5.9H${n2(9 - dark)}`, 1.5, INK.dark) + right(cut(dark - 9.1, dark, -5.9, 1.5, INK.dark, 9, true)))
-    + `<g class="cr-tint">${both(right(cut(10, tint, 6.6, 1.25, `url(#${id}run)`, 9)))}</g>`
-    + centred(mirror(g.W, blades) + `<g class="fr-mid" style="transform-origin:${n2(g.cx)}px ${n2(g.root[1])}px">${crownMiddle(g)}</g>`)
-    + stroke(`M${n2(13.25 - reach)} 0H-70A${n2(g.R)} ${n2(g.R)} 0 0 1 0 25A${n2(g.R)} ${n2(g.R)} 0 0 1 70 0H${n2(reach - 13.25)}`, 1.75, INK.bright)
-    + both(fill(`M${n2(reach - 13.35)} -.875H${n2(reach - 12)}L${n2(reach)} 0L${n2(reach - 12)} .875H${n2(reach - 13.35)}Z`, INK.bright));
+function crownAlone(g, colour, reach, id) {
+  const { cx, W } = g, dark = 150 * reach / CROWN_REACH, tint = Math.max(cx - g.straight + 9, 112 * reach / CROWN_REACH), end = cx - reach, gap = g.fan[g.fan.length - 1], gold = `url(#${id}rail)`;
+  return `<defs>${railGradient(g, id)}${topGradient(g, colour, id)}<clipPath id="${id}in"><path d="M${n2(-reach)} ${OUT - .75}H${n2(W + reach)}V${g.H}H${n2(-reach)}Z"/></clipPath></defs><g transform="translate(${-cx} ${-A})">`
+    + mirror(W, crownFan(g, id) + stroke(`M${cx} ${n2(g.fanY)}L${n2(cx - gap)} ${OUT}H${n2(cx - dark + 9)}`, 1.5, INK.dark)
+      + fill(`M${n2(cx - dark + 9.1)} ${OUT + .75}H${n2(cx - dark)}L${n2(cx - dark + 9)} ${OUT - .75}H${n2(cx - dark + 9.1)}Z`, INK.dark))
+    + `<g class="cr-tint" style="transform-origin:${cx}px 0">${mirror(W, topLine(g, id, cx - tint))}</g>`
+    + mirror(W, crownBlades(g, colour))
+    + `<g class="fr-mid" style="transform-origin:${n2(cx)}px ${n2(g.root[1])}px">${crownMiddle(g)}</g>`
+    + mirror(W, stroke(`${sweepHalf(g, RAIL_WIDTH)}H${n2(end + 13.25)}`, RAIL_WIDTH, gold)
+      + fill(`M${n2(end + 13.35)} ${A - .875}H${n2(end + 12)}L${n2(end)} ${A}L${n2(end + 12)} ${A + .875}H${n2(end + 13.35)}Z`, gold)) + '</g>';
 }
 
 // ---- the two lines beside a category's name ---- from x outwards, `length` long, y is the name's middle
