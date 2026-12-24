@@ -25,6 +25,8 @@ function presetSelection(preset) {
 // The last preset applied. Going Custom keeps it, so undoing the edits can
 // bring the preset back; it is not saved with sessions.
 let _lastPreset = '';
+// The deck whose categories The Deck lists: a fixed set has none of its own to show, so the list stays as it was.
+let _listedPreset = '';
 const CUSTOM_NAME = 'Custom', CUSTOM_SUBTITLE = 'Off script.';
 const deckName = (preset = state.activePreset) => PRESETS[preset]?.name ?? CUSTOM_NAME;
 const deckSubtitle = () => PRESETS[state.activePreset]?.subtitle ?? CUSTOM_SUBTITLE;
@@ -43,9 +45,9 @@ function syncActivePreset() {
 }
 
 // A deck limits The Deck to its own on + available categories; the limits belong to the last preset applied,
-// so going Custom keeps them and only picking another deck changes them.
+// so going Custom keeps them and only picking another of the ten changes them.
 function categoryShown(l) {
-  const limits = PRESETS[_lastPreset];
+  const limits = PRESETS[_listedPreset];
   if (!DECK_LEVELS.has(l) || (l === 'backup' && !window.SHOW_BACKUP)) return false;
   if ((MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(l)) return false;
   return !limits || reachesLevel(limits, l);
@@ -90,6 +92,7 @@ function applyPreset(mode) {
   rememberAfterDark();
   state.activePreset = _lastPreset = mode;
   if (isFixedSet()) pickMode = twistOn = false;
+  else _listedPreset = mode;
   // A mode is hard-safe when none of its categories — on or merely available —
   // ever reach adult territory; such a mode locks After Dark away.
   const hasAfterDark = SAFE_BLOCKED_LEVELS.some(l => DECK_LEVELS.has(l) && reachesLevel(preset, l));
@@ -121,8 +124,15 @@ function setLevels(levels, on) {
     else if (!(state.safeMode && SAFE_BLOCKED_LEVELS.includes(l))) state.activeToggles.add(l);
   });
 }
+// A chapter or category pressed while a fixed set plays starts a mix of your own, from nothing.
+function leaveFixedSet() {
+  if (!isFixedSet()) return;
+  applyPreset('open');
+  state.activeToggles.clear();
+}
 // A category that waits behind After Dark's gate opens it, and switches on only itself.
 function toggleCategory(l) {
+  leaveFixedSet();
   if (state.safeMode && SAFE_BLOCKED_LEVELS.includes(l)) {
     if (!openAfterDark()) return;
     state.activeToggles.add(l);
@@ -131,6 +141,7 @@ function toggleCategory(l) {
 }
 // A chapter goes in whole, or out whole when all of it was in. Opt-in-only categories are never swept up.
 function toggleChapter(id) {
+  leaveFixedSet();
   const levels = shownLevels(id), reachable = levels.filter(l => !OPT_IN_ONLY.includes(l));
   const turningOn = levelsOn(reachable).length < reachable.length;
   if (turningOn && id === 'afterdark' && !openAfterDark()) return;
@@ -144,12 +155,17 @@ function selectNone() {
   selectionChanged();
 }
 function selectAll() {
+  leaveFixedSet();
   const levels = Object.keys(CHAPTER_LEVELS).flatMap(shownLevels).filter(l => !OPT_IN_ONLY.includes(l));
   if (levels.some(l => SAFE_BLOCKED_LEVELS.includes(l))) openAfterDark();
   setLevels(levels, true);
+  setWildcardSwitch(true);
   selectionChanged();
 }
-const wildcardsOffered = () => !NO_WILDCARD_PRESETS.includes(state.activePreset) && !isFixedSet();
+// The categories The Deck shows as in: a fixed set's own category is not one of them.
+const levelsPicked = () => Object.keys(CHAPTER_LEVELS).flatMap(id => levelsOn(shownLevels(id)));
+const cardCount = levels => ALL_CARDS.filter(c => levels.includes(c.level)).length;
+const wildcardsOffered = () => !NO_WILDCARD_PRESETS.includes(_listedPreset);
 function toggleWildcards() {
   setWildcardSwitch(!state.wildcards);
   rebuildHand();
@@ -189,6 +205,7 @@ function deckColours() {
 function adoptPreset(mode) {
   state.activePreset = PRESETS[mode] ? mode : '';
   _lastPreset = state.activePreset || 'open';
+  _listedPreset = isFixedSet() ? 'open' : _lastPreset;
 }
 
 // ── What the app opens on (config.js DEFAULT_SELECTION) ──
@@ -196,7 +213,7 @@ function applyDefaultSelection() {
   const d = window.DEFAULT_SELECTION || { mode: 'preset', preset: 'balanced' };
   applyPreset(WORKPLACE_MODE ? 'work' : (d.mode === 'preset' ? d.preset : 'open'));
   if (d.mode !== 'preset') {
-    state.activePreset = _lastPreset = '';   // a chapter set or everything is no deck of its own
+    state.activePreset = _lastPreset = _listedPreset = '';   // a chapter set or everything is no deck of its own
     state.activeToggles.clear();
     if (d.mode === 'chapters') setLevels(d.chapters.flatMap(id => CHAPTER_LEVELS[id]).filter(l => DECK_LEVELS.has(l)), true);
     else setLevels(Object.keys(CATEGORIES).filter(l => categoryShown(l) && !OPT_IN_ONLY.includes(l)), true);

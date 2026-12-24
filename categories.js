@@ -252,20 +252,16 @@ const BUCKET_META = {
 };
 
 // ═══════════════════════════════════════════════════════════
-// CHAPTERS_META — the six chapters shown in Play (between-us.html's
-// .chapter buttons), in the app's canonical order. The single stored
-// source for a chapter's display name and colour — the chapter drawer's
-// rail (ui.js) and the end-of-hand summary's sentence colour
-// (presentation.js) both read it.
-// A category's own membership in a chapter is CATEGORIES[key].chapter,
-// which points at these same keys.
+// CHAPTERS_META — the six chapters in The Deck, in order: the name, its line,
+// and the colour of a chapter that is in. A category's own membership in a
+// chapter is CATEGORIES[key].chapter, which points at these same keys.
 // ═══════════════════════════════════════════════════════════
 const CHAPTERS_META = {
-  warmup:    { label:"Arrive",              color:"#b98a31" },
-  surface:   { label:"The Surface",         color:"#3a9c47" },
-  findout:   { label:"Beneath the Surface", color:"#3a89a6" },
-  deeper:    { label:"Into the Deep",       color:"#723bba" },
-  aboutus:   { label:"Between Us",          color:"#c6396d" },
-  afterdark: { label:"After Dark",          color:"#7a1620" },
+  warmup:    { label:"Arrive",              color:"#c99a41", line:"Get comfortable. Start talking." },
+  surface:   { label:"The Surface",         color:"#55b862", line:"What's easy to see, easy to say." },
+  findout:   { label:"Beneath the Surface", color:"#58a7c6", line:"Where curiosity becomes connection." },
+  deeper:    { label:"Into the Deep",       color:"#8a63cf", line:"When the conversation asks something of you." },
+  aboutus:   { label:"Between Us",          color:"#e0608f", line:"What's true only between the people at the table." },
+  afterdark: { label:"After Dark",          color:"#d4606b", line:"When desire enters the conversation." },
 };
 const BUCKET_DESCRIPTIONS = Object.fromEntries(Object.entries(BUCKET_META).map(([k,v]) => [k, v.desc]));

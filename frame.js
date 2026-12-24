@@ -12,7 +12,7 @@
 const INK = {
   ground: '#0e0c0a', surface: '#1a150f', bright: '#e2c27e', dark: '#a48047', fine: '#94784a',
   light: '#efd9a6', heart: '#e8c97a', facetDark: '#13100d', facetLight: '#2b261e',
-  empty: '#1a1612', emptyLine: '#86693a', stone: '#b5a892', mark: '#c1272d',
+  empty: '#1a1612', emptyLine: '#86693a', off: '#39301f', stone: '#b5a892', mark: '#c1272d',
 };
 
 // ---- numbers, points and colour ----
