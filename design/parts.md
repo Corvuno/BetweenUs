@@ -55,6 +55,7 @@ On some cards only:
     It carries the logo and the line "Each question is a door, left slightly open."
     _[centre · game]_
 21. **A way to draw the first card.** _[control · game]_
+    **A way to the rules**: Ways to play, one press away while nothing has started. _[control · game]_
 22. **No category chosen**: the card asks for at least one category. _[information · game]_
 
 ### Three on

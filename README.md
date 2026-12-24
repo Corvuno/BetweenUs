@@ -59,6 +59,7 @@ session.js            the session log and save/restore
 selection.js          category/preset selection
 files.js              a game as a file, and Start over
 motion.js             how things move on the table
+press.js              marks what is being pressed, so it lights at the touch
 screen.js             the card screen: sizes, faces, the words round the card, the note
 spotlight.js          Spotlight, and what turning a phone does
 sheet.js              the sheet that slides up, and the way between its pages

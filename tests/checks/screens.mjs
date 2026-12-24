@@ -354,6 +354,43 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
+  for (const [name, size] of [['a phone', PHONE], ['a computer', COMPUTER]]) {
+    check(`what is pressed lights at the touch and lets go again: ${name}`, size, async page => {
+      await next(page); await settle(page);
+      for (const on of ['#btnDeck', '#btnMenu', '#btnNext']) {
+        const lit = await page.evaluate(on => {
+          const el = document.querySelector(on), look = () => [el, ...el.querySelectorAll('*')].map(e => { const s = getComputedStyle(e); return s.color + s.fill + s.filter; }).join();
+          const send = type => el.dispatchEvent(new PointerEvent(type, { bubbles: true, isPrimary: true, button: 0, pointerType: 'touch' }));
+          const before = look(); send('pointerdown'); const held = look(); send('pointerup');
+          return held !== before;
+        }, on);
+        assert(lit, `${on} shows nothing while it is held`);
+        await page.waitForTimeout(500);
+        assert(!await page.locator('.down').count(), `${on} stays lit`);
+      }
+    });
+
+    check(`Ways to play is on the start card, and gives its place back with the first card: ${name}`, size, async page => {
+      const ways = page.locator('#btnWays'), clear = await page.evaluate(() => {
+        const range = document.createRange(); range.selectNodeContents(document.getElementById('btnWays'));
+        return range.getBoundingClientRect().right + 8 <= document.querySelector('#count svg').getBoundingClientRect().left;
+      });
+      assert(clear, 'Ways to play runs into the counter');
+      await ways.click(); await settle(page);
+      assert(await page.evaluate(() => sheetOpen() && sheet.name === 'ways') && !await page.locator('#sheet .bk').count(), 'it did not open, or has an arrow back to a Menu nobody opened');
+      await page.locator('#sheet .x').click(); await settle(page);
+      assert(await kind(page) === 'start', 'closing it did not return to the start card');
+      await next(page); await settle(page);
+      assert(!await ways.isVisible() && await page.locator(size === PHONE ? '#btnSpot' : '#btnBack').isVisible(), 'its place was not given back');
+    });
+  }
+
+  check('under the mouse the deck\'s name lights up, not only its arrow', { ...COMPUTER, hasTouch: false, isMobile: false }, async page => {
+    const name = page.locator('#btnDeck .press'), filter = () => name.evaluate(e => getComputedStyle(e).filter);
+    const before = await filter(); await name.hover(); await page.waitForTimeout(350);
+    assert(await filter() !== before, 'the name stays as it was');
+  });
+
   for (const [name, size] of [['a phone', PHONE], ['a small phone', { ...PHONE, viewport: { width: 320, height: 568 } }], ['a computer', COMPUTER]]) {
     check(`a game from the last visit goes on with Continue, and a new deck says Draw again: ${name}`, size, async page => {
       const word = () => page.locator('#nextWord').textContent();

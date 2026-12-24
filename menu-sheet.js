@@ -195,7 +195,7 @@ function waysHTML() {
       const open = menuPage.way === i;
       return `<section class="chap${open ? ' on' : ''}" style="--c:${INK.bright}"><button type="button" class="nm" data-do="way" data-i="${i}" aria-expanded="${open}"><span class="ln"><span class="list gold">${name}</span>${DOTS}${DOWN}</span><span class="say">${typo(first)}</span></button><div class="fold${open ? ' up' : ''}"><div><div class="more"><p class="say lit">${typo(rest)}</p>${art}</div></div></div><div class="cl">${underline(PHONE.W - 2 * PHONE.margin, open ? lineIn(PHONE.W - 2 * PHONE.margin, INK.bright) : lineOut(PHONE.W - 2 * PHONE.margin))}</div></section>`;
     }).join('');
-  return `${sheetHead('Ways to play', "This isn't a quiz. It's a door, left slightly open.", { back: 'menu', lines: 42 })}<div class="scroll"><div class="dark list-only">${ways}<div class="notes">${WAY_NOTES.map(t => `<p class="say">${typo(t)}</p>`).join('')}</div></div></div>`;
+  return `${sheetHead('Ways to play', "This isn't a quiz. It's a door, left slightly open.", { back: PAGES.ways.back, lines: 42 })}<div class="scroll"><div class="dark list-only">${ways}<div class="notes">${WAY_NOTES.map(t => `<p class="say">${typo(t)}</p>`).join('')}</div></div></div>`;
 }
 
 // ── Place ──
@@ -234,6 +234,6 @@ Object.assign(PAGES, {
   played: { title: 'Played', back: 'menu', html: () => (onDesk() ? deskPlayedHTML() : playedHTML()), place: placeGames, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
   saved: { title: 'Saved games', back: 'played', html: () => (onDesk() ? deskPlayedHTML() : savedHTML()), place: placeGames, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
   favourites: { title: 'Favourites', back: 'menu', html: favouritesHTML, measured: measureMenu, desk: DESK_MENU, opened: () => { menuPage.favourites = [...state.favourites].reverse(); }, acts: questionActs },
-  ways: { title: 'Ways to play', back: 'menu', html: waysHTML, measured: measureMenu, desk: DESK_MENU, opened: () => { menuPage.way = 0; },
+  ways: { title: 'Ways to play', back: 'menu', html: waysHTML, measured: measureMenu, desk: DESK_MENU, opened: from => { menuPage.way = 0; PAGES.ways.back = from ?? ''; },   // from the card there is nothing behind it
     acts: { way: d => { menuPage.way = menuPage.way === +d.i ? -1 : +d.i; refreshSheet(); } } },
 });

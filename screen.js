@@ -283,9 +283,9 @@ function renderCounter(view) {
 function sizeCounter() {
   const svg = $('count').firstElementChild;
   if (!svg) return;
-  // on a narrow phone it gives way to the word beside it
-  const word = $('foot').offsetWidth - $('btnNext').offsetLeft - parseFloat(getComputedStyle($('btnNext')).paddingLeft);
-  const room = $('foot').offsetWidth - 2 * (word + 10 * G.t), scale = Math.min((shape === 'wide' ? 1.5 : 1.055) * G.t, room / svg.viewBox.baseVal.width);
+  // on a narrow phone it gives way to the words beside it
+  const foot = $('foot').offsetWidth, words = [...$('foot').querySelectorAll('.go')].map(b => (b.offsetWidth ? b.offsetWidth - 24 * G.t : 0));
+  const room = foot - 2 * (Math.max(...words) + 10 * G.t), scale = Math.min((shape === 'wide' ? 1.5 : 1.055) * G.t, room / svg.viewBox.baseVal.width);
   setBox(svg, { width: svg.viewBox.baseVal.width * scale, height: 26 * scale });
 }
 
@@ -327,6 +327,7 @@ function refresh() {
   $('btnBack').disabled = !canGoBack();
   $('btnNext').disabled = view.kind === 'none';
   $('nextWord').textContent = nextWord(view);
+  $('foot').classList.toggle('begin', view.kind === 'start');
   renderCounter(view);
   if (shape === 'wide') layRules();
   refreshSpotlight(view, isNew);
@@ -416,7 +417,9 @@ function layRules() {
   };
   // where the light round the card comes by them, along the card's line from its middle
   const from = n2((W / 2 - inner + half / RULE.tan) / k), above = `<g data-side="top" data-from="${from}">${slant(1, top, [.72, .46])}</g>`, below = mark => `<g data-side="foot" data-from="${from}">${slant(-1, H - top - h, [])}${mark}</g>`;
-  $('rules').innerHTML = `<defs>${defs}</defs>${above}${below(wordMark($('btnBack')))}<g transform="translate(${W} 0) scale(-1 1)">${above}${below(wordMark($('btnNext')))}</g>`;
+  // Ways to play can fill its side: then Draw goes without its line as well
+  const begin = !$('btnBack').offsetWidth, left = wordMark($(begin ? 'btnWays' : 'btnBack')), right = begin && !left ? '' : wordMark($('btnNext'));
+  $('rules').innerHTML = `<defs>${defs}</defs>${above}${below(left)}<g transform="translate(${W} 0) scale(-1 1)">${above}${below(right)}</g>`;
 }
 
 // ── The note ── the one short line that says what just happened, and may offer to take it back. A new note

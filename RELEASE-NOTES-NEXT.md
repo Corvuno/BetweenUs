@@ -20,4 +20,5 @@ Rules:
 - Back now goes all the way to the first card of the game, and you choose how long an arc is, from 5 to 30 cards.
 - The star beside After Dark is a switch again: on, After Dark comes up more often.
 - In The Deck you now see chapters go in and out, as each line runs to its new place.
+- Whatever you press now lights up at once, and Ways to play is on the opening screen.
 - Smaller fixes throughout.
