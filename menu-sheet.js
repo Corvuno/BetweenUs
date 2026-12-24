@@ -222,7 +222,7 @@ Object.assign(PAGES, {
     acts: {
       save: () => { if (storeCurrentSession()) refreshSheet(); },
       startOver: () => { closeSheet(); startOver(); },
-      hints: () => { hintsReset(); closeSheet(); refresh(); showNote('The tips are back in Spotlight'); },
+      hints: () => { hintsReset(); closeSheet(); refresh(); showNote('The tips are back'); },
       intermezzo: () => { setIntermezzo(!state.intermezzo); refreshSheet(); },
     },
   },

@@ -15,6 +15,8 @@ const MOVE = {
 const animate = (el, frames, duration, easing = EASE.out, delay = 0, fill = 'both') => (el ? el.animate(frames, { duration, easing, delay, fill }) : null);
 const fadeIn = (el, ms = 200, delay = 0) => animate(el, [{ opacity: 0 }, { opacity: 1 }], reducedMotion.matches ? MOVE.calm : ms, EASE.out, delay, 'backwards');
 
+const reached = (animation, ms) => { if (animation) animation.currentTime = ms; };   // joins a movement that began ms ago
+
 // How far along the frame a movement is at each share of its time, sampled once per curve: the moment the drawing
 // reaches a piece is read back from it.
 const bezier = (a, b, c, d) => x => {
@@ -41,7 +43,7 @@ function runAlong(root, [duration, delay], start = 0) {
     // only the samples where this piece changes, so a long run stays a handful of keyframes
     const shares = runCurve.map(share), frames = [];
     shares.forEach((v, i) => { if (!i || i === RUN_STEPS || v !== shares[i - 1] || v !== shares[i + 1]) frames.push({ ...look(v), offset: i / RUN_STEPS }); });
-    el.animate(frames, { duration, delay, fill: 'both', easing: 'linear' });
+    el.animate(frames, { duration, delay, fill: 'backwards', easing: 'linear' });
   });
 }
 function runLight([duration, delay]) {
@@ -56,7 +58,7 @@ function blades(root, open, duration, easing, delay = 0) {
   root?.querySelectorAll('.fr-blade').forEach(el => {
     const shut = `rotate(${el.dataset.fold}deg)`, now = getComputedStyle(el).transform;
     el.animate(open ? [{ transform: shut, visibility: 'visible' }, { transform: 'none', visibility: 'visible' }]
-      : [{ transform: now, visibility: 'visible' }, { transform: shut, visibility: 'visible', offset: .999 }, { transform: shut, visibility: 'hidden' }], { duration, easing, delay, fill: 'both' });
+      : [{ transform: now, visibility: 'visible' }, { transform: shut, visibility: 'visible', offset: .999 }, { transform: shut, visibility: 'hidden' }], { duration, easing, delay, fill: open ? 'backwards' : 'both' });
   });
 }
 

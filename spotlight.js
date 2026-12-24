@@ -114,6 +114,7 @@ function layoutSpotlight() {
   drawSpotCrown(view, P);
   spotFace(view, P);
   placeSigns(view, P);
+  moveSpotlightIn(P);
 }
 let spotSwap = 0;
 function refreshSpotlight(view, isNew) {
@@ -146,41 +147,57 @@ function wakeSpotlight() {
 
 /* Spotlight comes and goes with the crown as the one thing that stays. By its sign the crown glides from the card
    to its own place; on a turn it stands there at once, the card hanging from it fades, and the lines stretch to
-   the new width. `wait` gives the phone time to finish its own turn of the picture. */
-const TURN_WAIT_MS = 180;
+   the new width. Over an open sheet there is no crown to hold on to: everything fades. `wait` gives the phone time
+   to finish its own turn of the picture. */
+const TURN_WAIT_MS = 180, SPOT_ENTER_MS = 900;
+const spotEntry = { at: -SPOT_ENTER_MS, turned: false };
 function showSpotlight(turned) {
-  const el = $('spotlight'), calm = reducedMotion.matches, wait = turned ? TURN_WAIT_MS : 0;
+  const el = $('spotlight');
   el.classList.add('open');
   el.setAttribute('aria-hidden', 'false');
   $('table').inert = true;
+  Object.assign(spotEntry, { at: performance.now(), turned });
   layoutSpotlight();
   wakeSpotlight();
   keepAwake();
-  const P = spotPlaces(), crownY = G.top + 1.65 * G.k + 12 * G.k, crown = $('spCrown').firstElementChild, half = P.W / 2 - G.w / 2;
-  if (turned) $('table').style.transform = `translate(${px(P.W / 2 - G.W / 2)}, ${px(P.crown - crownY)})`;   // the card hangs from the crown while it fades
-  if (calm) { fadeIn(el); return; }
-  animate($('spGround'), [{ opacity: 0 }, { opacity: 1 }], 170, EASE.leave, Math.max(0, wait - 90), 'backwards');
-  if (!turned) animate(crown, [{ transform: `translate(${px(P.W / 2)}, ${px(crownY)}) scale(${G.k})` }, { transform: `translate(${px(P.W / 2)}, ${px(P.crown)}) scale(${P.u})` }], 420, EASE.move, 0, 'none');
-  animate($('spCrown'), [{ clipPath: `inset(0 ${px(half)})` }, { clipPath: 'inset(0 0px)' }], 620, EASE.move, wait, 'backwards');
-  fadeIn(spot.face, 320, wait + 90);
-  spot.face.querySelectorAll('.q').forEach(q => animate(q, [{ transform: 'scale(.95)' }, { transform: 'none' }], 520, EASE.out, wait + 90, 'backwards'));
-  fadeIn($('spSigns'), 320, wait + 420);
+}
+// A turning phone changes its window more than once, and each time everything here is drawn anew: the movement is
+// laid over the new drawing at the moment it had reached.
+function moveSpotlightIn(P) {
+  const since = performance.now() - spotEntry.at, { turned } = spotEntry;
+  if (since >= SPOT_ENTER_MS) return;
+  if (reducedMotion.matches) { reached(fadeIn($('spotlight')), since); return; }
+  const wait = turned ? TURN_WAIT_MS : 0, words = wait + (turned ? 90 : 150), crownY = G.top + 13.65 * G.k, crown = $('spCrown').firstElementChild, half = P.W / 2 - G.w / 2;
+  const go = (...args) => reached(animate(...args), since);
+  if (turned) $('table').style.visibility = sheetOpen() ? 'hidden' : '';
+  if (turned && !sheetOpen()) $('table').style.transform = `translate(${px(P.W / 2 - G.W / 2)}, ${px(P.crown - crownY)})`;   // the card hangs from the crown while it fades
+  go($('spGround'), [{ opacity: 0 }, { opacity: 1 }], 170, EASE.leave, Math.max(0, wait - 90), 'backwards');
+  if (sheetOpen()) reached(fadeIn($('spCrown'), 320, words), since);
+  else {
+    if (!turned) go(crown, [{ transform: `translate(${px(P.W / 2)}, ${px(crownY)}) scale(${G.k})` }, { transform: `translate(${px(P.W / 2)}, ${px(P.crown)}) scale(${P.u})` }], 420, EASE.move, 0, 'none');
+    go($('spCrown'), [{ clipPath: `inset(0 ${px(half)})` }, { clipPath: 'inset(0 0px)' }], 620, EASE.move, wait, 'backwards');
+  }
+  reached(fadeIn(spot.face, 320, words), since);
+  spot.face.querySelectorAll('.q').forEach(q => go(q, [{ transform: 'scale(.95)' }, { transform: 'none' }], 520, EASE.out, words, 'backwards'));
+  reached(fadeIn($('spSigns'), 320, wait + 420), since);
 }
 function hideSpotlight(turned) {
   const el = $('spotlight'), calm = reducedMotion.matches, wait = turned ? TURN_WAIT_MS : 0;
+  el.classList.toggle('turned', turned);
   el.classList.remove('open');
   el.setAttribute('aria-hidden', 'true');
+  spotEntry.at = -SPOT_ENTER_MS;
   $('table').inert = sheetOpen();
-  $('table').style.transform = '';
+  Object.assign($('table').style, { transform: '', visibility: '' });
   clearTimeout(spot.restTimer);
   letSleep();
   if (calm) { fadeIn($('table')); return; }
-  if (sheetOpen()) { fadeIn($('table'), 260, wait); return; }
+  if (sheetOpen()) { ['table', 'sheet'].forEach(id => fadeIn($(id), 260, wait)); return; }
   // the lines are across the top already; they turn the corners and run down into the card
   const run = [640, wait + 40], from = GEO[cardShape()].at.c1[0], face = currentFace();
   fadeIn($('cardGround'), 320, Math.max(0, wait - 60));
   ['frUnder', 'frOver', 'frColours'].forEach(id => runAlong($(id), run, from));
-  fadeIn(face, 300, wait + 90);
+  fadeIn(face, 300, wait + 130);
   ['brand', 'head', 'foot', 'rules'].forEach(id => fadeIn($(id), 320, wait + 320));
 }
 function openSpotlight() {

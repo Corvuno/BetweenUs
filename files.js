@@ -30,7 +30,7 @@ function parseJSON(text) { try { return JSON.parse(text); } catch (error) { cons
 // The game on the table is kept before another one takes its place.
 function keepCurrentGame() {
   if (!state.sessionLog.length || state.activeSessionId || !storeCurrentSession()) return false;
-  showNote('The game before this one is kept in Played');
+  showNote('Your last game is kept in Played');
   return true;
 }
 // A whole game back from its file, added to the saved games under its name as the one playing now.

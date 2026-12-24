@@ -275,7 +275,7 @@ function setSheetAside(aside) {
   sheet.aside = aside;
   $('sheet').inert = aside;
   ['sheet', 'dim'].forEach(id => $(id).classList.toggle('aside', aside));
-  if (aside) return;
+  if (aside) { $('sheet').style.left = px((innerWidth - sheet.W * sheet.s) / 2); return; }
   $('table').inert = true;
   layoutSheet();
 }
