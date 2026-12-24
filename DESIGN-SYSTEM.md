@@ -182,6 +182,9 @@ never shrinks such text to fit; it changes the arrangement (wrap, stack, scroll)
 rule: "Text" above), the gold button, the corner rule and the After Dark red mapping.
 
 ## Index of `design/` (open one only when working on that screen)
+- `system/`: the design system of the new look, for the screens that aren't in the app yet. `index.html` is
+  the page to look at; `src/build.py` draws every part and holds its exact values, and
+  `python3 design/system/src/build.py` writes the page again after a change.
 - `card-screen.md`: the whole main screen, phone upright, phone sideways and wide: the plane, Next card as a gold word,
   Spotlight / Menu / Ways to play / Save words, Menu panel.
 - `three-twist.md`: where Three and Twist live.

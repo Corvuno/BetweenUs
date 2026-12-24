@@ -33,7 +33,9 @@ the look it wears today.
 The logic is everything you can't see. Any look can be laid over it and every decision still
 holds. The look can change; the logic is what a new look is checked against. How Art Deco is built
 is the `art-deco` skill, today's named values are in `DESIGN-SYSTEM.md`, and what each screen has to
-hold, with each part's family, is in `design/parts.md`.
+hold, with each part's family, is in `design/parts.md`. The new look's own parts (colours, fonts,
+lines, shapes, surfaces, choices), with their exact values, are the design system in
+`design/system/`: every new screen is built from them.
 
 # Part 1: The design logic
 
