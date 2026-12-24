@@ -40,7 +40,8 @@ Three shapes: `upright` (a phone, a narrow window), `side` (a phone on its side:
 | `--bright` | #e2c27e | leads: what can be pressed, the frame's bright line |
 | `--dark` | #a48047 | carries: outlines, signs at rest |
 | `--light` | #efd9a6 | the crown's point, a wildcard |
-| `--hover` | #fbeccb | a pressable word under the mouse |
+| `--hover` | #eed5a0 | a pressable word under the mouse: one step up, well below a press |
+| `--pressed` | #fff0cf | a pressable word or sign while it is held |
 | `--dots` / `--hair` | #75623f / #39301f | the dots that lead to a number / the thin line under a row |
 | `--cream` | #f0e8d8 | the question |
 | `--name` / `--lit` / `--stone` | #e6dccb / #d8cdb9 / #b5a892 | a setting's name / a sentence under what is on / every other sentence |
@@ -78,6 +79,10 @@ text keeps its size. `typo()` sets the quotes and keeps the last two words of a 
 - Hover and keyboard focus are separate: every `:hover` sits in `@media (hover: hover) and (pointer: fine)`, so nothing
   stays lit after a finger; focus draws a gold line around the part.
 - Every press on a phone has at least 44 by 44 pixels, however small its sign.
+- What is pressed goes light at the touch and fades back in .24s, so the light is still there when the finger lifts. Its own letters or
+  sign do it: gold goes to `--pressed`, a question from cream to gold, a coloured name brightens in its colour. Nothing moves and nothing
+  stays lit. `press.js` marks it with `.down`, because a browser holds its own `:active` back until the finger lifts.
+- Under the mouse the whole of a pressable thing gets a little lighter, never only its arrow.
 - What is pressed answers at once. A setting takes effect where it stands; nothing needs saving.
 - Signs that aren't needed all the time sink to a third of their strength when nobody touches the screen, and keep working.
 

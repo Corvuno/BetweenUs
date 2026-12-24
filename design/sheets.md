@@ -8,6 +8,9 @@ chosen stands left, what belongs to it right; a gold line between them points at
 Light surfaces lie on the dark; where a part begins the gold dips to a point at its heading.
 
 **The Deck.** Ten decks, then the chapters with their categories, then how you play, then Select deck.
+- A deck shows whether it is picked the way a chapter and Wildcards do. Not picked: a grey name and a hollow diamond that keeps the
+  deck's colour. Picked: a filled diamond, the name firmer and in its colour, a bright number and the double line.
+- Under How you play a setting's name leads and its choices stand a step smaller; only the picked one is gold.
 - Every press works at once on the cards still to come; the card on the table stays. Select deck starts a fresh hand.
 - A chapter's name takes it in or out whole; its arrow opens it. The line under it shows how far it is in, and moves
   there (`design/motion.md`). Chapters the picked deck doesn't have fold away.
@@ -21,7 +24,7 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   that still gets the card it ends on. Shuffle's sentence is about the one picked. Strangers and Coworkers have no Wildcards.
 - In a low window on a computer the list of decks stands closer, then the headings go; the settings' sentences stay on any ordinary laptop.
 
-**The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play. Press a question in Played to have it come next; Back returns to the
+**The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play, which also opens straight from the start card and then has only its cross. Press a question in Played to have it come next; Back returns to the
 card that was there. A favourite that loses its star stays in the list until the sheet closes. A game as a file, to take it to another
 device, is under Saved games. Start over and Delete have an Undo. Playing on with an old game first keeps the one on the table.
 Intermezzo is a line in the dev version only.

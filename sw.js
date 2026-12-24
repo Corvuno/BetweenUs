@@ -33,6 +33,7 @@ const PRECACHE = [
   'selection.js',
   'files.js',
   'motion.js',
+  'press.js',
   'screen.js',
   'spotlight.js',
   'sheet.js',

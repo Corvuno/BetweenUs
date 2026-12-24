@@ -12,7 +12,8 @@
   --bright: #e2c27e;        /* leads: what can be pressed */
   --dark: #a48047;          /* carries: outlines, signs at rest */
   --light: #efd9a6;         /* the crown's point, a wildcard */
-  --hover: #fbeccb;
+  --hover: #eed5a0;         /* a step up under the mouse, well below a press */
+  --pressed: #fff0cf;       /* a pressable thing while it is held */
   --dots: #75623f;          /* the dots that lead to a number */
   --hair: #39301f;          /* the thin line under a row */
   /* words */
@@ -65,8 +66,10 @@ svg { display: block; overflow: visible; }
 .foot .sign { margin-left: calc(-13.6px * var(--t)); }
 .go { display: flex; align-items: center; gap: calc(9px * var(--t)); height: 100%; min-height: 44px; font-size: calc(16px * var(--t)); color: var(--bright); transition: color .2s, opacity .3s; }
 .go[disabled] { opacity: .45; }
-.go--back { color: var(--dark); }
-.wide .go--back { padding-right: calc(24px * var(--t)); }
+.go--back, .go--ways { color: var(--dark); }
+/* before the first card there is nothing to go back to and nothing to show big: how to play stands in that place */
+.begin #btnBack, .begin #btnSpot, .foot:not(.begin) .go--ways { display: none; }
+.go--back, .go--ways { padding-right: calc(24px * var(--t)); }
 .go--next { padding-left: calc(24px * var(--t)); }
 .go .arrow { width: calc(6.84px * var(--t)); height: calc(14px * var(--t)); transition: transform .3s var(--ease-out); }
 .count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
@@ -201,7 +204,7 @@ svg { display: block; overflow: visible; }
 .num { font: 400 .13rem/.18rem Jost, sans-serif; letter-spacing: .04em; color: var(--stone); white-space: nowrap; transition: color .2s; }
 .on > .say, .on > * > .say, .on > .row .say, .chap.on > * > .row .say, .say.lit { color: var(--lit); }
 .on .num, .num.y { color: var(--cream); }
-.sn { font: 400 .16rem/.2rem Jost, sans-serif; letter-spacing: .01em; color: var(--name); white-space: nowrap; }
+.sn { font: 500 .17rem/.2rem Jost, sans-serif; letter-spacing: .01em; color: var(--name); white-space: nowrap; }
 .label { font: 500 .13rem/.18rem Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; margin-right: -.28em; color: var(--bright); white-space: nowrap; }
 .label.big { font-size: .16rem; line-height: .2rem; }
 .ln { display: flex; align-items: baseline; }
@@ -212,7 +215,7 @@ svg { display: block; overflow: visible; }
 .dots + .ar.right { margin-left: .03rem; }
 .on .ar { color: var(--bright); }
 [aria-expanded="true"] .ar.down { transform: translateY(-.022rem) rotate(180deg); color: var(--bright); }
-.dia { align-self: center; margin-left: .09rem; }
+.dia { flex: none; align-self: center; margin-left: .09rem; }
 .dia path { fill: transparent; stroke: var(--dark); transition: fill .15s, stroke .15s; }
 .dia.full path { fill: var(--bright); stroke: var(--bright); }
 /* After Dark's star, a switch: hollow is off, filled is on, like every sign. It takes a finger's room to its right, clear of the name */
@@ -249,6 +252,14 @@ svg { display: block; overflow: visible; }
 .phone .dk { align-items: flex-start; }
 .phone .dk.own { grid-column: 1 / -1; }
 .dk .ln { flex: 1; min-width: 0; }
+.dk .list { color: var(--stone); }
+.dk.on .list { color: var(--c); -webkit-text-stroke-width: .045em; }
+.dk.on .mix { color: transparent; }
+/* a deck shows it is out the way a chapter and Wildcards do: a grey name, a hollow diamond. The diamond keeps the deck's colour. */
+.dk .dia { margin: 0 .06rem 0 0; }
+.dk .dots { margin: 0 .035rem; }
+.dk .dia path { stroke: var(--c); stroke-width: 1.5; }
+.dk .dia.full path { fill: var(--c); }
 .dk .rl { top: .15rem; }
 .dk .rl > * { animation: appear .2s ease-out; }
 .dk.own { animation: appear .2s ease-out; cursor: default; }
@@ -300,6 +311,7 @@ svg { display: block; overflow: visible; }
 .phone .set .say { width: 100%; margin-top: .04rem; }
 .phone .set .gap { flex: 1; }
 .opts { display: flex; align-items: center; }
+.opts .list { font-size: .115rem; }
 .opts button { position: relative; min-width: .34rem; height: .44rem; margin: -.13rem 0; padding: 0 .12rem; color: var(--stone); }
 .phone .opts { height: .2rem; margin-right: calc(-.12rem - .08em); }
 .opts button::after { content: ''; position: absolute; left: .12rem; right: .13rem; bottom: .11rem; height: .015rem; background: var(--bright); opacity: 0; transition: opacity .2s; }
@@ -478,23 +490,44 @@ svg { display: block; overflow: visible; }
 @media (hover: hover) and (pointer: fine) {
   .go--next:not([disabled]):hover .arrow { transform: translateX(calc(4px * var(--t))); }
   .go--back:not([disabled]):hover .arrow { transform: translateX(calc(-4px * var(--t))); }
-  .go--back:not([disabled]):hover { color: var(--bright); }
-  .sign:hover svg, .deck:hover .caret { filter: brightness(1.25); }
-  .mark:hover, .sp-sign:hover { filter: brightness(1.3); }
+  .go--back:not([disabled]):hover, .go--ways:hover { color: var(--bright); }
+  .go--next:not([disabled]):hover { color: var(--hover); }
+  .sign:hover svg { filter: brightness(1.25); }
+  .deck:not(.down):hover .press { filter: brightness(1.2); }
+  .deck:hover .deck-line { color: var(--lit); }
+  .mark:not(.on):hover, .sp-sign:not(.on):hover { filter: brightness(1.15); }
   .pick:hover .q, .sp-pick:hover { color: #fffaf0; }
   .pick:hover .arrow, .sp-pick:hover .arrow { translate: calc(4px * var(--k)) 0; }
   .it:not([disabled]):hover .gold, .to:hover .gold, .save:hover .gold, .dev button:hover .gold, .it:hover .ar { color: var(--hover); }
-  .op2 button:hover, .to.old:hover .list { color: var(--cream); }
-  .ev:hover .list { filter: brightness(1.22); }
+  .op2 button:hover, .to.old:hover .list { color: var(--lit); }
+  .ev:hover .list { filter: brightness(1.12); }
   .qq:hover .qt { color: #fffaf0; }
   .st:hover .sg-star { stroke: var(--bright); }
   .sheet button:not([disabled]):hover .press, .sh-sign:hover { color: var(--hover); }
-  .acts button:hover, .opts button:hover, .chap:not(.on) .nm:hover .list, .cat:not(.on):hover .list { color: var(--cream); }
+  .acts button:hover, .opts button:hover, .chap:not(.on) .nm:hover .list, .cat:not(.on):hover .list, .dk:not(.on):hover .list { color: var(--lit); }
   .opts [aria-pressed="true"]:hover { color: var(--bright); }
-  .dk:hover .list, .chap.on .nm:hover .list, .cat.on:hover .list { filter: brightness(1.22); }
+  .dk.on:hover .list, .chap.on .nm:hover .list, .cat.on:hover .list { filter: brightness(1.12); }
   .op:hover .ar { color: var(--hover); }
   .face:has(.pick:hover) .pick:not(:hover), .face:has(.pick:nth-of-type(1):hover) .lines g:not(:nth-of-type(1)), .face:has(.pick:nth-of-type(2):hover) .lines g:not(:nth-of-type(2)), .face:has(.pick:nth-of-type(3):hover) .lines g:not(:nth-of-type(3)) { opacity: .45; }
 }
+/* ── A press ── What is pressed is light the moment it is touched and lets go of it in a short fade, so it is still there when
+   the finger lifts. Nothing moves; press.js says what is down. Gold goes to the light of gold, a question from cream to gold; what has a colour of its own gets brighter in that colour. A press
+   outranks a hover, hence the !important. */
+.sheet .press, .list, .ar, .sh-sign, .note button, .pick .q, .sp-pick, .qt { transition: color .24s ease, filter .24s ease, transform .2s; }
+.go { transition: color .24s ease, opacity .3s; }
+.sp-sign { transition: color .24s ease, opacity .38s var(--ease-out); }
+:is(.sign, .leave, .mark, .sp-sign, .st) :is(path, .sg-star, .sg-card) { transition: fill .24s ease, stroke .24s ease; }
+.deck, .deck .press { transition: filter .24s ease; }
+.deck-line { transition: color .24s ease; }
+button:not(.deck).down :is(.press, .gold, .cream, .ar), .go.down, .sp-sign.down, .sh-sign.down, .note button.down,
+:is(.acts, .opts, .op2) button.down .list, .chap:not(.on) .nm.down .list, .cat:not(.on).down .list, .dk:not(.on).down .list { color: var(--pressed) !important; transition-duration: 0s; }
+:is(.sign, .sp-sign).down [fill^="#"]:not(mask *) { fill: var(--pressed) !important; transition-duration: 0s; }
+:is(.sign, .sp-sign).down [stroke^="#"]:not(mask *), button.down :is(.sg-star, .sg-card) { stroke: var(--pressed) !important; transition-duration: 0s; }
+button.on.down :is(.sg-star, .sg-card) { fill: var(--pressed) !important; }
+button.down :is(.qt, .q), .sp-pick.down { color: var(--bright) !important; transition-duration: 0s; }
+.deck.down, .dk.on.down .list, .ev.down .list, .chap.on .nm.down .list, .cat.on.down .list { filter: brightness(1.42) !important; transition-duration: 0s; }
+:is(.sign.down svg, .mark.down, .sp-sign.down) { filter: none !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms; }
   .logo *, .logo .lg-lines path, .shade { animation: none; stroke-dashoffset: 0; }

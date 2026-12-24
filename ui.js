@@ -13,6 +13,7 @@ const ACTS = {
   leave: () => closeSpotlight(),
   deck: () => openSheet('deck'),
   menu: () => openSheet('menu'),
+  ways: () => openSheet('ways'),
 };
 const pressed = e => /** @type {HTMLElement | null} */ (/** @type {Element} */ (e.target).closest('[data-act]'));
 // Marking the question's words with the mouse ends in a click too; that one draws no card.
