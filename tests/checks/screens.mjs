@@ -256,6 +256,24 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
+  for (const [name, size] of [['a phone', PHONE], ['a computer', COMPUTER]]) {
+    check(`the opening screen says Draw, and Next once a card is up: ${name}`, size, async page => {
+      const words = () => page.evaluate(() => [document.getElementById('nextWord').textContent, document.querySelector('#spSigns [data-act="next"]').getAttribute('aria-label')].join());
+      assert((await page.locator('#nextWord').textContent()) === 'Draw', 'the opening screen does not say Draw');
+      await page.evaluate(() => openSpotlight()); await page.waitForTimeout(600);
+      assert(await words() === 'Draw,Draw', `on the start card in Spotlight: ${await words()}`);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(600);
+      await page.locator('#btnNext').click(); await page.waitForTimeout(400);
+      assert((await page.locator('#nextWord').textContent()) === 'Next', 'Next did not come with the first card');
+    });
+  }
+
+  check('on a computer the signs on the card are no larger than those around it, with more room to press', COMPUTER, async page => {
+    await page.locator('#btnNext').click(); await page.waitForTimeout(400);
+    const [sign, ...marks] = await page.evaluate(() => ['#btnMenu svg', '.mark--star svg', '.mark--three svg', '.mark--star', '.mark--three'].map(s => document.querySelector(s).getBoundingClientRect().width));
+    assert(marks[0] <= sign && marks[1] <= sign && marks[2] >= 44 && marks[3] >= 44, `sign ${sign}, on the card ${marks}`);
+  });
+
   check('every press on a phone has room for a finger: 44 pixels each way', {}, async page => {
     const small = () => page.evaluate(() => [...document.querySelectorAll('button')].filter(b => b.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !b.disabled && !b.closest('[inert], .gone')).map(b => {
       // the room is the button with what it adds around itself (::before / ::after)

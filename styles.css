@@ -106,7 +106,8 @@ svg { display: block; overflow: visible; }
 .mark--three { left: calc(302px * var(--k)); top: calc(444px * var(--k)); }
 .wide .mark--star { left: calc(60px * var(--k)); top: calc(309px * var(--k)); }
 .wide .mark--three { left: calc(430px * var(--k)); top: calc(309px * var(--k)); }
-.wide .mark svg { width: calc(24px * var(--k)); height: calc(24px * var(--k)); }
+/* the card grows far more than the words round it there: these keep the size of the signs in the rows */
+.wide .mark svg { width: calc(26px * var(--t)); height: calc(26px * var(--t)); }
 .sg-star, .sg-card { fill: transparent; stroke: var(--dark); transition: fill .15s, stroke .15s; }
 .on .sg-star, .on .sg-card { fill: var(--bright); stroke: var(--bright); }
 .on .sg-seam { stroke: #000; stroke-width: 3.1; }

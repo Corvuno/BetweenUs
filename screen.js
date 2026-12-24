@@ -323,11 +323,14 @@ function refresh() {
   renderCounter(view);
   $('btnBack').disabled = !canGoBack();
   $('btnNext').disabled = view.kind === 'none';
-  $('nextWord').textContent = view.kind === 'three' ? 'Redraw' : 'Next';
+  $('nextWord').textContent = nextWord(view);
   if (shape === 'wide') layRules();
   refreshSpotlight(view, isNew);
   refreshSheet();
 }
+// What the way on is called: with no card on the table yet, there is nothing to be next to.
+const NEXT_WORD = { start: 'Draw', none: 'Draw', three: 'Redraw' };
+const nextWord = view => NEXT_WORD[view.kind] ?? 'Next';
 function buildFace(view) {
   const el = /** @type {any} */ (document.createElement('div'));
   el.className = `face face--${view.kind}`;

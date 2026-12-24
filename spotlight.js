@@ -125,6 +125,7 @@ function placeSigns(view, P) {
     b.classList.toggle('middle', !!at?.[2]);
   });
   const press = (sign, on) => { const b = el.querySelector(`[data-sign="${sign}"]`); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
+  el.querySelector('[data-sign="next"]').setAttribute('aria-label', nextWord(view));
   press('star', one && isFavouriteCard(view.card));
   press('three', pickMode);
 }
