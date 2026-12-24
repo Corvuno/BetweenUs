@@ -6,8 +6,9 @@
 const EASE = { out: 'cubic-bezier(.23,1,.32,1)', move: 'cubic-bezier(.45,0,.25,1)', leave: 'linear' };
 const MOVE = {
   leave: 105, fold: 130,                                                     // the old words go, the crown shuts
-  open: 340, colour: [620, 40], light: [680, 40], name: 200, question: 280, rise: [9, 420],   // the next card
-  first: { heart: 420, open: [620, 240], gold: [1250, 420], colour: [1250, 520], light: [1330, 420], name: [320, 760], question: [460, 950], rise: [10, 640] },
+  open: 340, foot: 560, colour: [620, 40], light: [680, 40], name: 200, question: 280, rise: [9, 420],   // the next card
+  first: { heart: 420, open: [620, 240], foot: 1460, gold: [1250, 420], colour: [1250, 520], light: [1330, 420], name: [320, 760], question: [460, 950], rise: [10, 640] },
+  edge: 34,                                                                  // Spotlight's foot comes from under the screen's edge and goes back there
   calm: 150,
 };
 
@@ -58,12 +59,13 @@ function runLight([duration, delay]) {
     el.animate([{ visibility: 'visible', strokeDasharray: `${long} 9999`, strokeDashoffset: long }, { visibility: 'visible', strokeDasharray: `${long} 9999`, strokeDashoffset: long - length - 160 }], { duration, delay, easing: EASE.move });
   });
 }
-// The crown's outer blades: folded behind the middle one, or open.
-function blades(root, open, duration, easing, delay = 0) {
+// The crown's outer blades: folded behind the middle one, or open. On the last card of an arc the foot has them too:
+// they open `foot` ms after the crown's, when the colour arrives there, and shut together with the crown.
+function blades(root, open, duration, easing, delay = 0, foot = 0) {
   root?.querySelectorAll('.fr-blade').forEach(el => {
     const shut = `rotate(${el.dataset.fold}deg)`, now = getComputedStyle(el).transform;
     el.animate(open ? [{ transform: shut, visibility: 'visible' }, { transform: 'none', visibility: 'visible' }]
-      : [{ transform: now, visibility: 'visible' }, { transform: shut, visibility: 'visible', offset: .999 }, { transform: shut, visibility: 'hidden' }], { duration, easing, delay, fill: open ? 'backwards' : 'both' });
+      : [{ transform: now, visibility: 'visible' }, { transform: shut, visibility: 'visible', offset: .999 }, { transform: shut, visibility: 'hidden' }], { duration, easing, delay: delay + (el.matches('.at-foot') ? foot : 0), fill: open ? 'backwards' : 'both' });
   });
 }
 
@@ -104,7 +106,7 @@ function settleOnTable(view) {
   clearTimeout(pendingCard);   // a card still on its way in is laid down here
   pendingCard = 0;
   $('faces').replaceChildren();
-  setFrameInk(frameInk(view));
+  setFrameInk(view);
   buildFace(view);
 }
 function calmIn(view) {
@@ -117,14 +119,9 @@ function dropLayersUnder(layer, ms) {
     while (layer.isConnected && layer.previousElementSibling) layer.previousElementSibling.remove();
   }, ms);
 }
-function layColour(view) {
-  const ink = frameInk(view), layer = addColourLayer(ink);
-  layer.dataset.ink = ink;
-  return layer;
-}
 function nextIn(view) {
-  const layer = layColour(view), el = buildFace(view), [rise, riseMs] = MOVE.rise;
-  blades(layer, true, MOVE.open, EASE.out);
+  const layer = addColourLayer(view), el = buildFace(view), [rise, riseMs] = MOVE.rise;
+  blades(layer, true, MOVE.open, EASE.out, 0, MOVE.foot);
   runAlong(layer, MOVE.colour);
   runLight(MOVE.light);
   dropLayersUnder(layer, MOVE.colour[0] + MOVE.colour[1] + 20);
@@ -138,9 +135,9 @@ function nextIn(view) {
 function firstIn(view) {
   const M = MOVE.first, [rise, riseMs, riseDelay] = [M.rise[0], M.rise[1], M.question[1]];
   $('frColours').replaceChildren();
-  const layer = layColour(view), el = buildFace(view);
+  const layer = addColourLayer(view), el = buildFace(view);
   animate($('frOver').querySelector('.fr-mid'), [{ transform: 'scale(.72)', opacity: 0 }, { transform: 'none', opacity: 1 }], M.heart, EASE.out, 0, 'backwards');
-  blades(layer, true, M.open[0], EASE.out, M.open[1]);
+  blades(layer, true, M.open[0], EASE.out, M.open[1], M.foot);
   runAlong($('frUnder'), M.gold);
   runAlong($('frOver'), M.gold);
   runAlong(layer, M.colour);

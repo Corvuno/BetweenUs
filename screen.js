@@ -116,9 +116,11 @@ function drawFrame() {
   $('frame').setAttribute('viewBox', `0 0 ${FACE[s].W} ${FACE[s].H}`);
   $('frame').innerHTML = `${frameDefs(g, id)}<g transform="translate(1.65 1.65)"><g id="frUnder">${frameUnder(g, id)}</g><g id="frColours"></g><g id="frOver">${frameOver(g, id)}</g></g>`;
 }
-function addColourLayer(colour) {
+const colourKey = view => `${frameInk(view)}${isLastOfArc(view) ? ' last' : ''}`;
+function addColourLayer(view) {
   const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  layer.innerHTML = frameColour(GEO[cardShape()], colour, nextId());
+  layer.dataset.key = colourKey(view);
+  layer.innerHTML = frameColour(GEO[cardShape()], frameInk(view), nextId(), isLastOfArc(view));
   $('frColours').append(layer);
   return layer;
 }
@@ -270,6 +272,12 @@ function counted(view) {
   if (lookingBack) at = lookingBack.place;
   return { cards: [...state.pastHands.flat(), ...state.visibleDeck.slice(0, state.reachedIdx + 1)], at: at < 0 ? at : at + before.flat().length };
 }
+// The card an arc ends on. It wears an open foot (openFoot in frame.js); Random and a fixed set have no arc to end.
+function isLastOfArc(view) {
+  if (view.kind !== 'card' || broughtBack || state.randomMode !== 'arc' || orderedSoloLevel() || state.queryDeckActive) return false;
+  const { cards, at } = counted(view);
+  return at === cards.length - 1;
+}
 function counterWords(at, total) {
   if (counterFlows()) return at < 0 ? 'No card yet' : `Card ${at + 1}`;
   return at < 0 ? `${total} cards` : `Card ${Math.min(at + 1, total)} of ${total}`;
@@ -356,12 +364,12 @@ function updateFace(view) {
   else if (!three && !isFixedSet() && view.kind !== 'none' && view.kind !== 'pause') el.insertAdjacentHTML('beforeend', threeMark());
   mark('three', pickMode);
   if (view.kind === 'start') glow(el);
-  const layer = $('frColours').lastElementChild, ink = frameInk(view);
-  if (view.kind === 'three' && layer?.dataset.ink !== ink) setFrameInk(ink);
+  // so does the arc made longer or shorter: the card on the table may become its last one, or no longer be it
+  if ($('frColours').lastElementChild?.dataset.key !== colourKey(view)) setFrameInk(view);
 }
-function setFrameInk(ink) {
+function setFrameInk(view) {
   $('frColours').replaceChildren();
-  addColourLayer(ink).dataset.ink = ink;
+  addColourLayer(view);
 }
 
 // ── The lines beside the rows (wide) ── Four slants come out from behind the card on the card's own 65 degrees and

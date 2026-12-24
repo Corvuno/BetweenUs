@@ -110,8 +110,12 @@ function spotFace(view, P) {
 
 function drawSpotCrown(view, P) {
   spot.colour = frameInk(view);
-  $('spCrown').innerHTML = `<g transform="translate(${n2(P.W / 2)} ${n2(P.crown)}) scale(${n2(P.u)})">${crownAlone(spot.colour, (P.W / 2 - P.edge) / P.u, nextId())}</g>`;
+  $('spCrown').innerHTML = `<g transform="translate(${n2(P.W / 2)} ${n2(P.crown)}) scale(${n2(P.u)})">${crownAlone(spot.colour, (P.W / 2 - P.edge) / P.u, nextId())}</g>`
+    + (isLastOfArc(view) ? `<g transform="translate(${n2(P.W / 2)} ${n2(P.H)}) scale(${n2(P.u)})"><g class="sp-foot">${footAlone(spot.colour)}</g></g>` : '');
 }
+// The last card of an arc: its open foot stands on the screen's edge.
+const spotFoot = () => $('spCrown').querySelector('.sp-foot');
+const raiseSpotFoot = delay => animate(spotFoot(), [{ transform: `translateY(${MOVE.edge}px)` }, { transform: 'none' }], MOVE.open, EASE.out, delay, 'backwards');
 function placeSigns(view, P) {
   const el = $('spotlight'), one = view.kind === 'card', three = view.kind === 'three';
   el.style.setProperty('--u', String(n2(P.v)));
@@ -150,13 +154,17 @@ function refreshSpotlight(view, isNew) {
   if (spotSwap) return;   // the crown is shutting: this press only changes which card comes
   const calm = reducedMotion.matches;
   [...$('spFaces').children].forEach(f => leaveWords(f, calm ? 80 : MOVE.leave));
-  if (!calm) blades($('spCrown'), false, MOVE.fold, EASE.move);
+  if (!calm) {
+    blades($('spCrown'), false, MOVE.fold, EASE.move);
+    animate(spotFoot(), [{ transform: 'none' }, { transform: `translateY(${MOVE.edge}px)` }], MOVE.fold, EASE.move);
+  }
   spotSwap = window.setTimeout(() => {
     spotSwap = 0;
     if (!spotVisible()) return;
     const now = tableView(), places = spotPlaces(), el = (drawSpotCrown(now, places), spotFace(now, places)), [rise, riseMs] = MOVE.rise;
-    if (calm) { fadeIn(el); return; }
-    blades($('spCrown'), true, MOVE.open, EASE.out);
+    if (calm) { [el, spotFoot()].forEach(e => fadeIn(e)); return; }
+    blades($('spCrown'), true, MOVE.open, EASE.out, 0, MOVE.foot);
+    raiseSpotFoot(MOVE.foot);
     animate($('spCrown').querySelector('.cr-tint'), [{ transform: 'scaleX(0)' }, { transform: 'none' }], 480, EASE.move, 40, 'backwards');
     el.querySelectorAll('.sp-name, .lines, .night').forEach(e => fadeIn(e, MOVE.name));
     el.querySelectorAll('.q').forEach(e => { fadeIn(e, MOVE.question); animate(e, [{ transform: `translateY(${rise}px)` }, { transform: 'none' }], riseMs, EASE.out, 0, 'backwards'); });
@@ -203,6 +211,7 @@ function moveSpotlightIn(P) {
   }
   reached(fadeIn(spot.face, 320, words), since);
   spot.face.querySelectorAll('.q').forEach(q => go(q, [{ transform: 'scale(.95)' }, { transform: 'none' }], 520, EASE.out, words, 'backwards'));
+  reached(raiseSpotFoot(wait + 420), since);
   reached(fadeIn($('spSigns'), 320, wait + 420), since);
 }
 function hideSpotlight(turned) {

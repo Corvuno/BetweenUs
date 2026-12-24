@@ -122,6 +122,7 @@ function frameGeometry({ W, H, sweep, tip, rays, foot, straight }) {
   // foot
   const y = v => H - v, footTip = A + foot * SLANT, z = (footTip - 5) / 27.4, seed = [cx, y(5)];
   const footMid = blade(seed, -14, 14, 24.4 * z, 16.6 * z, 16.6 * z), footSide = blade(seed, -46, -14, 18.8 * z, 14 * z, 17 * z);
+  const footOpen = [blade(seed, -78, -46, 22 * z, 15 * z, 18 * z), blade(seed, -46, -14, 21 * z, 15 * z, 18 * z)];   // the last card of an arc
   const slope = (H - A - footSide.l[1]) / (footSide.l[0] - (cx - foot)), rise = (A - OUT) + slope * foot;
   const footFan = [1, 2].map(i => rise / tanDeg(Math.atan(slope) * 180 / Math.PI + i * 12.7));
   // where each piece lies along the bright line, from the crown to the foot
@@ -130,7 +131,7 @@ function frameGeometry({ W, H, sweep, tip, rays, foot, straight }) {
   const length = c2 + quarter + cx - foot - CORNER;
   const at = { top: [14, c1 - 2], c1: [c1 - 2, c1 + quarter], side: [c1 + 24, c2 + 14], point: [mid - 14, mid + 13],
     c2: [c2 - 2, c2 + quarter], base: [c2 + 31, length], foot: [length - 14, length + 36] };
-  return { W, H, cx, cy, R, tip, sweep, foot, straight, root, crown, fanY, reach, th, fan, y, footTip, footMid, footSide, rise, footFan, at, length, end: length + 36 };
+  return { W, H, cx, cy, R, tip, sweep, foot, straight, root, crown, fanY, reach, th, fan, y, footTip, footMid, footSide, footOpen, rise, footFan, at, length, end: length + 36 };
 }
 const GEO = { upright: frameGeometry(FRAMES.upright), wide: frameGeometry(FRAMES.wide) };
 
@@ -175,7 +176,14 @@ function frameUnder(g, id) {
     + piece('point', at.point, fill(poly([[B, cy - yc], [SIDE_IN, cy], [B, cy + yc], [SIDE_OUT, cy]], 1), INK.facetDark)));
 }
 
-function frameColour(g, colour, id) {
+// The foot on the last card of an arc: open like the crown and in its colours, so the card ends the way it began.
+function openFoot(g, colour) {
+  const wash = washOf(colour), hot = shineAt(colour, 1);
+  return g.footOpen.map((k, i) => `<g class="fr-blade at-foot" data-fold="${[62, 30][i]}" style="transform-origin:${pt(k.o).replace(' ', 'px ')}px">${facet(k, wash)
+    + fineLine(poly([k.o, k.t])) + edge(poly([k.o, k.l, k.t, k.r, k.o]), hot)}</g>`).join('');
+}
+
+function frameColour(g, colour, id, last = false) {
   const { W, H, cx, cy, y, at, straight, root, crown } = g, { q, s0, s1 } = CORNER_BLADES;
   const hot = shineAt(colour, 1), wash = washOf(colour), line = d => edge(d, colour), yc = SIDE * (1 - (B - A) / (SIDE_IN - A));
   // the top line swells from the corner to the crown
@@ -191,7 +199,7 @@ function frameColour(g, colour, id) {
       + piece('corner', at.c1, corner) + piece('corner', at.c2, toFoot(H, corner))
       + runLine('side', at.side, `M${B} ${n2(straight)}V${n2(cy - yc)}L${SIDE_OUT} ${cy}L${B} ${n2(cy + yc)}V${n2(H - straight)}`, 1.15, colour)
       + runLine('base', at.base, `M${n2(straight)} ${y(B)}H${n2(cx - g.foot + (B - A) / SLANT + 3)}L${pt(g.footSide.l)}`, 1.15, colour)
-      + piece('foot', at.foot, facet(g.footSide) + fineLine(poly([g.footSide.o, g.footSide.t])) + line(poly([g.footSide.o, g.footSide.l, g.footSide.t, g.footSide.r])))
+      + piece('foot', at.foot, last ? openFoot(g, colour) : facet(g.footSide) + fineLine(poly([g.footSide.o, g.footSide.t])) + line(poly([g.footSide.o, g.footSide.l, g.footSide.t, g.footSide.r])))
       + blades);
 }
 
@@ -202,15 +210,24 @@ function crownMiddle(g) {
     + fill(jewel + 'Z', INK.facetLight) + fill(`M${x} ${n2(y - 14)}L${n2(x - 4.4)} ${n2(y - 8.4)}L${x} ${y}Z`, INK.facetDark) + edge(jewel + `L${n2(x - 4.4)} ${n2(y - 8.4)}Z`, INK.light);
 }
 
+// the foot's middle blade, in light gold on every card
+const footMiddle = g => facet(g.footMid) + fineLine([-7, 0, 7].map(d => poly([g.footMid.o, polar(g.footMid.o, (d ? 19.4 : 23) * (g.footTip - 5) / 27.4, d)])).join(''))
+  + edge(poly([g.footMid.o, g.footMid.l, g.footMid.t, g.footMid.r, g.footMid.o]), INK.light);
+
+// the bright line over it
+const footRoof = (g, c) => {
+  const x = g.foot + (A - OUT) / SLANT + 4, y = n2(g.y(OUT) + 4 * SLANT);
+  return stroke(`M${n2(g.cx - x)} ${y}L${g.cx} ${n2(g.y(g.footTip))}L${n2(g.cx + x)} ${y}`, 1.75, c);
+};
+
 function frameOver(g, id) {
-  const { W, H, cx, cy, y, at } = g, { mid } = CORNER_BLADES, r = n2(g.R), wide = g.foot + (A - OUT) / SLANT, gold = `url(#${id}rail)`;
+  const { W, H, cx, cy, at } = g, { mid } = CORNER_BLADES, r = n2(g.R), gold = `url(#${id}rail)`;
   const rail = `M${cx} ${g.tip}A${r} ${r} 0 0 0 ${n2(cx - g.sweep)} ${A}H${CORNER}A${SCOOP} ${SCOOP} 0 0 1 ${A} ${CORNER}V${cy - SIDE}L${SIDE_IN} ${cy}L${A} ${cy + SIDE}V${H - CORNER}A${SCOOP} ${SCOOP} 0 0 1 ${CORNER} ${H - A}H${n2(cx - g.foot)}`;
   const corner = facet(mid) + fineLine(poly([mid.o, mid.t])) + edge(poly([mid.o, mid.l, mid.t, mid.r, mid.o]), INK.light);
   return mirror(W, piece('corner', at.c1, corner) + piece('corner', at.c2, toFoot(H, corner))
       + piece('point', at.point, fill(`M15.8 ${n2(cy - 5.4)}L18.5 ${cy}L15.8 ${n2(cy + 5.4)}L13.1 ${cy}Z`, INK.light)))
-    + piece('foot', at.foot, facet(g.footMid) + fineLine([-7, 0, 7].map(d => poly([g.footMid.o, polar(g.footMid.o, (d ? 19.4 : 23) * (g.footTip - 5) / 27.4, d)])).join(''))
-      + edge(poly([g.footMid.o, g.footMid.l, g.footMid.t, g.footMid.r, g.footMid.o]), INK.light)
-      + `<g clip-path="url(#${id}in)">${stroke(`M${n2(cx - wide - 4)} ${n2(y(OUT) + 4 * SLANT)}L${cx} ${n2(y(g.footTip))}L${n2(cx + wide + 4)} ${n2(y(OUT) + 4 * SLANT)}`, 1.75, gold)}</g>`)
+    + piece('foot', at.foot, footMiddle(g)
+      + `<g clip-path="url(#${id}in)">${footRoof(g, gold)}</g>`)
     + `<g class="fr-mid" style="transform-origin:${n2(cx)}px ${n2(g.root[1])}px">${crownMiddle(g)}</g>`
     + mirror(W, runLine('rail', [0, g.length], rail, 1.75, gold)
       + RUN_LIGHTS.map(([len, o, w]) => `<path class="fr-light" data-len="${len}" d="${rail}" fill="none" stroke="#fff3d2" stroke-opacity="${o}" stroke-width="${w}"/>`).join(''));
@@ -233,6 +250,12 @@ function crownAlone(colour, reach, id) {
     + centred(mirror(g.W, blades) + `<g class="fr-mid" style="transform-origin:${n2(g.cx)}px ${n2(g.root[1])}px">${crownMiddle(g)}</g>`)
     + stroke(`M${n2(13.25 - reach)} 0H-70A${n2(g.R)} ${n2(g.R)} 0 0 1 0 25A${n2(g.R)} ${n2(g.R)} 0 0 1 70 0H${n2(reach - 13.25)}`, 1.75, INK.bright)
     + both(fill(`M${n2(reach - 13.35)} -.875H${n2(reach - 12)}L${n2(reach)} 0L${n2(reach - 12)} .875H${n2(reach - 13.35)}Z`, INK.bright));
+}
+
+// The open foot alone: Spotlight on the last card of an arc. 0,0 is the middle of the edge it stands on.
+function footAlone(colour) {
+  const g = GEO.upright;
+  return `<g transform="translate(${-g.cx} ${-g.footMid.o[1]})">${mirror(g.W, openFoot(g, colour))}${footMiddle(g)}${footRoof(g, INK.bright)}</g>`;
 }
 
 // ---- the two lines beside a category's name ---- from x outwards, `length` long, y is the name's middle
