@@ -484,7 +484,10 @@ function readHold({ accelerationIncludingGravity: pull }) {
 }
 function holdChanged() {
   hold.now = hold.next;
-  if (hold.standing) { if (hold.now === 'upright') letCardGo(); return; }
+  if (hold.standing) {
+    if (hold.now === 'upright') letCardGo();
+    return;
+  }
   if (!spot.open || !document.fullscreenElement) return;
   if (hold.now === 'side' && shape === 'upright') turnPicture('landscape');
   else if (hold.now === 'upright' && shape === 'side') screen.orientation.unlock();
@@ -504,8 +507,8 @@ async function standUp() {
   hold.standing = true;
   watchHold();
   await enterFullscreen();
-  if (!await turnPicture('portrait')) letCardGo();
-  else if (hold.now === 'upright') letCardGo();
+  const turned = await turnPicture('portrait');
+  if (!turned || hold.now === 'upright') letCardGo();
 }
 // The phone is upright again: the picture follows the phone's own setting from here.
 function letCardGo() {
