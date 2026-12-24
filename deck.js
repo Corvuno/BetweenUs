@@ -793,10 +793,11 @@ function closePicker() {
 /* Three is a layer on the hand, not a different hand: it never touches the card count or restarts anything.
    On: the very next step is offered as three straight away, when a hand is being played and has a next step.
    Off: with the options up, the card the hand had planned takes the step and the other two go back. */
-function setThree(on) {
+// `later`: only the cards still to come change (The Deck); by its sign on the card it opens at once.
+function setThree(on, { later = false } = {}) {
   if (on === pickMode || FIXED_SEQ_PRESETS.includes(state.activePreset)) return;
   pickMode = on;
-  if (on && state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
+  if (on && !later && state.currentIndex >= 0 && state.currentIndex === state.reachedIdx && state.currentIndex + 1 < state.visibleDeck.length) {
     uncoverStart();
     dropBroughtBack();
     _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw;

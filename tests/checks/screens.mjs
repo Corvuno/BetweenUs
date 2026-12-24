@@ -133,6 +133,13 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => spotVisible()), 'Spotlight, opened by its sign, was closed by turning');
   });
 
+  check('a phone turned while a card is on its way in leaves one card', {}, async page => {
+    await next(page); await settle(page);
+    await page.evaluate(() => { nextCard(); }); await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(TURN_MS);
+    await page.evaluate(() => { nextCard(); }); await turn(page, 390, 844);
+    assert(await page.evaluate(() => document.querySelectorAll('#faces .face').length === 1 && document.querySelectorAll('#spFaces .sp-face').length <= 1), 'two cards on the table');
+  });
+
   check('three questions in Spotlight: opened with them up nothing is drawn, one press takes one', {}, async page => {
     await page.evaluate(() => setThree(true)); await next(page); await settle(page);
     await page.locator('#foot [data-act="spotlight"]').click(); await page.waitForTimeout(1000);

@@ -194,7 +194,7 @@ PAGES.deck = {
     foldAll: () => { const open = !allOpen(); chaptersShown().forEach(id => deckPage.open[open ? 'add' : 'delete'](id)); refreshSheet(); },
     shuffle: d => setShuffle(d.v),
     cards: d => setCardLimit(d.v ? +d.v : null),
-    three: d => setThree(d.v === '1'),
+    three: d => setThree(d.v === '1', { later: true }),
     twist: d => setTwist(d.v === '1'),
     select: () => {
       clearTimeout(deckPage.leanTimer);

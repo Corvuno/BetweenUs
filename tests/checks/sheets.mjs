@@ -59,6 +59,21 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await has() === 'wild,,false,false', await has());
     await page.locator(`${page$} input[type="range"]`).focus(); await page.keyboard.press('ArrowRight');
     assert(await page.evaluate(() => intentFocus) === .25, 'About did not follow');
+    await page.keyboard.press('Escape'); await wait(page); assert(!(await facts(page)).open, 'Escape on the slider');
+  });
+
+  check('Three in The Deck waits for the next card and leaves the one on the table', {}, async page => {
+    await draw(page, 2); const now = () => page.evaluate(() => `${shownCard()?.id} ${state.currentIndex} ${state.sessionLog.length}`), before = await now();
+    await open(page, 'deck'); await act(page, '[data-do="three"][data-v="1"]'); assert(await now() === before, 'On changed the card');
+    await act(page, '[data-do="three"][data-v="0"]'); assert(await now() === before, 'Off changed the card');
+    await act(page, '[data-do="three"][data-v="1"]'); await page.keyboard.press('Escape'); await wait(page); await draw(page, 1);
+    assert((await facts(page)).kind === 'three', 'the next card is not a choice of three');
+  });
+
+  check('a window that changes while a game is renamed keeps the name', { ...COMPUTER }, async page => {
+    await draw(page, 1); await page.evaluate(() => storeCurrentSession('Old')); await open(page, 'menu', 'played');
+    await act(page, '[data-do="rename"]'); await page.keyboard.type('New'); await page.setViewportSize({ width: 500, height: 900 }); await page.waitForTimeout(400);
+    assert(await page.evaluate(() => getStoredSessions()[0].name === 'New' && !document.querySelector('.act input')) , 'the name is lost, or the field stayed');
   });
 
   check('Select deck closes The Deck and lays the first card of a fresh hand; Played goes on', {}, async page => {

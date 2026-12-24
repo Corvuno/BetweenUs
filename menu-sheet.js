@@ -138,17 +138,19 @@ const GAME_ACTS = {
   makeFile: () => { const g = pickedGame(); saveGameFile({ name: g.name, cards: g.cards, data: g.playing ? restorableSession() : g.data }); },
   openFile: () => chooseGameFile(() => { menuPage.picked = ''; if (sheet.open) refreshSheet(); }),
 };
-function endRename(keep) {
+// The sheet may be drawing itself anew when the field loses its focus, so the row follows once that is through.
+/** @param {boolean} keep  @param {EventTarget} field */
+function endRename(keep, field) {
   if (!menuPage.renaming) return;
   menuPage.renaming = false;
-  if (keep) renameStoredSession(pickedGame().id, /** @type {HTMLInputElement} */ (pageEl().querySelector('.act input')).value);
-  refreshSheet();
+  if (keep) renameStoredSession(pickedGame().id, /** @type {HTMLInputElement} */ (field).value);
+  queueMicrotask(refreshSheet);
 }
 $('sheet').addEventListener('keydown', e => {
   if (!menuPage.renaming || !/** @type {Element} */ (e.target).matches('.act input')) return;
-  if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endRename(e.key === 'Enter'); }
+  if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); endRename(e.key === 'Enter', e.target); }
 });
-$('sheet').addEventListener('focusout', e => { if (/** @type {Element} */ (e.target).matches('.act input')) endRename(true); });
+$('sheet').addEventListener('focusout', e => { if (/** @type {Element} */ (e.target).matches('.act input')) endRename(true, e.target); });
 
 // ── Favourites ──
 // An unstarred one stays in the list until the page closes, so a slip can be put right.

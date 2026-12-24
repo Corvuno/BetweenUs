@@ -101,6 +101,8 @@ function showOnTable(view, from) {
   }, fold);
 }
 function settleOnTable(view) {
+  clearTimeout(pendingCard);   // a card still on its way in is laid down here
+  pendingCard = 0;
   $('faces').replaceChildren();
   setFrameInk(frameInk(view));
   buildFace(view);

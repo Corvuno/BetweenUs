@@ -84,7 +84,8 @@ takeSwipes($('spotlight'), $('spFaces'));
 
 // ── Keys ──
 document.addEventListener('keydown', e => {
-  if (/** @type {Element} */ (e.target).closest?.('input, textarea, select') || e.ctrlKey || e.metaKey || e.altKey) return;
+  const typing = /** @type {Element} */ (e.target).closest?.('input, textarea, select');
+  if (typing && e.key !== 'Escape' || e.ctrlKey || e.metaKey || e.altKey) return;
   if (sheetOpen() && shape !== 'side') { sheetKey(e); return; }
   const onButton = !!document.activeElement?.closest('button');
   if (e.key === 'Escape') closeSpotlight();
