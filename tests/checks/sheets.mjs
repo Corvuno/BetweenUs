@@ -81,6 +81,26 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await open(page, 'deck'); assert(await star.getAttribute('aria-pressed') === 'true', 'it does not show what was kept');
   });
 
+  check('The Deck: a chapter\'s line runs to its new place and turns round on a second press; chapters a deck lacks fold away', {}, async page => {
+    await open(page, 'deck');
+    const at = () => page.evaluate(() => new DOMMatrix(getComputedStyle(document.querySelector('[data-key="surface"] .head')).transform).e);
+    const full = await at();
+    const [half, back] = await page.evaluate(async () => {
+      const chapter = document.querySelector('[data-key="surface"]'), name = chapter.querySelector('.nm'), head = chapter.querySelector('.head');
+      const x = () => new DOMMatrix(getComputedStyle(head).transform).e, run = () => head.getAnimations().find(a => a.transitionProperty === 'transform');
+      name.click(); run().pause(); run().currentTime = 160;
+      const there = x(); name.click();
+      return [there, x()];
+    });
+    assert(half > 10 && half < full - 10 && Math.abs(back - half) < 5, `from ${full}, halfway ${half}, after the second press ${back}`);
+    await wait(page); assert(Math.abs(await at() - full) < 1, 'it did not come back');
+    await act(page, '[data-id="work"]'); await wait(page);
+    const dark = page.locator(`${page$} [data-key="afterdark"]`);
+    assert(await dark.evaluate(el => el.offsetHeight === 0 && !!el.inert), 'After Dark is still there with Coworkers');
+    await act(page, '[data-id="open"]'); await wait(page);
+    assert(await dark.evaluate(el => el.offsetHeight > 30 && !el.inert), 'After Dark did not come back');
+  });
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());

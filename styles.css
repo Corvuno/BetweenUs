@@ -188,7 +188,7 @@ svg { display: block; overflow: visible; }
 .sheet .press { font-size: .16rem; line-height: .2rem; color: var(--bright); }
 .say { font: 400 .13rem/.17rem Jost, sans-serif; letter-spacing: .01em; color: var(--stone); transition: color .2s; }
 .num { font: 400 .13rem/.18rem Jost, sans-serif; letter-spacing: .04em; color: var(--stone); white-space: nowrap; transition: color .2s; }
-.on > .say, .on > * > .say, .on > .row .say, .say.lit { color: var(--lit); }
+.on > .say, .on > * > .say, .on > .row .say, .chap.on > * > .row .say, .say.lit { color: var(--lit); }
 .on .num, .num.y { color: var(--cream); }
 .sn { font: 400 .16rem/.2rem Jost, sans-serif; letter-spacing: .01em; color: var(--name); white-space: nowrap; }
 .label { font: 500 .13rem/.18rem Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; margin-right: -.28em; color: var(--bright); white-space: nowrap; }
@@ -247,6 +247,15 @@ svg { display: block; overflow: visible; }
 .acts { display: flex; justify-content: space-between; margin: .06rem 0 .1rem; }
 .acts button { height: .32rem; padding: 0 .1rem; margin: 0 -.1rem; color: var(--stone); }
 .chap { position: relative; padding-bottom: .09rem; }
+/* a chapter on, off or partly on: the diamond runs along the line and the colour comes behind it; a press during a
+   run turns it round from where it is. A chapter the picked deck doesn't have folds away. */
+.page--deck .chap { display: grid; grid-template: 1fr / minmax(0, 1fr); padding: 0; transition: grid-template-rows .28s var(--ease-move), opacity .2s .1s, visibility 0s; }
+.page--deck .chap > div { min-height: 0; padding-bottom: .09rem; overflow: clip; overflow-clip-margin: .06rem; transition: padding-bottom .28s var(--ease-move); }
+.page--deck .chap.away { grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition-delay: 0s, 0s, .28s; }
+.page--deck .chap.away > div { padding-bottom: 0; }
+.moves .run { transform-origin: 0 0; transition: transform .32s var(--ease-move); }
+.moves .head { fill: var(--ground); opacity: 0; transition: transform .32s var(--ease-move), opacity .1s .22s; }
+.moves .head.in { opacity: 1; transition-delay: 0s; }
 .chap .row { display: flex; text-align: left; }
 .nm { flex: 1; min-width: 0; padding-bottom: .12rem; text-align: left; }
 .nm.holds { position: relative; }
@@ -269,8 +278,8 @@ svg { display: block; overflow: visible; }
 .cat { position: relative; display: flex; flex-direction: column; min-width: 0; padding-bottom: .09rem; text-align: left; }
 .cat .say { text-wrap: balance; margin: .01rem 0 .05rem; }
 .cat i { position: absolute; left: 0; right: 0; bottom: .03rem; height: 1px; background: var(--hair); }
-.cat i::after { content: ''; position: absolute; left: 0; right: 0; top: -.0025rem; height: .015rem; background: var(--l); clip-path: polygon(0 0, 100% 0, calc(100% - .036rem) 100%, 0 100%); opacity: 0; transition: opacity .2s; }
-.cat.on i::after { opacity: 1; }
+.cat i::after { content: ''; position: absolute; left: 0; right: 0; top: -.0025rem; height: .015rem; background: var(--l); clip-path: polygon(0 0, 100% 0, calc(100% - .036rem) 100%, 0 100%); transform: scaleX(0); transform-origin: 0 0; transition: transform .32s var(--ease-move); }
+.cat.on i::after { transform: none; }
 
 .leaf.up .label { position: relative; padding-top: .21rem; }
 .leaf.up > .label, .leaf.up > .sets { transition: opacity .2s, padding .24s; }

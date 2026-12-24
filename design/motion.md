@@ -21,4 +21,7 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 - **On a computer** the next card moves as on a phone, with a longer and firmer light, because the frame lies far from the question. The lines beside the
   rows belong to that same light: those at the top answer when it leaves the crown, those at the foot when it gets there. The fine ones slip
   behind the card and come out with it.
+- **In The Deck** a chapter's line keeps its pieces and only moves them: the diamond runs to the share that is in, the colour comes
+  behind it, and out is the same way back (a third of a second, `styles.css`, `.moves`). Another press turns it round from where it is.
+  All lines move together when a deck is picked; the count changes at once, so there is one thing to follow.
 - **Reduced motion:** nothing travels; what is new fades in.

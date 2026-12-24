@@ -39,11 +39,15 @@ const inks = (colours, x1, x2) => {
 // under a row that is out, under one that is in (its end cut on the slant), and under a chapter: the share of it that is in
 const lineOut = w => `<path d="M0 0H${n2(w)}" stroke="${INK.off}"/>`;
 const lineIn = (w, colour) => `<path d="M0 -.75H${n2(w)}L${n2(w - 3.6)} .75H0Z" fill="${colour}"/>`;
+/* A chapter's line keeps its pieces and only moves them (styles.css): the diamond runs to the share that is in and
+   the colour comes along behind it. At nothing it has run back to the start. */
 function lineShare(w, share, colour) {
-  const a = 4.2, x = Math.min(w - 1, Math.max(30, Math.round(w * share)));
-  return `${x < w - 1 ? `<path d="M${x} 0H${n2(w)}" stroke="${INK.off}"/>` : ''}<path d="M0 0H${n2(x - 2 * a)}" stroke="${colour}" stroke-width="1.5"/><path d="M${n2(x - 2 * a)} 0L${n2(x - a)} ${-a}L${n2(x)} 0L${n2(x - a)} ${a}Z" fill="none" stroke="${colour}" stroke-width="1.5"/>`;
+  const a = 4.2, x = share ? Math.min(w - 1, Math.max(30, Math.round(w * share))) : 2 * a;
+  return underline(w, `${lineOut(w)}<path class="run" d="M0 0H${n2(w)}" stroke="${colour}" stroke-width="1.5" style="transform:scaleX(${((x - 2 * a) / w).toFixed(4)})"/><path class="head${share ? ' in' : ''}" d="M${-a} 0L0 ${-a}L${a} 0L0 ${a}Z" stroke="${colour}" stroke-width="1.5" style="transform:translateX(${n2(x - a)}px)"/>`, 'rl moves');
 }
-const underline = (w, body) => drawing(w, 10, body, 'rl', LINE_BOX(w));
+// the same for a row that is in or out as a whole
+const lineWhole = (w, on, colour) => underline(w, `${lineOut(w)}<g class="run" style="transform:scaleX(${on ? 1 : 0})">${lineIn(w, colour)}</g>`, 'rl moves');
+const underline = (w, body, cls = 'rl') => drawing(w, 10, body, cls, LINE_BOX(w));
 // what is picked wears a pair: gold leads and runs out to a point, its own colour runs under it and joins it
 function linePair(w, colours) {
   const e = w - 26, [ink, defs] = inks(colours, 0, e);
@@ -107,7 +111,8 @@ function drawSheetEdge() {
 }
 
 // ── Drawing a page again ── only what changed is touched, so a press fades instead of jumping, and focus, scroll and
-// open folds stay. An element with data-own is filled by its page's place() and left alone here.
+// open folds stay. An element with data-own is filled by its page's place() and left alone here; a drawing is drawn
+// anew, except one that `moves`: its pieces stay and go to their new place.
 function morph(from, to) {
   const now = [...from.childNodes], next = [...to.childNodes];
   next.forEach((b, i) => {
@@ -118,7 +123,7 @@ function morph(from, to) {
     if (a.nodeType === Node.TEXT_NODE) { a.data = b.data; return; }
     [...b.attributes].forEach(({ name, value }) => { if (a.getAttribute(name) !== value) a.setAttribute(name, value); });
     [...a.attributes].forEach(({ name }) => { if (!b.hasAttribute(name)) a.removeAttribute(name); });
-    if (a instanceof SVGElement) { if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; } else morph(a, b);
+    if (a instanceof SVGElement && !a.closest('.moves')) { if (a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; } else morph(a, b);
   });
   now.slice(next.length).forEach(e => e.remove());
 }
@@ -304,6 +309,8 @@ $('sheet').addEventListener('click', e => {
   act(button.dataset, button);
 });
 $('dim').addEventListener('click', closeSheet);
+// a list that has grown or shrunk ends somewhere else
+$('sheet').addEventListener('transitionend', e => { if (e.propertyName === 'grid-template-rows') onSheetScroll(); });
 
 // ── Dragging ── the head follows the finger: down closes, up raises a sheet that has more to show.
 const PULL = { close: 90, raise: 24, flick: .55 };

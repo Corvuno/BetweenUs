@@ -18,4 +18,5 @@ Rules:
 - Drawing a card on a computer now moves the way it does on a phone.
 - Back now goes all the way to the first card of the game, and you choose how long an arc is, from 5 to 30 cards.
 - The star beside After Dark is a switch again: on, After Dark comes up more often.
+- In The Deck you now see chapters go in and out, as each line runs to its new place.
 - Smaller fixes throughout.

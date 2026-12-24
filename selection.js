@@ -48,10 +48,10 @@ function syncActivePreset() {
 // so going Custom keeps them and only picking another of the ten changes them.
 function categoryShown(l) {
   const limits = PRESETS[_listedPreset];
-  if (!DECK_LEVELS.has(l) || (l === 'backup' && !window.SHOW_BACKUP)) return false;
-  if ((MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(l)) return false;
-  return !limits || reachesLevel(limits, l);
+  return categoryOffered(l) && (!limits || reachesLevel(limits, l));
 }
+// Whether this version of the app has the category at all.
+const categoryOffered = l => DECK_LEVELS.has(l) && (l !== 'backup' || !!window.SHOW_BACKUP) && !((MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(l));
 const reachesLevel = (preset, l) => preset.on.includes(l) || preset.available.includes(l);
 
 const CHAPTER_LEVELS = Object.fromEntries(Object.keys(CHAPTERS_META)

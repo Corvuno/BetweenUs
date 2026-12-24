@@ -37,8 +37,11 @@ function deckRows() {
 // ── The chapters ──
 const allOpen = () => chaptersShown().every(id => deckPage.open.has(id));
 const chaptersShown = () => Object.keys(CHAPTERS_META).filter(id => shownLevels(id).length);
+const chapterExists = id => CHAPTER_LEVELS[id].some(categoryOffered);   // in this version, whatever the deck
+// A chapter the picked deck doesn't have stays in the list, folded away, so the others close up instead of jumping.
+const section = (key, { on, here, colour }, inside) => `<section class="chap${on ? ' on' : ''}${here ? '' : ' away'}" data-key="${key}" style="--c:${colour}" ${here ? '' : 'inert'}><div>${inside}</div></section>`;
 const fold = (open, inside) => `<div class="fold${open ? ' up' : ''}"><div><div class="cats">${inside}</div></div></div>`;
-const chapterLine = body => `<div class="cl">${underline(deckPage.right, body)}</div>`;
+const chapterLine = line => `<div class="cl">${line}</div>`;
 const catButton = (act, id, name, line, colour, on) => `<button type="button" class="cat${on ? ' on' : ''}" data-do="${act}" data-id="${id}" aria-pressed="${on}" style="--c:${mixHex(colour, '#ffffff', NAME_LIFT)};--l:${colour}"><span class="list">${typo(name)}</span><span class="say">${typo(line)}</span><i></i></button>`;
 /* After Dark's star is a switch of its own on the chapter's row: filled, After Dark comes up about one card in three (deck.js).
    A button can't hold another, so there the row's button lies under its words. */
@@ -50,24 +53,23 @@ function chapterName(id, pressed) {
   return `<div class="nm holds"><button type="button" class="under" ${does} aria-label="${label}. ${typo(line)}"></button><span class="ln"><span class="list">${label}</span>${spiceButton()}${DOTS}</span>${say}</div>`;
 }
 function chapterHTML(id) {
-  const { label, color } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), here = shownLevels(id), on = isFixedSet() ? [] : levelsOn(here), open = deckPage.open.has(id);
+  const { label, color } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), shown = shownLevels(id), here = shown.length ? shown : CHAPTER_LEVELS[id].filter(categoryOffered), on = isFixedSet() ? [] : levelsOn(shown), open = deckPage.open.has(id);
   const whole = here.filter(l => !OPT_IN_ONLY.includes(l)).every(l => on.includes(l)), some = whole ? 'true' : 'mixed', pressed = on.length ? some : 'false';
-  return `<section class="chap${on.length ? ' on' : ''}" data-key="${id}" style="--c:${color}"><div class="row">${chapterName(id, pressed)}<button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
-    + chapterLine(on.length ? lineShare(deckPage.right, on.length / all.length, color) : lineOut(deckPage.right))
-    + fold(open, here.map(l => catButton('category', l, plainName(l), CATEGORIES[l].desc, labelColor(levelColor(l)), on.includes(l))).join('')) + '</section>';
+  return section(id, { on: on.length, here: shown.length, colour: color }, `<div class="row">${chapterName(id, pressed)}<button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
+    + chapterLine(lineShare(deckPage.right, on.length / all.length, color))
+    + fold(open, here.map(l => catButton('category', l, plainName(l), CATEGORIES[l].desc, labelColor(levelColor(l)), on.includes(l))).join('')));
 }
 function wildcardsHTML() {
-  if (!wildcardsOffered()) return '';
-  const on = state.wildcards && !isFixedSet() && !!state.activeToggles.size;
-  return `<section class="chap${on ? ' on' : ''}" data-key="wild" style="--c:${INK.bright}"><div class="row"><button type="button" class="nm" data-do="wild" aria-pressed="${on}"><span class="ln"><span class="list">Wildcards</span>${DOTS}${diamond(on)}</span><span class="say">Ask your own question</span></button></div>${chapterLine(on ? lineIn(deckPage.right, INK.bright) : lineOut(deckPage.right))}</section>`;
+  const here = wildcardsOffered(), on = here && state.wildcards && !isFixedSet() && !!state.activeToggles.size;
+  return section('wild', { on, here, colour: INK.bright }, `<div class="row"><button type="button" class="nm" data-do="wild" aria-pressed="${on}"><span class="ln"><span class="list">Wildcards</span>${DOTS}${diamond(on)}</span><span class="say">Ask your own question</span></button></div>${chapterLine(lineWhole(deckPage.right, on, INK.bright))}`);
 }
 function fixedSetsHTML() {
   const on = isFixedSet(), open = deckPage.open.has('fixed');
-  return `<section class="chap${on ? ' on' : ''}" data-key="fixed" style="--c:${FIXED_INK}"><div class="row"><button type="button" class="nm" data-do="fold" data-id="fixed" aria-expanded="${open}"><span class="ln"><span class="list">Fixed Sets</span>${DOTS}${DOWN}</span><span class="say">Start to finish</span></button></div>${chapterLine(on ? lineIn(deckPage.right, FIXED_INK) : lineOut(deckPage.right))}`
-    + fold(open, FIXED_SEQ_PRESETS.map(id => catButton('pick', id, PRESETS[id].name, CATEGORIES[PRESETS[id].on[0]].desc, PRESETS[id].color, state.activePreset === id)).join('')) + '</section>';
+  return section('fixed', { on, here: true, colour: FIXED_INK }, `<div class="row"><button type="button" class="nm" data-do="fold" data-id="fixed" aria-expanded="${open}"><span class="ln"><span class="list">Fixed Sets</span>${DOTS}${DOWN}</span><span class="say">Start to finish</span></button></div>${chapterLine(lineWhole(deckPage.right, on, FIXED_INK))}`
+    + fold(open, FIXED_SEQ_PRESETS.map(id => catButton('pick', id, PRESETS[id].name, CATEGORIES[PRESETS[id].on[0]].desc, PRESETS[id].color, state.activePreset === id)).join('')));
 }
 const chaptersActs = () => `<div class="acts"><button type="button" data-do="${levelsPicked().length && !isFixedSet() ? 'none' : 'all'}"><span class="list">${levelsPicked().length && !isFixedSet() ? 'None' : 'All'}</span></button><button type="button" data-do="foldAll"><span class="list">${allOpen() ? 'Close all' : 'Open all'}</span></button></div>`;
-const chapters = () => chaptersShown().map(chapterHTML).join('') + wildcardsHTML() + fixedSetsHTML();
+const chapters = () => Object.keys(CHAPTERS_META).filter(chapterExists).map(chapterHTML).join('') + wildcardsHTML() + fixedSetsHTML();
 
 // ── How you play ──
 const setting = (name, options, say) => `<div class="set" role="group" aria-label="${name}"><span class="sn">${name}</span>${DOTS}<div class="opts">${options.map(([word, act, value, on]) => `<button type="button" class="list" data-do="${act}" data-v="${value}" aria-pressed="${on}">${word}</button>`).join('')}</div><p class="say">${say}</p></div>`;
