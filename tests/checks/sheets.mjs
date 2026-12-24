@@ -13,6 +13,22 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   const text = page => page.locator(page$).textContent();
   const facts = page => page.evaluate(() => ({ open: sheetOpen(), name: sheet.name, deck: deckName(), kind: tableView().kind, at: state.currentIndex }));
 
+  for (const [name, size] of [['a phone', PHONE], ['a computer', COMPUTER]]) {
+    check(`the back arrow and the cross in a sheet can be pressed all over: ${name}`, size, async page => {
+      await page.evaluate(() => openSheet('menu')); await page.waitForTimeout(500);
+      for (const to of ['played', 'favourites', 'ways']) {
+        await page.locator(`#sheet [data-to="${to}"]`).click(); await page.waitForTimeout(500);
+        const dead = await page.evaluate(() => [...document.querySelectorAll('#sheet .page:last-child .sh-sign')].filter(b => {
+          const r = b.getBoundingClientRect(), points = [.1, .3, .5, .7, .9];
+          return points.some(x => points.some(y => document.elementFromPoint(r.left + r.width * x, r.top + r.height * y)?.closest('button') !== b));
+        }).map(b => b.getAttribute('aria-label')));
+        assert(!dead.length, `${to}: something lies over ${dead.join(' and ')}`);
+        await page.locator('#sheet .bk').click(); await page.waitForTimeout(500);
+        assert(await page.evaluate(() => sheet.name) === 'menu', `${to}: the arrow did not go back`);
+      }
+    });
+  }
+
   check('the Menu opens and closes by Escape, a press beside it and the phone\'s back button, one step at a time', {}, async page => {
     await open(page, 'menu', 'ways'); await page.keyboard.press('Escape'); await wait(page);
     let r = await facts(page); assert(r.open && r.name === 'menu', `Escape on Ways to play: ${JSON.stringify(r)}`);

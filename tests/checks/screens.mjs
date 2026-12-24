@@ -110,6 +110,17 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await kind(page) === 'pause', 'a press as the pause came in went on');
   });
 
+  check('Next goes on as soon after an arc as after any other card, and a double press there still draws one', { guard: true }, async page => {
+    await page.evaluate(() => { state.cardLimit = 5; rebuildHand(); });
+    const hand = () => page.evaluate(() => state.handNo);
+    for (let n = 1; n <= 5; n++) { await next(page); await page.waitForTimeout(560); }
+    const before = await hand();
+    await page.locator('#btnNext').dblclick(); await page.waitForTimeout(560);
+    assert(await hand() === before + 1 && await at(page) === 1, 'a double press at the end of an arc did not come to the first card of the next');
+    await next(page);
+    assert(await at(page) === 2, 'Next was ignored on the first card of the next arc');
+  });
+
   check('however fast you press, one card is left on the table and nothing keeps moving', {}, async page => {
     for (let i = 0; i < 9; i++) { await next(page); await page.waitForTimeout(40 * (i % 4)); }
     await page.waitForTimeout(1600);

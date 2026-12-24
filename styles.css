@@ -223,7 +223,7 @@ svg { display: block; overflow: visible; }
 .sh-head > * { position: relative; }
 .beam { display: flex; align-items: center; justify-content: center; gap: .18rem; height: .2rem; }
 .beam svg { margin-top: .01rem; }
-.sheet .sh-sign { position: absolute; top: .28rem; width: .44rem; height: .44rem; display: grid; place-items: center; color: var(--bright); transition: color .15s; }
+.sheet .sh-sign { position: absolute; z-index: 1; top: .28rem; width: .44rem; height: .44rem; display: grid; place-items: center; color: var(--bright); transition: color .15s; }
 .sh-sign.x { right: calc(var(--m) - .15rem); }
 .sh-sign.bk { left: calc(var(--m) - .18rem); }
 .leaf { position: relative; z-index: 3; }

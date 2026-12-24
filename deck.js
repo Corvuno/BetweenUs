@@ -644,7 +644,7 @@ function offerOtherThree() {
 }
 
 /* The main action (button, card tap, Spotlight's next, ArrowRight, swipe left) ignores a second press for a
-   moment: after a draw, so a double tap draws one card, and while the pause after the last card arrives, so
+   moment: after a draw, so a double tap draws one card, and longer while the pause after the last card arrives (Intermezzo on), so
    "Next hand" is never hit by the tail of a double tap. The one guard, in the one entry. */
 const NEXT_GUARD_MS = { draw: 500, pause: 1000 };
 let _nextLockedUntil = 0;
@@ -655,7 +655,7 @@ function nextCard() {
   dropBroughtBack();   // Next carries on the hand where it was
   if (lookingBack) { _nextLockedUntil = performance.now() + NEXT_GUARD_MS.draw; lookForward(); return; }
   const action = decideNextCardAction();
-  _nextLockedUntil = performance.now() + (action.type === 'advance' && action.wasAtEnd ? NEXT_GUARD_MS.pause : NEXT_GUARD_MS.draw);
+  _nextLockedUntil = performance.now() + (action.type === 'advance' && action.wasAtEnd && state.intermezzo ? NEXT_GUARD_MS.pause : NEXT_GUARD_MS.draw);
   switch (action.type) {
     case 'reshuffle':
       startNewHand();
