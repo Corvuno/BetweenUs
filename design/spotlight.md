@@ -4,8 +4,13 @@ Code: `spotlight.js`. The question alone under the card's crown, for reading out
 
 - It opens by its sign, and by turning a phone on its side: a phone has no other sideways screen. Turning back brings back
   what was there before: the card, or Spotlight itself when its sign had opened it.
-- On its side there is no way-out sign; turning back is the way out. Upright and on a computer the sign stands low in the middle. Escape and
-  the phone's back button leave it too.
+- The way-out sign stands in the row below: in the middle on a phone's side and on a computer. On its side one press brings the card, however
+  Spotlight was opened: the picture stands up although the phone still lies, and is let go once the phone is upright. A sheet that waited comes
+  back instead. Escape and the phone's back button leave Spotlight too.
+- To someone who hasn't got out from the side before, that sign folds in from outside and keeps its light while the others sink. No words.
+- Opened by its sign, it turns along with the phone, also under the phone's rotation lock, with nothing on the screen for it. Only a turn made
+  while it is open counts: someone lying down opens it the way they hold it. The card screen respects the lock.
+- Turning the picture needs full screen, so an installed app goes into it as well. An iPhone can't do it: there the sign is left out on its side.
 - A press on the left part of the screen goes back, anywhere else goes on. Two arrows show that to someone new, and stay away once both have
   been used.
 - The signs sink when nobody touches the screen. On a computer the mouse pointer goes as well.

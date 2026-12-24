@@ -1,6 +1,6 @@
 // ── SPOTLIGHT ────────────────────────────────────────────────────────────────
 // The question alone, under the card's crown. It opens by its sign, and by turning a phone on its side: there
-// is no other sideways screen on a phone, so turning back is the way out. What it shows is tableView(), as on
+// is no other sideways screen on a phone. Turning back brings back what was there; the way-out sign brings the card. What it shows is tableView(), as on
 // the card screen; a press on the left of the screen goes back, anywhere else goes on.
 
 const spot = { open: false, face: null, colour: '', restTimer: 0 };   // open: opened by its sign, whatever the phone does
@@ -14,10 +14,10 @@ const spotPlaces = () => SPOT_PLACES[shape](innerWidth, innerHeight);
 function spotPlacesSide(W, H) {
   const u = clamp(W / 844, .78, 1.2), tall = H > 350 * u, edge = 46 * u;
   // a phone with its browser bar in view has less height: everything stands a little closer
-  const [crown, name, up, air, foot] = (tall ? [42, 96, 44, 18, 32] : [30, 80, 34, 14, 22]).map(v => v * u), row = H - up, q = [name + air, H - foot], mid = (q[0] + q[1]) / 2;
+  const [crown, name, up, air] = (tall ? [40, 92, 38, 16] : [28, 76, 30, 13]).map(v => v * u), row = H - up, q = [name + air, row - 25 * u], mid = (q[0] + q[1]) / 2;
   return { W, H, u, v: u, edge, crown, name, q, width: Math.min(656 * u, W - 2 * (edge + 40 * u)), sizes: tall ? [46, 42, 38, 34, 31, 27, 23] : [42, 38, 34, 30, 27, 24, 20], lh: 1.2, balance: true,
     columns: true, three: tall ? [21, 19, 17, 15] : [20, 18, 16, 14], threeEnd: row - 24 * u,
-    signs: { back: [edge + 5 * u, mid], next: [W - edge - 5 * u, mid], star: [edge + 11 * u, row], redraw: [edge, row], three: [W - edge - 12 * u, row] } };
+    signs: { back: [edge + 5 * u, mid], next: [W - edge - 5 * u, mid], star: [edge + 11 * u, row], redraw: [edge, row], leave: [W / 2, row], three: [W - edge - 12 * u, row] } };
 }
 function spotPlacesWide(W, H) {
   const u = Math.min(W / 844, H / 400), v = Math.max(u, .9), edge = 46 * u, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
@@ -116,13 +116,14 @@ function placeSigns(view, P) {
   const el = $('spotlight'), one = view.kind === 'card', three = view.kind === 'three';
   el.style.setProperty('--u', String(n2(P.v)));
   el.style.setProperty('--cat', view.card ? cardColour(view.card) : INK.bright);
-  const shown = { back: canGoBack() && !three && !hintIsTaught('back'), next: !three && view.kind !== 'none' && !hintIsTaught('next'), star: one, redraw: three, leave: shape !== 'side', three: !isFixedSet() && (one || three || view.kind === 'start' && shape !== 'side') };
+  const shown = { back: canGoBack() && !three && !hintIsTaught('back'), next: !three && view.kind !== 'none' && !hintIsTaught('next'), star: one, redraw: three, leave: shape !== 'side' || canTurnPicture(), three: !isFixedSet() && (one || three || view.kind === 'start' && shape !== 'side') };
   el.querySelectorAll('.sp-sign').forEach((/** @type {HTMLButtonElement} */ b) => {
     const at = P.signs[b.dataset.sign], on = !!at && shown[b.dataset.sign];
     b.classList.toggle('gone', !on);
     b.disabled = !on;
     if (at) setBox(b, { left: at[0], top: at[1] });
     b.classList.toggle('middle', !!at?.[2]);
+    b.classList.toggle('new', shape === 'side' && b.dataset.sign === 'leave' && !hintIsTaught('leave'));
   });
   const press = (sign, on) => { const b = el.querySelector(`[data-sign="${sign}"]`); b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); };
   el.querySelector('[data-sign="next"]').setAttribute('aria-label', nextWord(view));
@@ -340,6 +341,15 @@ function partsArrive({ parts, rest, from, isColumns, run, words, signs, late }) 
   else if (from.name0 && parts.name0) travelLines(rest.name0, from.name0, rest.name0, ...run);
   spot.face.querySelectorAll('.night, .sp-pick .arrow').forEach(el => fadeUp(el, 260, words, late));
   $('spSigns').querySelectorAll('.sp-sign:not(.gone)').forEach((/** @type {HTMLElement} */ el) => { if (!from[el.dataset.act] || !parts[el.dataset.act]) fadeUp(el, 260, signs, late); });
+  foldSignIn(signs, late);
+}
+// Someone new to the sideways screen sees its way out come together: the two halves of the Spotlight sign close.
+const SIGN_FOLD = { ms: 800, from: 15 };
+function foldSignIn(delay, late) {
+  $('spSigns').querySelectorAll('.sp-sign.new:not(.gone) svg > g').forEach((half, i) => {
+    const away = i ? -SIGN_FOLD.from : SIGN_FOLD.from;
+    reached(animate(half, [{ translate: `${away}px ${-away}px` }, { translate: '0px 0px' }], SIGN_FOLD.ms, EASE.out, delay), late);
+  });
 }
 
 // Called back while it still comes: every part goes back from how far it had got.
@@ -403,15 +413,21 @@ function moveSpotlightOut(seen, ms, easing) {
 function openSpotlight() {
   if (spot.open) return;
   spot.open = true;
+  if (hold.standing) {   // the card was called back and the phone hasn't been upright since
+    hold.standing = false;
+    if (hold.now === 'side') turnPicture('landscape'); else screen.orientation.unlock();
+  }
   enterFullscreen();
+  watchHold();
   if (shape !== 'side') showSpotlight(false);
   $('spotlight').focus({ preventScroll: true });
 }
 function closeSpotlight() {
+  if (shape === 'side') { standUp(); return; }
   if (!spot.open) return;
   spot.open = false;
-  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  if (shape === 'side') return;
+  hold.standing = false;
+  leaveFullscreen();
   hideSpotlight(false);
   document.querySelectorAll('#table [data-act="spotlight"]').forEach((/** @type {HTMLElement} */ b) => b.focus({ preventScroll: true }));   // the one this shape shows takes it
 }
@@ -425,20 +441,94 @@ function shapeChanged(from) {
   // the measures follow in this same pass (layout), so the movement starts after it
   queueMicrotask(() => {
     if (shape !== 'side' && from !== 'side') return;
+    if (from === 'side') hintRetire('leave');   // out once, by the sign or by turning back
     if (spot.open || shape === 'side') showSpotlight(true, spot.open);
     else hideSpotlight(true);
     setSheetAside(shape === 'side');
   });
 }
 
-// ── Full screen and the screen's sleep ──
-const canFullscreen = () => touchOnly.matches && !matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
-function enterFullscreen() {
-  if (!canFullscreen() || document.fullscreenElement) return;
-  document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {});
+// ── How the phone is held ──
+/* Spotlight turns along with the phone, also when the phone's rotation lock keeps the picture upright, and its
+   way-out sign stands the card up while the phone still lies on its side. A page may turn the picture only in full
+   screen (an installed app too), and never on an iPhone. The motion sensor tells how the phone is held; only a
+   change counts, so someone lying down opens Spotlight and it stays the way they hold it. */
+const HOLD_MS = 400;         // held another way for this long, it is meant
+const HOLD_FLAT = 4;         // m/s²: less than this along the screen and the phone lies flat, which says nothing
+const HOLD_SLANT = 1.5;      // so much more along one edge than along the other
+const hold = { now: '', next: '', timer: 0, isWatched: false, standing: false };   // standing: the card was called back, the picture is kept upright
+let turnRefused = false;
+const canTurnPicture = () => !turnRefused && 'lock' in (screen.orientation ?? {}) && !!document.documentElement.requestFullscreen;
+async function turnPicture(way) {
+  try {
+    await /** @type {any} */ (screen.orientation).lock(way);
+    return true;
+  } catch (e) {
+    if (e.name === 'NotSupportedError') turnRefused = true;
+    return false;
+  }
 }
-// The phone's own way out of full screen also leaves Spotlight; on its side there is nothing to go back to, so it stays.
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && spot.open && shape !== 'side') closeSpotlight(); });
+function heldAs({ x, y }) {
+  const across = Math.abs(x), along = Math.abs(y);
+  if (Math.hypot(across, along) < HOLD_FLAT) return '';
+  if (across > along * HOLD_SLANT) return 'side';
+  return along > across * HOLD_SLANT ? 'upright' : '';
+}
+function readHold({ accelerationIncludingGravity: pull }) {
+  const as = pull && pull.x !== null ? heldAs(pull) : '';
+  if (!as || as === hold.next) return;
+  hold.next = as;
+  clearTimeout(hold.timer);
+  if (hold.now) hold.timer = window.setTimeout(holdChanged, HOLD_MS);
+  else { hold.now = as; if (hold.standing) holdChanged(); }
+}
+function holdChanged() {
+  hold.now = hold.next;
+  if (hold.standing) { if (hold.now === 'upright') letCardGo(); return; }
+  if (!spot.open || !document.fullscreenElement) return;
+  if (hold.now === 'side' && shape === 'upright') turnPicture('landscape');
+  else if (hold.now === 'upright' && shape === 'side') screen.orientation.unlock();
+}
+function watchHold() {
+  const wanted = touchOnly.matches && canTurnPicture() && (spot.open || hold.standing);
+  if (wanted === hold.isWatched) return;
+  hold.isWatched = wanted;
+  clearTimeout(hold.timer);
+  Object.assign(hold, { now: '', next: '' });
+  if (wanted) addEventListener('devicemotion', readHold); else removeEventListener('devicemotion', readHold);
+}
+// From its side to the card (or the sheet that waited), however Spotlight was opened: the turned window does the rest (shapeChanged).
+async function standUp() {
+  spot.open = false;
+  if (!canTurnPicture()) { watchHold(); return; }
+  hold.standing = true;
+  watchHold();
+  await enterFullscreen();
+  if (!await turnPicture('portrait')) letCardGo();
+  else if (hold.now === 'upright') letCardGo();
+}
+// The phone is upright again: the picture follows the phone's own setting from here.
+function letCardGo() {
+  hold.standing = false;
+  leaveFullscreen();
+}
+
+// ── Full screen and the screen's sleep ──
+async function enterFullscreen() {
+  if (!touchOnly.matches || document.fullscreenElement) return;
+  try { await document.documentElement.requestFullscreen?.({ navigationUI: 'hide' }); } catch { /* refused: Spotlight works in the window as it is */ }
+}
+function leaveFullscreen() {
+  watchHold();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});   // the picture is let go with it
+}
+// The phone's own way out of full screen also leaves Spotlight; on its side it stays, for the picture may turn by itself now.
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement) return;
+  hold.standing = false;
+  if (spot.open && shape !== 'side') closeSpotlight();
+  watchHold();
+});
 
 let wakeLock = null;
 async function keepAwake() {
