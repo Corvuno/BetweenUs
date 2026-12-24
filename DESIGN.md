@@ -33,9 +33,9 @@ the look it wears today.
 The logic is everything you can't see. Any look can be laid over it and every decision still
 holds. The look can change; the logic is what a new look is checked against. How Art Deco is built
 is the `art-deco` skill, today's named values are in `DESIGN-SYSTEM.md`, and what each screen has to
-hold, with each part's family, is in `design/parts.md`. The new look's own parts (colours, fonts,
-lines, shapes, surfaces, choices), with their exact values, are the design system in
-`design/system/`: every new screen is built from them.
+hold, with each part's family, is in `design/parts.md`. The parts every screen is built from
+(colours, fonts, lines, shapes, surfaces, choices) are drawn, with their exact values, in
+`design/system/`.
 
 # Part 1: The design logic
 
@@ -280,7 +280,7 @@ morning. The question comes across first, and then it is pretty.
 
 **Colour.** Gold and grey, from dark golds to light, with cream for the lettering. Two content
 colours carry meaning: the deck's colour shows the deck being played, outside the card's face; the
-category's colour shows only on the card's face. The card's back has colours of its own.
+category's colour shows on the card and in the counter's stone.
 
 **Type.** Each font has one job on every screen, so a player learns it once and can trust it
 everywhere.
@@ -297,16 +297,15 @@ everywhere.
 
 Press and info are both capitals, so weight and spacing together keep them apart: thick and close
 against thin and wide. The title is a logo in Poiret One, and nothing else uses its letters. In order
-of size: the title, the question, the category, then the rest. The new card screen is drawn this way;
-the live app still mixes its fonts, as `DESIGN-SYSTEM.md` lists.
+of size: the title, the question, the category, then the rest.
 
 **Layout.** Composed around the question. On a computer the card is the largest thing; on a phone
 it is a card in the middle. Nothing floats: the card is tied into the screen around it. Its shape is a real playing card's,
-5 to 7, with room for every question in the deck, the shortest and the longest. Whether it
-stands upright or lies wide is still open.
+5 to 7, with room for every question in the deck, the shortest and the longest. It stands upright on
+a phone and lies wide on a computer.
 
-**Depth and light.** Tones in layers, with light as a sheen on gold or the shine in the card
-backs. Where a surface carries texture, it is paper, and only a hint of it; it does not answer a
+**Depth and light.** Tones in layers, with light as a sheen on gold and a lip where one surface lies on
+another. Where a surface carries texture, it is paper, and only a hint of it; it does not answer a
 touch.
 
 **The mark.** The logo is two overlapping diamonds, meaning "between us". What each screen holds

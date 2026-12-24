@@ -82,7 +82,7 @@ the field the box sits in), with every line in it there for a reason.
   plates, which carry corner pieces as well as dividers. What the user takes from it is in
   `.claude/keeper/references/README.md` ("Lines"): bundles of fine lines that bend round the
   centre and become the shape that holds it, rings and dots as ends, bold and very fine weights
-  together. Today's divider (`design/title-bar.md`) shows how the app already reads that plate.
+  together. Today's divider shows how the app already reads that plate.
   Take its qualities, not its drawings.
 - **Make the computer version fit.** The box had a computer drawing (`2-c-computer-card.png`)
   where Next card had to break onto two lines to fit its cut. Make the computer version work as

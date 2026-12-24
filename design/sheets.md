@@ -1,0 +1,22 @@
+# The Deck and the Menu
+
+Code: `sheet.js` (the sheet itself), `deck-sheet.js`, `menu-sheet.js`; the rules of picking are in `selection.js`.
+
+**The sheet** slides up over the dimmed card screen. On a phone it opens a little lower and rises when it is scrolled; it closes by a
+pull on its head, a press beside it, Escape or the back button, one page at a time. On a computer it is as wide as the card, and what is
+chosen stands left, what belongs to it right. Its top edge wears the deck's colour with the crown's dip in the middle.
+Light surfaces lie on the dark; where a part begins the gold dips to a point at its heading.
+
+**The Deck.** Ten decks, then the chapters with their categories, then how you play, then Select deck.
+- Every press works at once on the hand still to come; the card on the table stays. Select deck starts a fresh hand.
+- A chapter's name takes it in or out whole; its arrow opens it. The line under it shows how far it is in.
+- Everything and Balanced become Custom when edited; the other decks keep their name.
+- What plays outside the ten (Custom, a fixed set) gets a row of its own, only while it plays. On a phone the list moves with it, so
+  nothing under the finger shifts.
+- A fixed set rests the settings. Arc has no All. Strangers and Coworkers have no Wildcards.
+- In a low window on a computer the settings' sentences go first, then the headings.
+
+**The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play and Show hints again. Press a question in Played to have it come next; Back returns to the
+card that was there. A favourite that loses its star stays in the list until the sheet closes. A game as a file, to take it to another
+device, is under Saved games. Start over and Delete have an Undo. Playing on with an old game first keeps the one on the table.
+Intermezzo is a line in the dev version only.
