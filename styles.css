@@ -438,6 +438,7 @@ svg { display: block; overflow: visible; }
 .desk .page--menu .dark { padding: .21rem 0 .24rem; }
 .desk .items { grid-template-columns: repeat(4, 1fr); column-gap: .18rem; padding: .09rem var(--m) .2rem; }
 .desk .items.two { grid-template-columns: repeat(2, max(1.57rem, calc((100% - 2 * var(--m) - .54rem) / 4))); justify-content: center; padding: 0 var(--m); }
+.items.two:has(> :only-child), .desk .items.two:has(> :only-child) { grid-template-columns: max(1.57rem, calc((100% - 2 * var(--m) - .54rem) / 4)); justify-content: center; }
 .tight .items .dots { margin: 0 .03rem; }
 .tight .items:not(.two) .say { white-space: normal; text-wrap: balance; max-width: 1.2rem; }
 .desk .page.fills > .body > .left { flex: none; width: var(--left); }
