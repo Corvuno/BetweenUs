@@ -113,6 +113,15 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     }
   });
 
+  for (const [where, viewport] of [['phone', { width: 412, height: 780 }], ['laptop', { width: 1366, height: 700 }]]) {
+    check(`The Deck on a ${where}: the list fades while there is more, and stands clear at its end`, { viewport, ...(where === 'phone' ? { hasTouch: true, isMobile: true } : {}) }, async page => {
+      await open(page, 'deck');
+      const fade = async at => { await page.locator(`${page$} .scroll`).evaluate((el, at) => { el.scrollTop = at * el.scrollHeight; }, at); await wait(page); return page.locator(`${page$} .scroll`).evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--to'))); };
+      const start = await fade(0), end = await fade(1);
+      assert(start > 50 && end < 1, `${start} ${end}`);
+    });
+  }
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());

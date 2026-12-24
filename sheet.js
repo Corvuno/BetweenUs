@@ -175,9 +175,9 @@ function measureSheet() {
 // How much of the sheet stands in view: all of a page that fits; a longer one up to the height it opens at, or
 // raised. `tuck` keeps what stands at the foot of a lowered sheet in view.
 let sheetDown = 0;
-// a page's own height: its parts, with a list at its full length
+// a page's own height: its parts, with a list at its full length less what it lies under the foot
 const naturalHeight = el => [...el.children].filter(e => e.dataset.own === undefined)
-  .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, 0) : e.offsetHeight), 0) / sheet.s;
+  .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, parseFloat(getComputedStyle(e).marginBottom)) : e.offsetHeight), 0) / sheet.s;
 function settleSheet() {
   const natural = naturalHeight(pageEl()), fits = natural <= sheet.tall;
   const upTo = sheet.tall - (sheet.raised ? 0 : sheet.low);

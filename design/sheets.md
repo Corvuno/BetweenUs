@@ -22,6 +22,8 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
 - A fixed set rests the settings. Cards is the length of an arc, 5 to 30 in steps of five, so it is there only with Arc; its line reads on
   from Shuffle's. Moved in the middle of an arc, the cards drawn so far stay and the rest follows the new length; an arc made shorter than
   that still gets the card it ends on. Shuffle's sentence is about the one picked. Strangers and Coworkers have no Wildcards.
+- A list that goes on dissolves over a chapter or two, on a phone above Select deck and on a computer above How you play, so a dimming
+  chapter is always in view. The fade shrinks as the end comes near and is gone there.
 - In a low window on a computer the list of decks stands closer, then the headings go; the settings' sentences stay on any ordinary laptop.
 
 **The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play, which also opens straight from the start card and then has only its cross. Press a question in Played to have it come next; Back returns to the

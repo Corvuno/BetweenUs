@@ -114,7 +114,7 @@ const BG = '<i class="bg" data-own></i>';
 function deckHTML() {
   const head = sheetHead('The Deck', `What kind of ${timeOfDay()}?`), chaptersTitle = '<h3 class="label">Chapters</h3>', play = '<h3 class="label">How you play</h3>';
   if (onDesk()) return `${BG}${head}<div class="body"><div class="left">${deckRows()}</div><div class="right">${chaptersTitle}${chaptersActs()}<div class="scroll what">${chapters()}</div></div></div><div class="sh-foot">${BG}${play}${settingsHTML()}${selectHTML()}</div>`;
-  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="decks">${deckRows()}</div></div><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><div class="leaf up${isFixedSet() ? ' no' : ''}">${BG}${play}${settingsHTML()}</div></div><div class="sh-foot">${BG}${selectHTML()}</div>`;
+  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="decks">${deckRows()}</div></div><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><div class="leaf up${isFixedSet() ? ' no' : ''}">${BG}${play}${settingsHTML()}</div></div><div class="sh-foot">${selectHTML()}</div>`;
 }
 
 // ── Place ── on the desk everything but the chapters is always in view: in a lower window the rows of the list stand
@@ -127,7 +127,6 @@ function placeDeck(el) {
     const [leaf, up] = el.querySelectorAll('.leaf');
     bgs[0].innerHTML = surfaceDown(sheet.W, leaf.offsetHeight / s);
     bgs[1].innerHTML = surfaceUp(sheet.W, up.offsetHeight / s);
-    bgs[2].innerHTML = surfaceUp(sheet.W, el.querySelector('.sh-foot').offsetHeight / s, { plain: true });
   } else {
     const foot = el.querySelector('.sh-foot').offsetHeight / s;
     bgs[1].innerHTML = surfaceUp(sheet.W, foot, { plain: deckPage.bare });
@@ -179,12 +178,13 @@ function keepPlace(change) {
 }
 // a chapter that opens past the foot of the list comes up into view
 const FOLD_MS = 260;
+const FADE_OVER_FOOT = 2;   // on a phone the list dissolves before it reaches the foot: how many foots high it reads again
 function showFold(button) {
   setTimeout(() => {
     const list = button.closest('.scroll'), chap = button.closest('.chap');
     if (!list || !chap) return;
     const phoneFoot = /** @type {HTMLElement | null} */ (pageEl().querySelector('.sh-foot'));
-    const box = list.getBoundingClientRect(), at = chap.getBoundingClientRect(), foot = onDesk() ? 20 * sheet.s : phoneFoot.offsetHeight + 12 * sheet.s;
+    const box = list.getBoundingClientRect(), at = chap.getBoundingClientRect(), foot = onDesk() ? 20 * sheet.s : FADE_OVER_FOOT * phoneFoot.offsetHeight;
     const over = at.bottom + foot - (onDesk() ? box.bottom : innerHeight), room = at.top - box.top - 12 * sheet.s;
     if (over > 0) list.scrollBy({ top: Math.min(over, room), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   }, FOLD_MS + 10);
@@ -193,6 +193,11 @@ PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
   opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = deckPage.hadArc = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
+  // on a phone the list dissolves above Select deck, less and less as its end comes near
+  scrolled: el => {
+    const list = el.querySelector('.scroll'), left = list.scrollHeight - list.clientHeight - list.scrollTop;
+    if (!onDesk()) list.style.setProperty('--to', px(clamp(left, 0, el.querySelector('.sh-foot').offsetHeight)));
+  },
   closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
   acts: {
     pick: d => {
