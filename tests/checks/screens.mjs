@@ -253,18 +253,30 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(arrows.every(o => o > .5), `the arrows are gone at once: ${arrows}`);
   });
 
-  check('Twist turned on or off moves the question from where it was, and its lines come and go with it', COMPUTER, async page => {
+  check('Twist turned on or off: the question goes from where it was, or gives way when it breaks into other lines, and nothing vanishes at once', COMPUTER, async page => {
     await next(page); await page.waitForTimeout(1600);
-    const flip = on => page.evaluate(on => {
-      const middle = () => { const b = document.querySelector('.face .box .q').getBoundingClientRect(); return b.top + b.height / 2; }, was = middle();
-      setTwist(on);
-      return { jump: Math.abs(middle() - was), lines: [...document.querySelectorAll('.face .lines > :not(.beside)')].map(el => +getComputedStyle(el).opacity), going: document.querySelectorAll('.going').length };
-    }, on);
-    const on = await flip(true); await settle(page);
-    const off = await flip(false); await settle(page);
-    assert(on.jump < 1 && off.jump < 1, `the question jumps: ${on.jump}, ${off.jump}`);
-    assert(on.lines.length && on.lines.every(o => o < .1), `the lines stand there at once: ${on.lines}`);
-    assert(off.going === 1 && await page.locator('.going').count() === 0, 'what leaves does not fade, or stays behind');
+    // every length of question, each turned on and off while its card lies there
+    const wrong = await page.evaluate(async () => {
+      const face = currentFace(), q = face.querySelector('.box .q'), whole = ALL_CARDS.map(c => c.question).sort((a, b) => a.length - b.length), wrong = [], ways = new Set();
+      const middle = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; }, rest = () => new Promise(done => { setTimeout(done, 420); });
+      for (const share of [0, .3, .6, .9, 1]) {
+        setTwist(false); await rest();
+        q.innerHTML = questionHTML(whole[Math.round((whole.length - 1) * share)]); sizeFace(face);
+        for (const on of [true, false]) {
+          const was = middle(q); setTwist(on);
+          const going = document.querySelector('.going'), old = going?.querySelector('.q:not(.twist .q)'), way = old ? 'gives way' : 'travels';
+          ways.add(way);
+          if (Math.abs(middle(old ?? q) - was) > 1) wrong.push(`${share} ${on}: ${way}, jumps ${middle(old ?? q) - was}`);
+          if (old && +getComputedStyle(q).opacity > .1) wrong.push(`${share} ${on}: twice at once`);
+          if (on && [...face.querySelectorAll('.lines > :not(.beside)')].some(el => +getComputedStyle(el).opacity > .1)) wrong.push(`${share}: Twist's lines stand there at once`);
+          if (!on && !going?.querySelector('.twist')) wrong.push(`${share}: Twist vanishes at once`);
+          await rest();
+          if (document.querySelector('.going')) wrong.push(`${share} ${on}: something stays behind`);
+        }
+      }
+      return ways.size === 2 ? wrong : [...wrong, `only ${[...ways]}`];
+    });
+    assert(!wrong.length, wrong.join('; '));
   });
 
   check('the row under the card changes along with it, and nothing is left behind', {}, async page => {

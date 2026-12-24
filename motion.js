@@ -179,19 +179,22 @@ function holdMarks() {
 // ── Twist on or off ── while its card lies on the table: the question goes to its new place, the rest comes or goes.
 /** @param {HTMLElement} face  @param {() => void} change */
 function changeTwist(face, change) {
-  const q = face.querySelector('.box .q'), was = placeOf(q), hadTwist = !face.querySelector('.twist[hidden]'), calm = reducedMotion.matches;
+  const calm = reducedMotion.matches, leave = calm ? 80 : MOVE.leave;
+  const q = face.querySelector('.box .q'), box = q.closest('.box').cloneNode(true), was = placeOf(q), hadTwist = !face.querySelector('.twist[hidden]');
+  const ghost = /** @type {HTMLElement} */ (face.cloneNode(false));
+  ghost.className = 'going';
   if (hadTwist) {
-    const ghost = /** @type {HTMLElement} */ (face.cloneNode(false));
     ghost.append(face.querySelector('.lines').cloneNode(true), face.querySelector('.twist').cloneNode(true));
     ghost.querySelector('.beside').remove();
-    ghost.className = 'going';
-    face.before(ghost);
-    leaveWords(ghost, calm ? 80 : MOVE.leave);
   }
   change();
   const is = placeOf(q);
-  if (calm || !breaksAlike(was, is)) fadeIn(q, MOVE.question);
-  else animate(q, [{ transform: `translateY(${n2(was.y - is.y)}px) scale(${n2(was.s / is.s)})` }, { transform: 'none' }], 300, EASE.move, 0, 'none');
+  if (!calm && breaksAlike(was, is)) animate(q, [{ transform: `translateY(${n2(was.y - is.y)}px) scale(${n2(was.s / is.s)})` }, { transform: 'none' }], 300, EASE.move, 0, 'none');
+  else {   // a question that breaks into other lines gives way to itself
+    ghost.append(box);
+    fadeIn(q, MOVE.question, leave);
+  }
+  if (ghost.childElementCount) { face.before(ghost); leaveWords(ghost, leave); }
   if (!hadTwist) [...face.querySelectorAll('.lines > :not(.beside)'), face.querySelector('.twist')].forEach(el => fadeIn(el, MOVE.question, calm ? 0 : 120));
 }
 
