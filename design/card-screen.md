@@ -17,7 +17,7 @@ computer the other two dim under the mouse. The frame then takes the deck's colo
 reads Redraw.
 
 **The start card** has the logo, which draws itself and then breathes in the deck's colour, over "Each question is a door, left slightly
-open." Next reads Draw as long as no card is on the table. It opens by a press, never by a swipe. A hand from the last visit waits under it.
+open." Next reads Draw as long as no card is on the table, and Continue when a game from the last visit waits under it. It opens by a press, never by a swipe. A hand from the last visit waits under it.
 
 **A wildcard** has its name in gold and a large faint question mark. **After Dark** has a red glow from the foot and a faint star behind the question.
 

@@ -51,7 +51,7 @@ const state = {
 
 // ── HINTS ─────────────────────────────────────────────────────────────────────
 // Spotlight's two arrows show someone new where to press. Each goes for good, on this device, once its own
-// side has been pressed; "Show hints again" in the Menu brings both back.
+// side has been pressed.
 const HINT_KEYS = { next: 'bu.spotNextTaught', back: 'bu.spotBackTaught' };
 const _hintsGone = new Set();   // this visit's own memory, for when storage is blocked
 function hintIsTaught(id) {
@@ -61,8 +61,4 @@ function hintIsTaught(id) {
 function hintRetire(id) {
   _hintsGone.add(id);
   try { localStorage.setItem(HINT_KEYS[id], '1'); } catch { /* storage blocked: only this visit remembers */ }
-}
-function hintsReset() {
-  _hintsGone.clear();
-  Object.values(HINT_KEYS).forEach(key => { try { localStorage.removeItem(key); } catch { /* storage blocked */ } });
 }
