@@ -95,7 +95,7 @@ function settingsHTML() {
   const arc = state.randomMode === 'arc';
   deckPage.hadArc ||= arc;   // on a phone the room Cards leaves in Random goes to the foot, so nothing under the finger shifts
   return `<div class="sets${isFixedSet() ? ' no' : ''}${!arc && deckPage.hadArc ? ' room' : ''}" ${isFixedSet() ? 'inert' : ''}>`
-    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], arc ? 'Goes deeper, then comes back up.' : 'Light or deep, in any order.')
+    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], arc ? 'Goes deeper, then comes back up.' : 'Any order.')
     + arcLengthHTML(arc)
     + setting('Three', offOn('three', pickMode), 'Pick one of three questions.')
     + setting('Twist', offOn('twist', twistOn), 'Same question, new angle.') + leanHTML() + '</div>';
@@ -115,8 +115,8 @@ function deckHTML() {
   return `${head}<div class="scroll"><div class="leaf">${BG}<div class="decks">${deckRows()}</div></div><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><div class="leaf up${isFixedSet() ? ' no' : ''}">${BG}${play}${settingsHTML()}</div></div><div class="sh-foot">${BG}${selectHTML()}</div>`;
 }
 
-// ── Place ── on the desk everything but the chapters is always in view: in a lower window the settings' sentences go
-// first, then the two headings, and the rows of the list stand closer.
+// ── Place ── on the desk everything but the chapters is always in view: in a lower window the rows of the list stand
+// closer, then the two headings go, and only in a very low one the settings' sentences.
 function placeDeck(el) {
   // once touched, a slider no longer follows its attribute
   el.querySelectorAll('input[type="range"]').forEach((/** @type {HTMLInputElement} */ range) => { range.value = range.getAttribute('value'); });
@@ -128,24 +128,24 @@ function placeDeck(el) {
     bgs[2].innerHTML = surfaceUp(sheet.W, el.querySelector('.sh-foot').offsetHeight / s, { plain: true });
   } else {
     const foot = el.querySelector('.sh-foot').offsetHeight / s;
-    bgs[1].innerHTML = surfaceUp(sheet.W, foot, { plain: deckPage.low });
+    bgs[1].innerHTML = surfaceUp(sheet.W, foot, { plain: deckPage.bare });
     pointAtDeck(el, true);
   }
 }
 const DESK_HEAD = 84;
 function measureDeck() {
   if (!onDesk()) { Object.assign(deckPage, { col: 157, right: 334.5 }); return; }
-  const inner = sheet.W - 2 * sheet.margin, col = Math.round(clamp(150 + (inner - 560) * .2, 150, 215)), low = sheet.tall < 530, mid = !low && sheet.tall < 650;
+  const inner = sheet.W - 2 * sheet.margin, col = Math.round(clamp(150 + (inner - 560) * .2, 150, 215)), low = sheet.tall < 486, mid = !low && sheet.tall < 552, bare = low || mid;
   let foot = 185;
   if (low) foot = 99;
-  else if (mid) foot = 146;
-  const pad = low ? 12 : 16, row = clamp((sheet.tall - DESK_HEAD - foot - pad - 9) / 11, 23.5, 33);
-  Object.assign(deckPage, { col, low, left: sheet.margin + col + 20, half: Math.min(SWEEP[0], pad + row / 2 - 2) });
+  else if (mid) foot = 139;
+  const pad = bare ? 12 : 16, row = clamp((sheet.tall - DESK_HEAD - foot - pad - 9) / 11, 22, 33);
+  Object.assign(deckPage, { col, bare, left: sheet.margin + col + 20, half: Math.min(SWEEP[0], pad + row / 2 - 2) });
   deckPage.right = sheet.W - sheet.margin - deckPage.left - 30;
   const el = $('sheet');
   el.classList.toggle('low', low);
   el.classList.toggle('mid', mid);
-  Object.entries({ '--col': rem(col), '--row': rem(row), '--pad': rem(pad), '--left': rem(deckPage.left), '--n': String(deckPage.right > 420 ? 3 : 2) }).forEach(([name, value]) => el.style.setProperty(name, value));
+  Object.entries({ '--col': rem(col), '--row': rem(row), '--pad': rem(pad), '--left': rem(deckPage.left), '--stops': rem(sheet.W < 640 ? 58 : 72), '--n': String(deckPage.right > 420 ? 3 : 2) }).forEach(([name, value]) => el.style.setProperty(name, value));
 }
 // The gold point on the island's edge stands level with the picked deck and travels when another is picked.
 let pointRun = 0;

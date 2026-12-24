@@ -81,13 +81,24 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await open(page, 'deck'); assert(await star.getAttribute('aria-pressed') === 'true', 'it does not show what was kept');
   });
 
+  check('The Deck on a laptop: every setting keeps its sentence, whole and inside the sheet', { viewport: { width: 1366, height: 640 } }, async page => {
+    await open(page, 'deck');
+    for (const [width, height] of [[1366, 640], [1335, 720], [1440, 780]]) {
+      await page.setViewportSize({ width, height }); await wait(page);
+      const seen = await page.evaluate(() => [...document.querySelectorAll('.page--deck .set')].map(set => ({ say: set.querySelector('.say').offsetHeight, right: set.getBoundingClientRect().right, foot: set.getBoundingClientRect().bottom })));
+      const line = await page.evaluate(() => .17 * parseFloat(getComputedStyle(document.documentElement).fontSize));
+      const edge = await page.locator(`${page$} .sh-sign.x`).evaluate(el => el.getBoundingClientRect().right), below = await page.locator(`${page$} .select`).evaluate(el => el.getBoundingClientRect().top);
+      assert(seen.length === 5 && seen.every(s => s.say > 0 && s.say < 2.5 * line && s.right <= edge && s.foot <= below + 1), `${width}x${height}: ${JSON.stringify(seen)}`);
+    }
+  });
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());
     await act(page, '[data-do="shuffle"][data-v="arc"]'); const cards = page.locator(`${page$} [data-sets="cards"]`); await cards.focus(); await page.keyboard.press('ArrowRight'); await act(page, '[data-do="three"][data-v="1"]'); await act(page, '[data-do="twist"][data-v="1"]');
     assert(await has() === 'arc,10,true,true' && !await cards.evaluate(el => !!el.closest('[inert]')), await has());
     await act(page, '[data-do="shuffle"][data-v="wild"]'); await act(page, '[data-do="three"][data-v="0"]'); await act(page, '[data-do="twist"][data-v="0"]');
-    assert(/any order/.test(await text(page)) && !/Goes deeper/.test(await text(page)), 'Random is described as Arc');
+    assert(/Any order/.test(await text(page)) && !/Goes deeper/.test(await text(page)), 'Random is described as Arc');
     assert(await has() === 'wild,10,false,false' && await cards.evaluate(el => !!el.closest('[inert]')), await has());
     await page.locator(`${page$} [data-sets="lean"]`).focus(); await page.keyboard.press('ArrowRight');
     assert(await page.evaluate(() => intentFocus) === .25, 'About did not follow');
