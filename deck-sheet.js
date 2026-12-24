@@ -20,8 +20,8 @@ function timeOfDay(hour = new Date().getHours()) {
 // ── The decks ──
 function deckRow(id, name, colours, count, on, width, own = false) {
   const mixed = on && colours.length > 1;
-  const plain = on ? colours[0] : soft(colours[0]), ink = mixed ? `background-image:linear-gradient(90deg,${colours})` : `color:${plain}`;
-  return `<button type="button" class="dk${on ? ' on' : ''}${own ? ' own' : ''}" data-key="${own ? 'own' : id}" ${own ? 'tabindex="-1"' : `data-do="pick" data-id="${id}"`} aria-pressed="${on}"><span class="ln"><span class="list${mixed ? ' mix' : ''}" style="${ink}">${name}</span>${DOTS}<span class="num">${count}</span></span>${on ? linePair(width, colours) : underline(width, '')}</button>`;
+  const ink = mixed ? `background-image:linear-gradient(90deg,${colours})` : '';
+  return `<button type="button" class="dk${on ? ' on' : ''}${own ? ' own' : ''}" data-key="${own ? 'own' : id}" ${own ? 'tabindex="-1"' : `data-do="pick" data-id="${id}"`} aria-pressed="${on}" style="--c:${colours[0]}"><span class="ln">${diamond(on, 8)}<span class="list${mixed ? ' mix' : ''}" style="${ink}">${name}</span>${DOTS}<span class="num">${count}</span></span>${on ? linePair(width, colours) : underline(width, '')}</button>`;
 }
 function deckRows() {
   const none = !state.activeToggles.size, active = none ? null : state.activePreset;

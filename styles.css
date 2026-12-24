@@ -192,7 +192,7 @@ svg { display: block; overflow: visible; }
 .num { font: 400 .13rem/.18rem Jost, sans-serif; letter-spacing: .04em; color: var(--stone); white-space: nowrap; transition: color .2s; }
 .on > .say, .on > * > .say, .on > .row .say, .chap.on > * > .row .say, .say.lit { color: var(--lit); }
 .on .num, .num.y { color: var(--cream); }
-.sn { font: 400 .16rem/.2rem Jost, sans-serif; letter-spacing: .01em; color: var(--name); white-space: nowrap; }
+.sn { font: 500 .17rem/.2rem Jost, sans-serif; letter-spacing: .01em; color: var(--name); white-space: nowrap; }
 .label { font: 500 .13rem/.18rem Jost, sans-serif; text-transform: uppercase; letter-spacing: .28em; margin-right: -.28em; color: var(--bright); white-space: nowrap; }
 .label.big { font-size: .16rem; line-height: .2rem; }
 .ln { display: flex; align-items: baseline; }
@@ -203,7 +203,7 @@ svg { display: block; overflow: visible; }
 .dots + .ar.right { margin-left: .03rem; }
 .on .ar { color: var(--bright); }
 [aria-expanded="true"] .ar.down { transform: translateY(-.022rem) rotate(180deg); color: var(--bright); }
-.dia { align-self: center; margin-left: .09rem; }
+.dia { flex: none; align-self: center; margin-left: .09rem; }
 .dia path { fill: transparent; stroke: var(--dark); transition: fill .15s, stroke .15s; }
 .dia.full path { fill: var(--bright); stroke: var(--bright); }
 /* After Dark's star, a switch: hollow is off, filled is on, like every sign. It takes a finger's room to its right, clear of the name */
@@ -240,6 +240,14 @@ svg { display: block; overflow: visible; }
 .phone .dk { align-items: flex-start; }
 .phone .dk.own { grid-column: 1 / -1; }
 .dk .ln { flex: 1; min-width: 0; }
+.dk .list { color: var(--stone); }
+.dk.on .list { color: var(--c); -webkit-text-stroke-width: .045em; }
+.dk.on .mix { color: transparent; }
+/* a deck shows it is out the way a chapter and Wildcards do: a grey name, a hollow diamond. The diamond keeps the deck's colour. */
+.dk .dia { margin: 0 .06rem 0 0; }
+.dk .dots { margin: 0 .035rem; }
+.dk .dia path { stroke: var(--c); stroke-width: 1.5; }
+.dk .dia.full path { fill: var(--c); }
 .dk .rl { top: .15rem; }
 .dk .rl > * { animation: appear .2s ease-out; }
 .dk.own { animation: appear .2s ease-out; cursor: default; }
@@ -291,6 +299,7 @@ svg { display: block; overflow: visible; }
 .phone .set .say { width: 100%; margin-top: .04rem; }
 .phone .set .gap { flex: 1; }
 .opts { display: flex; align-items: center; }
+.opts .list { font-size: .115rem; }
 .opts button { position: relative; min-width: .34rem; height: .44rem; margin: -.13rem 0; padding: 0 .12rem; color: var(--stone); }
 .phone .opts { height: .2rem; margin-right: calc(-.12rem - .08em); }
 .opts button::after { content: ''; position: absolute; left: .12rem; right: .13rem; bottom: .11rem; height: .015rem; background: var(--bright); opacity: 0; transition: opacity .2s; }
