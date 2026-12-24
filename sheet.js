@@ -85,11 +85,18 @@ function surfaceUp(w, h, { plain = false } = {}) {
 function surfaceSide(w, h, { x, y, head, end, half = SWEEP[0] }) {
   const a = nextId(), b = nextId(), deep = SWEEP[1] * half / SWEEP[0], r = half ? n2((half * half + deep * deep) / (2 * deep)) : 0;
   const bend = half > 1 ? `V${n2(y - half)}A${r} ${r} 0 0 0 ${n2(x + deep)} ${n2(y)}A${r} ${r} 0 0 0 ${n2(x)} ${n2(y + half)}` : '';
-  const from = Math.max(head + 3, y - POINT_REACH), to = Math.min(y + POINT_REACH, end - 2), runs = to - y - half > 34;
-  const tail = runs ? `<path d="M${n2(x)} ${n2(to)}l-.625 -12.2h1.25Z" fill="${INK.bright}"/>` : '', run = runs ? `V${n2(to - 12)}` : '';
-  const edge = `<path d="M${n2(x)} ${n2(from)}${bend}${run}" fill="none" stroke="${INK.bright}" stroke-width="1.25" stroke-miterlimit="12"/>${tail}`;
+  // the gold runs as far up from the point as down, and ends in the same tip on both sides; close to the head the tips lie on the sweep
+  const reach = Math.min(POINT_REACH, y - head - 3, end - 2 - y), tip = 12;
+  const bentBy = d => { const u = Math.max(0, half - d); return r - Math.sqrt(r * r - u * u); };
+  const spot = (d, dir, aside = 0) => `${n2(x + bentBy(d) + aside)} ${n2(y + dir * d)}`;
+  const tipAt = dir => {
+    const steps = [0, 1, 2, 3, 4].map(i => i / 4), side = to => steps.map(t => spot(reach - tip * t, dir, to * .625 * t));
+    return `M${[...side(-1), ...side(1).reverse()].join('L')}Z`;
+  };
+  const run = reach - tip, turn = Math.min(half, run), arc = to => `A${r} ${r} 0 0 0 ${to}`;
+  const edge = () => `<path d="M${spot(run, -1)}L${spot(turn, -1)}${arc(spot(0, 1))}${arc(spot(turn, 1))}L${spot(run, 1)}" fill="none" stroke="${INK.bright}" stroke-width="1.25" stroke-miterlimit="12"/><path d="${tipAt(-1)}${tipAt(1)}" fill="${INK.bright}"/>`;
   return backdrop(w, h, `<defs>${fade(a, INK.surface, LIP, `x1="${n2(x - 90)}" x2="${n2(x)}" y1="0" y2="0"`)}${fade(b, INK.surface, '#221b12', `x1="0" x2="0" y1="${head - 40}" y2="${head}"`)}</defs><g class="cast"><path d="M0 0H${n2(w)}V${head}H0Z" fill="url(#${b})"/><path d="M0 ${head - .5}H${n2(x)}${bend}V${n2(h)}H0Z" fill="url(#${a})"/></g>`
-    + (bend ? edge : ''));
+    + (bend ? edge() : ''));
 }
 // The sheet's top edge is the card's: dark gold outside, bright gold under it with the crown's sweep; in it the short
 // line in the deck's colour, where the finger pulls. A sheet narrower than the window has dark gold sides.

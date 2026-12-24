@@ -240,5 +240,5 @@ const CHAPTERS_META = {
   findout:   { label:"Beneath the Surface", color:"#58a7c6", line:"Where curiosity becomes connection." },
   deeper:    { label:"Into the Deep",       color:"#8a63cf", line:"When the conversation asks something of you." },
   aboutus:   { label:"Between Us",          color:"#e0608f", line:"What's true only between the people at the table." },
-  afterdark: { label:"After Dark",          color:"#d4606b", line:"When desire enters the conversation." },
+  afterdark: { label:"After Dark",          color:"#dc2f3b", line:"When desire enters the conversation." },
 };

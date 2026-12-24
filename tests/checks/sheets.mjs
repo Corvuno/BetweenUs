@@ -56,6 +56,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await act(page, '[data-do="shuffle"][data-v="arc"]'); const cards = page.locator(`${page$} [data-sets="cards"]`); await cards.focus(); await page.keyboard.press('ArrowRight'); await act(page, '[data-do="three"][data-v="1"]'); await act(page, '[data-do="twist"][data-v="1"]');
     assert(await has() === 'arc,10,true,true' && !await cards.evaluate(el => !!el.closest('[inert]')), await has());
     await act(page, '[data-do="shuffle"][data-v="wild"]'); await act(page, '[data-do="three"][data-v="0"]'); await act(page, '[data-do="twist"][data-v="0"]');
+    assert(/any order/.test(await text(page)) && !/Goes deeper/.test(await text(page)), 'Random is described as Arc');
     assert(await has() === 'wild,10,false,false' && await cards.evaluate(el => !!el.closest('[inert]')), await has());
     await page.locator(`${page$} [data-sets="lean"]`).focus(); await page.keyboard.press('ArrowRight');
     assert(await page.evaluate(() => intentFocus) === .25, 'About did not follow');

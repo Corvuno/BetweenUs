@@ -86,7 +86,7 @@ function settingsHTML() {
   const arc = state.randomMode === 'arc';
   deckPage.hadArc ||= arc;   // on a phone the room Cards leaves in Random goes to the foot, so nothing under the finger shifts
   return `<div class="sets${isFixedSet() ? ' no' : ''}${!arc && deckPage.hadArc ? ' room' : ''}" ${isFixedSet() ? 'inert' : ''}>`
-    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], 'Goes deeper, then comes back up.')
+    + setting('Shuffle', [['Arc', 'shuffle', 'arc', arc], ['Random', 'shuffle', 'wild', !arc]], arc ? 'Goes deeper, then comes back up.' : 'Light or deep, in any order.')
     + arcLengthHTML(arc)
     + setting('Three', offOn('three', pickMode), 'Pick one of three questions.')
     + setting('Twist', offOn('twist', twistOn), 'Same question, new angle.') + leanHTML() + '</div>';
