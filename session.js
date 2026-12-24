@@ -236,6 +236,15 @@ function putBackStoredSession({ entry, at, wasActive }) {
   if (wasActive) setActiveSessionId(entry.id);
 }
 
+// Select deck starts a fresh hand: the saved game that was playing goes back to how it was when The Deck opened,
+// before its presses reached it.
+function putBackSavedData({ id, data }) {
+  const list = getStoredSessions(), entry = list.find(s => s.id === id);
+  if (!entry) return;
+  Object.assign(entry, { data, savedAt: data.savedAt });
+  saveStoredSessions(list);
+}
+
 // Loads a stored slot into the live view and binds it as active — from here
 // on, autoSaveSession() keeps writing new cards back into this same slot.
 function openStoredSession(id) {

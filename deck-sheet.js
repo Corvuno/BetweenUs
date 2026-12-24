@@ -9,7 +9,7 @@ const NAME_LIFT = .12;                       // a category's name stands a littl
 const HAND_SIZES = [5, 10, 20, null];        // null: all of them, which an Arc never plays
 const KEEP_ROW = 32;                         // the height of the row a deck outside the ten gets on a phone
 
-const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, leanTimer: 0 };
+const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, leanTimer: 0, saved: null };
 
 function timeOfDay(hour = new Date().getHours()) {
   if (hour >= 5 && hour < 12) return 'morning';
@@ -165,7 +165,7 @@ function showFold(button) {
 PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
-  opened: () => { deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
+  opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
   closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
   acts: {
     pick: d => {
@@ -194,6 +194,8 @@ PAGES.deck = {
     three: d => setThree(d.v === '1'),
     twist: d => setTwist(d.v === '1'),
     select: () => {
+      clearTimeout(deckPage.leanTimer);
+      if (deckPage.saved) putBackSavedData(deckPage.saved);
       setActiveSessionId('');
       closeSheet();
       startFreshTable();

@@ -71,7 +71,7 @@ const backdrop = (w, h, body) => `<svg viewBox="0 0 ${n2(w)} ${n2(h)}" ${sized(w
 // a surface that ends in the sweep, h down; plain: one that ends straight
 function surfaceDown(w, h, { plain = false } = {}) {
   const id = nextId();
-  return backdrop(w, h, `<defs>${fade(id, INK.surface, LIP, `x1="0" x2="0" y1="${n2(h - 72)}" y2="${n2(h)}"`)}</defs><path class="cast" d="M0 0V${n2(h)}${plain ? `H${n2(w)}` : `${sweep(w / 2, h, SWEEP)}L${n2(w)} ${n2(h)}`}V0Z" fill="url(#${id})"/>${plain ? '' : pointAt(w / 2, h)}`);
+  return backdrop(w, h, `<defs>${fade(id, INK.surface, LIP, `x1="0" x2="0" y1="${n2(Math.max(0, h - 72))}" y2="${n2(h)}"`)}</defs><path class="cast" d="M0 0V${n2(h)}${plain ? `H${n2(w)}` : `${sweep(w / 2, h, SWEEP)}L${n2(w)} ${n2(h)}`}V0Z" fill="url(#${id})"/>${plain ? '' : pointAt(w / 2, h)}`);
 }
 // a surface that begins in the sweep: the dark of the sheet dips into it
 function surfaceUp(w, h, { plain = false } = {}) {
