@@ -192,6 +192,26 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await name.click(); await page.waitForTimeout(200); assert(Math.abs(await y() - before) < 2, 'it moved as the deck got its name back');
   });
 
+  check('a sheet on a phone grows and shrinks along with what opens in it', {}, async page => {
+    await draw(page, 2); await open(page, 'menu', 'played'); await act(page, '[data-do="save"]');
+    await page.locator(`${page$} [data-to="saved"]`).click(); await wait(page); await act(page, '[data-do="game"]'); await wait(page);
+    const cut = () => page.evaluate(() => { const last = document.querySelector('#sheet .page:not(.leaving) .dev').getBoundingClientRect().bottom; return Math.round(last - innerHeight); });
+    const top = () => page.evaluate(() => Math.round(document.querySelector('#sheet .page:not(.leaving) .sh-head').getBoundingClientRect().top));
+    const shut = await top();
+    await act(page, '[data-do="device"]'); await wait(page);
+    assert(await cut() <= 0 && await top() < shut, `what opened is cut off: ${await cut()}`);
+    await act(page, '[data-do="device"]'); await wait(page);
+    assert(await top() === shut, 'the sheet stays up after it closed');
+  });
+
+  check('Wildcards can be pressed only when it does something', {}, async page => {
+    await open(page, 'deck');
+    const off = () => page.locator(`${page$} [data-do="wild"]`).isDisabled();
+    assert(!await off(), 'off with a deck picked');
+    await act(page, '[data-do="none"]'); assert(await off(), 'a press that does nothing, with nothing chosen');
+    await act(page, '[data-do="all"]'); assert(!await off(), 'stays off');
+  });
+
   check('a fixed set takes the settings out of play until another deck is picked', {}, async page => {
     await open(page, 'deck');
     await act(page, '[data-do="fold"][data-id="fixed"]'); await wait(page); await act(page, '[data-do="pick"][data-id="aronmode"]'); await wait(page);

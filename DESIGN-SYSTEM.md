@@ -78,7 +78,7 @@ text keeps its size. `typo()` sets the quotes and keeps the last two words of a 
 ## What a press does
 
 - Hover and keyboard focus are separate: every `:hover` sits in `@media (hover: hover) and (pointer: fine)`, so nothing
-  stays lit after a finger; focus draws a gold line around the part.
+  stays lit after a finger; focus draws a gold line around the part, only while someone moves with the Tab key (`press.js`).
 - Every press on a phone has at least 44 by 44 pixels, however small its sign.
 - What is pressed goes light at the touch and fades back in .24s, so the light is still there when the finger lifts. Its own letters or
   sign do it: gold goes to `--pressed`, a question from cream to gold, a coloured name brightens in its colour. Nothing moves and nothing

@@ -1,5 +1,9 @@
 /* What is being pressed carries .down, from the touch itself: a browser holds its own :active back until the finger lifts.
    In a list that scrolls a finger first gets a moment to turn out to be scrolling. How it looks is in styles.css, "A press". */
+// The outline round a button is for finding the way with the Tab key. A browser also draws it after any other key,
+// so Escape or an arrow would leave a box round what the mouse pressed last.
+document.addEventListener('keydown', e => { if (e.key === 'Tab') document.documentElement.classList.add('by-tab'); }, true);
+document.addEventListener('pointerdown', () => document.documentElement.classList.remove('by-tab'), true);
 (() => {
   const SCROLL_WAIT = 70;  // ms before a finger in a scrolling list counts as a press
   const SHORTEST = 90;     // ms a press stays lit, however quick the tap

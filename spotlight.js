@@ -151,6 +151,7 @@ function layoutSpotlight(seen = null) {
   spotFace(view, P);
   placeSigns(view, P);
   if (glide.way === 'in') moveSpotlightIn(P, from, !seen);
+  joinLogo();
 }
 let spotSwap = 0;
 function refreshSpotlight(view, isNew) {
@@ -245,7 +246,7 @@ function placeOf(el) {
   const size = parseFloat(style.fontSize), range = document.createRange();
   range.selectNodeContents(el.querySelector('span') ?? el);
   const s = size * box.height / el.offsetHeight;
-  return { ...at, s, breaks: range.getBoundingClientRect().width / s };   // the widest line tells
+  return { ...at, s, lead: parseFloat(style.lineHeight) / size, breaks: range.getBoundingClientRect().width / s };   // the widest line tells
 }
 const placesOf = parts => Object.fromEntries(Object.entries(parts).map(([key, el]) => [key, placeOf(el)]));
 const breaksAlike = (a, b) => Math.abs(a.breaks / b.breaks - 1) < .03 || a.breaks === b.breaks;
@@ -255,9 +256,11 @@ const crosses = (key, was, next, columns) => !/^(star|three)$/.test(key) && !(wa
 
 // Moves a part that stands at `rest` by itself. One that is centred on its point by its own transform grows round that point.
 function travel(el, rest, from, to, ms, easing, delay = 0, late = 0) {
-  const step = ({ x, y, s }) => {
-    const size = s / rest.s;
-    return { translate: `${(x - rest.x + rest.ownX * (1 - size)).toFixed(2)}px ${(y - rest.y + rest.ownY * (1 - size)).toFixed(2)}px`, scale: size.toFixed(4) };
+  // lines that stand wider apart on the other side come together on the way; the box grows down, so half of that is taken back
+  const line = parseFloat(getComputedStyle(el).lineHeight), lines = rest.lead ? Math.round(el.offsetHeight / line) : 0, opens = lines > 1 && from.lead !== to.lead;
+  const step = ({ x, y, s, lead }) => {
+    const size = s / rest.s, apart = opens ? lead / rest.lead * line : 0, more = opens ? lines * (apart - line) / 2 : 0;
+    return { translate: `${(x - rest.x + rest.ownX * (1 - size)).toFixed(2)}px ${(y - rest.y + rest.ownY * (1 - size) - more).toFixed(2)}px`, scale: size.toFixed(4), ...(opens ? { lineHeight: px(apart) } : {}) };
   };
   glideBy(glide.moves, el, [step(from), step(to)], ms, easing, delay, late);
 }
@@ -313,6 +316,7 @@ const lineEnds = (out, inside) => {
 const crownEdge = s => Math.max(0, innerWidth / 2 - (GEO[cardShape()].cx - holeAt()) * s);
 // The start card's logo has drawn itself and breathes: its twin goes on from there.
 function joinLogo() {
+  if (!currentFace()) return;   // the app opened on a phone already on its side
   const own = face => face.getAnimations({ subtree: true }).filter(a => a.animationName || a.id === 'colours'), there = own(currentFace());
   own(spot.face).forEach((a, i) => { if (there[i]) a.currentTime = there[i].currentTime; });
 }
@@ -330,7 +334,6 @@ function showSpotlight(turned, alone = false) {
   $('table').inert = true;
   layoutSpotlight(seen);
   if (!alone && !sheetOpen() && !reducedMotion.matches) cardLeaves();
-  joinLogo();
   restTable();
   wakeSpotlight();
   keepAwake();
@@ -435,7 +438,8 @@ function spotlightLeaves(lit) {
       fadeAway(el, away, 0, lit.get(el));
       if (twins[key]) fadeUp(twins[key], 260, 60);
     } else if (home[key]) {
-      glideBy(glide.fades, el, [{ opacity: 0 }, { opacity: 0 }], 1, EASE.leave);
+      const unseen = el.matches('.sp-pick') ? { color: 'transparent' } : { opacity: 0 };   // its arrow has no twin that travels: it fades by itself
+      glideBy(glide.fades, el, [unseen, unseen], 1, EASE.leave);
       if (lit.get(el) < 1) fadeUp(twins[key], 260, 0, 0, lit.get(el));   // a sign that had sunk comes up again
     }
   });
@@ -448,7 +452,7 @@ function spotlightLeaves(lit) {
 function moveSpotlightOut(ms, easing) {
   cancelAll(glide.moves);
   const { crown, parts, clip } = glide.seen, twins = cardParts(), home = placesOf(twins), to = cardCrown(), size = crown.s / to.s, inRows = !!parts.name1 && !spotPlaces().columns;   // of three in rows each goes with its own name
-  const inCard = p => ({ x: to.x + (p.x - crown.x) / size, y: to.y + (p.y - crown.y) / size, s: p.s / size });
+  const inCard = p => ({ ...p, x: to.x + (p.x - crown.x) / size, y: to.y + (p.y - crown.y) / size, s: p.s / size });
   Object.entries(twins).forEach(([key, el]) => { if (parts[key] && (inRows || !glide.crossing.has(key))) travel(el, home[key], inCard(parts[key]), home[key], ms, easing); });
   if (parts.name0 && !parts.name1) travelCardLines(home.name0, inCard(parts.name0), ms, easing);
   travelCrown(crown, to, ms, easing);
