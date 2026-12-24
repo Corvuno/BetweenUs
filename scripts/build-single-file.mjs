@@ -104,6 +104,7 @@ async function buildOne(profile) {
   html = html.replace(fontLinkRe, () => `<style>\n${fontCss}\n</style>`);
 
   // Point at files that don't travel with a single file.
+  html = html.replace(/<link rel="preconnect" [^>]*>\n?/g, '');
   html = html.replace(/<link rel="manifest" href="[^"]*">\n?/, '');
   html = html.replace(/<link rel="apple-touch-icon" href="[^"]*">\n?/, '');
 
