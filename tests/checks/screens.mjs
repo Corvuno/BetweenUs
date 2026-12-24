@@ -88,11 +88,11 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await next(page); assert(await page.evaluate(() => tableView().key) === three, 'other questions came up');
   });
 
-  check('Random counts the cards that have been, with no end', {}, async page => {
+  check('Random counts the cards that have been, with one empty stone for the next', {}, async page => {
     await page.evaluate(() => setShuffle('wild'));
     for (let i = 0; i < 7; i++) await next(page);
     const r = await page.evaluate(() => [document.getElementById('count').getAttribute('aria-label'), document.querySelectorAll('#count path[stroke-width=".9"]').length].join());
-    assert(r === 'Card 7,0', r);
+    assert(r === 'Card 7,1', r);
   });
 
   check('with the pause on, a hand ends in one, and one press starts the next', { query: '?profile=editor' }, async page => {
@@ -108,6 +108,41 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     for (let n = 1; n <= 5; n++) { await page.locator('#btnNext').dblclick(); assert(await at(page) === n, `press ${n} came to card ${await at(page)}`); await page.waitForTimeout(560); }
     await page.locator('#btnNext').dblclick(); await page.waitForTimeout(600); await next(page);
     assert(await kind(page) === 'pause', 'a press as the pause came in went on');
+  });
+
+  check('the row under the card ends in an empty stone while cards follow, in Random always, in an arc until its last card', {}, async page => {
+    // the stones after the current one, and how many stand in the row
+    const row = () => page.evaluate(() => { const all = [...document.querySelectorAll('#count svg > path')], now = all.findIndex(p => p.getAttribute('d').includes(' -10.8L')); return { after: all.length - now - 2, empty: all.at(-1).getAttribute('fill') === INK.empty, stones: all.length - 1 }; });
+    await page.evaluate(() => { state.randomMode = 'random'; rebuildHand(); });
+    for (let n = 1; n <= 13; n++) {
+      await next(page);
+      const { after, empty, stones } = await row();
+      assert(after === 1 && empty && stones === Math.min(n + 1, 10), `card ${n} in Random: ${after} after it, ${stones} in the row`);
+    }
+    for (let n = 1; n <= 3; n++) await page.keyboard.press('ArrowLeft');
+    assert((await row()).after >= 1 && (await row()).empty, 'going back lost the empty stone');
+    await page.evaluate(() => { state.randomMode = 'arc'; state.cardLimit = 20; rebuildHand(); });
+    for (let n = 1; n <= 20; n++) {
+      await next(page);
+      const { after, empty } = await row();
+      assert(n === 20 ? after === 0 : after >= 1 && empty, `card ${n} of 20: ${after} after it`);
+    }
+  });
+
+  check('the last card of an arc comes lit, then the lights go down around the question until another card comes; Random never rests', {}, async page => {
+    await page.evaluate(() => { MOVE.rest.after = 1200; MOVE.rest.sink = 100; state.cardLimit = 5; rebuildHand(); });
+    const lit = () => page.evaluate(() => ['.brand', '.head', '.foot', '.mark'].map(part => +getComputedStyle(document.querySelector(part)).opacity));
+    const isLit = async () => (await lit()).every(o => o === 1), isDown = async () => (await lit()).every(o => o < .5);
+    const question = () => page.evaluate(() => +getComputedStyle(document.querySelector('#faces .face:last-child .q')).opacity);
+    for (let n = 1; n <= 4; n++) await next(page);
+    await page.waitForTimeout(1600); assert(await isLit(), 'the fourth card of five came to rest');
+    await next(page); await page.waitForTimeout(900); assert(await isLit(), `the last card came in dimmed: ${await lit()}`);
+    await page.waitForTimeout(700); assert(await isDown() && await question() === 1, `the last card did not come to rest: ${await lit()}`);
+    await next(page); await page.waitForTimeout(900); assert(await isLit(), `the lights stayed down on the next card: ${await lit()}`);
+    await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(1600); assert(await isDown(), 'Back to the last card did not rest');
+    await page.evaluate(() => { state.randomMode = 'random'; rebuildHand(); });
+    for (let n = 1; n <= 5; n++) await next(page);
+    await page.waitForTimeout(1600); assert(await isLit(), 'a card in Random came to rest');
   });
 
   check('Next goes on as soon after an arc as after any other card, and a double press there still draws one', { guard: true }, async page => {
@@ -338,6 +373,15 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await page.evaluate(() => { nextCard(); }); await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(TURN_MS);
     await page.evaluate(() => { nextCard(); }); await turn(page, 390, 844);
     assert(await page.evaluate(() => document.querySelectorAll('#faces .face').length === 1 && document.querySelectorAll('#spFaces .sp-face').length <= 1), 'two cards on the table');
+  });
+
+  for (const [width, height] of [[1024, 600], [1920, 1080], [3440, 1440]]) check(`the star and the three cards are as large in Spotlight as on the card, in a window of ${width} by ${height}`, size(width, height), async page => {
+    const drawn = where => page.evaluate(where => ['star', 'three'].map(act => document.querySelector(`${where} [data-act="${act}"] svg`).getBoundingClientRect().width), where);
+    await next(page); await settle(page);
+    const onCard = await drawn('#table');
+    await page.evaluate(() => openSpotlight()); await page.waitForTimeout(TURN_MS);
+    const there = await drawn('#spotlight');
+    assert(there.every((w, i) => Math.abs(w - onCard[i]) < 1), `${onCard} on the card, ${there} in Spotlight`);
   });
 
   check('three questions in Spotlight: opened with them up nothing is drawn, one press takes one', {}, async page => {

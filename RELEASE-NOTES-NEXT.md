@@ -17,7 +17,7 @@ Rules:
 - Going into Spotlight and back is now one flowing movement, on phone and computer.
 - Spotlight on a phone turns along with you, even with rotation lock on, and one press brings you back to the card.
 - Drawing a card on a computer now moves the way it does on a phone.
-- Back now goes all the way to the first card of the game, and you choose how long an arc is, from 5 to 30 cards.
+- Back now goes all the way to the first card of the game, and you choose how long an arc is, from 5 to 30 cards. On its last card the lights go down: a good moment for a drink.
 - The star beside After Dark is a switch again: on, After Dark comes up more often.
 - In The Deck you now see chapters go in and out, as each line runs to its new place.
 - Whatever you press now lights up at once, and Ways to play is on the opening screen.

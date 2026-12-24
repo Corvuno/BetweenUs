@@ -8,6 +8,7 @@ const MOVE = {
   leave: 105, fold: 130,                                                     // the old words go, the crown shuts
   open: 340, colour: [620, 40], light: [680, 40], wide: { colour: [740, 40], light: [800, 40] }, name: 200, question: 280, rise: [9, 420],   // the next card
   calm: 150,
+  rest: { after: 2000, sink: 1600, breath: 6000, wake: 250 },   // the last card of an arc: a moment as it is, then the lights go down and the frame breathes
 };   // wide: a card the size of a computer's window takes the colour a little longer to go round
 
 /** @returns {Animation | null} */
@@ -149,4 +150,36 @@ function passRules([duration, delay]) {
       el.lastElementChild.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .6 }, { opacity: 0 }], { duration: 640, delay: start });
     });
   });
+}
+
+// ── Rest ── The last card of an arc is a moment to sit. It comes like any other; a moment later the lights go down
+// around the question (.resting, styles.css) and the light in the frame, or in Spotlight's crown, fades and swells
+// until another card comes. Nothing else ends it, and every control works all the while.
+/** @type {Animation | null} */
+let restBreath = null;
+let restTimer = 0;
+/** @param {boolean} isDown @param {number} ms */
+function setLights(isDown, ms) {
+  document.documentElement.style.setProperty('--dim', `${ms}ms`);
+  document.documentElement.classList.toggle('resting', isDown);
+}
+const restLight = () => $(spotVisible() ? 'spCrown' : 'frame');
+function restTable() {
+  const isLast = isLastOfArc(tableView()), light = isLast ? restLight() : null, { after, sink, breath, wake } = MOVE.rest;
+  if (!isLast) {
+    clearTimeout(restTimer);
+    restTimer = 0;
+    setLights(false, wake);
+  } else if (!restTimer) restTimer = setTimeout(setLights, after, true, sink);
+  const was = /** @type {KeyframeEffect | undefined} */ (restBreath?.effect)?.target ?? null;
+  if (was === light) return;
+  if (was) {
+    const { opacity } = getComputedStyle(was);
+    restBreath.cancel();
+    restBreath = null;
+    animate(was, [{ opacity }, { opacity: 1 }], wake, EASE.out, 0, 'none');
+  }
+  if (!light || reducedMotion.matches) return;
+  restBreath = light.animate([{ opacity: 1 }, { opacity: getComputedStyle(light).getPropertyValue('--sunk-light') }],
+    { duration: breath / 2, delay: after, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity });
 }
