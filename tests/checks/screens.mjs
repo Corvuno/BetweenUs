@@ -375,6 +375,15 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => document.querySelectorAll('#faces .face').length === 1 && document.querySelectorAll('#spFaces .sp-face').length <= 1), 'two cards on the table');
   });
 
+  for (const [width, height] of [[1024, 600], [1920, 1080], [3440, 1440]]) check(`the star and the three cards are as large in Spotlight as on the card, in a window of ${width} by ${height}`, size(width, height), async page => {
+    const drawn = where => page.evaluate(where => ['star', 'three'].map(act => document.querySelector(`${where} [data-act="${act}"] svg`).getBoundingClientRect().width), where);
+    await next(page); await settle(page);
+    const onCard = await drawn('#table');
+    await page.evaluate(() => openSpotlight()); await page.waitForTimeout(TURN_MS);
+    const there = await drawn('#spotlight');
+    assert(there.every((w, i) => Math.abs(w - onCard[i]) < 1), `${onCard} on the card, ${there} in Spotlight`);
+  });
+
   check('three questions in Spotlight: opened with them up nothing is drawn, one press takes one', {}, async page => {
     await page.evaluate(() => setThree(true)); await next(page); await settle(page);
     await page.locator('#foot [data-act="spotlight"]').click(); await page.waitForTimeout(1000);

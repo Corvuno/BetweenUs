@@ -22,8 +22,9 @@ function spotPlacesSide(W, H) {
     columns: true, three: tall ? [21, 19, 17, 15] : [20, 18, 16, 14], threeEnd: row - 24 * u,
     signs: { back: [edge + 5 * u, mid], next: [W - edge - 5 * u, mid], star: [edge + 11 * u, row], redraw: [edge, row], leave: [W / 2, row], three: [W - edge - 12 * u, row] } };
 }
+// Only the question grows with the window here: the signs keep the size they have on the card (26 t, and one is 24 v).
 function spotPlacesWide(W, H) {
-  const u = Math.min(W / 844, H / 400), v = Math.max(u, .9), edge = 46 * u, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
+  const u = Math.min(W / 844, H / 400), v = G.t * 26 / 24, edge = 46 * u, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
   const crown = 42 * u + spare * .07, name = crown + 54 * u, row = H - Math.max(44 * u, 30) - spare * .02, q = [name + 18 * u, row - 32 * v], mid = (q[0] + q[1]) / 2 - spare * .02;
   const columns = W / H > 1.15, steps = from => Array.from({ length: 14 }, (_, i) => from * .94 ** i);
   const three = columns ? 24 * (1 + .25 * tall) : 21 * (1 + .6 * tall);
