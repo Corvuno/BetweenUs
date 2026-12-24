@@ -163,7 +163,9 @@ svg { display: block; overflow: visible; }
 .sp-sign.press.middle { transform: translate(-50%, -50%); }
 .rest .sp-sign { opacity: .34; transition: opacity .7s var(--ease-move); }
 .rest .sp-sign--arrow { opacity: .55; }
-.sp-sign.gone { opacity: 0; pointer-events: none; }
+.sp-sign.new path[stroke] { stroke: var(--bright); }
+.rest .sp-sign.new { opacity: 1; }
+.sp-sign.gone, .rest .sp-sign.gone { opacity: 0; pointer-events: none; }
 .wide .spotlight.rest { cursor: none; }
 
 /* ── THE SHEET ── The Deck, the Menu and its pages (sheet.js). 1rem = 100 units of the drawing. ── */

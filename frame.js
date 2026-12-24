@@ -285,7 +285,7 @@ function counterSvg(total, cur, colourAt, current) {
 
 // ---- signs ----
 const icon = (body, size = 26) => `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${body}</svg>`;
-const twice = half => icon(`${half}<g transform="rotate(180 13 13)">${half}</g>`);   // the same corner, turned round the middle
+const twice = half => icon(`<g>${half}</g><g transform="rotate(180 13 13)">${half}</g>`);   // the same corner, turned round the middle
 const STAR_PATH = 'M12 2.2L14.38 9.32L21.89 9.39L15.85 13.85L18.11 21.01L12 16.65L5.89 21.01L8.15 13.85L2.11 9.39L9.62 9.32Z';
 const SPARK_PATH = 'M0 -12L2.6 -2.6L12 0L2.6 2.6L0 12L-2.6 2.6L-12 0L-2.6 -2.6Z';
 const VEE = 'M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z';

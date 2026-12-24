@@ -222,6 +222,65 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => spotVisible()), 'Spotlight, opened by its sign, was closed by turning');
   });
 
+  // A phone whose picture can be turned by the page. `picture` is what the page asked of it (the checks then turn the
+  // window themselves, and `free` leaves it to the phone's own setting); hold() is the motion sensor.
+  const turnable = () => {
+    let full = null;
+    Object.assign(window, { picture: 'free', hold: way => {
+      const pull = { side: { x: 9.6, y: 1, z: 1 }, upright: { x: .5, y: 9, z: 3 }, flat: { x: .4, y: .5, z: 9.8 } }[way];
+      dispatchEvent(Object.assign(new Event('devicemotion'), { accelerationIncludingGravity: pull }));
+    } });
+    const fullscreenIs = el => { full = el; document.dispatchEvent(new Event('fullscreenchange')); };
+    Object.defineProperty(document, 'fullscreenElement', { get: () => full });
+    Element.prototype.requestFullscreen = async () => fullscreenIs(document.documentElement);
+    document.exitFullscreen = async () => { window.picture = 'free'; fullscreenIs(null); };
+    ScreenOrientation.prototype.lock = async way => { if (!full) throw new DOMException('', 'SecurityError'); window.picture = way; };
+    ScreenOrientation.prototype.unlock = () => { window.picture = 'free'; };
+  };
+  const held = async (page, way) => { await page.evaluate(w => window.hold(w), way); await page.waitForTimeout(600); return page.evaluate(() => window.picture); };
+  const picture = page => page.evaluate(() => window.picture);
+  const leave = page => page.locator('#spotlight [data-sign="leave"]').click();
+
+  check('Spotlight turns along under rotation lock, only for a turn made while it is open', { init: turnable }, async page => {
+    await next(page); await settle(page);
+    assert(await held(page, 'side') === 'free', 'the card screen turned against the lock');
+    await page.evaluate(() => openSpotlight()); await settle(page);
+    assert(await held(page, 'side') === 'free', 'Spotlight turned for someone who lay down before opening it');
+    await held(page, 'upright'); await held(page, 'flat'); assert(await picture(page) === 'free', 'a phone put flat turned the picture');
+    assert(await held(page, 'side') === 'landscape', 'the picture did not come along');
+    await turn(page, 844, 390); assert(await held(page, 'flat') === 'landscape', 'put flat on its side, it let go');
+    assert(await held(page, 'upright') === 'free', 'upright again, the picture was not let go');
+    await turn(page, 390, 844); assert(await page.evaluate(() => spotVisible() && shape === 'upright'), 'not back in upright Spotlight');
+    await leave(page); await settle(page); assert(await held(page, 'side') === 'free' && await page.evaluate(() => !spotVisible() && !document.fullscreenElement), 'left, it still listens');
+  });
+
+  check('one press on the way-out sign brings the card from a phone on its side, however Spotlight was opened', { init: turnable }, async page => {
+    const isNew = () => page.evaluate(() => document.querySelector('#spotlight [data-sign="leave"]').classList.contains('new'));
+    await next(page); await settle(page);
+    for (const bySign of [false, true]) {
+      if (bySign) await page.evaluate(() => openSpotlight());
+      await turn(page, 844, 390); assert(await isNew() === !bySign, `the sign's light, ${bySign ? 'the second' : 'the first'} time`);
+      await leave(page); await page.waitForTimeout(100); assert(await picture(page) === 'portrait', 'the picture did not stand up');
+      await turn(page, 390, 844); assert(await page.evaluate(() => !spotVisible() && shape === 'upright' && !document.getElementById('table').inert), 'no card');
+      assert(await held(page, 'side') === 'portrait', 'let go while the phone still lay');
+      assert(await held(page, 'upright') === 'free' && await page.evaluate(() => !document.fullscreenElement), 'not let go once upright');
+    }
+    await page.evaluate(() => openSheet('deck')); await settle(page); await turn(page, 844, 390); await leave(page); await turn(page, 390, 844);
+    assert(await page.evaluate(() => sheetOpen() && !sheet.aside && !spotVisible()), 'the open Deck did not come back');
+  });
+
+  check('called back to the card and opened again with the phone still on its side, Spotlight lies that way at once', { init: turnable }, async page => {
+    await next(page); await turn(page, 844, 390); await leave(page); await turn(page, 390, 844); await held(page, 'side');
+    await page.locator('#foot [data-act="spotlight"]').click(); await page.waitForTimeout(100);
+    assert(await picture(page) === 'landscape', `the picture is ${await picture(page)}`);
+  });
+
+  check('a phone that cannot turn its picture shows no way-out sign on its side; turning back still leaves', {}, async page => {
+    await next(page); await turn(page, 844, 390);
+    assert(await page.evaluate(() => document.querySelector('#spotlight [data-sign="leave"]').disabled), 'a sign that does nothing');
+    await turn(page, 390, 844); assert(await page.evaluate(() => !spotVisible()), 'turning back did not leave');
+  });
+
   check('a phone turned while a card is on its way in leaves one card', {}, async page => {
     await next(page); await settle(page);
     await page.evaluate(() => { nextCard(); }); await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(TURN_MS);
@@ -270,7 +329,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     nextCard();
   });
   for (const [label, screen] of [['a small phone', { ...PHONE, ...size(360, 640) }], ['a phone', { ...PHONE, ...size(390, 750) }], ['a large phone', { ...PHONE, ...size(430, 932) }],
-    ['a phone on its side, with its browser bar', { ...PHONE, ...size(844, 320) }], ['a phone on its side', { ...PHONE, ...size(844, 390) }], ['a tablet', { ...PHONE, ...size(768, 1024) }], ['a tablet on its side', { ...PHONE, ...size(1024, 768) }],
+    ['a phone on its side, with its browser bar', { ...PHONE, ...size(844, 320), init: turnable }], ['a phone on its side', { ...PHONE, ...size(844, 390), init: turnable }], ['a tablet', { ...PHONE, ...size(768, 1024) }], ['a tablet on its side', { ...PHONE, ...size(1024, 768) }],
     ['a low laptop', size(1280, 620)], ['a computer', size(1440, 900)], ['a large screen', size(1920, 1080)], ['half a window', size(800, 600)], ['a narrow window', size(500, 900)]]) {
     check(`everything fits on ${label}: start card, the longest questions, three questions, Spotlight`, screen, async page => {
       const fits = async what => { await page.waitForTimeout(1000); const bad = await misfits(page); assert(!bad.length, `${what}: ${bad.join('; ')}`); };

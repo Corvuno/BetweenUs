@@ -51,8 +51,8 @@ const state = {
 
 // ── HINTS ─────────────────────────────────────────────────────────────────────
 // Spotlight's two arrows show someone new where to press. Each goes for good, on this device, once its own
-// side has been pressed.
-const HINT_KEYS = { next: 'bu.spotNextTaught', back: 'bu.spotBackTaught' };
+// side has been pressed. On a phone's side the way-out sign keeps its light until someone has got out once.
+const HINT_KEYS = { next: 'bu.spotNextTaught', back: 'bu.spotBackTaught', leave: 'bu.spotLeaveTaught' };
 const _hintsGone = new Set();   // this visit's own memory, for when storage is blocked
 function hintIsTaught(id) {
   if (_hintsGone.has(id)) return true;
