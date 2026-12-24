@@ -11,6 +11,7 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 - **The row under the card** changes along with the card: a word or sign that gives way goes with the card's words, the next one follows
   (`changeInPlace`). The counter fades over itself, so the stones that stay never dim.
 - **Twist, turned on or off** while its card lies there: the question travels to its new place, Twist and its lines come or go.
+  A question that then breaks into other lines gives way to itself.
 - **A press during a movement** starts the next one from what is on the screen; the screen never waits. The lines beside the card and
   the counter are only drawn again when they differ, so a press elsewhere doesn't cut them off.
 - **Into Spotlight and out again** is one movement, there and back (0.42s). What the card and Spotlight both have (the crown, the category, the
