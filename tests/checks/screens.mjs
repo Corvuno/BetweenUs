@@ -367,6 +367,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   const intoSpotlight = page => page.evaluate(() => openSpotlight()), outOfSpotlight = page => page.evaluate(() => closeSpotlight());
   for (const [label, screen, there, back] of [
     ['a phone', { deviceScaleFactor: 3 }, intoSpotlight, outOfSpotlight],
+    ['a phone, with a question of one line', { deviceScaleFactor: 3, query: '?q=94' }, intoSpotlight, outOfSpotlight],
     ['a phone that is turned', { deviceScaleFactor: 3 }, page => page.setViewportSize({ width: 844, height: 390 }), page => page.setViewportSize({ width: 390, height: 844 })],
     ['a phone with a sharp screen', { viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625 }, intoSpotlight, outOfSpotlight],
     ['a computer', COMPUTER, intoSpotlight, outOfSpotlight],

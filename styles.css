@@ -122,6 +122,8 @@ html:not(.wide, .upright, .side) .table { visibility: hidden; }   /* until layou
 .wide .card .box .q { font-size: calc(32px * var(--k)); text-wrap: balance; }
 .face--none .q, .face--start .q { text-wrap: balance; }
 /* Twist: its own name and sentence, standing on the foot. The room between the two is FACE's twist.gap (screen.js) */
+/* The question is as wide as its box, not as its words: a short one would start between two pixels, and move onto one after Spotlight. */
+.face--card .box .q { width: 100%; }
 /* the question can be marked and copied; everything round it takes presses only */
 .face--card .box .q { user-select: text; -webkit-user-select: text; -webkit-touch-callout: default; }
 .twist { position: absolute; text-align: center; }
