@@ -10,3 +10,6 @@ quotes, dates or moods.
 ## Went well
 
 ## Went wrong
+- The phone Deck's way of showing that its list goes on landed well after three added signs had failed. What worked was made of parts the
+  Deck already had: its own gold edge and the row with the picked deck simply stay in view, and every movement hangs on the finger. What
+  made it feel right was the last step, letting them slow down before they stop, looked up in the animation skills instead of guessed.
