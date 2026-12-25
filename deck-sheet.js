@@ -7,9 +7,10 @@ const DECK_ORDER = ['open', 'balanced', 'newpeople', 'work', 'friends', 'latenig
 const FIXED_INK = '#d9cfbb';                 // Fixed Sets, while one plays
 const NAME_LIFT = .12;                       // a category's name stands a little lighter than its line
 const ARC_SIZES = [5, 10, 15, 20, 25, 30];   // how many cards an Arc takes, the stops of the Cards slider
-const KEEP_ROW = 32;                         // the height of the row a deck outside the ten gets on a phone
+const KEEP_ROW = 32;                         // the height of a row of decks on a phone
+const REST_BAND = 54;                        // on a phone, what stays under the title: the row with the picked deck and the room round it
 
-const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, restTimer: 0, saved: null };
+const deckPage = { open: new Set(), row: false, col: 157, right: 334.5, pointY: null, restTimer: 0, saved: null, stays: 0 };
 
 function timeOfDay(hour = new Date().getHours()) {
   if (hour >= 5 && hour < 12) return 'morning';
@@ -28,10 +29,21 @@ function deckRows() {
   const rows = DECK_ORDER.map(id => {
     const { name, color } = PRESETS[id], on = id === active;
     return deckRow(id, name, [color], cardCount(on ? levelsPicked() : [...presetSelection(PRESETS[id])]), on, deckPage.col);
-  }).join('');
+  });
   // Custom, or a fixed set: a row of its own, only while it plays
-  if (none || DECK_ORDER.includes(active)) return rows + (deckPage.row && !onDesk() ? '<span class="dk own" data-key="room"></span>' : '');
-  return rows + deckRow('own', deckName(), deckColours(), cardCount(isFixedSet() ? [...state.activeToggles] : levelsPicked()), true, onDesk() ? deckPage.col : deckPage.right, true);
+  const outside = !none && !DECK_ORDER.includes(active), counted = isFixedSet() ? [...state.activeToggles] : levelsPicked();
+  const wide = onDesk() ? deckPage.col : deckPage.right, own = outside ? deckRow('own', deckName(), deckColours(), cardCount(counted), true, wide, true) : '';
+  return onDesk() ? rows.join('') + own : phoneRows(rows, own, DECK_ORDER.indexOf(active));
+}
+/* On a phone the decks stand in rows of two. The row with the picked deck stays under the title when the list goes on (styles.css); with
+   nothing picked that is the row it was in last. */
+function phoneRows(decks, own, picked) {
+  if (picked >= 0) deckPage.stays = picked >> 1;
+  const row = (key, inside, stays) => `<div class="drow${stays ? ' stays' : ''}" data-key="${key}">${inside}</div>`;
+  const html = decks.filter((_, i) => i % 2 === 0).map((deck, i) => row(`pair${i}`, deck + decks[2 * i + 1], !own && i === deckPage.stays));
+  if (own) html.push(row('own', own, true));
+  else if (deckPage.row) html.push(row('room', '', false));
+  return html.join('');
 }
 
 // ── The chapters ──
@@ -115,7 +127,7 @@ const BG = '<i class="bg" data-own></i>';
 function deckHTML() {
   const head = sheetHead('The Deck', `What kind of ${timeOfDay()}?`), chaptersTitle = '<h3 class="label">Chapters</h3>', play = '<h3 class="label">How you play</h3>';
   if (onDesk()) return `${BG}${head}<div class="body"><div class="left">${deckRows()}</div><div class="right">${chaptersTitle}${chaptersActs()}<div class="scroll what">${chapters()}</div></div></div><div class="sh-foot">${BG}${play}${settingsHTML()}${selectHTML()}</div>`;
-  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="decks">${deckRows()}</div></div><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><div class="leaf up">${BG}${play}${settingsHTML()}</div></div><div class="sh-foot">${selectHTML()}</div>`;
+  return `${head}<div class="scroll"><div class="plan"><div class="leaf"><div class="decks">${deckRows()}</div></div><i class="edge" data-own></i><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><i class="edge up" data-own></i><div class="leaf up">${play}${settingsHTML()}</div></div></div><div class="sh-foot">${selectHTML()}</div>`;
 }
 
 // ── Place ── on the desk everything but the chapters is always in view: in a lower window the rows of the list stand
@@ -125,9 +137,12 @@ function placeDeck(el) {
   el.querySelectorAll('input[type="range"]').forEach((/** @type {HTMLInputElement} */ range) => { range.value = range.getAttribute('value'); });
   const s = sheet.s, bgs = el.querySelectorAll('.bg');
   if (!onDesk()) {
-    const [leaf, up] = el.querySelectorAll('.leaf');
-    bgs[0].innerHTML = surfaceDown(sheet.W, leaf.offsetHeight / s);
-    bgs[1].innerHTML = surfaceUp(sheet.W, up.offsetHeight / s);
+    const [down, up] = el.querySelectorAll('.edge'), foot = /** @type {HTMLElement} */ (el.querySelector('.sh-foot'));
+    down.innerHTML = surfaceDown(sheet.W, EDGE);
+    up.innerHTML = surfaceUp(sheet.W, EDGE);
+    // the foot leaves the edge that rests on it in view, with the point cut out of it
+    const w = sheet.W * s, cut = EDGE_ROOM * s, high = foot.offsetHeight;
+    foot.style.setProperty('--cut', `path("M0 ${n2(cut)}${sweep(w / 2, cut, SWEEP.map(v => v * s))}L${n2(w)} ${n2(cut)}V${high}H0Z")`);
   } else {
     const foot = el.querySelector('.sh-foot').offsetHeight / s;
     bgs[1].innerHTML = surfaceUp(sheet.W, foot, { plain: deckPage.bare });
@@ -171,19 +186,42 @@ function pointAtDeck(el, moves) {
 /* On a phone the row for a deck outside the ten comes above what is being pressed. The list is moved by the row's
    height in the same frame, so nothing under the finger shifts; the room then stays until a deck is picked. */
 function keepPlace(change) {
-  const scroll = pageEl().querySelector('.scroll'), before = !!pageEl().querySelector('.dk.own'), had = deckPage.row, page = pageEl();
+  const scroll = pageEl().querySelector('.scroll'), before = !!pageEl().querySelector('.dk.own'), had = deckPage.row, stayed = pageEl().querySelector('.drow.stays');
+  const resting = stayed && [...stayed.parentElement.children].indexOf(stayed) * KEEP_ROW * sheet.s < scroll.scrollTop, was = resting && stayed.cloneNode(true);
+  const page = pageEl();
   page.classList.add('keeps');   // the browser would move the list as well (styles.css)
   requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('keeps')));   // once this change is on screen
   change();
   deckPage.row = !onDesk() && (had || !!pageEl().querySelector('.dk.own'));
+  if (was) passOver(was, pageEl().querySelector('.drow.stays'));
   if (onDesk() || before || !deckPage.row) return;
   sheet.shifted = KEEP_ROW * sheet.s;
   scroll.scrollTop += sheet.shifted;
+}
+// While the list is scrolled, another row takes the place under the title: the one that was there fades out before it comes.
+function passOver(was, now) {
+  if (!now || now.dataset.key === was.dataset.key) return;
+  was.className = 'was';
+  was.inert = true;
+  [...now.children].forEach(deck => fadeIn(deck, 200, 80));
+  now.append(was);
+  was.addEventListener('animationend', e => { if (e.target === was) was.remove(); });
 }
 PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
   opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
+  // on a phone, how far the gold edge lies under the row that stays: that row carries the same brown (styles.css)
+  scrolled: (el, gone, edge) => {
+    const row = /** @type {HTMLElement | null} */ (el.querySelector('.drow.stays'));
+    if (!row) return;
+    const at = [...row.parentElement.children].indexOf(row) * KEEP_ROW, below = braked(at - gone, brakeFor(at));
+    restsAt(row, at);
+    row.style.setProperty('--edge', rem(edge - below));
+    row.style.setProperty('--holds', at > gone ? 'none' : 'auto');   // until it rests, a press beside it is for the row above
+  },
+  rests: REST_BAND,
+  oneHeight: true,   // on a phone it opens as high as it goes: a list this long is always scrolled, and would lift the sheet a second time
   closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
   acts: {
     pick: d => {

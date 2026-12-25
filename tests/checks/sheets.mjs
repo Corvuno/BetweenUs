@@ -115,7 +115,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
 
   check('under reduced motion a sheet stands at its full height the first time it opens', { viewport: { width: 412, height: 780 }, reducedMotion: 'reduce' }, async page => {
     await open(page, 'deck');
-    const [top, high, drawn] = await page.evaluate(() => { const sheet = $('sheet').getBoundingClientRect(); return [sheet.top, pageEl().querySelector('.leaf').offsetHeight, pageEl().querySelector('.leaf .bg svg').getBoundingClientRect().height]; });
+    const [top, high, drawn] = await page.evaluate(() => { const sheet = $('sheet').getBoundingClientRect(); return [sheet.top, 72 * parseFloat(getComputedStyle(document.documentElement).fontSize) / 100, pageEl().querySelector('.edge svg').getBoundingClientRect().height]; });
     assert(top < 200, `only ${780 - top}px of it shows`);
     assert(Math.abs(high - drawn) < 2, `its light part is ${high} high and drawn ${drawn}`);
   });
@@ -151,27 +151,39 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
       return at;
     });
     const first = seen[0], last = seen[seen.length - 1], step = Math.max(...seen.slice(1).flatMap((at, i) => at.map((v, k) => Math.abs(v - seen[i][k]))));
-    assert(first.join() === '72,0' && last.join() === '0,72', `starts at ${first}, ends at ${last}`);
+    assert(first.join() === '72,0' && last.join() === '54,72', `starts at ${first}, ends at ${last}`);
     assert(step <= 5, `jumps ${step} at once`);
   });
 
-  check('The Deck on a phone: no line or shadow between the head or the foot and the card that joins it', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
+  check('The Deck on a phone: the gold edges ride on their card and rest at the head and the foot; the row with the picked deck stays', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
     await open(page, 'deck');
-    const seen = await page.locator(`${page$} .scroll`).evaluate(async list => {
-      const page = /** @type {HTMLElement} */ (list.closest('.page')), end = list.scrollHeight - list.clientHeight, at = [];
-      const part = name => /** @type {HTMLElement} */ (page.querySelector(name));
-      raiseSheet();
-      for (const out of [20, 12, 6, 2]) for (const [name, top] of /** @type {[string, number][]} */ ([['.sh-head', part('.leaf').offsetHeight - out], ['.sh-foot', end - part('.leaf.up').offsetHeight + out]])) {
-        list.scrollTop = top;
-        await new Promise(requestAnimationFrame);
-        at.push([name, out, getComputedStyle(part(name), '::after').opacity, parseFloat(getComputedStyle(part(name), '::before')[name === '.sh-head' ? 'bottom' : 'top'])]);
-      }
-      return at;
-    });
-    assert(seen.every(([, , shadow, lap]) => +shadow === 0 && lap < -.5), JSON.stringify(seen));
+    for (const id of ['open', 'family_p']) {
+      await page.evaluate(id => pickDeck(id), id); await page.evaluate(() => { refreshSheet(); raiseSheet(); }); await wait(page);
+      const at = await page.locator(`${page$} .scroll`).evaluate(async list => {
+        const page = /** @type {HTMLElement} */ (list.closest('.page')), top = part => page.querySelector(part).getBoundingClientRect().top, seen = [];
+        for (let y = 0; y <= list.scrollHeight - list.clientHeight; y += 15) {
+          list.scrollTop = y;
+          await new Promise(requestAnimationFrame);
+          const head = page.querySelector('.sh-head').getBoundingClientRect().bottom, row = page.querySelector('.drow.stays').getBoundingClientRect();
+          const under = (way, at) => { const b = Math.min(64, at / sheet.s) * sheet.s; return way >= b ? way : way <= -b ? 0 : (way + b) ** 2 / (4 * b); };   // slows down from 64 units before its place
+          const high = top('.sh-foot') - top('.leaf.up'), low = page.querySelector('.leaf').getBoundingClientRect().bottom - head - 54 * sheet.s;
+          const up = top('.sh-foot') - top('.edge.up') - under(high, y - high), down = top('.edge') - head - 54 * sheet.s - under(low, y + low);
+          seen.push([y, up, down, Math.min(0, row.top - head - 12 * sheet.s), row.width]);
+        }
+        return seen;
+      });
+      assert(at.length > 20 && at.every(([, up, down, row, wide]) => Math.abs(up) < 1 && Math.abs(down) < 1 && Math.abs(row) < 1 && wide > 300), JSON.stringify(at));
+    }
   });
 
-  check('The Deck on a phone: nothing in the list moves when the deck becomes Custom, wherever it is scrolled', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
+  check('The Deck on a phone: it opens at one height, and scrolling leaves it there', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
+    await open(page, 'deck');
+    const top = () => page.evaluate(() => $('sheet').getBoundingClientRect().top), before = await top();
+    await page.locator(`${page$} .scroll`).evaluate(list => { list.scrollTop = 200; }); await wait(page);
+    assert(before === await top(), `from ${before} to ${await top()}`);
+  });
+
+  check('The Deck on a phone: the deck becomes Custom under the title and nothing in the list moves', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
     for (const y of [0, 150, 260, 460]) {
       await page.evaluate(() => pickDeck('balanced')); await open(page, 'deck');
       const [moved, stays] = await page.locator(`${page$} .scroll`).evaluate(async (list, y) => {
@@ -181,7 +193,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
         /** @type {HTMLElement} */ (chapters[4].querySelector('.nm')).click();
         let most = 0;
         for (const start = performance.now(); performance.now() - start < 300;) { await new Promise(requestAnimationFrame); most = Math.max(most, Math.abs(chapters[4].getBoundingClientRect().top - before)); }
-        return [most, list.querySelector('[data-key="own"]').textContent];
+        return [most, list.querySelector('.drow.stays').textContent];
       }, y);
       assert(moved < 1 && stays.includes('Custom'), `from ${y}: moved ${moved}, ${stays}`);
       await page.evaluate(() => closeSheet()); await wait(page);

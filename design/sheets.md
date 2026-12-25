@@ -2,8 +2,8 @@
 
 Code: `sheet.js` (the sheet itself), `deck-sheet.js`, `menu-sheet.js`; the rules of picking are in `selection.js`.
 
-**The sheet** slides up over the dimmed card screen. On a phone it opens a little lower and rises when it is scrolled; it closes by a
-pull on its head, a press beside it, Escape or the back button, one page at a time. On a computer it is as wide as the card, and what is
+**The sheet** slides up over the dimmed card screen. On a phone it opens a little lower and rises when it is scrolled; the Deck,
+whose list is always scrolled, opens at its full height and stays there. It closes by a pull on its head, a press beside it, Escape or the back button, one page at a time. On a computer it is as wide as the card, and what is
 chosen stands left, what belongs to it right; a gold line between them points at the picked deck and ends alike above and below it. Its top edge wears the deck's colour with the crown's dip in the middle.
 Light surfaces lie on the dark; where a part begins the gold dips to a point at its heading.
 
@@ -30,6 +30,14 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   it, the decks and How you play. The light on that card's edge runs into the head or the foot with the finger and comes to rest there,
   so with their card in view they are one block, and once it has gone by they keep its edge. The brown never switches at one point.
   The other phone pages have the same head. The list stays where the finger leaves it.
+- The two gold edges of those cards never leave a phone's screen: each rides on its card, and where the card goes under the head or the
+  foot the edge rests there and the list goes on beneath it. So above Select deck its point is there from the start and says that more
+  comes; How you play lifts it off when it arrives.
+- The row with the picked deck stays under the title in the same way, both decks of it, while the other rows go by beneath. A chapter
+  changed further down makes the deck Custom in sight: the old row fades, Custom comes and its line is drawn; nothing in the list moves. With
+  None the row it was in last stays, with nothing picked.
+- The row and the edges slow down on the way to their place and speed up the same way when they leave, always with the finger and in no
+  time of their own (`BRAKE` in `sheet.js`). With reduced motion, or a browser that can't tie a movement to the scroll, they just stop.
 - On a computer the chapters dissolve over a chapter and a half above How you play, less as the end comes near.
 - In a low window on a computer the list of decks stands closer, then the headings go; the settings' sentences stay on any ordinary laptop.
 

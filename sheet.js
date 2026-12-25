@@ -163,7 +163,7 @@ function measureSheet() {
     Object.assign(sheet, { s, W: wide / s, tall: (H - top) / s, low: 0, margin: wide > w ? 20 : Math.max(20, Math.min(20.25 * k / s, 44)) });
   } else {
     const s = shape === 'wide' ? Math.min(W / PHONE.W, Math.max(1, H / 750)) : Math.min(W / PHONE.W, Math.max(k, 1.15));
-    Object.assign(sheet, { s, W: PHONE.W, tall: (H - safe.top) / s - PHONE.top, low: PHONE.low, margin: PHONE.margin });
+    Object.assign(sheet, { s, W: PHONE.W, tall: (H - safe.top) / s - PHONE.top, low: page.oneHeight ? 0 : PHONE.low, margin: PHONE.margin });
   }
   document.documentElement.style.fontSize = px(100 * sheet.s);
   el.classList.toggle('desk', onDesk());
@@ -177,9 +177,10 @@ function measureSheet() {
 let sheetDown = 0;
 // a fold that is on its way counts as it will be, so the sheet goes up or down along with it
 const foldsToGo = el => [...el.querySelectorAll('.fold')].reduce((sum, f) => sum + (f.classList.contains('up') ? f.firstElementChild.scrollHeight : 0) - f.offsetHeight, 0);
-// a page's own height: its parts, with a list at its full length
+// a page's own height: its parts, with a list at its full length less what it lies under the head and the foot
+const underParts = list => { const { marginTop, marginBottom } = getComputedStyle(list); return parseFloat(marginTop) + parseFloat(marginBottom); };
 const naturalHeight = el => [...el.children].filter(e => e.dataset.own === undefined)
-  .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, 0) : e.offsetHeight), foldsToGo(el)) / sheet.s;
+  .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, underParts(e)) : e.offsetHeight), foldsToGo(el)) / sheet.s;
 function settleSheet() {
   const natural = naturalHeight(pageEl()), fits = natural <= sheet.tall;
   const upTo = sheet.tall - (sheet.raised ? 0 : sheet.low);
@@ -220,12 +221,33 @@ function onSheetScroll() {
   el.classList.toggle('gone-by', gone > 2);
   if (!onDesk() && !sheet.raised && scroll.scrollTop - sheet.shifted > 6) raiseSheet();
 }
+const EDGE_ROOM = 2;   // in units: what the head and the foot leave free for the edge that rests on them
 /* The light on a card's edge runs into the head or the foot along with the card (styles.css), step for step with the finger. */
 const EDGE = 72, SHADOW = 14;   // in units: how far the lighter edge reaches, and over how much the head and the foot come to throw their shadow
+/* What comes to rest under the head or on the foot slows down on its way there and speeds up again as it leaves, with the finger and in
+   no time of its own. From BRAKE before its place to BRAKE past it, each step of the finger moves it a little less. The browser
+   moves it (styles.css); restsAt tells it where in the list that is, and braked says where it then is. */
+const BRAKE = 64, brakes = CSS.supports('animation-timeline: scroll()');   // in units
+const brakeFor = at => brakes && !reducedMotion.matches ? clamp(at, 0, BRAKE) : 0;
+const braked = (way, brake) => Math.abs(way) < brake ? (way + brake) ** 2 / (4 * brake) : Math.max(0, way);
+function restsAt(part, at) {
+  part?.style.setProperty('--at', rem(at));
+  part?.style.setProperty('--brake', rem(brakeFor(at)));
+}
 function shadeEdges(el, scroll, gone, left) {
   const high = part => /** @type {HTMLElement | null} */ (scroll.querySelector(part))?.offsetHeight ?? 0;
-  const under = sheet.raised ? 0 : parseFloat($('sheet').style.getPropertyValue('--tuck')) * 100 || 0;   // a lowered sheet's foot covers this much of the list
-  const seen = { head: (high('.leaf:not(.up)') - gone) / sheet.s, foot: (high('.leaf.up') - left) / sheet.s - under };
+  const { marginTop, marginBottom } = getComputedStyle(scroll);
+  const seen = { head: (high('.leaf:not(.up)') + parseFloat(marginTop) - gone) / sheet.s, foot: (high('.leaf.up') + parseFloat(marginBottom) - left) / sheet.s }, { rests } = sheetPage();
+  if (rests !== undefined) {
+    const down = seen.head - rests + gone / sheet.s, up = gone / sheet.s - seen.foot;
+    restsAt(scroll.querySelector('.edge'), down);
+    restsAt(scroll.querySelector('.edge.up'), up);
+    seen.head = rests + braked(seen.head - rests, brakeFor(down));
+    seen.foot = braked(seen.foot, brakeFor(up));
+  }
+  sheetPage().scrolled?.(el, gone / sheet.s, seen.head);
+  // a card that has come further than its own point fills the whole foot
+  el.querySelector('.sh-foot')?.classList.toggle('filled', seen.foot >= SWEEP[1]);
   Object.entries(seen).forEach(([edge, units]) => {
     const part = /** @type {HTMLElement | null} */ (el.querySelector(`.sh-${edge}`));
     part?.style.setProperty('--seen', rem(clamp(units, 0, EDGE)));   // on the part itself, so the list's rows aren't styled anew at every step
@@ -235,6 +257,7 @@ function shadeEdges(el, scroll, gone, left) {
 function raiseSheet() {
   sheet.raised = true;
   settleSheet();
+  onSheetScroll();
 }
 
 // ── Open, turn, close ──

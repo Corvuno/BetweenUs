@@ -19,7 +19,7 @@ Rules:
 - Drawing a card on a computer now moves the way it does on a phone.
 - Back now goes all the way to the first card of the game, and you choose how long an arc is, from 5 to 30 cards. On its last card the lights go down: a good moment for a drink.
 - The star beside After Dark is a switch again: on, After Dark comes up more often.
-- In The Deck you now see chapters go in and out, as each line runs to its new place.
+- In The Deck you now see chapters go in and out, as each line runs to its new place. On a phone the deck you picked stays in view while you scroll.
 - Whatever you press now lights up at once, and Ways to play is on the opening screen.
 - Your screen now stays on while a card is on the table.
 - Smaller fixes throughout.
