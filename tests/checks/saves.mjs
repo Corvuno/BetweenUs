@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
-export default ({ check, assert, openApp, COMPUTER, ROOT }) => {
+export default ({ check, assert, openApp, PHONE, COMPUTER, ROOT }) => {
   const draw = async (page, n) => { for (let i = 0; i < n; i++) await page.locator('#btnNext').click(); };
   const press = async (page, what) => { await page.locator(`#sheet .page:not(.leaving) [data-do="${what}"]`).first().click(); await page.waitForTimeout(280); };
   const menuTo = async (page, ...pages) => {
@@ -38,12 +38,18 @@ export default ({ check, assert, openApp, COMPUTER, ROOT }) => {
     assert(await page.evaluate(() => intentFocus) === -1, 'an older save lost the deck\'s place');
   });
 
-  check('Save never says Saved when there is no room left to save in', {}, async page => {
+  for (const [label, screen] of [['a phone', PHONE], ['a computer', COMPUTER]]) check(`Save says so when there is no room left to save in, on ${label}`, screen, async page => {
     await draw(page, 1);
     await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
     await menuTo(page); await press(page, 'save');
     assert(await page.evaluate(() => !state.activeSessionId && !getStoredSessions().length), 'it counts as saved');
     assert(await page.locator('#sheet .page [data-do="save"]').isEnabled(), 'Save went out as if it had worked');
+    const says = () => page.evaluate(() => { const note = document.getElementById('note'), box = note.getBoundingClientRect(); return { text: document.getElementById('noteText').textContent, seen: note.classList.contains('visible') && note.contains(document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)) }; });
+    await page.waitForTimeout(400);
+    let note = await says(); assert(note.seen && note.text === 'Not saved. Your device is full.', `on the Menu: ${JSON.stringify(note)}`);
+    await page.evaluate(() => hideNote()); await page.locator('#sheet .page [data-to="played"]').first().click(); await page.waitForTimeout(500);
+    await press(page, 'save'); await page.waitForTimeout(400);
+    note = await says(); assert(note.seen && note.text === 'Not saved. Your device is full.', `in Played: ${JSON.stringify(note)}`);
   });
 
   check('Start over starts a new list and leaves the saved game as it was; Undo puts everything back', {}, async page => {

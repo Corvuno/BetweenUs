@@ -170,8 +170,9 @@ function getStoredSessions() {
   } catch { return []; }
 }
 // Whether it was kept: storage can be full or blocked, and then the list stays as it was.
+let storageFull = false;
 function saveStoredSessions(list) {
-  try { localStorage.setItem('bu-sessions', JSON.stringify(list)); return true; } catch { return false; }
+  try { localStorage.setItem('bu-sessions', JSON.stringify(list)); return true; } catch (error) { storageFull = /quota/i.test(error.name); return false; }
 }
 function setActiveSessionId(id) {
   state.activeSessionId = id || '';

@@ -45,6 +45,13 @@ const questionActs = {
   star: d => { const card = findCard(d.card); if (card) toggleFavourite(card); },
 };
 
+// Save, on the Menu and in Played: the button turning into Saved is the answer, and only a failure needs words.
+function saveGame() {
+  if (storeCurrentSession()) return true;
+  if (storageFull) showNote('Not saved. Your device is full.');
+  return false;
+}
+
 // ── The Menu ──
 function menuItem(name, say, { to = '', act = '', count = null, off = false, done = false } = {}) {
   const live = done ? 'cream' : 'gold', ink = off ? 'rest' : live;
@@ -114,7 +121,7 @@ const GAME_ACTS = {
     fadeIn(right, 200);
   },
   older: () => { menuPage.older = !menuPage.older; refreshSheet(); },
-  save: () => { if (storeCurrentSession()) { menuPage.picked = state.activeSessionId; refreshSheet(); } },
+  save: () => { if (saveGame()) { menuPage.picked = state.activeSessionId; refreshSheet(); } },
   playOn: () => {
     const { id } = pickedGame();
     closeSheet();
@@ -226,7 +233,7 @@ Object.assign(PAGES, {
   menu: {
     title: 'Menu', html: menuHTML, place: placeLeaf, measured: measureMenu, desk: DESK_MENU,
     acts: {
-      save: () => { if (storeCurrentSession()) refreshSheet(); },
+      save: () => { if (saveGame()) refreshSheet(); },
       startOver: () => { closeSheet(); startOver(); },
       intermezzo: () => { setIntermezzo(!state.intermezzo); refreshSheet(); },
     },

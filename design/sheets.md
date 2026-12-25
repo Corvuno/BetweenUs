@@ -43,5 +43,5 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
 
 **The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play, which also opens straight from the start card and then has only its cross. Press a question in Played to have it come next; Back returns to the
 card that was there. A favourite that loses its star stays in the list until the sheet closes. A game as a file, to take it to another
-device, is under Saved games. Start over and Delete have an Undo. Playing on with an old game first keeps the one on the table.
+device, is under Saved games. When the device has no room left, Save says so in the note. Start over and Delete have an Undo. Playing on with an old game first keeps the one on the table.
 Intermezzo is a line in the dev version only.
