@@ -12,7 +12,8 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   deck's colour. Picked: a filled diamond, the name firmer and in its colour, a bright number and the double line.
 - Under How you play a setting's name leads and its choices stand a step smaller; only the picked one is gold.
 - Every press works at once on the cards still to come; the card on the table stays. Select deck starts a fresh hand.
-- A chapter's name takes it in or out whole; its arrow opens it. The line under it shows how far it is in, and moves
+- A chapter's name takes it in or out whole; its arrow opens it. It unfolds downward and
+  the list stays where it is, also when it runs on past the foot. The line under it shows how far it is in, and moves
   there (`design/motion.md`). Chapters the picked deck doesn't have fold away.
 - The star beside After Dark is a switch of its own: hollow is off, filled is on. On, about one card in three comes from After Dark once
   that chapter is in. It can be set before the chapter is, and is kept with the game.

@@ -135,6 +135,21 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
+  for (const [where, viewport] of [['a phone', { width: 412, height: 830 }], ['a computer', { width: 1440, height: 800 }]]) check(`The Deck on ${where}: a chapter low on the screen opens and closes, and the list stays where it is`, { viewport }, async page => {
+    await open(page, 'deck');
+    const list = page.locator(`${page$} ${where === 'a phone' ? '.scroll' : '.what'}`);
+    await list.evaluate(el => { const row = el.querySelector('[data-key="aboutus"]'); el.scrollTop += row.getBoundingClientRect().bottom - (innerHeight - (document.querySelector('.sh-foot').offsetHeight + 40)); }); await wait(page);
+    const moved = () => page.evaluate(async () => {
+      const row = document.querySelector('[data-key="aboutus"] .row'), arrow = row.querySelector('.op'), at = row.getBoundingClientRect().top;
+      let most = 0;
+      arrow.click();
+      for (const start = performance.now(); performance.now() - start < 900;) { await new Promise(requestAnimationFrame); most = Math.max(most, Math.abs(row.getBoundingClientRect().top - at)); }
+      return [most, arrow.getAttribute('aria-expanded')].join();
+    });
+    const opens = await moved(); assert(opens === '0,true', `opening: ${opens}`);
+    const closes = await moved(); assert(closes === '0,false', `closing: ${closes}`);
+  });
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());

@@ -177,19 +177,6 @@ function keepPlace(change) {
   sheet.shifted = KEEP_ROW * sheet.s;
   scroll.scrollTop += sheet.shifted;
 }
-// a chapter that opens past the foot of the list comes up into view
-const FOLD_MS = 260;
-const FADE_OVER_FOOT = 2;   // on a phone the list dissolves before it reaches the foot: how many foots high it reads again
-function showFold(button) {
-  setTimeout(() => {
-    const list = button.closest('.scroll'), chap = button.closest('.chap');
-    if (!list || !chap) return;
-    const phoneFoot = /** @type {HTMLElement | null} */ (pageEl().querySelector('.sh-foot'));
-    const box = list.getBoundingClientRect(), at = chap.getBoundingClientRect(), foot = onDesk() ? 20 * sheet.s : FADE_OVER_FOOT * phoneFoot.offsetHeight;
-    const over = at.bottom + foot - (onDesk() ? box.bottom : innerHeight), room = at.top - box.top - 12 * sheet.s;
-    if (over > 0) list.scrollBy({ top: Math.min(over, room), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-  }, FOLD_MS + 10);
-}
 PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
@@ -216,11 +203,9 @@ PAGES.deck = {
     all: () => keepPlace(selectAll),
     wild: toggleWildcards,
     spice: toggleSpice,
-    fold: (d, button) => {
-      const opens = !deckPage.open.delete(d.id);
-      if (opens) deckPage.open.add(d.id);
+    fold: d => {
+      if (!deckPage.open.delete(d.id)) deckPage.open.add(d.id);
       refreshSheet();
-      if (opens) showFold(button);
     },
     foldAll: () => { const open = !allOpen(); chaptersShown().forEach(id => deckPage.open[open ? 'add' : 'delete'](id)); refreshSheet(); },
     shuffle: d => setShuffle(d.v),
