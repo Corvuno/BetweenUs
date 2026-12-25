@@ -261,12 +261,14 @@ html:not(.wide, .upright, .side) .table { visibility: hidden; }   /* until layou
 .phone .sh-head { background: var(--surface); touch-action: none; }
 /* The head and the foot behind Select deck are part of the card that slides under them: the decks, and How you play. A card's lighter
    edge runs into them as it goes by and comes to rest there, with the finger and in no time of its own. --seen (sheet.js): how much
-   of that edge's .72rem is still out in the list. --shadow: what they throw on the list, once the card is out of the way. */
-.phone :is(.sh-head, .page--deck .sh-foot)::before { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--way), var(--surface) calc(100% - .72rem + var(--seen, 0rem)), var(--lip) calc(100% + var(--seen, 0rem))); }
-.phone .sh-head::before { --way: to bottom; bottom: -.02rem; }   /* .02rem over the card, so no line shows between them where a phone rounds its pixels */
-.phone .page--deck .sh-foot::before { --way: to top; top: -.02rem; }
-.phone :is(.sh-head, .page--deck .sh-foot)::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--shadow, 1); }
-.phone .sh-head::after { box-shadow: 0 .03rem .07rem rgba(0, 0, 0, .6); }
+   of that edge's .72rem is still out in the list. --shadow: what they throw on the list, once the card is out of the way.
+   They reach --lap over the card, so no line shows between them where a phone rounds its pixels. */
+.phone :is(.sh-head, .sh-foot) { --lap: .01rem; }
+.phone .sh-head { --way: to bottom; }
+.phone .sh-foot { --way: to top; }
+.phone :is(.sh-head, .page--deck .sh-foot)::before { content: ''; position: absolute; inset: 0 0 calc(var(--lap) * -1); background: linear-gradient(var(--way), var(--surface) calc(100% - var(--lap) - .72rem + var(--seen, 0rem)), var(--lip) calc(100% - var(--lap) + var(--seen, 0rem))); }
+.phone .page--deck .sh-foot::before { inset: calc(var(--lap) * -1) 0 0; }
+.phone :is(.sh-head, .page--deck .sh-foot)::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--shadow, 1); box-shadow: 0 .03rem .07rem rgba(0, 0, 0, .6); }
 .phone .page--deck .sh-foot::after { box-shadow: 0 -.03rem .07rem rgba(0, 0, 0, .6); }
 .sh-head > * { position: relative; }
 .beam { display: flex; align-items: center; justify-content: center; gap: .18rem; height: .2rem; }

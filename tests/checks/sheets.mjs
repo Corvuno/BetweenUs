@@ -155,6 +155,22 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(step <= 5, `jumps ${step} at once`);
   });
 
+  check('The Deck on a phone: no line or shadow between the head or the foot and the card that joins it', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
+    await open(page, 'deck');
+    const seen = await page.locator(`${page$} .scroll`).evaluate(async list => {
+      const page = /** @type {HTMLElement} */ (list.closest('.page')), end = list.scrollHeight - list.clientHeight, at = [];
+      const part = name => /** @type {HTMLElement} */ (page.querySelector(name));
+      raiseSheet();
+      for (const out of [20, 12, 6, 2]) for (const [name, top] of /** @type {[string, number][]} */ ([['.sh-head', part('.leaf').offsetHeight - out], ['.sh-foot', end - part('.leaf.up').offsetHeight + out]])) {
+        list.scrollTop = top;
+        await new Promise(requestAnimationFrame);
+        at.push([name, out, getComputedStyle(part(name), '::after').opacity, parseFloat(getComputedStyle(part(name), '::before')[name === '.sh-head' ? 'bottom' : 'top'])]);
+      }
+      return at;
+    });
+    assert(seen.every(([, , shadow, lap]) => +shadow === 0 && lap < -.5), JSON.stringify(seen));
+  });
+
   check('no part of a drawing carries a name that another drawing can get', {}, async page => {
     const clash = await page.evaluate(() => [...SIGN.three('d3').matchAll(/id="([^"]+)"/g)].map(m => m[1]).filter(id => /^d\d+$/.test(id)));
     assert(!clash.length, clash.join());

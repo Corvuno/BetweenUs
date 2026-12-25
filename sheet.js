@@ -221,7 +221,7 @@ function onSheetScroll() {
   if (!onDesk() && !sheet.raised && scroll.scrollTop - sheet.shifted > 6) raiseSheet();
 }
 /* The light on a card's edge runs into the head or the foot along with the card (styles.css), step for step with the finger. */
-const EDGE = 72, SHADOW = 14;   // in units: how far the lighter edge reaches, and from how close by the head and the foot throw their shadow
+const EDGE = 72, SHADOW = 14;   // in units: how far the lighter edge reaches, and over how much the head and the foot come to throw their shadow
 function shadeEdges(el, scroll, gone, left) {
   const high = part => /** @type {HTMLElement | null} */ (scroll.querySelector(part))?.offsetHeight ?? 0;
   const under = sheet.raised ? 0 : parseFloat($('sheet').style.getPropertyValue('--tuck')) * 100 || 0;   // a lowered sheet's foot covers this much of the list
@@ -229,7 +229,7 @@ function shadeEdges(el, scroll, gone, left) {
   Object.entries(seen).forEach(([edge, units]) => {
     const part = /** @type {HTMLElement | null} */ (el.querySelector(`.sh-${edge}`));
     part?.style.setProperty('--seen', rem(clamp(units, 0, EDGE)));   // on the part itself, so the list's rows aren't styled anew at every step
-    part?.style.setProperty('--shadow', String(1 - clamp(units / SHADOW, 0, 1)));
+    part?.style.setProperty('--shadow', String(clamp((-units - (edge === 'head' ? SWEEP[1] : 0)) / SHADOW, 0, 1)));   // never on the card itself, nor on its point
   });
 }
 function raiseSheet() {
