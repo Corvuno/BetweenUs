@@ -39,6 +39,13 @@ const FACE = {
     twist: { side: 96, end: 296, gap: 21, air: 14, mid: 152 }, start: 46 },
 };
 
+/* What the notch and the home bar take of the window (styles.css, --safe-*). Left and right count alike, so the
+   middle of the screen stays the middle. */
+function safeArea() {
+  const style = getComputedStyle(document.documentElement), at = side => parseFloat(style.getPropertyValue(`--safe-${side}`)) || 0;
+  return { top: at('top'), bottom: at('bottom'), side: Math.max(at('left'), at('right')) };
+}
+
 // ── Layout ── every measure in one pass. t: the size of words and signs, k: the size of the card.
 const G = { W: 0, H: 0, t: 1, k: 1, x: 0, top: 0, w: 0, h: 0, cy: 0, slants: true };
 // On a computer, at size 1. deck: the room the deck's name and sentence get, the same for every deck (styles.css, .wide .deck-line),
@@ -63,7 +70,8 @@ function layout() {
     if (from) shapeChanged(from);
   }
   if (shape === 'side') { layoutSpotlight(); return; }   // the card screen keeps its last measures underneath
-  if (shape === 'wide') layoutWide(W, H); else layoutUpright(W, H);
+  const safe = safeArea();
+  if (shape === 'wide') layoutWide(W, H, safe); else layoutUpright(W, H, safe);
   sizeCounter();
   sizeFaces();
   layoutSheet();
@@ -87,15 +95,16 @@ function placeCard({ W, H, t, k, ...at }) {
 
 // 390 x 750 is the drawing. Everything keeps its place in it; the card takes what the window gives, a smaller
 // window makes the words a little smaller too, and height left over goes above and below.
-function layoutUpright(W, H) {
-  const t = clamp(Math.min(W / 390, H / 750), .82, 1.7), head = 144 * t, foot = 116 * t;
-  const k = evenK(Math.max(.5, Math.min((W - 40 * Math.min(1, t)) / 350, (H - head - foot) / 490)), 350);
-  const spare = Math.max(0, H - head - foot - 490 * k), up = spare * .42, x = (W - 350 * k) / 2, top = head + up;
+function layoutUpright(W, H, safe) {
+  const free = { W: W - 2 * safe.side, H: H - safe.top - safe.bottom };
+  const t = clamp(Math.min(free.W / 390, free.H / 750), .82, 1.7), head = 144 * t, foot = 116 * t;
+  const k = evenK(Math.max(.5, Math.min((free.W - 40 * Math.min(1, t)) / 350, (free.H - head - foot) / 490)), 350);
+  const spare = Math.max(0, free.H - head - foot - 490 * k), up = spare * .42 + safe.top, x = (W - 350 * k) / 2, top = head + up;
   placeCard({ W, H, t, k, x, top });
   // on a card much narrower than the window the words keep the card's edges, but never less room than they need
-  const width = Math.max(350 * k, Math.min(W - 24, 320 * t)), left = (W - width) / 2 + 7.75 * k, rowW = width - 15.5 * k;
+  const width = Math.max(350 * k, Math.min(free.W - 24, 320 * t)), left = (W - width) / 2 + 7.75 * k, rowW = width - 15.5 * k;
   const dividerW = Math.min(rowW, 334.5 * t);
-  setBox($('brand'), { top: 23 * t + up * .75 });
+  setBox($('brand'), { top: 23 * t + safe.top + (up - safe.top) * .75 });
   setBox($('title'), { fontSize: 28 * t });
   setBox($('divider'), { width: dividerW, margin: `${px(68 * t - 37 * t - 14 * t - dividerW * 14 / 334.5)} auto 0` });
   setBox($('head'), { left, width: rowW, top: 83 * t + up, height: 56 * t });
@@ -104,17 +113,17 @@ function layoutUpright(W, H) {
   $('note').style.setProperty('--clear', px(H - footTop - 8 * t));   // between the card and the row, where it covers nothing to press
 }
 
-function layoutWide(W, H) {
-  const t = clamp(Math.min(W / 1240, H / 800) ** .8, .94, 2.4), head = 100 * t, foot = 62 * t, margin = clamp(W * .052, 30, 90);
+function layoutWide(W, windowH, safe) {
+  const H = windowH - safe.bottom, t = clamp(Math.min(W / 1240, (H - safe.top) / 800) ** .8, .94, 2.4), head = 100 * t + safe.top, foot = 62 * t, margin = Math.max(clamp(W * .052, 30, 90), safe.side);
   const k = evenK(Math.min(W - 2 * margin, (H - head - foot) * 490 / 350) / 490, 490), w = 490 * k, h = 350 * k;
   // a tall window leaves height over: the title grows and rises off the row under it, the rest is shared above and below
   const spare = Math.max(0, H - head - foot - h), up = clamp(spare / (150 * t), 0, 1), e = ease01(up), big = 1 + .6 * e;
   const top = head + spare * .58, x = (W - w) / 2;
-  placeCard({ W, H, t, k, x, top });
+  placeCard({ W, H: windowH, t, k, x, top });
   const titleH = 32 * t * big, rowTop = top - 70 * t, rise = ease01(up * 1.8);
   const brandAt = divider => {
     const brandH = titleH + divider * 28 / 334.5 + 5 * t * big;
-    return { brandH, brandTop: (top - brandH) / 2 * (1 - rise) + Math.max(14 * t, (rowTop + 13 * t - brandH) * .62) * rise };
+    return { brandH, brandTop: safe.top + (top - safe.top - brandH) / 2 * (1 - rise) + Math.max(14 * t, (rowTop - safe.top + 13 * t - brandH) * .62) * rise };
   };
   // the divider keeps clear of the slants beside it and their fine lines, which stand wider apart the higher it hangs
   const full = Math.min(300 * t * big * (1 + .12 * e), w * .86), { brandH, brandTop } = brandAt(full), above = headRow(top, t) - brandTop - brandH + full * 14 / 334.5;
@@ -366,6 +375,7 @@ function refresh() {
   if (opens) holdMarks();
   refreshSpotlight(view, isNew);
   refreshSheet();
+  syncAwake();
 }
 // The words and signs of the row under the card: what the card on the table calls for.
 const FOOT_LEFT = ['btnWays', 'btnSpot', 'btnBack'];
@@ -377,6 +387,7 @@ function renderFoot(view) {
     else { changeInPlace(was, change); fadeIn(shown(), MOVE.name, MOVE.leave); }
   }
   if (word.textContent === says) return;
+  if (!word.textContent) { word.textContent = says; return; }   // the app opens: nothing stood here
   changeInPlace(word, () => { word.textContent = says; });
 }
 // What the way on is called: with no card on the table yet, there is nothing to be next to. A game from the last visit goes on where it was.
@@ -398,6 +409,7 @@ const currentFace = () => $('faces').lastElementChild;
 function updateFace(view) {
   const el = currentFace();
   if (!el) return;
+  if (pendingCard) { twistLine = twistOn ? twistLine || twistFor(view.card) : ''; return; }   // the face still there is the last one: what changes now shows on the one that is coming
   const mark = (act, on) => { const b = el.querySelector(`[data-act="${act}"]`); if (b) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); } };
   if (view.card) {
     mark('star', isFavouriteCard(view.card));
@@ -410,8 +422,12 @@ function updateFace(view) {
   else if (!three && !isFixedSet() && view.kind !== 'none' && view.kind !== 'pause') el.insertAdjacentHTML('beforeend', threeMark());
   mark('three', pickMode);
   if (view.kind === 'start') glow(el);
-  const layer = $('frColours').lastElementChild, ink = frameInk(view);
-  if (view.kind === 'three' && layer?.dataset.ink !== ink) setFrameInk(ink);
+  if (view.kind === 'three') followDeckInk(view);
+}
+// Three questions wear the deck's colour, which another deck changes.
+function followDeckInk(view) {
+  const ink = frameInk(view);
+  if ($('frColours').lastElementChild?.dataset.ink !== ink) setFrameInk(ink);
 }
 function setFrameInk(ink) {
   $('frColours').replaceChildren();

@@ -21,4 +21,5 @@ Rules:
 - The star beside After Dark is a switch again: on, After Dark comes up more often.
 - In The Deck you now see chapters go in and out, as each line runs to its new place.
 - Whatever you press now lights up at once, and Ways to play is on the opening screen.
+- Your screen now stays on while a card is on the table.
 - Smaller fixes throughout.

@@ -35,3 +35,7 @@ that card was in. Next walks forward through the same cards before it draws a ne
 **The note** is one short line that says what just happened, with Undo where that can be undone. On a phone it stands between the card and
 the row under it, so it covers nothing to press; on a computer over the counter. A new card or a new hand lets go of an Undo that would take
 it away.
+
+**The phone round it.** The screen stays on while a card lies on the table, for a long answer, and is let go on the start card and out of
+sight (`syncAwake()` in `spotlight.js`). Installed, the app has the whole screen: everything to read or press stays clear of the notch and
+the home bar (`safeArea()` in `screen.js`), and only the ground and the slanted lines run on under them. Nothing shows until it has its place.

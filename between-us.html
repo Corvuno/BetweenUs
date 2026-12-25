@@ -15,14 +15,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Between Us">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poiret+One&family=Jost:wght@400..500&family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..700&family=Federo&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/poiret-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/federo.woff2" as="font" type="font/woff2" crossorigin>
 <!-- ?v= busts GitHub Pages' / the browser's cache on CSS/JS — no build step
      rewrites these, so bump the date+letter by hand whenever styles.css,
      questions.js, or any of the app modules change, or a fix can sit
      invisible in an already-open tab or a cached edge response indefinitely. -->
-<link rel="stylesheet" href="styles.css?v=20261225e">
+<link rel="stylesheet" href="styles.css?v=20261225f">
 </head>
 <body>
 
@@ -42,12 +43,12 @@
     <svg class="frame" id="frame" aria-hidden="true"></svg>
     <div id="faces" aria-live="polite" aria-atomic="true"></div>
   </main>
-  <div class="foot" id="foot">
+  <div class="foot begin" id="foot">
     <button type="button" class="press go go--ways" id="btnWays" data-act="ways" aria-haspopup="dialog">Ways to play</button>
     <button type="button" class="sign only-upright" id="btnSpot" data-act="spotlight" data-sign="spotlight" aria-label="Spotlight"></button>
     <button type="button" class="press go go--back only-wide" id="btnBack" data-act="back"><svg class="arrow" viewBox="0 0 6.84 14" aria-hidden="true"><path transform="translate(6.84 0) rotate(90)" d="M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z" fill="currentColor"/></svg>Back</button>
     <div class="count" id="count" role="img"></div>
-    <button type="button" class="press go go--next" id="btnNext" data-act="next"><span id="nextWord">Next</span><svg class="arrow" viewBox="0 0 6.84 14" aria-hidden="true"><path transform="translate(0 14) rotate(-90)" d="M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z" fill="currentColor"/></svg></button>
+    <button type="button" class="press go go--next" id="btnNext" data-act="next"><span id="nextWord"></span><svg class="arrow" viewBox="0 0 6.84 14" aria-hidden="true"><path transform="translate(0 14) rotate(-90)" d="M0 0V2.5L7 6.84L14 2.5V0L7 4.34Z" fill="currentColor"/></svg></button>
   </div>
 </div>
 
@@ -73,25 +74,25 @@
 <!-- THE NOTE: the one short line that says what just happened -->
 <div class="note" id="note" role="status" aria-live="polite" inert><span id="noteText"></span><button type="button" id="noteUndo" hidden>Undo</button></div>
 
-<script src="questions.js?v=20261225e"></script>
-<script src="categories.js?v=20261225e"></script>
-<script src="config.js?v=20261225e"></script>
-<script src="frame.js?v=20261225e"></script>
-<script src="state.js?v=20261225e"></script>
-<script src="deck.js?v=20261225e"></script>
-<script src="card.js?v=20261225e"></script>
-<script src="library.js?v=20261225e"></script>
-<script src="session.js?v=20261225e"></script>
-<script src="selection.js?v=20261225e"></script>
-<script src="files.js?v=20261225e"></script>
-<script src="motion.js?v=20261225e"></script>
-<script src="press.js?v=20261225e"></script>
-<script src="screen.js?v=20261225e"></script>
-<script src="spotlight.js?v=20261225e"></script>
-<script src="sheet.js?v=20261225e"></script>
-<script src="deck-sheet.js?v=20261225e"></script>
-<script src="menu-sheet.js?v=20261225e"></script>
-<script src="ui.js?v=20261225e"></script>
+<script src="questions.js?v=20261225f"></script>
+<script src="categories.js?v=20261225f"></script>
+<script src="config.js?v=20261225f"></script>
+<script src="frame.js?v=20261225f"></script>
+<script src="state.js?v=20261225f"></script>
+<script src="deck.js?v=20261225f"></script>
+<script src="card.js?v=20261225f"></script>
+<script src="library.js?v=20261225f"></script>
+<script src="session.js?v=20261225f"></script>
+<script src="selection.js?v=20261225f"></script>
+<script src="files.js?v=20261225f"></script>
+<script src="motion.js?v=20261225f"></script>
+<script src="press.js?v=20261225f"></script>
+<script src="screen.js?v=20261225f"></script>
+<script src="spotlight.js?v=20261225f"></script>
+<script src="sheet.js?v=20261225f"></script>
+<script src="deck-sheet.js?v=20261225f"></script>
+<script src="menu-sheet.js?v=20261225f"></script>
+<script src="ui.js?v=20261225f"></script>
 <script>
 // Installable + offline (see sw.js). Only on http(s): the downloaded single-file
 // copies open from file:// and skip this.

@@ -47,6 +47,7 @@ between-us.html    the one real shell — head/body markup, picks its profile fr
 between-us-work.html   1-line redirect to between-us.html?profile=work, for old links
 between-us-dev.html     1-line redirect to between-us.html?profile=editor, for old links
 styles.css          all CSS
+fonts/              the app's letters, so they are there offline and from the first moment
 questions.js          the question deck (content only, no app logic)
 categories.js         the deck's structure: categories, chapters and their lookups (colors, depth, labels)
 config.js             build profile, presets, helpers and other app settings

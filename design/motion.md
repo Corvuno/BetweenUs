@@ -37,4 +37,4 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 - **In The Deck** a chapter's line keeps its pieces and only moves them: the diamond runs to the share that is in, the colour comes
   behind it, and out is the same way back (a third of a second, `styles.css`, `.moves`). Another press turns it round from where it is.
   All lines move together when a deck is picked; the count changes at once, so there is one thing to follow.
-- **Reduced motion:** nothing travels; what is new fades in.
+- **Reduced motion:** nothing travels; what is new fades in, and a sheet fades where it stands.

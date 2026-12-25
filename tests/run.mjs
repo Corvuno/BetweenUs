@@ -38,7 +38,7 @@ const SMOKE = ['the app opens on the start card', 'a press on the card draws', '
 const WORDS = [...(ARGS.includes('--smoke') ? SMOKE : []), ...(option('only') ?? '').split(',')].map(w => w.trim().toLowerCase()).filter(Boolean);
 const JOBS = +(option('jobs') ?? Math.min(4, os.cpus().length));
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 const server = http.createServer(async (req, res) => {
   try {
     const file = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));

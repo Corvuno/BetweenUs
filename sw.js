@@ -4,8 +4,8 @@
 // there's a connection, every open fetches the newest file from the site (the
 // request revalidates, so a push to main shows up on the next open, no release
 // needed) and keeps a copy; with no connection (or a very slow one) the saved
-// copy is used. Google Fonts are served from the saved copy and refreshed in
-// the background. Saved copies are keyed without the query string, so
+// copy is used. Google Fonts (the two older editions use them) are served from
+// the saved copy and refreshed in the background. Saved copies are keyed without the query string, so
 // ?profile=work / ?profile=editor open offline too.
 //
 // Nothing here has a version number to bump: files are re-saved on every
@@ -21,6 +21,11 @@ const PRECACHE = [
   'between-us-dev.html',
   'index.html',
   'styles.css',
+  'fonts/poiret-one.woff2',
+  'fonts/jost.woff2',
+  'fonts/jost-ext.woff2',
+  'fonts/bodoni-moda-italic.woff2',
+  'fonts/federo.woff2',
   'questions.js',
   'categories.js',
   'config.js',

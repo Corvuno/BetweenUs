@@ -5,7 +5,7 @@
   "selection.js | TS2339 | Property 'SHOW_BACKUP' does not exist on type 'Window & typeof globalThis'.": 1,
   "selection.js | TS2339 | Property 'SPICE_MODE' does not exist on type 'Window & typeof globalThis'.": 2,
   "session.js | TS2339 | Property 'LOG_PERSIST' does not exist on type 'Window & typeof globalThis'.": 6,
-  "state.js | TS2339 | Property 'DEFAULT_LIMIT' does not exist on type 'Window & typeof globalThis'.": 2,
+  "state.js | TS2339 | Property 'DEFAULT_LIMIT' does not exist on type 'Window & typeof globalThis'.": 1,
   "state.js | TS2339 | Property 'DEFAULT_SHUFFLE' does not exist on type 'Window & typeof globalThis'.": 1,
   "sw.js | TS2339 | Property 'request' does not exist on type 'Event'.": 1,
   "sw.js | TS2339 | Property 'respondWith' does not exist on type 'Event'.": 2,

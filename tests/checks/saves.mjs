@@ -31,6 +31,21 @@ export default ({ check, assert, openApp, COMPUTER, ROOT }) => {
     assert((await words()) === 'Friends|Getting to know another side.', `Friends came back as ${await words()}`);
   });
 
+  check('About stays where it was put when the app is opened again; an older save takes the deck\'s own place', {}, async page => {
+    await page.evaluate(() => { pickDeck('solo'); drawFirstCard(); setLean(3); rebuildHand(); }); await page.reopen();
+    assert(await page.evaluate(() => intentFocus) === .75, 'About moved');
+    await page.evaluate(() => { const old = JSON.parse(localStorage.getItem('bu-session')); delete old.lean; localStorage.setItem('bu-session', JSON.stringify(old)); }); await page.reopen();
+    assert(await page.evaluate(() => intentFocus) === -1, 'an older save lost the deck\'s place');
+  });
+
+  check('Save never says Saved when there is no room left to save in', {}, async page => {
+    await draw(page, 1);
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+    await menuTo(page); await press(page, 'save');
+    assert(await page.evaluate(() => !state.activeSessionId && !getStoredSessions().length), 'it counts as saved');
+    assert(await page.locator('#sheet .page [data-do="save"]').isEnabled(), 'Save went out as if it had worked');
+  });
+
   check('Start over starts a new list and leaves the saved game as it was; Undo puts everything back', {}, async page => {
     await draw(page, 3);
     await page.evaluate(() => toggleFavourite());

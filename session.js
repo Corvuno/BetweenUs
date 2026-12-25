@@ -27,7 +27,7 @@ function serializeSession() {
     fullDeckIds: state.fullDeck.map(c=>c.id),
     pastIds: state.pastHands.map(hand => hand.map(c => c.id)),
     position: state.currentIndex, reached: state.reachedIdx, toggles:[...state.activeToggles],
-    safeMode: state.safeMode, spiceMode: state.spiceMode, randomMode: state.randomMode, cardLimit: state.cardLimit,
+    safeMode: state.safeMode, spiceMode: state.spiceMode, lean: intentFocus, randomMode: state.randomMode, cardLimit: state.cardLimit,
     activePreset: state.activePreset,
     sessionLog: window.LOG_PERSIST ? state.sessionLog : undefined,
     seenFrom: window.LOG_PERSIST ? state.seenFrom : undefined,
@@ -89,6 +89,7 @@ function restoreSessionData(data) {
     state.activeToggles=new Set((data.toggles||[]).filter(l => Object.prototype.hasOwnProperty.call(CATEGORIES, l)));
     if (MASTER_SAFE) SAFE_BLOCKED_LEVELS.forEach(l => state.activeToggles.delete(l));
     adoptPreset(data.activePreset);
+    intentFocus = data.lean ?? PRESETS[state.activePreset]?.lean ?? 0;   // older saves: where the deck puts it
     // restore session log
     if (window.LOG_PERSIST && Array.isArray(data.sessionLog)) {
       state.sessionLog = data.sessionLog.filter(c => typeof c?.question === 'string' && typeof c?.level === 'string').map(currentEntry);
@@ -168,8 +169,9 @@ function getStoredSessions() {
     return numbered;
   } catch { return []; }
 }
+// Whether it was kept: storage can be full or blocked, and then the list stays as it was.
 function saveStoredSessions(list) {
-  try { localStorage.setItem('bu-sessions', JSON.stringify(list)); } catch { /* storage full or blocked: the list stays as it was */ }
+  try { localStorage.setItem('bu-sessions', JSON.stringify(list)); return true; } catch { return false; }
 }
 function setActiveSessionId(id) {
   state.activeSessionId = id || '';
@@ -205,9 +207,9 @@ function storeCurrentSession(customName) {
   } else {
     id = 'sess-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
     list.push({ id, name: customName || autoSessionName(), savedAt: data.savedAt, data });
-    setActiveSessionId(id);
   }
-  saveStoredSessions(list);
+  if (!saveStoredSessions(list)) return null;
+  setActiveSessionId(id);
   return id;
 }
 

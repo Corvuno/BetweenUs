@@ -11,11 +11,13 @@ const SPOT_REST_MS = 2800;      // after the last touch the signs sink to a thir
 // Where everything stands. u: one unit of the drawing; reach: how far the crown's lines run, in units.
 const SPOT_PLACES = { side: spotPlacesSide, wide: spotPlacesWide, upright: spotPlacesUpright };
 function spotPlaces() {
-  const P = SPOT_PLACES[shape](innerWidth, innerHeight);
+  const { top, bottom, side } = safeArea(), P = SPOT_PLACES[shape](innerWidth, innerHeight - top - bottom, side), low = y => y + top;
+  Object.assign(P, { crown: low(P.crown), name: low(P.name), q: P.q.map(low), mid: P.mid && low(P.mid), threeEnd: low(P.threeEnd) });
+  Object.values(P.signs).forEach(at => { at[1] = low(at[1]); });
   return { ...P, crown: Math.round(P.crown), width: P.W - 2 * Math.round((P.W - P.width) / 2) };
 }
-function spotPlacesSide(W, H) {
-  const u = clamp(W / 844, .78, 1.2), tall = H > 350 * u, edge = 46 * u;
+function spotPlacesSide(W, H, side) {
+  const u = clamp(W / 844, .78, 1.2), tall = H > 350 * u, edge = 46 * u + side;
   // a phone with its browser bar in view has less height: everything stands a little closer
   const [crown, name, up, air] = (tall ? [40, 92, 38, 16] : [28, 76, 30, 13]).map(v => v * u), row = H - up, q = [name + air, row - 25 * u], mid = (q[0] + q[1]) / 2;
   return { W, H, u, v: u, edge, crown, name, q, width: Math.min(656 * u, W - 2 * (edge + 40 * u)), sizes: tall ? [46, 42, 38, 34, 31, 27, 23] : [42, 38, 34, 30, 27, 24, 20], lh: 1.2, balance: true,
@@ -23,8 +25,8 @@ function spotPlacesSide(W, H) {
     signs: { back: [edge + 5 * u, mid], next: [W - edge - 5 * u, mid], star: [edge + 11 * u, row], redraw: [edge, row], leave: [W / 2, row], three: [W - edge - 12 * u, row] } };
 }
 // Only the question grows with the window here: the signs keep the size they have on the card (26 t, and one is 24 v).
-function spotPlacesWide(W, H) {
-  const u = Math.min(W / 844, H / 400), v = G.t * 26 / 24, edge = 46 * u, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
+function spotPlacesWide(W, H, side) {
+  const u = Math.min(W / 844, H / 400), v = G.t * 26 / 24, edge = 46 * u + side, spare = Math.max(0, H - W * 400 / 844), tall = clamp(spare / (W * .6), 0, 1);
   const crown = 42 * u + spare * .07, name = crown + 54 * u, row = H - Math.max(44 * u, 30) - spare * .02, q = [name + 18 * u, row - 32 * v], mid = (q[0] + q[1]) / 2 - spare * .02;
   const columns = W / H > 1.15, steps = from => Array.from({ length: 14 }, (_, i) => from * .94 ** i);
   const three = columns ? 24 * (1 + .25 * tall) : 21 * (1 + .6 * tall);
@@ -32,8 +34,8 @@ function spotPlacesWide(W, H) {
     columns, three: steps(three), threeEnd: row - 34 * v,
     signs: { back: [edge + 4.6 * v, mid], next: [W - edge - 4.6 * v, mid], star: [edge + 11.5 * v, row], redraw: [edge, row], leave: [W / 2, row], three: [W - edge - 11.5 * v, row] } };
 }
-function spotPlacesUpright(W, H) {
-  const u = Math.min(W / 390, H / 750), spare = H - 750 * u, edge = 27.75 * u, crown = 68 * u + spare * .1, name = crown + 57 * u, row = H - 58 * u - spare * .1;
+function spotPlacesUpright(W, H, side) {
+  const u = Math.min(W / 390, H / 750), spare = H - 750 * u, edge = 27.75 * u + side, crown = 68 * u + spare * .1, name = crown + 57 * u, row = H - 58 * u - spare * .1;
   return { W, H, u, v: u, edge, crown, name, q: [name + 17 * u, row - 64 * u], width: Math.min(W - 2 * edge, 480 * u), sizes: [42, 38, 34, 31, 29, 26, 23], lh: 1.23, balance: false,
     columns: false, three: [22, 20, 18, 16], threeEnd: row - 60 * u,
     signs: { back: [edge + 4.6 * u, row], next: [W - edge - 4.6 * u, row], star: [W / 2, row], redraw: [W / 2, row, true], leave: [W / 2 - 83 * u, row], three: [W / 2 + 83 * u, row] } };
@@ -336,7 +338,7 @@ function showSpotlight(turned, alone = false) {
   if (!alone && !sheetOpen() && !reducedMotion.matches) cardLeaves();
   restTable();
   wakeSpotlight();
-  keepAwake();
+  syncAwake();
 }
 function cardLeaves() {
   const { turned, crossing } = glide, wait = turned ? GLIDE.turn : 0, away = 100;
@@ -413,7 +415,7 @@ function hideSpotlight(turned) {
   el.inert = true;
   $('table').inert = sheetOpen();
   clearTimeout(spot.restTimer);
-  letSleep();
+  syncAwake();
   restTable();
   if (calm) { fadeIn($('table')); return; }
   if (sheetOpen()) { ['table', 'sheet'].forEach(id => fadeIn($(id), 260, wait)); return; }
@@ -581,13 +583,20 @@ document.addEventListener('fullscreenchange', () => {
   watchHold();
 });
 
-let wakeLock = null;
-async function keepAwake() {
-  try { wakeLock ??= await navigator.wakeLock?.request('screen') ?? null; } catch { /* refused (tab hidden, battery saver): the screen may dim */ }
+/* The screen stays on while a card lies on the table, for a long answer, and in Spotlight. The browser lets go of it by
+   itself when the app is out of sight. */
+let wakeLock = null, wakeAsked = false;
+const staysAwake = () => document.visibilityState === 'visible' && (spotVisible() || ['card', 'three'].includes(tableView().kind));
+async function syncAwake() {
+  if (!staysAwake()) {
+    wakeLock?.release().catch(() => {});
+    wakeLock = null;
+    return;
+  }
+  if (wakeAsked || (wakeLock && !wakeLock.released)) return;
+  wakeAsked = true;
+  try { wakeLock = await navigator.wakeLock?.request('screen') ?? null; } catch { wakeLock = null; /* refused (battery saver): the screen may dim */ }
+  wakeAsked = false;
+  if (!staysAwake()) syncAwake();   // it changed while the browser answered
 }
-function letSleep() { wakeLock?.release().catch(() => {}); wakeLock = null; }
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState !== 'visible' || !spotVisible()) return;
-  wakeLock = null;   // the browser lets go of it when the page is hidden
-  keepAwake();
-});
+document.addEventListener('visibilitychange', syncAwake);

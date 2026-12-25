@@ -120,6 +120,17 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(Math.abs(high - drawn) < 2, `its light part is ${high} high and drawn ${drawn}`);
   });
 
+  check('under reduced motion a sheet fades where it stands, in and out', { reducedMotion: 'reduce' }, async page => {
+    const watch = act => page.evaluate(async run => {
+      const tops = new Set(), shown = [];
+      (run === 'open' ? () => openSheet('deck') : closeSheet)();
+      for (const start = performance.now(); performance.now() - start < 450;) { await new Promise(requestAnimationFrame); const style = getComputedStyle($('sheet')); if (style.visibility === 'visible') { tops.add(Math.round($('sheet').getBoundingClientRect().top)); shown.push(+style.opacity); } }
+      return { tops: tops.size, half: shown.some(o => o > .05 && o < .95), hidden: getComputedStyle($('sheet')).visibility === 'hidden' };
+    }, act);
+    const opens = await watch('open'); assert(opens.tops === 1 && opens.half && !opens.hidden, `opening: ${JSON.stringify(opens)}`);
+    const closes = await watch('close'); assert(closes.tops === 1 && closes.half && closes.hidden, `closing: ${JSON.stringify(closes)}`);
+  });
+
   for (const [where, viewport] of [['phone', { width: 412, height: 780 }], ['laptop', { width: 1366, height: 700 }]]) {
     check(`The Deck on a ${where}: the list fades while there is more, and stands clear at its end`, { viewport, ...(where === 'phone' ? { hasTouch: true, isMobile: true } : {}) }, async page => {
       await open(page, 'deck');

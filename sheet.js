@@ -153,7 +153,7 @@ function refreshSheet() {
 /* The form and the unit for this window. On the desk the sheet's sentences are as large as the one under the deck's
    name, and it is as wide as the card, or wider where the card is too small for what stands side by side. */
 function measureSheet() {
-  const { W, H, t, k, w, top } = G, page = sheetPage(), el = $('sheet');
+  const { W, t, k, w, top } = G, safe = safeArea(), H = G.H - safe.bottom, page = sheetPage(), el = $('sheet');
   sheet.form = shape === 'wide' && W >= DESK_FROM.width && H >= DESK_FROM.height ? 'desk' : 'phone';
   if (onDesk()) {
     const base = page.desk.width;
@@ -163,7 +163,7 @@ function measureSheet() {
     Object.assign(sheet, { s, W: wide / s, tall: (H - top) / s, low: 0, margin: wide > w ? 20 : Math.max(20, Math.min(20.25 * k / s, 44)) });
   } else {
     const s = shape === 'wide' ? Math.min(W / PHONE.W, Math.max(1, H / 750)) : Math.min(W / PHONE.W, Math.max(k, 1.15));
-    Object.assign(sheet, { s, W: PHONE.W, tall: H / s - PHONE.top, low: PHONE.low, margin: PHONE.margin });
+    Object.assign(sheet, { s, W: PHONE.W, tall: (H - safe.top) / s - PHONE.top, low: PHONE.low, margin: PHONE.margin });
   }
   document.documentElement.style.fontSize = px(100 * sheet.s);
   el.classList.toggle('desk', onDesk());
@@ -187,7 +187,7 @@ function settleSheet() {
   if (onDesk() && sheetPage().desk.fills) seen = sheet.tall;
   sheetDown = sheet.tall - seen;
   $('sheet').style.setProperty('--tuck', rem(fits ? 0 : sheetDown));
-  $('sheet').style.transform = `translateY(${rem(sheet.open ? sheetDown : sheet.tall + 40)})`;
+  $('sheet').style.transform = `translateY(${rem(sheet.open || reducedMotion.matches ? sheetDown : sheet.tall + 40)})`;
 }
 function placePage() {
   sheetPage().place?.(pageEl());
@@ -264,7 +264,7 @@ function closeSheet() {
   sheet.open = false;
   $('sheet').classList.remove('open', 'dragged');
   $('dim').classList.remove('open');
-  $('sheet').style.transform = `translateY(${rem(sheet.tall + 40)})`;
+  if (!reducedMotion.matches) $('sheet').style.transform = `translateY(${rem(sheet.tall + 40)})`;   // otherwise it fades where it stands
   $('sheet').inert = true;
   $('table').inert = spotVisible();
   sheet.opener?.focus?.({ preventScroll: true });

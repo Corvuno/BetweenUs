@@ -646,6 +646,61 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     bad = await small(); assert(!bad.length, `Spotlight: ${JSON.stringify(bad)}`);
   });
 
+  // ── The first moment, the screen's sleep, the notch ──
+  check('while the app loads nothing stands in the wrong place, in other letters or under another name', { init: () => {
+    window.early = [];
+    const look = () => { const table = document.getElementById('table'); if (table && getComputedStyle(table).visibility !== 'hidden') window.early.push(`${document.getElementById('nextWord').textContent} ${document.getElementById('btnWays').offsetWidth > 0} ${!!document.querySelector('#table [aria-hidden] #nextWord, #table > .go')}`); requestAnimationFrame(look); };
+    requestAnimationFrame(look);
+  } }, async page => {
+    await settle(page);
+    const seen = await page.evaluate(() => [...new Set(window.early)]);
+    assert(seen.join() === 'Draw true false', `seen: ${seen.join(' | ')}`);
+    const letters = await page.evaluate(() => [...document.fonts].map(f => `${f.display} ${f.status}`));
+    assert(letters.length === 5 && letters.every(l => l.startsWith('block')) && letters.filter(l => l.endsWith(' loaded')).length === 4, letters.join());
+  });
+  check('after one visit the app opens without internet, in its own letters', { serviceWorkers: 'allow' }, async page => {
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.context().setOffline(true);
+    await page.reopen(); await next(page); await settle(page);
+    const { card, fonts } = await page.evaluate(() => ({ card: tableView().kind, fonts: [...document.fonts].filter(f => f.status === 'loaded').length }));
+    assert(card === 'card' && fonts === 4, `${card}, ${fonts} fonts`);
+  });
+  const lock = () => { window.held = 0; Object.defineProperty(navigator, 'wakeLock', { value: { request: async () => { await new Promise(done => { setTimeout(done, 200); }); window.held++; return { released: false, async release() { if (!this.released) window.held--; this.released = true; } }; } } }); };
+  check('the screen stays on while a card lies there, and is let go on the start card and out of sight', { init: lock }, async page => {
+    const held = async () => { await page.waitForTimeout(450); return page.evaluate(() => window.held); };
+    const sight = state => page.evaluate(s => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => s }); document.dispatchEvent(new Event('visibilitychange')); }, state);
+    assert(await held() === 0, 'held before the first card');
+    await page.evaluate(() => { openSpotlight(); setTimeout(closeSpotlight, 50); });
+    assert(await held() === 0, 'still held after a short look at Spotlight');
+    await next(page); assert(await held() === 1, 'not held with a card up');
+    await next(page); assert(await held() === 1, 'asked for twice');
+    await sight('hidden'); assert(await held() === 0, 'held out of sight');
+    await sight('visible'); assert(await held() === 1, 'not taken up again');
+  });
+  const SAFE = { upright: [390, 844, 47, 34, 0], side: [844, 390, 0, 21, 59], wide: [1180, 820, 24, 20, 0] };
+  for (const [name, [width, height, top, bottom, side]] of Object.entries(SAFE)) check(`the notch and the home bar cover nothing: ${name}`, { viewport: { width, height } }, async page => {
+    await page.addStyleTag({ content: `:root { --safe-top: ${top}px !important; --safe-bottom: ${bottom}px !important; --safe-left: ${side}px !important; --safe-right: ${side}px !important; }` });
+    await page.evaluate(() => { layout(); nextCard(); }); await page.waitForTimeout(1200);
+    const under = () => page.evaluate(([t, b, x]) => [...document.querySelectorAll('button, .q, .name, .sp-name, #title, .label, .say')]
+      .filter(e => e.checkVisibility({ visibilityProperty: true, opacityProperty: true }) && !e.closest('[inert], .gone, .scroll'))
+      .filter(e => { const r = e.getBoundingClientRect(); return r.top < t - 1 || r.bottom > innerHeight - b + 1 || r.left < x - 1 || r.right > innerWidth - x + 1; }).map(e => e.id || e.textContent.slice(0, 20) || e.dataset.sign), [top, bottom, side]);
+    let bad = await under(); assert(!bad.length, `the card: ${bad}`);
+    if (name === 'side') return;
+    for (const which of ['deck', 'menu']) {
+      await page.evaluate(w => openSheet(w), which); await page.waitForTimeout(450);
+      bad = await under(); assert(!bad.length, `${which}: ${bad}`);
+      await page.evaluate(() => closeSheet()); await page.waitForTimeout(350);
+    }
+    await page.evaluate(() => openSpotlight()); await page.waitForTimeout(1000);
+    bad = await under(); assert(!bad.length, `Spotlight: ${bad}`);
+  });
+  check('Twist switched on while a card is still on its way in stands on that card', {}, async page => {
+    await page.evaluate(() => { nextCard(); setTwist(true); }); await settle(page);
+    assert(await page.locator('#faces .twist:not([hidden])').count() === 1, 'no Twist on the card');
+    await page.evaluate(() => { nextCard(); setTwist(false); }); await settle(page);
+    assert(await page.locator('#faces .twist:not([hidden])').count() === 0, 'Twist stayed');
+  });
+
   // ── A new version, picked up while the app stays open ──
   const versioned = async (options = {}) => {
     const page = await openApp(options), served = { stamp: null };
