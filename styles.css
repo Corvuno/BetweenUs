@@ -78,7 +78,7 @@ svg { display: block; overflow: visible; }
 .count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 .wide .deck { gap: calc(7px * var(--t)); }
 .wide .deck .press, .wide .go { font-size: calc(17px * var(--t)); }
-.wide .deck-line { font-size: calc(15.5px * var(--t)); max-width: calc(168px * var(--t)); }
+.wide .deck-line { font-size: calc(15.5px * var(--t)); max-width: calc(160px * var(--t)); min-height: 2.3em; }
 .wide .sign svg { width: calc(28px * var(--t)); height: calc(28px * var(--t)); }
 
 /* ── The card ── */

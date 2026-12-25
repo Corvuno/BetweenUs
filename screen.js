@@ -40,8 +40,13 @@ const FACE = {
 };
 
 // ── Layout ── every measure in one pass. t: the size of words and signs, k: the size of the card.
-const G = { W: 0, H: 0, t: 1, k: 1, x: 0, top: 0, w: 0, h: 0, cy: 0 };
-let deckWordsWidth = 140;   // how wide the deck's own words are at size 1: the wide divider keeps clear of them
+const G = { W: 0, H: 0, t: 1, k: 1, x: 0, top: 0, w: 0, h: 0, cy: 0, slants: true };
+// On a computer, at size 1. deck: the room the deck's name and sentence get, the same for every deck (styles.css, .wide .deck-line),
+// so nothing beside them moves when another is picked. clear: from there to the slant. air: from the last fine line to the divider.
+const HEAD_ROW = { deck: 160, clear: 31, air: 8 };
+const headRow = (top, t) => top - 14 * t;   // the foot of that row, where the slant is nearest the words' end
+const TITLE_FITS = 4.3;   // a window too narrow for the title to hang between the slants, in heights of the title, does without them
+const FINE_GAP = 6;   // between a slant and its fine lines, in card units
 const setBox = (el, box) => Object.assign(el.style, Object.fromEntries(Object.entries(box).map(([k, v]) => [k, typeof v === 'number' ? px(v) : v])));
 
 function layout() {
@@ -104,12 +109,20 @@ function layoutWide(W, H) {
   const spare = Math.max(0, H - head - foot - h), up = clamp(spare / (150 * t), 0, 1), e = ease01(up), big = 1 + .6 * e;
   const top = head + spare * .58, x = (W - w) / 2;
   placeCard({ W, H, t, k, x, top });
-  const titleH = 32 * t * big, room = w - 2 * (7.75 * k + deckWordsWidth * t + 20 * t);
-  const dividerW = Math.max(80 * t, Math.min(300 * t * big * (1 + .12 * e), room + (w * .86 - room) * ease01(up * 2.2 - 1.2)));
-  const brandH = titleH + dividerW * 28 / 334.5 + 5 * t * big, rowTop = top - 70 * t, rise = ease01(up * 1.8);
+  const titleH = 32 * t * big, rowTop = top - 70 * t, rise = ease01(up * 1.8);
+  const brandAt = divider => {
+    const brandH = titleH + divider * 28 / 334.5 + 5 * t * big;
+    return { brandH, brandTop: (top - brandH) / 2 * (1 - rise) + Math.max(14 * t, (rowTop + 13 * t - brandH) * .62) * rise };
+  };
+  // the divider keeps clear of the slants beside it and their fine lines, which stand wider apart the higher it hangs
+  const full = Math.min(300 * t * big * (1 + .12 * e), w * .86), { brandH, brandTop } = brandAt(full), above = headRow(top, t) - brandTop - brandH + full * 14 / 334.5;
+  const between = w - 2 * ((7.75 + 2 * FINE_GAP) * k + (HEAD_ROW.deck + HEAD_ROW.clear + HEAD_ROW.air) * t - above / RULE.tan);
+  G.slants = between >= titleH * TITLE_FITS;
+  const alone = w - 2 * (7.75 * k + (HEAD_ROW.deck + 20) * t);   // without slants it only has to miss the words, until it hangs above them
+  const dividerW = Math.min(full, G.slants ? between : alone + (full - alone) * ease01(up * 2.2 - 1.2));
   const inset = 7.75 * k;   // the controls stand on the card's outer gold line
   setBox($('title'), { fontSize: titleH });
-  setBox($('brand'), { top: (top - brandH) / 2 * (1 - rise) + Math.max(14 * t, (rowTop + 13 * t - brandH) * .62) * rise });
+  setBox($('brand'), { top: brandAt(dividerW).brandTop });
   setBox($('divider'), { width: dividerW, margin: `${px(5 * t * big)} auto 0` });
   setBox($('head'), { left: x + inset, width: w - 2 * inset, top: rowTop, height: 56 * t });
   setBox($('foot'), { left: x + inset, width: w - 2 * inset, top: top + h + 7 * t + Math.min(spare * .12, 14 * t), height: 48 * t });
@@ -260,9 +273,7 @@ function renderDeckWords() {
   $('btnDeck').style.setProperty('--deck', ink.at(-1));
   $('btnDeck').setAttribute('aria-label', `${deckName()}, change deck`);
   $('divider').innerHTML = dividerSvg(ink);
-  measureDeckWords();
 }
-function measureDeckWords() { deckWordsWidth = Math.max(134, $('deckLine').offsetWidth / G.t, $('btnDeck').firstElementChild.offsetWidth / G.t); }
 
 /* What the counter counts: the arc or fixed set the card on the table belongs to. Random has no end to count to, so
    there it is every card drawn in the game and one empty stone for the next, and it flows on. */
@@ -412,11 +423,9 @@ let rulesDrawn = '';
 const RULE = { tan: tanDeg(65), sin: Math.sin(65 * Math.PI / 180) };
 function layRules() {
   if (shape !== 'wide' || !G.k) return;
-  const { W, H, t, k, h, x, top, cy } = G, half = h / 2, gap = 6 * k, row = top - 14 * t, divider = $('divider'), brand = $('brand'), foot = $('foot');
+  const { W, H, t, k, h, x, top, cy } = G, half = h / 2, gap = FINE_GAP * k, row = headRow(top, t), divider = $('divider'), brand = $('brand'), foot = $('foot');
   const dx = W / 2 - divider.offsetWidth / 2, dy = brand.offsetTop + divider.offsetTop + divider.offsetHeight / 2;   // the divider's left point
-  let inner = x + 7.75 * k + deckWordsWidth * t + 26 * t + (cy - row) / RULE.tan;   // clear of the deck's own words
-  const near = dx - inner + (cy - dy) / RULE.tan;
-  inner -= clamp(12 * t - near, 0, 10 * t) * ease01((near + 16 * t) / (12 * t));    // a tight row: midway between the words and the divider
+  const inner = x + 7.75 * k + (HEAD_ROW.deck + HEAD_ROW.clear) * t + (cy - row) / RULE.tan;   // clear of the deck's own words
   const firm = Math.max(1.3, 1.15 * k), thin = Math.max(.9, .65 * k);
   let defs = '', ids = 0;
   // distances are measured up (dir 1) or down (dir -1) from the card's middle; at is where a line would cross it
@@ -434,7 +443,7 @@ function layRules() {
     return far <= stop ? far : stop + (far - stop) * free;
   };
   const slant = (dir, room, fines) => {
-    const [left, y] = obstacle[dir], d = dir * (cy - y), clear = left - (inner - d / RULE.tan), passes = ease01((clear - 4 * t) / (10 * t)), air = ease01((clear - 34 * t) / (22 * t));
+    const [left, y] = obstacle[dir], d = dir * (cy - y), clear = left - (inner - d / RULE.tan), passes = ease01((clear - 4 * t) / (10 * t)), air = ease01((clear - fines.length * gap) / (HEAD_ROW.air * t));
     const end = reach(inner, dir, half + room, 1), run = end - half, tail = Math.max(46 * k, run * .55), step = v => `--x:${n2(v / RULE.tan)}px;--y:${n2(dir * v)}px`;
     const light = `<path class="run" style="${step(-(run + tail + 12 * k))}" d="${line(inner, dir, half - 8 * k - tail, half - 8 * k, firm * 1.25)}" fill="${lit(inner, dir, half - 8 * k - tail, half - 8 * k, [[0, 0], [.8, .95], [1, .5]])}"/>`;
     const fine = air ? fines.map((share, i) => {
@@ -450,7 +459,7 @@ function layRules() {
     return `<g opacity="${n2(ease01((room - 22 * t) / (12 * t)))}">${mark(`M${n2(slantAt(y))} ${n2(y)}H${n2(from)}`)}${mark(`M${n2(slantAt(y + drop))} ${n2(y + drop)}H${n2(bend + drop / tanDeg(25))}L${n2(bend)} ${n2(y)}`)}</g>`;
   };
   // where the light round the card comes by them, along the card's line from its middle
-  const from = n2((W / 2 - inner + half / RULE.tan) / k), above = `<g data-side="top" data-from="${from}">${slant(1, top, [.72, .46])}</g>`, below = mark => `<g data-side="foot" data-from="${from}">${slant(-1, H - top - h, [])}${mark}</g>`;
+  const from = n2((W / 2 - inner + half / RULE.tan) / k), above = `<g data-side="top" data-from="${from}">${G.slants ? slant(1, top, [.72, .46]) : ''}</g>`, below = mark => `<g data-side="foot" data-from="${from}">${slant(-1, H - top - h, [])}${mark}</g>`;
   // Ways to play can fill its side: then Draw goes without its line as well
   const begin = !$('btnBack').offsetWidth, left = wordMark($(begin ? 'btnWays' : 'btnBack')), right = begin && !left ? '' : wordMark($('btnNext'));
   const drawn = `<defs>${defs}</defs>${above}${below(left)}<g transform="translate(${W} 0) scale(-1 1)">${above}${below(right)}</g>`;

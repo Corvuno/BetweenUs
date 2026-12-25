@@ -181,7 +181,7 @@ const WAYS = [
     wayDrawing(78, smallCard(18, 20) + smallCard(78.5, 20, false) + smallCard(139, 20, false) + arrowTo(36, 60, 20, INK.bright) + arrowTo(97, 121, 20, INK.dark) + [18, 78.5, 139].map(x => person(x, 62)).join(''))],
   ['Both of you', 'For two: take turns drawing, and you both answer every card.', 'The second answer is usually the honest one.',
     wayDrawing(48, person(14, 24) + person(143, 24) + smallCard(78.5, 24) + arrowTo(60, 28, 24, INK.bright) + arrowTo(97, 129, 24, INK.bright))],
-  ['Choose your card', 'Switch on Three and every draw offers three questions.', 'Take one, and the other two are gone for good.',
+  ['Choose your card', 'Switch on Three and every draw offers three questions.', 'Take one.',
     wayDrawing(64, smallCard(38.5, 42, false, 24) + smallCard(118.5, 42, false, 24) + smallCard(78.5, 30, true, 30))],
   ['On your own', 'Solo, five cards, no audience.', "Answer out loud or write them down, and star the ones that don't leave you alone.",
     wayDrawing(56, person(12, 28) + [43, 68, 93, 118, 143].map((x, i) => smallCard(x, 28, i === 2, i === 2 ? 22 : 17)).join('') + `<path transform="translate(85.8 20.8) scale(.6)" d="${STAR_PATH}" fill="${INK.bright}"/>`)],
