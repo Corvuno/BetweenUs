@@ -142,6 +142,34 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     });
   }
 
+  for (const [where, viewport] of [['a phone', { width: 412, height: 830 }], ['a computer', { width: 1440, height: 800 }]]) check(`The Deck on ${where}: a chapter low on the screen opens and closes, and the list stays where it is`, { viewport }, async page => {
+    await open(page, 'deck');
+    const list = page.locator(`${page$} ${where === 'a phone' ? '.scroll' : '.what'}`);
+    await list.evaluate(el => { const row = el.querySelector('[data-key="aboutus"]'); el.scrollTop += row.getBoundingClientRect().bottom - (innerHeight - (document.querySelector('.sh-foot').offsetHeight + 40)); }); await wait(page);
+    const moved = () => page.evaluate(async () => {
+      const row = document.querySelector('[data-key="aboutus"] .row'), arrow = row.querySelector('.op'), at = row.getBoundingClientRect().top;
+      let most = 0;
+      arrow.click();
+      for (const start = performance.now(); performance.now() - start < 900;) { await new Promise(requestAnimationFrame); most = Math.max(most, Math.abs(row.getBoundingClientRect().top - at)); }
+      return [most, arrow.getAttribute('aria-expanded')].join();
+    });
+    const opens = await moved(); assert(opens === '0,true', `opening: ${opens}`);
+    const closes = await moved(); assert(closes === '0,false', `closing: ${closes}`);
+  });
+
+  check('The Deck on a computer: picking another deck leaves the chapters where they are, and a shorter list never ends on nothing', { viewport: { width: 1440, height: 800 } }, async page => {
+    await open(page, 'deck');
+    const list = page.locator(`${page$} .what`), place = () => list.evaluate(el => [Math.round(el.scrollTop), Math.round(el.scrollHeight - el.clientHeight), el.lastElementChild.getBoundingClientRect().bottom > el.getBoundingClientRect().top + el.clientHeight / 2].join());
+    await list.evaluate(el => { el.scrollTop = 60; }); await wait(page);
+    await act(page, '[data-id="dating"]'); await wait(page);
+    assert((await place()).startsWith('60,'), `after another deck: ${await place()}`);
+    await act(page, '[data-id="open"]'); await wait(page); await act(page, '[data-do="foldAll"]'); await wait(page);
+    await list.evaluate(el => { el.scrollTop = el.scrollHeight; }); await wait(page);
+    await act(page, '[data-id="work"]'); await wait(page);
+    const [top, end, filled] = (await place()).split(',');
+    assert(+top <= +end && filled === 'true', `a shorter list: ${await place()}`);
+  });
+
   check('The Deck: the settings each do what they say, and Cards belongs to Arc', {}, async page => {
     await open(page, 'deck');
     const has = () => page.evaluate(() => [state.randomMode, state.cardLimit, pickMode, twistOn].join());
