@@ -75,7 +75,7 @@ function playedHTML() {
   const now = (keep, say) => `<div class="now"><div class="set"><span class="sn" style="color:${deckColours()[0] ?? INK.stone}">${deckName()}</span>${keep}<p class="say">${say}</p></div><button type="button" class="ln to" data-do="go" data-to="saved"><span class="list gold">Saved games</span>${DOTS}<span class="num y">${savedGames().length}</span>${RIGHT}</button></div>`;
   if (!drawn.length) return `${head}<div class="scroll"><div class="dark none">${now('', 'Nothing drawn yet.')}</div></div>`;
   const keep = saved ? `<span class="num y">Saved</span>${diamond(true)}` : `<button type="button" class="save" data-do="save"><span class="list gold">Save</span>${diamond(false)}</button>`;
-  return `${head}<div class="scroll"><div class="leaf">${BG}${now(DOTS + keep, soFar(drawn.length, saved))}</div><div class="dark"><h3 class="label">Questions</h3><p class="say mid">${HINT_BACK}</p>${[...drawn].reverse().map(questionRow).join('')}</div></div>`;
+  return `${head}<div class="scroll"><div class="plan"><div class="leaf">${now(DOTS + keep, soFar(drawn.length, saved))}</div>${GOLD_EDGE}<div class="dark"><h3 class="label">Questions</h3><p class="say mid">${HINT_BACK}</p>${[...drawn].reverse().map(questionRow).join('')}</div></div></div>`;
 }
 
 // ── A saved game ──
@@ -105,7 +105,7 @@ function savedHTML() {
   const row = x => gameRow(x, x.id === g.id), older = games.slice(GAMES_SHOWN);
   const olderOnes = menuPage.older ? `<div class="evs">${older.map(row).join('')}</div>` : '';
   const more = older.length ? `<button type="button" class="ln to old" data-do="older" aria-expanded="${menuPage.older}"><span class="list">Older</span>${DOTS}<span class="num">${older.length}</span>${DOWN}</button>${olderOnes}` : '';
-  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="games"><div class="evs">${games.slice(0, GAMES_SHOWN).map(row).join('')}</div>${more}</div></div><div class="dark"><h3 class="label name-of">${esc(g.title)}</h3>${gameHTML(g)}</div></div>`;
+  return `${head}<div class="scroll"><div class="plan"><div class="leaf"><div class="games"><div class="evs">${games.slice(0, GAMES_SHOWN).map(row).join('')}</div>${more}</div></div>${GOLD_EDGE}<div class="dark"><h3 class="label name-of">${esc(g.title)}</h3>${gameHTML(g)}</div></div></div>`;
 }
 function deskPlayedHTML() {
   const games = deskGames(), g = pickedGame(), [now, ...rest] = games, none = now.saved ? 'No others yet.' : 'Nothing saved yet.';
@@ -222,7 +222,11 @@ function placeLeaf(el) {
 }
 // the island's edge points at what can be done with the picked game, level with its row
 function placeGames(el) {
-  if (!onDesk()) { placeLeaf(el); return; }
+  if (!onDesk()) {
+    const edge = el.querySelector('.edge');
+    if (edge) edge.innerHTML = surfaceDown(sheet.W, EDGE);
+    return;
+  }
   const left = el.querySelector('.left'), row = el.querySelector('.ev.on'), head = 84, level = head + (row.offsetTop - left.scrollTop) / sheet.s + 23.5;
   el.querySelector('.bg').innerHTML = surfaceSide(sheet.W, sheet.tall, { x: menuPage.left, y: clamp(level, head + 39, sheet.tall - 40), head, end: sheet.tall });
   left.onscroll = () => placeGames(el);
@@ -238,8 +242,8 @@ Object.assign(PAGES, {
       intermezzo: () => { setIntermezzo(!state.intermezzo); refreshSheet(); },
     },
   },
-  played: { title: 'Played', back: 'menu', html: () => (onDesk() ? deskPlayedHTML() : playedHTML()), place: placeGames, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
-  saved: { title: 'Saved games', back: 'played', html: () => (onDesk() ? deskPlayedHTML() : savedHTML()), place: placeGames, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
+  played: { title: 'Played', back: 'menu', html: () => (onDesk() ? deskPlayedHTML() : playedHTML()), place: placeGames, rests: 6, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
+  saved: { title: 'Saved games', back: 'played', html: () => (onDesk() ? deskPlayedHTML() : savedHTML()), place: placeGames, rests: 6, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
   favourites: { title: 'Favourites', back: 'menu', html: favouritesHTML, measured: measureMenu, desk: DESK_MENU, opened: () => { menuPage.favourites = [...state.favourites].reverse(); }, acts: questionActs },
   ways: { title: 'Ways to play', back: 'menu', html: waysHTML, measured: measureMenu, desk: DESK_MENU, opened: from => { menuPage.way = 0; PAGES.ways.back = from ?? ''; },   // from the card there is nothing behind it
     acts: { way: d => { menuPage.way = menuPage.way === +d.i ? -1 : +d.i; refreshSheet(); } } },

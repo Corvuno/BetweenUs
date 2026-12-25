@@ -30,7 +30,7 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   it, the decks and How you play. The light on that card's edge runs into the head or the foot with the finger and comes to rest there,
   so with their card in view they are one block, and once it has gone by they keep its edge. The brown never switches at one point.
   The other phone pages have the same head. The list stays where the finger leaves it.
-- The two gold edges of those cards never leave a phone's screen: each rides on its card, and where the card goes under the head or the
+- The two gold edges of those cards never leave a phone's screen (Played and Saved games keep theirs under the title the same way): each rides on its card, and where the card goes under the head or the
   foot the edge rests there and the list goes on beneath it. So above Select deck its point is there from the start and says that more
   comes; How you play lifts it off when it arrives.
 - The row with the picked deck stays under the title in the same way, both decks of it, while the other rows go by beneath. A chapter

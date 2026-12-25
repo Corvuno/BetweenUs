@@ -219,6 +219,26 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(scrolled >= 5, `only ${scrolled} of them had more to show`);
   });
 
+  check('Played and Saved games on a phone: the gold edge stays under the title and slows down on its way there', { viewport: { width: 393, height: 735 }, hasTouch: true, isMobile: true }, async page => {
+    await page.evaluate(() => { state.sessionLog = ALL_CARDS.slice(0, 40).map(entryOf); storeCurrentSession('Old'); });
+    for (const name of ['played', 'saved']) {
+      const at = await page.evaluate(async name => {
+        openSheet(name); await new Promise(done => setTimeout(done, 400));
+        const page = document.querySelector('#sheet .page:not(.leaving)'), list = page.querySelector('.scroll'), seen = [];
+        for (let y = 0; y <= 300; y += 5) {
+          list.scrollTop = y;
+          await new Promise(requestAnimationFrame);
+          seen.push((page.querySelector('.edge').getBoundingClientRect().top - page.querySelector('.sh-head').getBoundingClientRect().bottom) / sheet.s);
+        }
+        closeSheet(); await new Promise(done => setTimeout(done, 400));
+        return seen;
+      }, name);
+      const steps = at.slice(1).map((v, i) => at[i] - v);
+      assert(at[0] > 40 && Math.abs(at.at(-1) - 6) < 1, `${name}: from ${at[0]} to ${at.at(-1)}`);
+      assert(steps.every((v, i) => v > -.3 && (!i || Math.abs(v - steps[i - 1]) < 1)), `${name}: ${steps.map(v => v.toFixed(1))}`);
+    }
+  });
+
   check('The Deck on a phone: the deck becomes Custom under the title and nothing in the list moves', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
     for (const y of [0, 150, 260, 460]) {
       await page.evaluate(() => pickDeck('balanced')); await open(page, 'deck');

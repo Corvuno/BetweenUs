@@ -127,7 +127,7 @@ const BG = '<i class="bg" data-own></i>';
 function deckHTML() {
   const head = sheetHead('The Deck', `What kind of ${timeOfDay()}?`), chaptersTitle = '<h3 class="label">Chapters</h3>', play = '<h3 class="label">How you play</h3>';
   if (onDesk()) return `${BG}${head}<div class="body"><div class="left">${deckRows()}</div><div class="right">${chaptersTitle}${chaptersActs()}<div class="scroll what">${chapters()}</div></div></div><div class="sh-foot">${BG}${play}${settingsHTML()}${selectHTML()}</div>`;
-  return `${head}<div class="scroll"><div class="plan"><div class="leaf"><div class="decks">${deckRows()}</div></div><i class="edge" data-own></i><div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><i class="edge up" data-own></i><div class="leaf up">${play}${settingsHTML()}</div></div></div><div class="sh-foot">${selectHTML()}</div>`;
+  return `${head}<div class="scroll"><div class="plan"><div class="leaf"><div class="decks">${deckRows()}</div></div>${GOLD_EDGE}<div class="dark">${chaptersTitle}${chaptersActs()}${chapters()}</div><i class="edge up" data-own></i><div class="leaf up">${play}${settingsHTML()}</div></div></div><div class="sh-foot">${selectHTML()}</div>`;
 }
 
 // ── Place ── on the desk everything but the chapters is always in view: in a lower window the rows of the list stand

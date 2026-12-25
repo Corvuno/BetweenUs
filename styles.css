@@ -275,26 +275,27 @@ html:not(.wide, .upright, .side) .table, .unopened .table { visibility: hidden; 
 .phone .page--deck .sh-foot::before { inset: calc(var(--lap) * -1) 0 0; }
 .phone :is(.sh-head, .page--deck .sh-foot)::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--shadow, 1); box-shadow: 0 .03rem .07rem rgba(0, 0, 0, .6); }
 .phone .page--deck .sh-foot::after { box-shadow: 0 -.03rem .07rem rgba(0, 0, 0, .6); }
-/* The Deck's two gold edges, each one piece from start to end. An edge rides on its card, and where the card slides under the head or the
-   foot it stays there and the list goes on beneath it (sticky, so the browser itself moves it with the finger). It carries the last .72rem of its card's
+/* The gold edge of a card with a list under it (the Deck, Played, Saved games), and that of How you play: each one piece from start to
+   end. An edge rides on its card, and where the card slides under the head or the foot it stays there and the list goes on beneath it (sticky, so the browser itself moves it with the finger). It carries the last .72rem of its card's
    brown, which throws the shadow. The list reaches a little under the head and the foot to give the edges room. */
-.phone .page--deck { --room: .04rem; --dip: .16rem; }
-.phone .page--deck > .scroll { margin: calc(var(--room) * -1) 0 calc(var(--dip) * -1); scroll-padding: .6rem 0 .2rem; }
-.phone .page--deck .leaf:not(.up) { display: flow-root; padding-top: var(--room); }
+.phone .page:has(.edge) { --room: .04rem; --dip: 0rem; }
+.phone .page--deck:has(.edge) { --dip: .16rem; }
+.phone .page:has(.edge) > .scroll { margin: calc(var(--room) * -1) 0 calc(var(--dip) * -1); scroll-padding: calc(var(--band) + .06rem) 0 .2rem; }
+.phone .page:has(.edge) .leaf:not(.up) { display: flow-root; padding-top: var(--room); }
 .phone .page--deck .leaf.up { padding-bottom: var(--dip); }
-.phone .page--deck .edge { display: block; position: sticky; z-index: 3; top: calc(var(--room) + .54rem); height: 0; pointer-events: none; }
-.phone .page--deck .edge svg { position: absolute; left: 0; bottom: 0; clip-path: inset(0 0 -.5rem); }
-.phone .page--deck .edge.up { z-index: 1; top: auto; bottom: var(--dip); }
-.phone .page--deck .edge.up svg { bottom: auto; top: 0; clip-path: inset(-.5rem 0 0); }
-.phone .page--deck .leaf { z-index: auto; background: var(--surface); }
+.phone .edge { display: block; position: sticky; z-index: 3; top: calc(var(--room) + var(--band)); height: 0; pointer-events: none; }
+.phone .edge svg { position: absolute; left: 0; bottom: 0; clip-path: inset(0 0 -.5rem); }
+.phone .edge.up { z-index: 1; top: auto; bottom: var(--dip); }
+.phone .edge.up svg { bottom: auto; top: 0; clip-path: inset(-.5rem 0 0); }
+.phone .page:has(.edge) .leaf { z-index: auto; background: var(--surface); }
 .phone .page--deck .leaf.up { background: linear-gradient(var(--surface), var(--surface)) 0 .3rem no-repeat; }
-.phone .page--deck .leaf > * { position: relative; z-index: 2; }
-.phone .page--deck .dark { position: relative; z-index: 0; }
+.phone .page:has(.edge) .leaf > * { position: relative; z-index: 4; }
+.phone .page:has(.edge) .dark { position: relative; z-index: 0; }
 /* On its way to its place each of them slows down, and it speeds up again as it leaves. A sticky part follows the finger and then stops
    dead; this shift, tied to the scroll (sheet.js, restsAt), rounds that off, and the browser moves both in one go. */
 @supports (animation-timeline: scroll()) {
-  .phone .page--deck .edge, .phone .drow.stays { --rest: var(--brake, 0rem); animation: brake linear both; animation-timeline: scroll(); animation-range: calc(var(--at, 0rem) - var(--brake, 0rem)) calc(var(--at, 0rem) + var(--brake, 0rem)); }
-  .phone .page--deck .edge.up { --rest: calc(var(--brake, 0rem) * -1); }
+  .phone .edge, .phone .drow.stays { --rest: var(--brake, 0rem); animation: brake linear both; animation-timeline: scroll(); animation-range: calc(var(--at, 0rem) - var(--brake, 0rem)) calc(var(--at, 0rem) + var(--brake, 0rem)); }
+  .phone .edge.up { --rest: calc(var(--brake, 0rem) * -1); }
 }
 @keyframes brake {
   from { translate: 0 0; animation-timing-function: cubic-bezier(.3333, 0, .6667, .3333); }
@@ -304,16 +305,16 @@ html:not(.wide, .upright, .side) .table, .unopened .table { visibility: hidden; 
 /* The row with the picked deck stays under the title and the other rows go by beneath it, so it brings along the brown it lies on:
    --edge (deck-sheet.js) says how far down the gold edge is. A sticky row stays as long as its parent does, so .decks runs on, unseen,
    to the end of the list. */
-.phone .page--deck .plan { overflow: clip; }
+.phone .plan { overflow: clip; }
 .keeps > .scroll { overflow-anchor: none; }
-.phone .page--deck .leaf > .decks { display: block; z-index: 4; pointer-events: none; padding: .12rem 0 0; margin-bottom: -59.9rem; }
+.phone .page--deck .leaf > .decks { display: block; pointer-events: none; padding: .12rem 0 0; margin-bottom: -59.9rem; }
 .phone .page--deck .decks::after { content: ''; display: block; height: 60rem; }
 .drow { height: .32rem; padding: 0 var(--m); display: grid; grid-template-columns: 1.57rem 1.57rem; justify-content: space-between; pointer-events: auto; }
 .drow.stays { position: sticky; z-index: 1; top: calc(var(--room) + .12rem); }
 .drow.stays::before { content: ''; position: absolute; inset: calc(-.12rem - var(--room)) 0 0; pointer-events: var(--holds); background: linear-gradient(var(--surface) calc(var(--edge) + var(--room) - .72rem), var(--lip) calc(var(--edge) + var(--room))); }
 .was { position: absolute; inset: 0; padding: inherit; display: inherit; grid-template-columns: inherit; justify-content: inherit; animation: gone .1s ease-out forwards; }
 @keyframes gone { to { opacity: 0; } }
-.phone .page--deck :is(.sh-head, .sh-foot)::after { content: none; }
+.phone .page:has(.edge) > :is(.sh-head, .sh-foot)::after { content: none; }
 .phone .page--deck .sh-head { --lap: -.02rem; background: none; }
 .phone .page--deck .sh-foot { --lap: 0rem; }
 .phone .page--deck .sh-foot::before { clip-path: var(--cut); }

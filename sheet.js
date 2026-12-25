@@ -185,6 +185,7 @@ function settleSheet() {
   $('sheet').style.transform = `translateY(${rem(sheet.open || reducedMotion.matches ? sheetDown : sheet.tall + 40)})`;
 }
 function placePage() {
+  pageEl().style.setProperty('--band', rem(sheetPage().rests ?? 0));   // what stays in view between the head and the gold edge (styles.css)
   sheetPage().place?.(pageEl());
   drawSheetEdge();
   settleSheet();
@@ -213,6 +214,7 @@ function onSheetScroll() {
   el.classList.toggle('more', left > 3);
   el.classList.toggle('gone-by', gone > 2);
 }
+const GOLD_EDGE = '<i class="edge" data-own></i>';   // a page draws it with surfaceDown(sheet.W, EDGE)
 const EDGE_ROOM = 2;   // in units: what the head and the foot leave free for the edge that rests on them
 /* The light on a card's edge runs into the head or the foot along with the card (styles.css), step for step with the finger. */
 const EDGE = 72, SHADOW = 14;   // in units: how far the lighter edge reaches, and over how much the head and the foot come to throw their shadow
@@ -229,10 +231,10 @@ function restsAt(part, at) {
 function shadeEdges(el, scroll, gone, left) {
   const high = part => /** @type {HTMLElement | null} */ (scroll.querySelector(part))?.offsetHeight ?? 0;
   const { marginTop, marginBottom } = getComputedStyle(scroll);
-  const seen = { head: (high('.leaf:not(.up)') + parseFloat(marginTop) - gone) / sheet.s, foot: (high('.leaf.up') + parseFloat(marginBottom) - left) / sheet.s }, { rests } = sheetPage();
-  if (rests !== undefined) {
+  const seen = { head: (high('.leaf:not(.up)') + parseFloat(marginTop) - gone) / sheet.s, foot: (high('.leaf.up') + parseFloat(marginBottom) - left) / sheet.s }, { rests } = sheetPage(), edge = /** @type {HTMLElement | null} */ (scroll.querySelector('.edge'));
+  if (edge) {
     const down = seen.head - rests + gone / sheet.s, up = gone / sheet.s - seen.foot;
-    restsAt(scroll.querySelector('.edge'), down);
+    restsAt(edge, down);
     restsAt(scroll.querySelector('.edge.up'), up);
     seen.head = rests + braked(seen.head - rests, brakeFor(down));
     seen.foot = braked(seen.foot, brakeFor(up));
