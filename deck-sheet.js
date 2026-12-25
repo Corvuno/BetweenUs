@@ -194,7 +194,6 @@ PAGES.deck = {
         deckPage.row = false;
         deckPage.open.delete('fixed');
         pickDeck(d.id);
-        if (onDesk()) pageEl().querySelector('.what').scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
       } else keepPlace(() => pickDeck(d.id));
     },
     chapter: d => keepPlace(() => toggleChapter(d.id)),
