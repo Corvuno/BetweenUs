@@ -170,7 +170,9 @@ function pointAtDeck(el, moves) {
 /* On a phone the row for a deck outside the ten comes above what is being pressed. The list is moved by the row's
    height in the same frame, so nothing under the finger shifts; the room then stays until a deck is picked. */
 function keepPlace(change) {
-  const scroll = pageEl().querySelector('.scroll'), before = !!pageEl().querySelector('.dk.own'), had = deckPage.row;
+  const scroll = pageEl().querySelector('.scroll'), before = !!pageEl().querySelector('.dk.own'), had = deckPage.row, page = pageEl();
+  page.classList.add('keeps');   // the browser would move the list as well (styles.css)
+  requestAnimationFrame(() => requestAnimationFrame(() => page.classList.remove('keeps')));   // once this change is on screen
   change();
   deckPage.row = !onDesk() && (had || !!pageEl().querySelector('.dk.own'));
   if (onDesk() || before || !deckPage.row) return;

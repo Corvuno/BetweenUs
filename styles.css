@@ -253,6 +253,7 @@ html:not(.wide, .upright, .side) .table { visibility: hidden; }   /* until layou
 .spice path { fill: transparent; stroke: var(--dark); stroke-width: 2; transition: fill .15s, stroke .15s; }
 .spice.on path { fill: currentColor; stroke: currentColor; }
 .scroll { overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: none; outline-offset: -3px; }
+.keeps > .scroll { overflow-anchor: none; }
 .desk .scroll { scrollbar-width: thin; scrollbar-color: #5d4a2b transparent; }
 
 .sh-head { flex: none; position: relative; z-index: 5; height: .7rem; padding-top: .4rem; text-align: center; }

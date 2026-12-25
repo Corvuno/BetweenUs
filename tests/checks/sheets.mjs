@@ -171,6 +171,23 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(seen.every(([, , shadow, lap]) => +shadow === 0 && lap < -.5), JSON.stringify(seen));
   });
 
+  check('The Deck on a phone: nothing in the list moves when the deck becomes Custom, wherever it is scrolled', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
+    for (const y of [0, 150, 260, 460]) {
+      await page.evaluate(() => pickDeck('balanced')); await open(page, 'deck');
+      const [moved, stays] = await page.locator(`${page$} .scroll`).evaluate(async (list, y) => {
+        list.scrollTop = y;
+        await new Promise(done => setTimeout(done, 400));
+        const chapters = list.querySelectorAll('.chap'), before = chapters[4].getBoundingClientRect().top;
+        /** @type {HTMLElement} */ (chapters[4].querySelector('.nm')).click();
+        let most = 0;
+        for (const start = performance.now(); performance.now() - start < 300;) { await new Promise(requestAnimationFrame); most = Math.max(most, Math.abs(chapters[4].getBoundingClientRect().top - before)); }
+        return [most, list.querySelector('[data-key="own"]').textContent];
+      }, y);
+      assert(moved < 1 && stays.includes('Custom'), `from ${y}: moved ${moved}, ${stays}`);
+      await page.evaluate(() => closeSheet()); await wait(page);
+    }
+  });
+
   check('no part of a drawing carries a name that another drawing can get', {}, async page => {
     const clash = await page.evaluate(() => [...SIGN.three('d3').matchAll(/id="([^"]+)"/g)].map(m => m[1]).filter(id => /^d\d+$/.test(id)));
     assert(!clash.length, clash.join());
