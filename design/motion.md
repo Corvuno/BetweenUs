@@ -21,7 +21,7 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 - **What travels is what will stay.** The crown is one drawing (`frame.js`), used by the card and by Spotlight. On the way in Spotlight's own parts
   travel, on the way out the card's own, and the twin is hidden from the first moment, so nothing is swapped on arrival. The card, its words and
   its signs stand on whole pixels, and the frame's fine pieces and Spotlight's crown are drawn afresh while they move (`--shown`, `--at-s` in
-  `styles.css`): a picture laid between the pixels goes soft and snaps sharp when it stops. A check lays the last moment over what stays.
+  `styles.css`; `--shown` thins the paint and never fades a piece as a group, which Firefox on a phone can leave in the old colour): a picture laid between the pixels goes soft and snaps sharp when it stops. A check lays the last moment over what stays.
 - **Full screen** moves the page up under the phone's bars while Spotlight comes. The movement goes on from what was seen, by an estimate of how much
   of the new height lies above the page (`BAR_SHARE`).
 - **Turning a phone.** The crown and the category stand in their new place at once with the card hanging from them; then the same movement follows.

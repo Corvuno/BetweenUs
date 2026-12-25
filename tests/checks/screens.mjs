@@ -173,6 +173,25 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(r.faces === 1 && r.colours === 1 && r.moving === 0 && r.q, JSON.stringify(r));
   });
 
+  // Firefox on a phone kept the last card's colour in the corners and the foot: the pieces that faded as a group.
+  check('the next colour reaches the corners and the foot as paint, never as a group that fades', {}, async page => {
+    await next(page); await page.waitForTimeout(900);
+    await page.keyboard.press('ArrowRight');
+    const r = await page.evaluate(async () => {
+      const seen = { groups: 0, half: 0 }, start = performance.now();
+      while (performance.now() - start < 900) {
+        await new Promise(requestAnimationFrame);
+        for (const el of document.querySelectorAll('#frColours [data-at]:not(.fr-run, .fr-top)')) {
+          const { opacity, fillOpacity, strokeOpacity } = getComputedStyle(el);
+          if (opacity !== '1') seen.groups++;
+          if (+fillOpacity > 0 && +fillOpacity < 1 && fillOpacity === strokeOpacity) seen.half++;
+        }
+      }
+      return seen;
+    });
+    assert(r.groups === 0 && r.half > 0, JSON.stringify(r));
+  });
+
   check('the star, Three and Twist on the card do their own thing and never draw', {}, async page => {
     await next(page); await settle(page);
     await page.locator('#faces [data-act="star"]').click();

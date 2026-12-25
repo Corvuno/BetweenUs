@@ -101,11 +101,12 @@ html:not(.wide, .upright, .side) .table { visibility: hidden; }   /* until layou
 .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 .fr-light { visibility: hidden; }
 /* The frame's pieces come and go by a measure of their own: a piece that animates its opacity or transform itself is
-   drawn apart and laid between the pixels, and the line would jump a little when it stops. */
+   drawn apart and laid between the pixels, and the line would jump a little when it stops. That measure thins the
+   paint itself, never the piece as a group: Firefox on a phone left a group's old colour standing. */
 @property --shown { syntax: '<number>'; inherits: false; initial-value: 1; }
 @property --folded { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-[data-at]:not(.fr-run) { opacity: var(--shown); }
-[data-at].fr-top { opacity: 1; transform: scaleX(var(--shown)); }
+[data-at]:not(.fr-run, .fr-top) { fill-opacity: var(--shown); stroke-opacity: var(--shown); }
+.fr-top { transform: scaleX(var(--shown)); }
 .fr-blade { transform: rotate(var(--folded)); }
 @property --at-x { syntax: '<length>'; inherits: false; initial-value: 0px; }
 @property --at-y { syntax: '<length>'; inherits: false; initial-value: 0px; }
