@@ -32,5 +32,6 @@ gets tight the divider under the title grows shorter. Only a window too narrow f
 **Back** goes to the first card of the game, through every arc before this one, also after the app was closed; the counter then shows the arc
 that card was in. Next walks forward through the same cards before it draws a new one. Three questions that were up wait where they were.
 
-**The note** is one short line over the foot that says what just happened, with Undo where that can be undone. A new card or a new
-hand lets go of an Undo that would take it away.
+**The note** is one short line that says what just happened, with Undo where that can be undone. On a phone it stands between the card and
+the row under it, so it covers nothing to press; on a computer over the counter. A new card or a new hand lets go of an Undo that would take
+it away.

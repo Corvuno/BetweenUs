@@ -20,7 +20,7 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
 - Everything and Balanced become Custom when edited; the other decks keep their name.
 - What plays outside the ten (Custom, a fixed set) gets a row of its own, only while it plays. On a phone the list moves with it, so
   nothing under the finger shifts.
-- A fixed set rests the settings. Cards is the length of an arc, 5 to 30 in steps of five, and reads on from Shuffle's line; with Random it
+- A fixed set rests the settings: they stay in their place, dimmed and out of reach. Cards is the length of an arc, 5 to 30 in steps of five, and reads on from Shuffle's line; with Random it
   stays in its place, dimmed and out of reach. Nothing under How you play moves when something is switched: a sentence that changes keeps the
   room of its longest version. Moved in the middle of an arc, the cards drawn so far stay and the rest follows the new length; an arc made shorter than
   that still gets the card it ends on. Shuffle's sentence is about the one picked. Strangers and Coworkers have no Wildcards. With

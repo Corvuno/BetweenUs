@@ -9,7 +9,7 @@ const menuPage = { picked: '', older: false, device: false, renaming: false, way
 
 // ── The games ──
 /* A game's name without the deck it was given with it, which stands beside it already (and may have changed since):
-   "Strangers · Dec 19" is "Dec 19" there. */
+   "Strangers · Sat 19 Dec" is "Sat 19 Dec" there. */
 function gameTitle(name) {
   const deck = [...Object.values(PRESETS).map(p => p.name), CUSTOM_NAME].find(d => name.startsWith(`${d} · `));
   return deck ? name.slice(deck.length + 3) : name;
@@ -64,11 +64,11 @@ function menuHTML() {
 // what a game holds so far, and whether it is kept
 const soFar = (n, saved) => (saved ? `${cardsWord(n)}. New ones are kept too.` : `${cardsWord(n)} so far.`);
 function playedHTML() {
-  const drawn = state.sessionLog, saved = !!state.activeSessionId, count = savedGames().length;
-  const say = drawn.length ? soFar(drawn.length, saved) : 'Nothing drawn yet.';
-  const keep = saved ? `<span class="num y">Saved</span>${diamond(true)}` : `<button type="button" class="save" data-do="save"><span class="list gold">Save</span>${diamond(false)}</button>`, save = drawn.length ? keep : '';
-  return `${sheetHead('Played', '', { back: 'menu' })}<div class="scroll"><div class="leaf">${BG}<div class="now"><div class="set"><span class="sn" style="color:${deckColours()[0] ?? INK.stone}">${deckName()}</span>${DOTS}${save}<p class="say">${say}</p></div><button type="button" class="ln to" data-do="go" data-to="saved"><span class="list gold">Saved games</span>${DOTS}<span class="num y">${count}</span>${RIGHT}</button></div></div>`
-    + (drawn.length ? `<div class="dark"><h3 class="label">Questions</h3><p class="say mid">${HINT_BACK}</p>${[...drawn].reverse().map(questionRow).join('')}</div>` : '<div class="dark none"></div>') + '</div>';
+  const drawn = state.sessionLog, saved = !!state.activeSessionId, head = sheetHead('Played', '', { back: 'menu' });
+  const now = (keep, say) => `<div class="now"><div class="set"><span class="sn" style="color:${deckColours()[0] ?? INK.stone}">${deckName()}</span>${keep}<p class="say">${say}</p></div><button type="button" class="ln to" data-do="go" data-to="saved"><span class="list gold">Saved games</span>${DOTS}<span class="num y">${savedGames().length}</span>${RIGHT}</button></div>`;
+  if (!drawn.length) return `${head}<div class="scroll"><div class="dark none">${now('', 'Nothing drawn yet.')}</div></div>`;
+  const keep = saved ? `<span class="num y">Saved</span>${diamond(true)}` : `<button type="button" class="save" data-do="save"><span class="list gold">Save</span>${diamond(false)}</button>`;
+  return `${head}<div class="scroll"><div class="leaf">${BG}${now(DOTS + keep, soFar(drawn.length, saved))}</div><div class="dark"><h3 class="label">Questions</h3><p class="say mid">${HINT_BACK}</p>${[...drawn].reverse().map(questionRow).join('')}</div></div>`;
 }
 
 // ── A saved game ──
@@ -98,7 +98,7 @@ function savedHTML() {
   const row = x => gameRow(x, x.id === g.id), older = games.slice(GAMES_SHOWN);
   const olderOnes = menuPage.older ? `<div class="evs">${older.map(row).join('')}</div>` : '';
   const more = older.length ? `<button type="button" class="ln to old" data-do="older" aria-expanded="${menuPage.older}"><span class="list">Older</span>${DOTS}<span class="num">${older.length}</span>${DOWN}</button>${olderOnes}` : '';
-  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="games"><div class="evs">${games.slice(0, GAMES_SHOWN).map(row).join('')}</div>${more}</div></div><div class="dark"><h3 class="label name-of">${esc(g.playing ? 'Playing now' : g.title)}</h3>${gameHTML(g)}</div></div>`;
+  return `${head}<div class="scroll"><div class="leaf">${BG}<div class="games"><div class="evs">${games.slice(0, GAMES_SHOWN).map(row).join('')}</div>${more}</div></div><div class="dark"><h3 class="label name-of">${esc(g.title)}</h3>${gameHTML(g)}</div></div>`;
 }
 function deskPlayedHTML() {
   const games = deskGames(), g = pickedGame(), [now, ...rest] = games, none = now.saved ? 'No others yet.' : 'Nothing saved yet.';

@@ -99,7 +99,9 @@ function layoutUpright(W, H) {
   setBox($('title'), { fontSize: 28 * t });
   setBox($('divider'), { width: dividerW, margin: `${px(68 * t - 37 * t - 14 * t - dividerW * 14 / 334.5)} auto 0` });
   setBox($('head'), { left, width: rowW, top: 83 * t + up, height: 56 * t });
-  setBox($('foot'), { left, width: rowW, top: top + 490 * k + 34 * t + Math.min(spare * .14, 14 * t), height: 48 * t });
+  const footTop = top + 490 * k + 34 * t + Math.min(spare * .14, 14 * t);
+  setBox($('foot'), { left, width: rowW, top: footTop, height: 48 * t });
+  $('note').style.setProperty('--clear', px(H - footTop - 8 * t));   // between the card and the row, where it covers nothing to press
 }
 
 function layoutWide(W, H) {
@@ -368,7 +370,7 @@ function refresh() {
 // The words and signs of the row under the card: what the card on the table calls for.
 const FOOT_LEFT = ['btnWays', 'btnSpot', 'btnBack'];
 function renderFoot(view) {
-  const foot = $('foot'), word = $('nextWord'), begins = view.kind === 'start', says = nextWord(view);
+  const foot = $('foot'), word = $('nextWord'), begins = view.kind === 'start' || (view.kind === 'none' && !handBegun()), says = nextWord(view);
   if (foot.classList.contains('begin') !== begins) {
     const shown = () => FOOT_LEFT.map(id => $(id)).find(el => el.offsetWidth), was = shown(), change = () => foot.classList.toggle('begin', begins);
     if (!was) change();

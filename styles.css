@@ -324,9 +324,8 @@ svg { display: block; overflow: visible; }
 .cat.on i::after { transform: none; }
 
 .leaf.up .label { position: relative; padding-top: .21rem; }
-.leaf.up > .label, .leaf.up > .sets { transition: opacity .2s, padding .24s; }
-.leaf.up.no > .label, .leaf.up.no > .sets { opacity: 0; }
-.phone .sets { position: relative; padding: .16rem var(--m) 0; }
+.sets { position: relative; transition: opacity .2s; }
+.phone .sets { padding: .16rem var(--m) 0; }
 .phone .set { height: .56rem; display: flex; flex-wrap: wrap; align-content: flex-start; align-items: baseline; }
 .phone .set .say { width: 100%; margin-top: .04rem; }
 .phone .set .gap { flex: 1; }
@@ -388,8 +387,8 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 .more .what { --to: .84rem; }
 .desk .page--deck .sh-foot { padding: 0 var(--m); }
 .desk .page--deck .sh-foot > .label { position: relative; padding-top: .22rem; }
-.desk .sets { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; column-gap: .06rem; padding-top: .09rem; transition: opacity .2s; }
-.desk .sets.no, .desk .sh-foot:has(.sets.no) > .label { opacity: .3; }
+.desk .sets { display: grid; grid-auto-flow: column; grid-auto-columns: auto; justify-content: space-between; column-gap: .06rem; padding-top: .09rem; }
+.sets.no, :has(> .sets.no) > .label { opacity: .3; }
 .desk .set { text-align: center; }
 .desk .set .sn { display: block; }
 .desk .set .dots, .desk .set .gap { display: none; }
@@ -432,7 +431,7 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 .dark.none { padding: .24rem var(--m) .46rem; text-align: center; }
 .dark.none > svg { width: .22rem; height: .22rem; margin: 0 auto .09rem; }
 .dark.none .it { width: 100%; margin-top: .18rem; }
-.page--played .dark.none { padding: .2rem 0 0; }
+.page--played .dark.none { padding: .18rem 0 .27rem; text-align: left; }
 .dark.list-only { padding-top: .06rem; }
 .page--ways .dark.list-only { padding-top: .17rem; }
 .qu { position: relative; border-bottom: 1px solid var(--hair); }
@@ -504,6 +503,7 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 
 /* ── The note ── */
 .note { position: fixed; z-index: 60; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 18px; width: max-content; max-width: calc(100vw - 32px); padding: 0 18px; min-height: 44px; background: var(--surface); box-shadow: 0 0 0 1px var(--dark), 0 14px 30px rgba(0, 0, 0, .6); font-size: 14.5px; color: var(--cream); transform: translate(-50%, 8px); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s .2s; }
+.upright .note { bottom: var(--clear); }
 .note.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
 .note button { min-height: 44px; font: 400 16px/1 Federo, serif; text-transform: uppercase; letter-spacing: .06em; -webkit-text-stroke: .045em currentColor; color: var(--bright); }
 

@@ -316,6 +316,15 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await page.evaluate(() => showNote('Every card back in', { undo: () => {} }));
     const lines = await page.evaluate(() => { const words = document.createRange(); words.selectNodeContents(document.getElementById('noteText')); return words.getClientRects().length; });
     assert(lines === 1, `${lines} lines`);
+    await page.waitForTimeout(600);
+    const covers = await page.evaluate(() => { const top = document.getElementById('btnNext').getBoundingClientRect(), note = document.getElementById('note').getBoundingClientRect(); return note.bottom - (top.top + top.height / 2 - 10); });
+    assert(covers <= 0, `it lies ${covers} over the words of the row under the card`);
+  });
+
+  check('with nothing chosen before the first card, Ways to play keeps its place', {}, async page => {
+    const none = () => page.evaluate(() => { selectNone(); refresh(); });
+    await none(); await settle(page);
+    assert(await kind(page) === 'none' && await page.locator('#btnWays').isVisible() && !await page.locator('#btnSpot').isVisible(), 'Ways to play left before a card was up');
   });
 
   // The last moment of the movement and what then stays, laid over each other: how many pixels differ.

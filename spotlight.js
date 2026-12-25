@@ -60,7 +60,7 @@ function spotQuestion(el, view, P) {
   let text = view.kind === 'none' ? 'Select at least one category.' : 'Intermezzo';
   if (view.card) { spotName(el, P, view.card, P.W / 2, P.name, FACE[cardShape()].name); text = questionHTML(view.card.question); }
   const q = spotAdd(el, `<p class="q sp-q">${text}</p>`, { left: (P.W - P.width) / 2, width: P.width });
-  q.style.textWrap = P.balance ? 'balance' : 'pretty';
+  q.style.textWrap = P.balance || !view.card ? 'balance' : 'pretty';
   fitSize([q], P.sizes, P.u, P.lh, ([h]) => h <= P.q[1] - P.q[0]);
   q.style.top = px(Math.round((P.mid ?? (P.q[0] + P.q[1]) / 2) - q.offsetHeight / 2));
   return view.card ? spotLines(P, view.card, P.W / 2, P.name, P.W / 2 - P.edge, FACE[cardShape()].name) : '';

@@ -251,6 +251,8 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await open(page, 'deck');
     await act(page, '[data-do="fold"][data-id="fixed"]'); await wait(page); await act(page, '[data-do="pick"][data-id="aronmode"]'); await wait(page);
     assert(await page.locator(`${page$} .sets`).evaluate(el => el.inert), 'the settings still work');
+    const seen = await page.locator(`${page$} .sets`).evaluate(el => +getComputedStyle(el).opacity);
+    assert(seen > .2 && seen < .5, `the settings lie at ${seen}: gone, or as if they work`);
     await act(page, '[data-do="pick"][data-id="friends"]');
     assert(!await page.locator(`${page$} .sets`).evaluate(el => el.inert), 'the settings stayed off');
   });
