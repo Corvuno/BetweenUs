@@ -15,6 +15,7 @@ Code: `spotlight.js`. The question alone under the card's crown, for reading out
   been used.
 - On a computer only the question, the name and the crown grow with the window. The star and the three cards keep the size they have on the card, and
   the other signs go with them; what can be pressed is larger than what is drawn.
+- Behind a wildcard stands the card's large question mark, fainter than on the card: the question is read first.
 - The signs sink when nobody touches the screen. On a computer the mouse pointer goes as well.
 - Three questions stand beside each other where the window is wide enough, else under each other. A press beside them does nothing; Redraw gives three others.
 - An open sheet waits while a phone lies on its side, and stands there again when it is turned back.

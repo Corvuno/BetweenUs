@@ -102,6 +102,19 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await dark.evaluate(el => el.offsetHeight > 30 && !el.inert), 'After Dark did not come back');
   });
 
+  check('The Deck: a chapter counts what is on out of what the deck offers, and its line says the same', {}, async page => {
+    await open(page, 'deck');
+    const read = () => page.evaluate(() => { const el = document.querySelector('[data-key="surface"]'), head = el.querySelector('.head'); return { says: el.querySelector('.num').textContent, there: el.querySelectorAll('[data-do="category"]').length, at: new DOMMatrix(getComputedStyle(head).transform).e }; });
+    const full = await read();
+    await act(page, '[data-id="dating"]'); await wait(page);
+    const date = await read();
+    assert(date.says === '2 / 2' && date.there === 2 && Math.abs(date.at - full.at) < 1, `Date: ${JSON.stringify(date)}, a full line ends at ${full.at}`);
+    await act(page, '[data-do="fold"][data-id="surface"]'); await wait(page);
+    await act(page, '[data-id="life"]'); await wait(page);
+    const less = await read();
+    assert(less.says === '1 / 2' && less.at < full.at - 10, `one switched off: ${JSON.stringify(less)}`);
+  });
+
   check('The Deck on a laptop: every setting keeps its sentence, whole and inside the sheet', { viewport: { width: 1366, height: 640 } }, async page => {
     await open(page, 'deck');
     for (const [width, height] of [[1366, 640], [1335, 720], [1440, 780]]) {

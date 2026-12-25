@@ -65,10 +65,10 @@ function chapterName(id, pressed) {
   return `<div class="nm holds"><button type="button" class="under" ${does} aria-label="${label}. ${typo(line)}"></button><span class="ln"><span class="list">${label}</span>${spiceButton()}${DOTS}</span>${say}</div>`;
 }
 function chapterHTML(id) {
-  const { label, color } = CHAPTERS_META[id], all = CHAPTER_LEVELS[id].filter(l => DECK_LEVELS.has(l) && l !== 'backup'), shown = shownLevels(id), here = shown.length ? shown : CHAPTER_LEVELS[id].filter(categoryOffered), on = isFixedSet() ? [] : levelsOn(shown), open = deckPage.open.has(id);
+  const { label, color } = CHAPTERS_META[id], shown = shownLevels(id), here = shown.length ? shown : CHAPTER_LEVELS[id].filter(categoryOffered), on = isFixedSet() ? [] : levelsOn(shown), open = deckPage.open.has(id);
   const whole = here.filter(l => !OPT_IN_ONLY.includes(l)).every(l => on.includes(l)), some = whole ? 'true' : 'mixed', pressed = on.length ? some : 'false';
-  return section(id, { on: on.length, here: shown.length, colour: color }, `<div class="row">${chapterName(id, pressed)}<button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${all.length}"><span class="num">${on.length} / ${all.length}</span>${DOWN}</button></div>`
-    + chapterLine(lineShare(deckPage.right, on.length / all.length, color))
+  return section(id, { on: on.length, here: shown.length, colour: color }, `<div class="row">${chapterName(id, pressed)}<button type="button" class="op" data-do="fold" data-id="${id}" aria-expanded="${open}" aria-label="${label}, ${on.length} of ${here.length}"><span class="num">${on.length} / ${here.length}</span>${DOWN}</button></div>`
+    + chapterLine(lineShare(deckPage.right, on.length / here.length, color))
     + fold(open, here.map(l => catButton('category', l, plainName(l), CATEGORIES[l].desc, labelColor(levelColor(l)), on.includes(l))).join('')));
 }
 function wildcardsHTML() {

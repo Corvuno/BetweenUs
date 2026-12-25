@@ -9,7 +9,7 @@ const menuPage = { picked: '', older: false, device: false, renaming: false, way
 
 // ── The games ──
 /* A game's name without the deck it was given with it, which stands beside it already (and may have changed since):
-   "Strangers · Sat 19 Dec" is "Sat 19 Dec" there. */
+   "Strangers · Sat 19 Dec, 21:40" is "Sat 19 Dec, 21:40" there. */
 function gameTitle(name) {
   const deck = [...Object.values(PRESETS).map(p => p.name), CUSTOM_NAME].find(d => name.startsWith(`${d} · `));
   return deck ? name.slice(deck.length + 3) : name;

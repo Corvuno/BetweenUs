@@ -371,6 +371,10 @@ export default ({ check, assert, openApp }) => {
     await page.waitForTimeout(900);
     const face = page.locator('#faces .face:not([inert])');
     assert(wild.line === '' && /Wildcard/i.test(await face.locator('.name').textContent()) && (await face.locator('.box .q').textContent()) === wild.q, 'the wildcard is not shown as one');
+    await page.evaluate(() => openSpotlight()); await page.waitForTimeout(900);
+    const mark = await page.evaluate(() => { const el = document.querySelector('#spFaces .wild'), box = document.querySelector('#spFaces .sp-q').getBoundingClientRect(), own = el?.getBoundingClientRect(); return el && { light: +getComputedStyle(el).opacity, off: Math.abs(own.top + own.height / 2 - box.top - box.height / 2) }; });
+    assert(mark && mark.light < .1 && mark.off < 2, `the wildcard's mark in Spotlight: ${JSON.stringify(mark)}`);
+    await page.evaluate(() => closeSpotlight()); await page.waitForTimeout(700);
     await next(page);
     assert(await page.evaluate(() => twistLine !== ''), 'Twist did not come back after the wildcard');
     const back = await page.evaluate(() => { const data = JSON.parse(JSON.stringify(serializeSession())); state.visibleDeck = []; restoreSessionData(data); return state.visibleDeck.map(c => c.level).join(); });

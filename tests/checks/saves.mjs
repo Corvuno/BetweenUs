@@ -90,6 +90,19 @@ export default ({ check, assert, openApp, PHONE, COMPUTER, ROOT }) => {
     assert(await page.evaluate(() => getStoredSessions().find(s => s.name.startsWith('Oma')).data.sessionLog.length === 5), 'the game that is played on does not keep its new card');
   });
 
+  check('two games of one day with the same deck are told apart by their time', {}, async page => {
+    const titles = await page.evaluate(() => {
+      const Now = Date;
+      for (const hour of [20, 22]) {
+        window.Date = /** @type {any} */ (class extends Now { constructor(...at) { super(...(at.length ? at : [2026, 11, 25, hour, 5])); } });
+        drawFirstCard(); storeCurrentSession(); initDeck(); setActiveSessionId('');
+      }
+      window.Date = Now;
+      return savedGames().map(g => g.title);
+    });
+    assert(titles.join('|') === 'Fri 25 Dec, 22:05|Fri 25 Dec, 20:05', `they are called ${titles.join('|')}`);
+  });
+
   check('Select deck leaves the saved game that was playing exactly as it was', COMPUTER, async page => {
     await draw(page, 3); await menuTo(page); await press(page, 'save');
     const saved = () => page.evaluate(() => { const { data, name } = getStoredSessions()[0]; return `${name} ${data.activePreset} ${data.deckIds} ${data.position}`; });

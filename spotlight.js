@@ -111,6 +111,10 @@ function spotFace(view, P) {
   else if (view.kind === 'three') fillFace = P.columns ? spotColumns : spotRows;
   el.insertAdjacentHTML('afterbegin', `<svg class="lines" aria-hidden="true">${fillFace(el, view, P)}</svg>`);
   if (view.card && isAfterDark(view.card)) el.insertAdjacentHTML('afterbegin', '<div class="night" aria-hidden="true"></div>');
+  if (view.card?.level === WILDCARD_LEVEL) {
+    const q = /** @type {HTMLElement} */ (el.querySelector('.sp-q'));
+    el.insertAdjacentHTML('afterbegin', `<div class="wild" aria-hidden="true" style="top:${px(q.offsetTop + q.offsetHeight / 2)}">?</div>`);
+  }
   spot.face = el;
   return el;
 }
@@ -177,7 +181,7 @@ function refreshSpotlight(view, isNew) {
     if (calm) { fadeIn(el); return; }
     blades($('spCrown'), true, MOVE.open, EASE.out);
     animate($('spCrown').querySelector('.cr-tint'), [{ transform: 'scaleX(0)' }, { transform: 'none' }], 480, EASE.move, 40, 'backwards');
-    el.querySelectorAll('.sp-name, .lines, .night').forEach(e => fadeIn(e, MOVE.name));
+    el.querySelectorAll('.sp-name, .lines, .night, .wild').forEach(e => fadeIn(e, MOVE.name));
     el.querySelectorAll('.q').forEach(e => { fadeIn(e, MOVE.question); animate(e, [{ transform: `translateY(${rise}px)` }, { transform: 'none' }], riseMs, EASE.out, 0, 'backwards'); });
   }, calm ? 80 : MOVE.fold);
 }
@@ -383,7 +387,7 @@ function partsArrive({ parts, rest, from, isColumns, run, words, signs, late }) 
   });
   if (parts.name1) fadeUp(spot.face.querySelector('.lines'), 260, words + 130, late);
   else if (from.name0 && parts.name0) travelLines(rest.name0, from.name0, rest.name0, ...run);
-  spot.face.querySelectorAll('.night, .sp-pick .arrow').forEach(el => fadeUp(el, 260, words, late));
+  spot.face.querySelectorAll('.night, .wild, .sp-pick .arrow').forEach(el => fadeUp(el, 260, words, late));
   $('spSigns').querySelectorAll('.sp-sign:not(.gone)').forEach((/** @type {HTMLElement} */ el) => { if (!from[el.dataset.act] || !parts[el.dataset.act]) fadeUp(el, 260, signs, late); });
   foldSignIn(signs, late);
 }
@@ -445,7 +449,7 @@ function spotlightLeaves(lit) {
       if (lit.get(el) < 1) fadeUp(twins[key], 260, 0, 0, lit.get(el));   // a sign that had sunk comes up again
     }
   });
-  spot.face.querySelectorAll(parts.name1 ? '.night, .sp-pick .arrow' : '.night').forEach(el => fadeAway(el, away));
+  spot.face.querySelectorAll(parts.name1 ? '.night, .wild, .sp-pick .arrow' : '.night, .wild').forEach(el => fadeAway(el, away));
   const lines = spot.face.querySelector('.lines');
   if (parts.name1) fadeAway(lines, away); else if (lines) lines.style.visibility = 'hidden';
   [...$('spSigns').children].forEach(el => { if (!(el === parts.star && home.star) && !(el === parts.three && home.three)) fadeAway(el, 130, 0, lit.get(el)); });

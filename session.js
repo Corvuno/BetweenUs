@@ -187,8 +187,9 @@ function eveningName() {
   return saved ? saved.name : autoSessionName();
 }
 function autoSessionName() {
-  const date = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
-  return `${deckName()} · ${date.replace(',', '')}`;
+  const now = new Date(), date = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  const time = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });   // two games of one day are told apart by it
+  return `${deckName()} · ${date.replace(',', '')}, ${time}`;
 }
 
 // Stores what's currently live as a named slot. If a slot is already bound
