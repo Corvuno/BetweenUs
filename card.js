@@ -119,7 +119,9 @@ function dismissBroughtBack() {
   return true;
 }
 
-/* A question put back into the hand from Played: it comes after the card on the table, so Back returns there. */
+/* A question put back into the hand from Played or Favourites: it comes after the card on the table, so Back returns
+   there. The cards already drawn all move up one place and stay drawn, and if the hand still had this question to
+   come, it has now come. Only a question already drawn in this hand can lie in it twice. */
 function playNext(card) {
   const live = cardOfEntry(card);
   if (!live) { bringBackCard(card); return; }
@@ -127,9 +129,11 @@ function playNext(card) {
   closePicker();
   startCovered = false;
   lookingBack = null;
-  state.visibleDeck.splice(state.currentIndex + 1, 0, live);
+  const drawn = state.visibleDeck.slice(0, state.reachedIdx + 1), toCome = state.visibleDeck.slice(state.reachedIdx + 1);
+  drawn.splice(state.currentIndex + 1, 0, live);
+  state.visibleDeck = [...drawn, ...toCome.filter(c => c.id !== live.id)];
   state.currentIndex++;
-  state.reachedIdx = Math.max(state.reachedIdx, state.currentIndex);
+  state.reachedIdx++;
   autoSaveSession();
   refresh();
 }

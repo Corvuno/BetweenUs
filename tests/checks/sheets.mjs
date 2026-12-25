@@ -332,6 +332,14 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await page.keyboard.press('ArrowLeft'); assert(await page.evaluate(() => shownCard().id) === now, 'Back did not return to the card');
   });
 
+  check('a question put on the table is not also still to come, and the cards already drawn stay drawn', {}, async page => {
+    await draw(page, 2);
+    const early = await page.evaluate(() => { const ahead = state.visibleDeck[3], many = state.visibleDeck.length; playNext(ahead); return { times: state.visibleDeck.filter(c => c.id === ahead.id).length, shown: shownCard().id === ahead.id, same: state.visibleDeck.length === many }; });
+    assert(early.times === 1 && early.shown && early.same, `a question still to come: ${JSON.stringify(early)}`);
+    const back = await page.evaluate(() => { const last = state.visibleDeck[state.reachedIdx]; prevCard(); prevCard(); playNext(state.visibleDeck[0]); return { drawn: state.visibleDeck.indexOf(last) <= state.reachedIdx, at: state.currentIndex }; });
+    assert(back.drawn && back.at === 1, `after Back, the last card drawn counts as still to come: ${JSON.stringify(back)}`);
+  });
+
   check('Favourites: a question unstarred stays in the list until the sheet closes', {}, async page => {
     await draw(page, 1); await page.evaluate(() => toggleFavourite()); await open(page, 'menu', 'favourites');
     await act(page, '.st');
