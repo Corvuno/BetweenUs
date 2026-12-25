@@ -210,8 +210,7 @@ function still(change) {
   requestAnimationFrame(() => $('sheet').classList.remove('still'));
 }
 
-/* Scrolling a phone's sheet raises it to its full height. Where the list goes on, under the head or the
-   foot, it goes under a veil for as far as it goes on (styles.css). */
+/* Scrolling a phone's sheet raises it to its full height. */
 function onSheetScroll() {
   const el = pageEl(), scroll = el?.querySelector('.scroll');
   if (!scroll) return;
@@ -221,14 +220,17 @@ function onSheetScroll() {
   el.classList.toggle('gone-by', gone > 2);
   if (!onDesk() && !sheet.raised && scroll.scrollTop - sheet.shifted > 6) raiseSheet();
 }
-/* What a list goes under on a phone (styles.css). The shading is the card's own: its plain brown while much of the card is
-   still in view, and its lighter edge once that comes near or has gone by. */
-const VEIL = 42, SHADING = 72;   // in units: how far the veil reaches, and how far a card's lighter edge does
+/* The light on a card's edge runs into the head or the foot along with the card (styles.css), step for step with the finger. */
+const EDGE = 72, SHADOW = 14;   // in units: how far the lighter edge reaches, and from how close by the head and the foot throw their shadow
 function shadeEdges(el, scroll, gone, left) {
-  const first = /** @type {HTMLElement | null} */ (scroll.querySelector('.leaf:not(.up)')), last = /** @type {HTMLElement | null} */ (scroll.querySelector('.leaf.up'));
-  const tint = seen => mixHex(LIP, INK.surface, clamp((seen / sheet.s - VEIL) / SHADING, 0, 1));   // seen: how much of the card is in view
-  const values = { '--gone': px(gone), '--left': px(left), '--head-tint': tint((first?.offsetHeight ?? 0) - gone), '--foot-tint': tint((last?.offsetHeight ?? 0) - left) };
-  Object.entries(values).forEach(([name, value]) => el.style.setProperty(name, value));
+  const high = part => /** @type {HTMLElement | null} */ (scroll.querySelector(part))?.offsetHeight ?? 0;
+  const under = sheet.raised ? 0 : parseFloat($('sheet').style.getPropertyValue('--tuck')) * 100 || 0;   // a lowered sheet's foot covers this much of the list
+  const seen = { head: (high('.leaf:not(.up)') - gone) / sheet.s, foot: (high('.leaf.up') - left) / sheet.s - under };
+  Object.entries(seen).forEach(([edge, units]) => {
+    const part = /** @type {HTMLElement | null} */ (el.querySelector(`.sh-${edge}`));
+    part?.style.setProperty('--seen', rem(clamp(units, 0, EDGE)));   // on the part itself, so the list's rows aren't styled anew at every step
+    part?.style.setProperty('--shadow', String(1 - clamp(units / SHADOW, 0, 1)));
+  });
 }
 function raiseSheet() {
   sheet.raised = true;

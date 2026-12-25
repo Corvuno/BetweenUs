@@ -259,15 +259,15 @@ html:not(.wide, .upright, .side) .table { visibility: hidden; }   /* until layou
 .sh-head.two { height: .84rem; }
 .sh-head .say { margin-top: .03rem; }
 .phone .sh-head { background: var(--surface); touch-action: none; }
-/* the head and the foot keep the brown of the card each belongs to: the decks, or what is next to scroll in. That card comes out
-   from under it as one piece; everything else goes under that card's own shading (sheet.js, --head-tint and --foot-tint), as long as
-   what has gone by (--gone) or is still to come (--left), up to --veil. */
-.phone .page { --veil: .42rem; }
-.phone :is(.sh-head, .sh-foot)::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; background: linear-gradient(var(--way), var(--surface), var(--tint)); mask-image: linear-gradient(var(--way), #000, rgba(0, 0, 0, .74) 35%, rgba(0, 0, 0, .32) 70%, transparent); }
-/* a hair's breadth of their brown lies over the card, so no line shows between them where a phone rounds its pixels */
-.phone :is(.sh-head, .page--deck .sh-foot) { box-shadow: 0 .02rem var(--surface), 0 -.02rem var(--surface); }
-.phone .sh-head::after { --way: to bottom; --tint: var(--head-tint); top: 100%; height: min(var(--gone), var(--veil)); }
-.phone .sh-foot::after { --way: to top; --tint: var(--foot-tint); bottom: 100%; height: min(var(--left), var(--veil)); }
+/* The head and the foot behind Select deck are part of the card that slides under them: the decks, and How you play. A card's lighter
+   edge runs into them as it goes by and comes to rest there, with the finger and in no time of its own. --seen (sheet.js): how much
+   of that edge's .72rem is still out in the list. --shadow: what they throw on the list, once the card is out of the way. */
+.phone :is(.sh-head, .page--deck .sh-foot)::before { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--way), var(--surface) calc(100% - .72rem + var(--seen, 0rem)), var(--lip) calc(100% + var(--seen, 0rem))); }
+.phone .sh-head::before { --way: to bottom; bottom: -.02rem; }   /* .02rem over the card, so no line shows between them where a phone rounds its pixels */
+.phone .page--deck .sh-foot::before { --way: to top; top: -.02rem; }
+.phone :is(.sh-head, .page--deck .sh-foot)::after { content: ''; position: absolute; inset: 0; z-index: -1; opacity: var(--shadow, 1); }
+.phone .sh-head::after { box-shadow: 0 .03rem .07rem rgba(0, 0, 0, .6); }
+.phone .page--deck .sh-foot::after { box-shadow: 0 -.03rem .07rem rgba(0, 0, 0, .6); }
 .sh-head > * { position: relative; }
 .beam { display: flex; align-items: center; justify-content: center; gap: .18rem; height: .2rem; }
 .beam svg { margin-top: .01rem; }
@@ -379,7 +379,6 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 
 .sh-foot { flex: none; position: relative; z-index: 4; }
 .phone .sh-foot { height: .8rem; padding-top: .14rem; transform: translateY(calc(var(--tuck) * -1)); transition: transform .3s cubic-bezier(.16, 1, .3, 1); }
-.phone .page--deck .sh-foot { background: var(--surface); }
 .select { position: relative; height: .44rem; display: flex; justify-content: center; align-items: center; }
 .select button { height: .44rem; padding: 0 .16rem; position: relative; z-index: 1; }
 .select > svg { position: absolute; top: calc(50% - .05rem); }

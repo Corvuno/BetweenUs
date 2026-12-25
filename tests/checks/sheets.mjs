@@ -131,14 +131,34 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     const closes = await watch('close'); assert(closes.tops === 1 && closes.half && closes.hidden, `closing: ${JSON.stringify(closes)}`);
   });
 
-  for (const [where, viewport] of [['phone', { width: 412, height: 780 }], ['laptop', { width: 1366, height: 700 }]]) {
-    check(`The Deck on a ${where}: the list fades while there is more, and stands clear at its end`, { viewport, ...(where === 'phone' ? { hasTouch: true, isMobile: true } : {}) }, async page => {
-      await open(page, 'deck');
-      const fade = async at => { await page.locator(`${page$} .scroll`).evaluate((el, at) => { el.scrollTop = at * el.scrollHeight; }, at); await wait(page); return page.locator(`${page$} .scroll`).evaluate((el, phone) => parseFloat(phone ? getComputedStyle(document.querySelector('.page:last-child .sh-foot'), '::after').height : getComputedStyle(el).getPropertyValue('--to')), where === 'phone'); };
-      const start = await fade(0), end = await fade(1);
-      assert(start > 40 && end < 1, `${start} ${end}`);
+  check('The Deck on a laptop: the list fades while there is more, and stands clear at its end', { viewport: { width: 1366, height: 700 } }, async page => {
+    await open(page, 'deck');
+    const fade = async at => { await page.locator(`${page$} .scroll`).evaluate((el, at) => { el.scrollTop = at * el.scrollHeight; }, at); await wait(page); return page.locator(`${page$} .scroll`).evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--to'))); };
+    const start = await fade(0), end = await fade(1);
+    assert(start > 50 && end < 1, `${start} ${end}`);
+  });
+
+  check('The Deck on a phone: the light on a card\'s edge runs into the head and the foot with the finger, and never jumps', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
+    await open(page, 'deck');
+    const seen = await page.locator(`${page$} .scroll`).evaluate(async list => {
+      const page = /** @type {HTMLElement} */ (list.closest('.page')), at = [];
+      raiseSheet();
+      for (let y = 0; y <= list.scrollHeight - list.clientHeight + 4; y += 4) {
+        list.scrollTop = y;
+        await new Promise(requestAnimationFrame);
+        at.push(['.sh-head', '.sh-foot'].map(part => 100 * parseFloat(/** @type {HTMLElement} */ (page.querySelector(part)).style.getPropertyValue('--seen'))));
+      }
+      return at;
     });
-  }
+    const first = seen[0], last = seen[seen.length - 1], step = Math.max(...seen.slice(1).flatMap((at, i) => at.map((v, k) => Math.abs(v - seen[i][k]))));
+    assert(first.join() === '72,0' && last.join() === '0,72', `starts at ${first}, ends at ${last}`);
+    assert(step <= 5, `jumps ${step} at once`);
+  });
+
+  check('no part of a drawing carries a name that another drawing can get', {}, async page => {
+    const clash = await page.evaluate(() => [...SIGN.three('d3').matchAll(/id="([^"]+)"/g)].map(m => m[1]).filter(id => /^d\d+$/.test(id)));
+    assert(!clash.length, clash.join());
+  });
 
   for (const [where, options] of [['phone', { viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true }], ['laptop', { viewport: { width: 1366, height: 640 } }], ['computer', { viewport: { width: 1440, height: 900 } }]]) {
     check(`The Deck on a ${where}: nothing under How you play moves when a setting is switched`, options, async page => {

@@ -315,8 +315,8 @@ const SIGN = {
   })(),
   star: icon(`<path class="sg-star" d="${STAR_PATH}" stroke-width="1.5" stroke-miterlimit="12"/>`, 24),
   // three cards, each one lying over the one before it; lit, a dark seam keeps them apart
-  three: id => icon(`<defs>${[[1, 2], [2]].map((over, i) => `<mask id="${id}${i}" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><path d="M-6 -6H30V30H-6Z" fill="#fff"/><path class="sg-seam" d="${over.map(j => THREE_CARDS[j]).join('')}" fill="#000"/></mask>`).join('')}</defs>`
-    + THREE_CARDS.map((d, i) => `<path class="sg-card" d="${d}" stroke-width="1.5" ${i < 2 ? `mask="url(#${id}${i})"` : ''}/>`).join(''), 24),
+  three: id => icon(`<defs>${[[1, 2], [2]].map((over, i) => `<mask id="${id}over${i}" maskUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36"><path d="M-6 -6H30V30H-6Z" fill="#fff"/><path class="sg-seam" d="${over.map(j => THREE_CARDS[j]).join('')}" fill="#000"/></mask>`).join('')}</defs>`
+    + THREE_CARDS.map((d, i) => `<path class="sg-card" d="${d}" stroke-width="1.5" ${i < 2 ? `mask="url(#${id}over${i})"` : ''}/>`).join(''), 24),
   spark: `<svg class="spark" viewBox="-12 -12 24 24" aria-hidden="true"><path d="${SPARK_PATH}" fill="currentColor"/></svg>`,
   caret: '<svg class="caret" viewBox="0 0 11 5.41" aria-hidden="true"><path d="M0 0V2L5.5 5.41L11 2V0L5.5 3.41Z" fill="currentColor"/></svg>',
   arrow: dir => `<svg class="arrow" viewBox="0 0 6.84 14" aria-hidden="true"><path transform="${dir > 0 ? 'translate(0 14) rotate(-90)' : 'translate(6.84 0) rotate(90)'}" d="${VEE}" fill="currentColor"/></svg>`,
