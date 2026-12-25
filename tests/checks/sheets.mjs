@@ -340,6 +340,27 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(back.drawn && back.at === 1, `after Back, the last card drawn counts as still to come: ${JSON.stringify(back)}`);
   });
 
+  check('in a window made lower, the gold point beside the picked deck stays whole on its way', { ...COMPUTER, hasTouch: false, isMobile: false }, async page => {
+    await open(page, 'deck'); await page.locator(`${page$} .left .dk`).last().click(); await wait(page);
+    const broken = []; page.on('console', m => { if (m.text().includes('NaN')) broken.push(m.text()); });
+    await page.setViewportSize({ width: 1440, height: 560 }); await wait(page); await wait(page);
+    assert(!broken.length, `${broken.length} times it could not be drawn, first: ${broken[0]}`);
+  });
+
+  check('the gold point beside the picked deck never leaves its edge when a frame comes late', { ...COMPUTER, hasTouch: false, isMobile: false }, async page => {
+    await open(page, 'deck'); await page.locator(`${page$} .left .dk`).last().click(); await wait(page);
+    const way = await page.evaluate(async () => {
+      const seen = [deckPage.pointY], frame = window.requestAnimationFrame, el = document.querySelector('#sheet .page:not(.leaving)');
+      let isFirst = true;
+      window.requestAnimationFrame = step => frame.call(window, now => { const late = isFirst; isFirst = false; step(late ? now - 200 : now); seen.push(deckPage.pointY); });
+      el.querySelector('.left .dk').click();
+      await new Promise(done => { setTimeout(done, 500); });
+      window.requestAnimationFrame = frame;
+      return seen;
+    });
+    assert(way.length > 3 && way.at(-1) < way[0] && way.every(y => y <= way[0] && y >= way.at(-1)), `from ${way[0]} to ${way.at(-1)} by way of ${Math.max(...way)}`);
+  });
+
   check('Favourites: a question unstarred stays in the list until the sheet closes', {}, async page => {
     await draw(page, 1); await page.evaluate(() => toggleFavourite()); await open(page, 'menu', 'favourites');
     await act(page, '.st');

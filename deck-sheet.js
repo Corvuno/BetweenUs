@@ -156,10 +156,11 @@ function pointAtDeck(el, moves) {
   const row = el.querySelector('.left .dk.on'), end = sheet.tall - el.querySelector('.sh-foot').offsetHeight / sheet.s, { half, left } = deckPage;
   const draw = (y, open = 1) => { deckPage.pointY = y; el.querySelector('.bg').innerHTML = surfaceSide(sheet.W, sheet.tall, { x: left, y, head: DESK_HEAD, end, half: half * open }); };
   if (!row) { draw(deckPage.pointY ?? DESK_HEAD + 60, 0); deckPage.pointY = null; return; }
-  const to = clamp(DESK_HEAD + (row.offsetTop + row.offsetHeight / 2) / sheet.s, DESK_HEAD + half + 2, end - half - 2), from = deckPage.pointY;
+  const onEdge = y => clamp(y, DESK_HEAD + half + 2, end - half - 2);   // a window made lower leaves the old place outside the edge
+  const to = onEdge(DESK_HEAD + (row.offsetTop + row.offsetHeight / 2) / sheet.s), from = deckPage.pointY === null ? null : onEdge(deckPage.pointY);
   if (from === null || !moves || reducedMotion.matches || Math.abs(to - from) < 1) { draw(to); return; }
   const start = performance.now(), step = now => {
-    const p = Math.min(1, (now - start) / 240);
+    const p = clamp((now - start) / 240, 0, 1);   // on a busy computer the first frame can carry a time from before the start
     draw(from + (to - from) * (1 - (1 - p) ** 3));
     if (p < 1) pointRun = requestAnimationFrame(step);
   };
