@@ -24,8 +24,11 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   room of its longest version. Moved in the middle of an arc, the cards drawn so far stay and the rest follows the new length; an arc made shorter than
   that still gets the card it ends on. Shuffle's sentence is about the one picked. Strangers and Coworkers have no Wildcards. With
   nothing chosen, or a fixed set, Wildcards lies in the grey of what can't be pressed.
-- A list that goes on dissolves over a chapter or two, on a phone above Select deck and on a computer above How you play, so a dimming
-  chapter is always in view. The fade shrinks as the end comes near and is gone there.
+- On a phone the head and the foot behind Select deck are two solid parts, each in the brown of the card it belongs to: the decks come out
+  from under the head, How you play from under the foot, and with their card they read as one block. That brown never changes. Whatever
+  slides under them goes under a veil about a row high, in that card's own shading, so an edge changes when its card does. At the very top
+  and the very end there is no veil. The other phone pages have the same head. The list stays where the finger leaves it.
+- On a computer the chapters dissolve over a chapter and a half above How you play, less as the end comes near.
 - In a low window on a computer the list of decks stands closer, then the headings go; the settings' sentences stay on any ordinary laptop.
 
 **The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play, which also opens straight from the start card and then has only its cross. Press a question in Played to have it come next; Back returns to the

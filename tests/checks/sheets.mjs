@@ -113,12 +113,19 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     }
   });
 
+  check('under reduced motion a sheet stands at its full height the first time it opens', { viewport: { width: 412, height: 780 }, reducedMotion: 'reduce' }, async page => {
+    await open(page, 'deck');
+    const [top, high, drawn] = await page.evaluate(() => { const sheet = $('sheet').getBoundingClientRect(); return [sheet.top, pageEl().querySelector('.leaf').offsetHeight, pageEl().querySelector('.leaf .bg svg').getBoundingClientRect().height]; });
+    assert(top < 200, `only ${780 - top}px of it shows`);
+    assert(Math.abs(high - drawn) < 2, `its light part is ${high} high and drawn ${drawn}`);
+  });
+
   for (const [where, viewport] of [['phone', { width: 412, height: 780 }], ['laptop', { width: 1366, height: 700 }]]) {
     check(`The Deck on a ${where}: the list fades while there is more, and stands clear at its end`, { viewport, ...(where === 'phone' ? { hasTouch: true, isMobile: true } : {}) }, async page => {
       await open(page, 'deck');
-      const fade = async at => { await page.locator(`${page$} .scroll`).evaluate((el, at) => { el.scrollTop = at * el.scrollHeight; }, at); await wait(page); return page.locator(`${page$} .scroll`).evaluate(el => parseFloat(getComputedStyle(el).getPropertyValue('--to'))); };
+      const fade = async at => { await page.locator(`${page$} .scroll`).evaluate((el, at) => { el.scrollTop = at * el.scrollHeight; }, at); await wait(page); return page.locator(`${page$} .scroll`).evaluate((el, phone) => parseFloat(phone ? getComputedStyle(document.querySelector('.page:last-child .sh-foot'), '::after').height : getComputedStyle(el).getPropertyValue('--to')), where === 'phone'); };
       const start = await fade(0), end = await fade(1);
-      assert(start > 50 && end < 1, `${start} ${end}`);
+      assert(start > 40 && end < 1, `${start} ${end}`);
     });
   }
 

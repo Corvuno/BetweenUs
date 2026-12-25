@@ -177,9 +177,9 @@ function measureSheet() {
 let sheetDown = 0;
 // a fold that is on its way counts as it will be, so the sheet goes up or down along with it
 const foldsToGo = el => [...el.querySelectorAll('.fold')].reduce((sum, f) => sum + (f.classList.contains('up') ? f.firstElementChild.scrollHeight : 0) - f.offsetHeight, 0);
-// a page's own height: its parts, with a list at its full length less what it lies under the foot
+// a page's own height: its parts, with a list at its full length
 const naturalHeight = el => [...el.children].filter(e => e.dataset.own === undefined)
-  .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, parseFloat(getComputedStyle(e).marginBottom)) : e.offsetHeight), foldsToGo(el)) / sheet.s;
+  .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, 0) : e.offsetHeight), foldsToGo(el)) / sheet.s;
 function settleSheet() {
   const natural = naturalHeight(pageEl()), fits = natural <= sheet.tall;
   const upTo = sheet.tall - (sheet.raised ? 0 : sheet.low);
@@ -194,6 +194,8 @@ function placePage() {
   drawSheetEdge();
   settleSheet();
   onSheetScroll();
+  listGrows.disconnect();
+  pageEl().querySelectorAll('.scroll > *').forEach(part => listGrows.observe(part));
 }
 
 function layoutSheet() {
@@ -208,17 +210,25 @@ function still(change) {
   requestAnimationFrame(() => $('sheet').classList.remove('still'));
 }
 
-/* Scrolling a phone's sheet raises it to its full height. The head gets its own edge once the light part under it
-   has gone by, and where a list goes on it fades. */
+/* Scrolling a phone's sheet raises it to its full height. Where the list goes on, under the head or the
+   foot, it goes under a veil for as far as it goes on (styles.css). */
 function onSheetScroll() {
   const el = pageEl(), scroll = el?.querySelector('.scroll');
   if (!scroll) return;
-  const leaf = /** @type {HTMLElement | null} */ (scroll.querySelector('.leaf:not(.up)')), atEnd = scroll.scrollTop + scroll.clientHeight >= scroll.scrollHeight - 3;
-  el.classList.toggle('folded', !onDesk() && scroll.scrollTop >= (leaf ? leaf.offsetHeight : 0));
-  el.classList.toggle('more', !atEnd);
-  el.classList.toggle('gone-by', scroll.scrollTop > 2);
-  sheetPage().scrolled?.(el);
+  const gone = Math.max(0, scroll.scrollTop), left = Math.max(0, scroll.scrollHeight - scroll.clientHeight - gone);
+  if (!onDesk()) shadeEdges(el, scroll, gone, left);
+  el.classList.toggle('more', left > 3);
+  el.classList.toggle('gone-by', gone > 2);
   if (!onDesk() && !sheet.raised && scroll.scrollTop - sheet.shifted > 6) raiseSheet();
+}
+/* What a list goes under on a phone (styles.css). The shading is the card's own: its plain brown while much of the card is
+   still in view, and its lighter edge once that comes near or has gone by. */
+const VEIL = 42, SHADING = 72;   // in units: how far the veil reaches, and how far a card's lighter edge does
+function shadeEdges(el, scroll, gone, left) {
+  const first = /** @type {HTMLElement | null} */ (scroll.querySelector('.leaf:not(.up)')), last = /** @type {HTMLElement | null} */ (scroll.querySelector('.leaf.up'));
+  const tint = seen => mixHex(LIP, INK.surface, clamp((seen / sheet.s - VEIL) / SHADING, 0, 1));   // seen: how much of the card is in view
+  const values = { '--gone': px(gone), '--left': px(left), '--head-tint': tint((first?.offsetHeight ?? 0) - gone), '--foot-tint': tint((last?.offsetHeight ?? 0) - left) };
+  Object.entries(values).forEach(([name, value]) => el.style.setProperty(name, value));
 }
 function raiseSheet() {
   sheet.raised = true;
@@ -311,8 +321,12 @@ $('sheet').addEventListener('click', e => {
   act(button.dataset, button);
 });
 $('dim').addEventListener('click', closeSheet);
-// a list that has grown or shrunk ends somewhere else
-$('sheet').addEventListener('transitionend', e => { if (e.propertyName === 'grid-template-rows') onSheetScroll(); });
+// a list that grows or shrinks ends somewhere else, at every moment of it, and may no longer fit the sheet it opened in
+const listGrows = new ResizeObserver(() => {
+  if (!sheet.open || sheet.aside) return;
+  settleSheet();
+  onSheetScroll();
+});
 
 // ── Dragging ── the head follows the finger: down closes, up raises a sheet that has more to show.
 const PULL = { close: 90, raise: 24, flick: .55 };
