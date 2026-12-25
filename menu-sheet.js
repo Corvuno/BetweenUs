@@ -55,14 +55,14 @@ function saveGame() {
 // ── The Menu ──
 function menuItem(name, say, { to = '', act = '', count = null, off = false, done = false } = {}) {
   const live = done ? 'cream' : 'gold', ink = off ? 'rest' : live;
-  return `<button type="button" class="it" ${to ? `data-do="go" data-to="${to}"` : `data-do="${act}"`} ${off || done ? 'disabled' : ''}><span class="ln"><span class="list ${ink}">${name}</span>${done ? diamond(true) : ''}${to ? DOTS : ''}${count === null ? '' : `<span class="num y">${count}</span>`}${to ? RIGHT : ''}</span><span class="say">${say}</span></button>`;
+  return `<button type="button" class="it" ${to ? `data-do="go" data-to="${to}"` : `data-do="${act}"`} ${off || done ? 'disabled' : ''}><span class="ln"><span class="list ${ink}">${name}</span>${done ? diamond(true) : ''}${to || count !== null ? DOTS : ''}${count === null ? '' : `<span class="num y">${count}</span>`}${to ? RIGHT : ''}</span><span class="say">${say}</span></button>`;
 }
 function menuHTML() {
   const drawn = state.sessionLog.length, saved = !!state.activeSessionId, touched = drawn > 0 || state.currentIndex >= 0;
   const items = menuItem('Played', 'This game, and saved ones.', { to: 'played', count: drawn })
     + menuItem('Favourites', 'The ones you starred.', { to: 'favourites', count: state.favourites.length })
     + menuItem(saved ? 'Saved' : 'Save', drawn ? 'Find it again in Played.' : 'Once a card is drawn.', { act: 'save', off: !drawn, done: saved && drawn > 0 })
-    + menuItem('Start over', touched ? 'All cards back, new list.' : 'Every card is still in.', { act: 'startOver', off: !touched });
+    + menuItem('Start over', touched ? 'All cards back, new list.' : 'Every card is still in.', { act: 'startOver', off: !touched, count: touched ? `${_unseenCount(state.fullDeck)} left` : null });
   const pause = state.intermezzo ? 'On: a pause after each arc.' : 'Off: arcs run on.', dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', pause, { act: 'intermezzo' }) : '';
   return `${sheetHead('Menu')}<div class="scroll"><div class="leaf">${BG}<div class="items">${items}</div></div><div class="dark"><h3 class="label">How it works</h3><div class="items two">${menuItem('Ways to play', 'Six ways round the table.', { to: 'ways' })}${dev}</div></div></div>`;
 }

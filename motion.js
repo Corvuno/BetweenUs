@@ -7,6 +7,8 @@ const EASE = { out: 'cubic-bezier(.23,1,.32,1)', move: 'cubic-bezier(.45,0,.25,1
 const MOVE = {
   leave: 105, fold: 130,                                                     // the old words go, the crown shuts
   open: 340, colour: [620, 40], light: [680, 40], wide: { colour: [740, 40], light: [800, 40] }, name: 200, question: 280, rise: [9, 420],   // the next card
+  // the app opens: the crown, the frame it draws, the rows round the card, then the sentence and the logo
+  opening: { heart: 420, blades: [620, 240], gold: [1250, 420], light: [1330, 420], ground: [700, 300], brand: [420, 640], head: [420, 800], foot: [420, 1000], words: [460, 950], rise: [10, 640], logo: 600 },
   calm: 150,
   rest: { after: 2000, sink: 1600, breath: 6000, wake: 250 },   // the last card of an arc: a moment as it is, then the lights go down and the frame breathes
 };   // wide: a card the size of a computer's window takes the colour a little longer to go round
@@ -41,7 +43,7 @@ function runAlong(root, [duration, delay], start = 0, back = false) {
     const [from, to] = el.dataset.at.split(' ').map(Number);
     const share = p => clamp((start + p * (end - start) - from) / (to - from), 0, 1);
     const isRun = el.classList.contains('fr-run');
-    const look = v => (isRun ? { strokeDasharray: '1 1', strokeDashoffset: String(n2(1 - v)), visibility: v ? 'visible' : 'hidden' } : { '--shown': n2(v) });
+    const look = v => (isRun ? { strokeDasharray: '1 2', strokeDashoffset: String(n2(1 - v)), visibility: v ? 'visible' : 'hidden' } : { '--shown': n2(v) });
     // only the samples where this piece changes, so a long run stays a handful of keyframes
     const shares = runCurve.map(share), frames = [];
     shares.forEach((v, i) => { if (!i || i === RUN_STEPS || v !== shares[i - 1] || v !== shares[i + 1]) frames.push({ ...look(v), offset: i / RUN_STEPS }); });
@@ -121,6 +123,21 @@ function settleOnTable(view) {
 function calmIn(view) {
   settleOnTable(view);
   animate(currentFace(), [{ opacity: 0 }, { opacity: 1 }], MOVE.calm, EASE.out, 0, 'backwards');
+}
+/* The app opens: the table is empty, and the card draws itself out of the crown. Every control works from the first moment. */
+function openTable() {
+  if (reducedMotion.matches) { fadeIn($('table')); return; }
+  const M = MOVE.opening, el = currentFace(), layer = $('frColours').lastElementChild, [rise, riseMs] = M.rise;
+  animate($('frOver').querySelector('.fr-mid'), [{ transform: 'scale(.72)', opacity: 0 }, { transform: 'none', opacity: 1 }], M.heart, EASE.out, 0, 'backwards');
+  blades(layer, true, M.blades[0], EASE.out, M.blades[1]);
+  [$('frUnder'), $('frOver'), layer].forEach(part => runAlong(part, M.gold));
+  runLight(M.light);
+  fadeIn($('cardGround'), ...M.ground);
+  ['brand', 'head', 'foot'].forEach(id => fadeIn($(id), ...M[id]));
+  fadeIn($('rules'), ...M.brand);
+  [el.querySelector('.box'), ...marksOf(el)].forEach(part => fadeIn(part, ...M.words));
+  animate(el.querySelector('.q'), [{ transform: `translateY(${rise}px)` }, { transform: 'none' }], riseMs, EASE.out, M.words[1], 'backwards');
+  el.getAnimations({ subtree: true }).filter(a => /** @type {CSSAnimation} */ (a).animationName).forEach(a => { a.currentTime = -M.logo; });
 }
 // The layers under a colour that has run its whole way are no longer seen.
 function dropLayersUnder(layer, ms) {

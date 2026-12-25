@@ -4,6 +4,9 @@ Code: `motion.js` (times in `MOVE`, curves in `EASE`); Spotlight's own in `spotl
 
 **One idea:** everything grows out of the crown. The gold and the card never leave.
 
+- **The app opens** on an empty table: the crown comes, unfolds, and the frame draws itself out of it down to the foot, with the light running along.
+  The title and the rows round the card follow from top to bottom, then the sentence, and the logo draws itself last. The frame takes about 1.7s; every
+  control works from the first moment. It waits for the letters, at most 0.7s. Only here does the frame draw itself: nothing lay there yet.
 - **The next card.** The words go, the crown folds shut (130ms), opens in the next card's colour, and that colour runs down both sides of the frame to
   the foot, over the old one. The question can be read after about a third of a second.
 - **The first card, from the start card or a newly chosen deck,** comes like any other: the card lies there already, so its frame stays, and only

@@ -64,7 +64,7 @@ svg { display: block; overflow: visible; }
 
 /* ── The card screen ── */
 .table { position: fixed; inset: 0; }
-html:not(.wide, .upright, .side) .table { visibility: hidden; }   /* until layout() has given everything its place */
+html:not(.wide, .upright, .side) .table, .unopened .table { visibility: hidden; }   /* until layout() has given everything its place */
 .brand, .head, .foot, .card { position: absolute; }
 .brand { left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none; }
 .head, .foot { display: flex; align-items: center; justify-content: space-between; }

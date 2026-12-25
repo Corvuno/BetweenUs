@@ -102,6 +102,14 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await dark.evaluate(el => el.offsetHeight > 30 && !el.inert), 'After Dark did not come back');
   });
 
+  check('Start over tells how many cards are left, once one is drawn', {}, async page => {
+    const says = () => page.evaluate(() => [...document.querySelectorAll('#sheet [data-do="startOver"] .num')].map(el => el.textContent).join());
+    await open(page, 'menu'); assert(await says() === '', 'it counts before a card is drawn');
+    await page.keyboard.press('Escape'); await wait(page);
+    await page.evaluate(() => { nextCard(); nextCard(); }); await open(page, 'menu');
+    assert(await says() === await page.evaluate(() => `${state.fullDeck.length - 2} left`), `it says ${await says()}`);
+  });
+
   check('The Deck: a chapter counts what is on out of what the deck offers, and its line says the same', {}, async page => {
     await open(page, 'deck');
     const read = () => page.evaluate(() => { const el = document.querySelector('[data-key="surface"]'), head = el.querySelector('.head'); return { says: el.querySelector('.num').textContent, there: el.querySelectorAll('[data-do="category"]').length, at: new DOMMatrix(getComputedStyle(head).transform).e }; });
