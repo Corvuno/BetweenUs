@@ -291,6 +291,17 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => { nextCard(); const mark = document.querySelector('#rules .mk'); refresh(); return mark.isConnected; }), 'the lines were drawn again');
   });
 
+  for (const [label, width, height] of [['a low laptop', 1280, 600], ['a laptop', 1366, 650], ['a computer', 1920, 960], ['a tall window', 820, 1180]]) check(`whichever deck is picked, the lines beside the title keep their place and all of them stay, on ${label}`, { ...size(width, height), hasTouch: false, isMobile: false }, async page => {
+    const seen = await page.evaluate(() => [...DECK_ORDER, ...FIXED_SEQ_PRESETS].map(id => {
+      pickDeck(id);
+      const line = document.querySelector('#rules [data-side="top"] path').getBoundingClientRect(), fines = [...document.querySelectorAll('#rules [data-side="top"] .fine')].filter(el => +el.parentNode.getAttribute('opacity') > .8);
+      const words = document.createRange(); words.selectNodeContents(document.getElementById('deckLine'));
+      return { id, place: [line.x, document.getElementById('deckName').getBoundingClientRect().y, document.getElementById('divider').offsetWidth].map(Math.round).join(), fines: fines.length, rows: new Set([...words.getClientRects()].map(r => Math.round(r.top))).size };
+    }));
+    assert(new Set(seen.map(s => s.place)).size === 1, `something moves: ${JSON.stringify(seen)}`);
+    assert(seen.every(s => s.fines === 4 && s.rows <= 2), `lines missing, or a sentence on three rows: ${JSON.stringify(seen)}`);
+  });
+
   check('only the Tab key draws a line round a button', COMPUTER, async page => {
     const ringed = () => page.evaluate(() => getComputedStyle(document.activeElement).outlineStyle !== 'none' && document.activeElement !== document.body);
     await next(page); await page.keyboard.press('ArrowRight');
