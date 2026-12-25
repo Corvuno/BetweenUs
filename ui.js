@@ -149,7 +149,15 @@ refresh();
 if (shape === 'side') showSpotlight(true, true);
 addEventListener('resize', layout);
 screen.orientation?.addEventListener?.('change', layout);
-// widths that were measured before the fonts came are measured again with them
-Promise.all(['400 20px "Poiret One"', '400 20px Federo', '400 20px Jost', '500 20px Jost', 'italic 550 20px "Bodoni Moda"'].map(font => document.fonts.load(font)))
+// Widths that were measured before the fonts came are measured again with them. The opening waits for the letters, though not for long.
+const LETTERS_WAIT_MS = 700;
+const lettersIn = Promise.all(['400 20px "Poiret One"', '400 20px Federo', '400 20px Jost', '500 20px Jost', 'italic 550 20px "Bodoni Moda"'].map(font => document.fonts.load(font)))
   .catch(() => { /* offline without the fonts: the fallbacks stand */ })
   .then(layout);
+if (shape !== 'side') {
+  document.documentElement.classList.add('unopened');
+  Promise.race([lettersIn, new Promise(resolve => { setTimeout(resolve, LETTERS_WAIT_MS); })]).then(() => {
+    document.documentElement.classList.remove('unopened');
+    if (tableKind === 'start' && shape !== 'side') openTable();
+  });
+}

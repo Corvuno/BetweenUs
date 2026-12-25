@@ -411,6 +411,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
       }
       return gone;
     }, go);
+    await page.waitForTimeout(1900);   // the opening, where it does draw itself, is over
     assert(await frameMoves('nextCard()') === 0 && await kind(page) === 'card', 'the frame drew itself again after the start card');
     await settle(page); await page.evaluate(() => openSheet('deck')); await settle(page);
     assert(await frameMoves("document.querySelector('[data-do=select]').click()") === 0, 'the frame drew itself again for a new deck');
@@ -508,6 +509,17 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     const id = await page.evaluate(() => state.pickOptions.options[1].id);
     await page.locator('#spotlight .sp-pick').nth(1).click(); await settle(page);
     assert(await page.evaluate(want => shownCard().id === want && !state.pickerOpen, id), 'the one pressed is not the card');
+  });
+
+  check('the app opens on an empty table and the card draws itself; a press on the way works, and the logo comes after the frame', {}, async page => {
+    await page.reload({ waitUntil: 'commit' });
+    await page.waitForFunction(() => typeof tableKind === 'string' && tableKind === 'start' && !document.documentElement.classList.contains('unopened') && $('foot').getAnimations().length > 0);
+    const early = await page.evaluate(() => ({ foot: +getComputedStyle($('foot')).opacity, words: +getComputedStyle(document.querySelector('#faces .box')).opacity, next: $('nextWord').textContent }));
+    assert(early.foot < .5 && early.words < .5 && early.next === 'Draw', `it did not start empty: ${JSON.stringify(early)}`);
+    await page.locator('#btnNext').click(); await settle(page);
+    assert(await at(page) === 1 && await page.locator('#faces .face').count() === 1, 'a press while it opened did not draw');
+    await page.waitForTimeout(1200);
+    assert(await page.evaluate(() => ['brand', 'head', 'foot', 'cardGround'].every(id => getComputedStyle($(id)).opacity === '1')), 'something stayed dim');
   });
 
   check('reduced motion: nothing travels, and every step still arrives', { reducedMotion: 'reduce' }, async page => {
