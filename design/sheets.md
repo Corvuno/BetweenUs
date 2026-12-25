@@ -2,8 +2,8 @@
 
 Code: `sheet.js` (the sheet itself), `deck-sheet.js`, `menu-sheet.js`; the rules of picking are in `selection.js`.
 
-**The sheet** slides up over the dimmed card screen. On a phone it opens a little lower and rises when it is scrolled; the Deck,
-whose list is always scrolled, opens at its full height and stays there. It closes by a pull on its head, a press beside it, Escape or the back button, one page at a time. On a computer it is as wide as the card, and what is
+**The sheet** slides up over the dimmed card screen. A page that is shorter than the screen shows whole, a longer one opens at
+the full height; either way it opens in one go, and scrolling leaves it where it is. It closes by a pull on its head, a press beside it, Escape or the back button, one page at a time. On a computer it is as wide as the card, and what is
 chosen stands left, what belongs to it right; a gold line between them points at the picked deck and ends alike above and below it. Its top edge wears the deck's colour with the crown's dip in the middle.
 Light surfaces lie on the dark; where a part begins the gold dips to a point at its heading.
 

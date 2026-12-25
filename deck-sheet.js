@@ -195,8 +195,7 @@ function keepPlace(change) {
   deckPage.row = !onDesk() && (had || !!pageEl().querySelector('.dk.own'));
   if (was) passOver(was, pageEl().querySelector('.drow.stays'));
   if (onDesk() || before || !deckPage.row) return;
-  sheet.shifted = KEEP_ROW * sheet.s;
-  scroll.scrollTop += sheet.shifted;
+  scroll.scrollTop += KEEP_ROW * sheet.s;
 }
 // While the list is scrolled, another row takes the place under the title: the one that was there fades out before it comes.
 function passOver(was, now) {
@@ -221,7 +220,6 @@ PAGES.deck = {
     row.style.setProperty('--holds', at > gone ? 'none' : 'auto');   // until it rests, a press beside it is for the row above
   },
   rests: REST_BAND,
-  oneHeight: true,   // on a phone it opens as high as it goes: a list this long is always scrolled, and would lift the sheet a second time
   closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
   acts: {
     pick: d => {

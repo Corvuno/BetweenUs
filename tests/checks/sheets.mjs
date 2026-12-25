@@ -163,7 +163,6 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await open(page, 'deck');
     const seen = await page.locator(`${page$} .scroll`).evaluate(async list => {
       const page = /** @type {HTMLElement} */ (list.closest('.page')), at = [];
-      raiseSheet();
       for (let y = 0; y <= list.scrollHeight - list.clientHeight + 4; y += 4) {
         list.scrollTop = y;
         await new Promise(requestAnimationFrame);
@@ -179,7 +178,7 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
   check('The Deck on a phone: the gold edges ride on their card and rest at the head and the foot; the row with the picked deck stays', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
     await open(page, 'deck');
     for (const id of ['open', 'family_p']) {
-      await page.evaluate(id => pickDeck(id), id); await page.evaluate(() => { refreshSheet(); raiseSheet(); }); await wait(page);
+      await page.evaluate(id => pickDeck(id), id); await page.evaluate(() => { refreshSheet(); }); await wait(page);
       const at = await page.locator(`${page$} .scroll`).evaluate(async list => {
         const page = /** @type {HTMLElement} */ (list.closest('.page')), top = part => page.querySelector(part).getBoundingClientRect().top, seen = [];
         for (let y = 0; y <= list.scrollHeight - list.clientHeight; y += 15) {
@@ -197,11 +196,27 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     }
   });
 
-  check('The Deck on a phone: it opens at one height, and scrolling leaves it there', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {
-    await open(page, 'deck');
-    const top = () => page.evaluate(() => $('sheet').getBoundingClientRect().top), before = await top();
-    await page.locator(`${page$} .scroll`).evaluate(list => { list.scrollTop = 200; }); await wait(page);
-    assert(before === await top(), `from ${before} to ${await top()}`);
+  check('every sheet on a phone opens at one height, and scrolling leaves it there', { viewport: { width: 393, height: 640 }, hasTouch: true, isMobile: true }, async page => {
+    await page.evaluate(() => {
+      state.sessionLog = ALL_CARDS.slice(0, 40).map(entryOf); state.favourites = [...state.sessionLog];
+      for (let i = 0; i < 14; i++) { storeCurrentSession(`Game ${i}`); state.activeSessionId = null; }
+    });
+    let scrolled = 0;
+    for (const name of ['deck', 'menu', 'played', 'saved', 'favourites', 'ways']) {
+      const [top, after, room] = await page.evaluate(async name => {
+        const there = () => $('sheet').getBoundingClientRect().top, wait = () => new Promise(done => setTimeout(done, 400));
+        openSheet(name); await wait();
+        const list = document.querySelector('#sheet .page:not(.leaving) .scroll'), top = there(), room = list ? list.scrollHeight - list.clientHeight : 0;
+        if (list) list.scrollTop = 200;
+        await wait();
+        const after = there();
+        closeSheet(); await wait();
+        return [top, after, room];
+      }, name);
+      assert(top === after, `${name}: from ${top} to ${after}`);
+      scrolled += Number(room > 100);
+    }
+    assert(scrolled >= 5, `only ${scrolled} of them had more to show`);
   });
 
   check('The Deck on a phone: the deck becomes Custom under the title and nothing in the list moves', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {

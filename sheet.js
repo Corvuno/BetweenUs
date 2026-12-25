@@ -10,9 +10,8 @@
 
 /** @type {Record<string, any>} */
 const PAGES = {};
-const sheet = { open: false, name: '', form: 'phone', s: 1, W: 390, tall: 0, low: 0, raised: false, shifted: 0, aside: false, margin: 27.75, opener: null };
-// shifted: how far a page has scrolled its own list to keep things in place, which raises nothing
-const PHONE = { W: 390, margin: 27.75, top: 20, low: 70 };     // top: what stays above a raised sheet; low: how much lower it opens
+const sheet = { open: false, name: '', form: 'phone', s: 1, W: 390, tall: 0, aside: false, margin: 27.75, opener: null };
+const PHONE = { W: 390, margin: 27.75, top: 20 };     // top: what stays above a sheet at its full height
 const DESK_FROM = { width: 700, height: 500 };
 
 const sheetOpen = () => sheet.open;
@@ -160,10 +159,10 @@ function measureSheet() {
     let s = t * 15.5 / 13;
     const wide = Math.max(w, Math.min(base * s, W - 60));
     s = Math.min(s, wide / base, Math.max(1.25, (H - top) / page.desk.height));
-    Object.assign(sheet, { s, W: wide / s, tall: (H - top) / s, low: 0, margin: wide > w ? 20 : Math.max(20, Math.min(20.25 * k / s, 44)) });
+    Object.assign(sheet, { s, W: wide / s, tall: (H - top) / s, margin: wide > w ? 20 : Math.max(20, Math.min(20.25 * k / s, 44)) });
   } else {
     const s = shape === 'wide' ? Math.min(W / PHONE.W, Math.max(1, H / 750)) : Math.min(W / PHONE.W, Math.max(k, 1.15));
-    Object.assign(sheet, { s, W: PHONE.W, tall: (H - safe.top) / s - PHONE.top, low: page.oneHeight ? 0 : PHONE.low, margin: PHONE.margin });
+    Object.assign(sheet, { s, W: PHONE.W, tall: (H - safe.top) / s - PHONE.top, margin: PHONE.margin });
   }
   document.documentElement.style.fontSize = px(100 * sheet.s);
   el.classList.toggle('desk', onDesk());
@@ -172,8 +171,8 @@ function measureSheet() {
   el.style.setProperty('--m', rem(sheet.margin));
   page.measured?.();
 }
-// How much of the sheet stands in view: all of a page that fits; a longer one up to the height it opens at, or
-// raised. `tuck` keeps what stands at the foot of a lowered sheet in view.
+// How far the sheet stands down: a page that is shorter than the screen shows whole, a longer one at the full height, and
+// scrolling leaves it there.
 let sheetDown = 0;
 // a fold that is on its way counts as it will be, so the sheet goes up or down along with it
 const foldsToGo = el => [...el.querySelectorAll('.fold')].reduce((sum, f) => sum + (f.classList.contains('up') ? f.firstElementChild.scrollHeight : 0) - f.offsetHeight, 0);
@@ -182,12 +181,7 @@ const underParts = list => { const { marginTop, marginBottom } = getComputedStyl
 const naturalHeight = el => [...el.children].filter(e => e.dataset.own === undefined)
   .reduce((sum, e) => sum + (e.matches('.scroll') ? [...e.children].reduce((a, c) => a + c.offsetHeight, underParts(e)) : e.offsetHeight), foldsToGo(el)) / sheet.s;
 function settleSheet() {
-  const natural = naturalHeight(pageEl()), fits = natural <= sheet.tall;
-  const upTo = sheet.tall - (sheet.raised ? 0 : sheet.low);
-  let seen = fits ? natural : upTo;
-  if (onDesk() && sheetPage().desk.fills) seen = sheet.tall;
-  sheetDown = sheet.tall - seen;
-  $('sheet').style.setProperty('--tuck', rem(fits ? 0 : sheetDown));
+  sheetDown = onDesk() && sheetPage().desk.fills ? 0 : Math.max(0, sheet.tall - naturalHeight(pageEl()));
   $('sheet').style.transform = `translateY(${rem(sheet.open || reducedMotion.matches ? sheetDown : sheet.tall + 40)})`;
 }
 function placePage() {
@@ -211,7 +205,6 @@ function still(change) {
   requestAnimationFrame(() => $('sheet').classList.remove('still'));
 }
 
-/* Scrolling a phone's sheet raises it to its full height. */
 function onSheetScroll() {
   const el = pageEl(), scroll = el?.querySelector('.scroll');
   if (!scroll) return;
@@ -219,7 +212,6 @@ function onSheetScroll() {
   if (!onDesk()) shadeEdges(el, scroll, gone, left);
   el.classList.toggle('more', left > 3);
   el.classList.toggle('gone-by', gone > 2);
-  if (!onDesk() && !sheet.raised && scroll.scrollTop - sheet.shifted > 6) raiseSheet();
 }
 const EDGE_ROOM = 2;   // in units: what the head and the foot leave free for the edge that rests on them
 /* The light on a card's edge runs into the head or the foot along with the card (styles.css), step for step with the finger. */
@@ -254,11 +246,6 @@ function shadeEdges(el, scroll, gone, left) {
     part?.style.setProperty('--shadow', String(clamp((-units - (edge === 'head' ? SWEEP[1] : 0)) / SHADOW, 0, 1)));   // never on the card itself, nor on its point
   });
 }
-function raiseSheet() {
-  sheet.raised = true;
-  settleSheet();
-  onSheetScroll();
-}
 
 // ── Open, turn, close ──
 const SHEET_AWAY_MS = 240;
@@ -267,7 +254,7 @@ function openSheet(name) {
   if (sheet.open) return;
   clearTimeout(awayTimer);
   hideNote();
-  Object.assign(sheet, { name, raised: false, shifted: 0, opener: document.activeElement });
+  Object.assign(sheet, { name, opener: document.activeElement });
   $('sheetPages').replaceChildren();
   sheetPage().opened?.();
   measureSheet();
@@ -300,7 +287,7 @@ function closeSheet() {
 function turnTo(name, focus = '') {
   const old = pageEl(), from = sheet.name;
   sheetPage().closed?.();
-  Object.assign(sheet, { name, raised: false, shifted: 0 });
+  Object.assign(sheet, { name });
   old.classList.add('leaving');
   old.inert = true;
   setTimeout(() => old.remove(), 120);
@@ -353,8 +340,8 @@ const listGrows = new ResizeObserver(() => {
   onSheetScroll();
 });
 
-// ── Dragging ── the head follows the finger: down closes, up raises a sheet that has more to show.
-const PULL = { close: 90, raise: 24, flick: .55 };
+// ── Dragging ── the head follows the finger down, and far enough closes the sheet.
+const PULL = { close: 90, least: 24, flick: .55 };
 /** @type {{ y: number, t: number, id: number, by: number } | null} */
 let pull = null;
 $('sheet').addEventListener('pointerdown', e => {
@@ -365,7 +352,7 @@ $('sheet').addEventListener('pointerdown', e => {
 $('sheet').addEventListener('pointermove', e => {
   if (!pull || e.pointerId !== pull.id) return;
   const by = e.clientY - pull.y;
-  pull.by = Math.max(by, sheetDown ? -sheetDown * sheet.s : 0);   // up only as far as there is more to show
+  pull.by = Math.max(by, 0);
   $('sheet').classList.add('dragged');
   $('sheet').style.transform = `translateY(calc(${rem(sheetDown)} + ${px(pull.by)}))`;
 });
@@ -374,8 +361,7 @@ const endPull = e => {
   const { by, t } = pull, speed = by / Math.max(1, performance.now() - t);
   pull = null;
   $('sheet').classList.remove('dragged');
-  if (by > PULL.close * sheet.s || (speed > PULL.flick && by > PULL.raise)) { closeSheet(); return; }
-  if (by < -PULL.raise) sheet.raised = true;
+  if (by > PULL.close * sheet.s || (speed > PULL.flick && by > PULL.least)) { closeSheet(); return; }
   settleSheet();
 };
 $('sheet').addEventListener('pointerup', endPull);
