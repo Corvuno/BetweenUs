@@ -192,6 +192,14 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(r.groups === 0 && r.half > 0, JSON.stringify(r));
   });
 
+  check('a touch never gets the colour a phone lays over it, on the card, in Spotlight or in a sheet', {}, async page => {
+    await next(page); await settle(page);
+    const coloured = () => page.evaluate(() => [...document.body.querySelectorAll('*')].filter(el => getComputedStyle(el).webkitTapHighlightColor !== 'rgba(0, 0, 0, 0)').map(el => el.id || el.tagName).slice(0, 5));
+    assert(!(await coloured()).length, `the card screen: ${await coloured()}`);
+    await page.evaluate(() => openSheet('deck')); await settle(page);
+    assert(!(await coloured()).length, `The Deck: ${await coloured()}`);
+  });
+
   check('the star, Three and Twist on the card do their own thing and never draw', {}, async page => {
     await next(page); await settle(page);
     await page.locator('#faces [data-act="star"]').click();
