@@ -66,6 +66,14 @@ The card text itself lives only in `questions.js` — that is the single source 
 - **Unwind** — "Which building or square near you do you go out of your way to walk past?" (written for Culture 5; a good Unwind card; benched, audit round 1 (#184))
 - **Work** — "The dream about work that keeps coming back..." (alternative for Work 2; benched, audit round 1 (#184))
 - **Roots** — "The fight your parents never finished, and the part of it you're still carrying..." (alternative for Roots 5; benched, audit round 1 (#184))
+- **Body** — "The first sign of getting older you spotted on yourself, and what you did about it..." (alternative for Body 2; benched, outside card review (#184))
+- **Family** — "A family gathering you'd pay to skip, and the one you'd never miss..." (alternative for Family 3; benched, outside card review (#184))
+- **Past** — "The first place you lived on your own, and who you were in it..." (alternative for Past 1; benched, outside card review (#184))
+- **Shadow** — "The credit you took that wasn't yours..." (alternative for Shadow 7; benched, outside card review (#184))
+- **Attract** — "What catches your eye first in a person, before you've decided anything?" (alternative for Attract 10; benched, outside card review (#184))
+- **Life** — "Unlock your phone: how many unread messages, and who has waited longest?" (alternative for Life 1; benched, outside card review (#184); close to retired question 35)
+- **Home** — "What does your home sound like at night, and which sound would you miss?" (alternative for Home 8; benched, outside card review (#184))
+- **Friendship** — "Which two friends of yours should never be seated next to each other?" (alternative for Friendship 5; benched, outside card review (#184))
 
 ## WRITER BRIEFS — what each category is about
 
@@ -768,6 +776,129 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 # Change log
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
+
+## Patch v7.51 — the outside card review, first picks (#184)
+
+An outside review found doubles and cards far from their category's depth. The user's picks from its alternatives; Wish 8, Romance 1 and Unwind 1 wait for their own picks.
+
+- **Body 2, question 523** (replacement)
+  - Old: "When were you running on empty, and still didn't stop?"
+  - New: "What gives you away when you're nervous, however calm you try to look?"
+  - Why: Doubled Body 11 (the signal you ignored); from the outside card review.
+- **Carnal 2, question 524** (replacement)
+  - Old: "Take us through the best sex you've ever had — what made it that good?"
+  - New: "The night you knew you'd got good at this, and what told you..."
+  - Why: Doubled Carnal 6 (the moment that replays); from the outside card review.
+- **Us: Love 3, question 525** (replacement)
+  - Old: "What are we both avoiding right now?"
+  - New: "The hardest stretch we got through, and what you saw in me then..."
+  - Why: Doubled Us: Love 10 (the fight we should have); from the outside card review.
+- **Roots 2, question 526** (replacement)
+  - Old: "The role you were given among the kids you grew up with, and whether you ever got out of it..."
+  - New: "What can people still hear in you of where you come from?"
+  - Why: One of three Roots cards about the part you had to play as a child; from the outside card review.
+- **Roots 8, question 236** (rewording)
+  - Old: "At home, to be safe, you had to be..."
+  - New: "At home, to keep the peace, you had to be..."
+  - Why: One of three Roots cards about the part you had to play as a child; same frame, about keeping the peace.
+- **Family 3, question 527** (replacement)
+  - Old: "What surprised you most the first time you spent real time with someone else's family?"
+  - New: "In every family someone does the looking after. Who is it in yours?"
+  - Why: Doubled Roots 11 (seeing your family from outside); from the outside card review.
+- **Past 1, question 528** (replacement)
+  - Old: "What's the decision you almost didn't make that changed everything?"
+  - New: "What chapter of your life are you in right now, and what would you call it?"
+  - Why: One of three Past cards about the same turning point; from the outside card review. If it doesn't work, the fallback is a card about the chapter you just closed.
+- **Mind 2, question 529** (replacement)
+  - Old: "You give something up, stick to it for weeks, then binge on it. Tell about your cycle."
+  - New: "The thing you keep swearing off and keep going back to..."
+  - Why: Doubled Shadow 7 (the thing you can't quit); from the outside card review.
+- **Shadow 7, question 530** (replacement)
+  - Old: "Which vice has survived every attempt to quit it?"
+  - New: "The last time asking straight did not work, how did you get your way?"
+  - Why: Three steps lighter than Shadow and a double of Mind 2. The user's own wording of an outside alternative.
+- **Deep 4, question 531** (replacement)
+  - Old: "Name the person who changed your life just by believing in you."
+  - New: "Whose approval did you stop needing, and when did you notice?"
+  - Why: Three steps lighter than Deep and close to Past 6; from the outside card review.
+- **Shadow 10, question 532** (replacement)
+  - Old: "When did you last choose comfort over integrity?"
+  - New: "Your most-used excuse, and the truth it stands in for..."
+  - Why: Doubled Values 7 (the time you kept quiet); from the outside card review.
+- **Unwind 8, question 533** (replacement)
+  - Old: "The most unexpected beauty a trip ever handed you..."
+  - New: "Which yearly event do you plan the rest of your calendar around?"
+  - Why: One of two Unwind cards about what a trip gave you; from the outside card review.
+- **Us: Colleagues 11, question 534** (replacement)
+  - Old: "What do we still have to figure out about working together?"
+  - New: "Guess what I'm like on a Saturday morning, then let me correct you."
+  - Why: Doubled Us: Colleagues 8 (what we don't talk about); from the outside card review.
+- **Us: Colleagues 10, question 535** (replacement)
+  - Old: "Tell about the time we were a great team."
+  - New: "What would you never hand over to me, and what would you hand over without checking?"
+  - Why: Doubled Us: Colleagues 1 (the day we'll never forget); the alternative written for Us: Colleagues 11.
+- **Attempts 6, question 536** (replacement)
+  - Old: "What worked out when everyone, you included, expected it to fail?"
+  - New: "The dare or bet you went through with, and what it cost you..."
+  - Why: Doubled Attempts 9 (proving the doubters wrong); from the outside card review.
+- **Life 5, question 537** (replacement)
+  - Old: "What takes up far more of your life than anyone would guess?"
+  - New: "The person next door, and what you know about each other..."
+  - Why: Doubled Life 1 (what people don't know about your life); Life 1 kept, an alternative written for it used here.
+- **Home 7, question 538** (replacement)
+  - Old: "Where is the best light in your home, and when does it fall there?"
+  - New: "Why this town, of all places, and what would make you leave it?"
+  - Why: One of three Home cards about a spot in the house; Home 4 and Home 8 kept, an alternative written for Home 8 used here.
+- **Roots 10, question 539** (replacement)
+  - Old: "What from your childhood can't you throw away, and why not?"
+  - New: "Where did you go as a child when you wanted to be alone?"
+  - Why: Doubled Home 3 (the thing you've kept all your life); from the outside card review.
+- **Raw 6, question 540** (replacement)
+  - Old: "What are you performing right now — and for whom?"
+  - New: "This week, more than anything, you're hoping..."
+  - Why: Doubled Raw 12 (what you're hiding from this table); from the outside card review.
+- **Grief 6, question 541** (replacement)
+  - Old: "Tell about something a loss finally pushed you to do."
+  - New: "The first time you helped someone else through a loss, and what you got wrong..."
+  - Why: Doubled Grief 12 (who you had to become); from the outside card review.
+- **Bare 3, question 542** (replacement)
+  - Old: "Tell about a time in bed when you just couldn't, and how the other person took it."
+  - New: "Your longest dry spell: how long, and how did it end?"
+  - Why: One of two Bare cards about sex going wrong; from the outside card review.
+- **Bare 7, question 379** (rewording)
+  - Old: "Tell about the moment sex went most embarrassingly wrong."
+  - New: "The moment sex went most embarrassingly wrong..."
+  - Why: "Tell about" taken out; same card.
+- **Carnal 12, question 543** (replacement)
+  - Old: "Tell about the first time with someone new after a long relationship."
+  - New: "When did you first feel properly desired, and what did it change?"
+  - Why: Doubled Flesh 12 (the first time with someone); from the outside card review.
+- **Friendship 9, question 544** (replacement)
+  - Old: "How did the friends you see together end up as a group?"
+  - New: "Who does the arranging in your friendships, and what happens when they stop?"
+  - Why: Doubled Friendship 6 (how did it start); from the outside card review.
+- **Between Us 7, question 545** (replacement)
+  - Old: "Quote something I once said that stuck with you."
+  - New: "What would you come to me for advice on, and what never?"
+  - Why: Doubled Between Us 5 (what stayed with me); from the outside card review.
+- **Between Us 8, question 546** (replacement)
+  - Old: "Which of my habits have you quietly adapted to?"
+  - New: "A day out you'd plan for the two of us, and what you'd want me to notice..."
+  - Why: Doubled Between Us 9 (the habit and the warning); from the outside card review.
+- **Mind 8, question 547** (replacement)
+  - Old: "What useless thing do you remember perfectly?"
+  - New: "What do you notice in a room that nobody else seems to?"
+  - Why: Doubled Warm 5 (the odd things you know); from the outside card review.
+- **Life 10, question 548** (replacement)
+  - Old: "What's the strangest thing you've seen on public transport — or from behind the wheel?"
+  - New: "Who cuts your hair, and how much do they know about your life?"
+  - Why: Too many "What" starts in Life; from the outside card review.
+- **World 9, question 549** (replacement)
+  - Old: "Who's the richest person you've ever actually met — and what surprised you?"
+  - New: "Which system have you learned to play to your advantage, and what's the trick?"
+  - Why: Too many question-word starts in World; from the outside card review.
+- Bench: eight added (Body, Family, Past, Shadow, Attract, Life, Home, Friendship).
+
 
 ## Patch v7.50 — Roots 2 (#184)
 

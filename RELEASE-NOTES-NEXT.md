@@ -22,4 +22,5 @@ Rules:
 - In The Deck you now see chapters go in and out, as each line runs to its new place. On a phone the deck you picked stays in view while you scroll.
 - Whatever you press now lights up at once, and Ways to play is on the opening screen.
 - Your screen now stays on while a card is on the table.
+- 29 cards changed: 27 new questions and 2 reworded, most replacing a card that asked the same thing as another.
 - Smaller fixes throughout.
