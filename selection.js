@@ -33,14 +33,13 @@ const deckSubtitle = () => PRESETS[state.activePreset]?.subtitle ?? CUSTOM_SUBTI
 
 // Everything and Balanced promise a set of categories, so an edit makes them Custom, and undoing the edits
 // brings the name back. A deck for a kind of company keeps its name whatever is added or left out: Friends
-// without Attract is still for friends. After Dark categories don't count, except the ones a preset lists in
-// `customisedBy`: opening After Dark is a safety switch, not a customisation.
+// without Attract is still for friends. After Dark never counts as an edit: it is a safety switch, not a
+// customisation.
 const EXACT_PRESETS = ['open', 'balanced'];
 function syncActivePreset() {
   if (!EXACT_PRESETS.includes(_lastPreset)) { state.activePreset = isFixedSet() ? state.activePreset : _lastPreset; return; }
-  const preset = PRESETS[_lastPreset];
-  const counts = l => !SAFE_BLOCKED_LEVELS.includes(l) || !!preset.customisedBy?.includes(l);
-  const set = [...presetSelection(preset)].filter(counts), current = [...state.activeToggles].filter(counts);
+  const counts = l => !SAFE_BLOCKED_LEVELS.includes(l);
+  const set = [...presetSelection(PRESETS[_lastPreset])].filter(counts), current = [...state.activeToggles].filter(counts);
   state.activePreset = set.length === current.length && set.every(l => state.activeToggles.has(l)) ? _lastPreset : '';
 }
 

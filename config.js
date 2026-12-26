@@ -96,16 +96,12 @@ const MASTER_SAFE       = window.MASTER_SAFE;
 const SPICE_MODE        = window.SPICE_MODE || false;
 
 
-// After Dark is switched on as a safety gate, not to customise a deck, so
-// adding or removing an After Dark category keeps the preset. `customisedBy`
-// lists the After Dark categories that still make a preset Custom.
 // `name` and `color` are the deck's own, wherever it is named; `lean` is where picking it sets About.
 const PRESETS = {
   open: {
     name: "Everything", color: "#6f8fd8", lean: 0,
     on:        ["warm","quick","connect","deep","self","culture","life","values","wish","attempts","home","roots","past","unwind","body","mind","spirit","friends","date","attract","world","work","raw","grief","family","us","usfriend","uslove","uscolleague","usintimate","shadow","bare"],
     available: ["colbert","aron","magic","flesh","carnal","kinks","backup"],
-    customisedBy: ["usintimate"],
     subtitle:  "Everything on the table"
   },
   // The public build's actual opening selection — Beneath the Surface +
@@ -122,7 +118,6 @@ const PRESETS = {
     // a chapter with only some of its categories on shows "part" on load, so
     // a first click would complete it instead of clearing it.
     available: ["uscolleague","warm","quick","roots","deep","raw","shadow","grief","usintimate","flesh","carnal","bare","kinks","colbert","aron","magic","backup"],
-    customisedBy: ["usintimate"],
     subtitle:  "Just enough edge."
   },
   // Every preset below is banded: "on" respects the depth ceiling the

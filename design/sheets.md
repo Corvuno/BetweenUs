@@ -17,7 +17,8 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
   offers there, so a chapter with everything on reads as full. The line under it shows the same, and moves there (`design/motion.md`). Chapters the picked deck doesn't have fold away.
 - The star beside After Dark is a switch of its own: hollow is off, filled is on. On, about one card in three comes from After Dark once
   that chapter is in. It can be set before the chapter is, and is kept with the game.
-- Everything and Balanced become Custom when edited; the other decks keep their name.
+- Everything and Balanced become Custom when edited; the other decks keep their name. After Dark, whole or one category of it, is no
+  edit: it is a safety switch, so Everything and Balanced keep their name with it in or out.
 - What plays outside the ten (Custom, a fixed set) gets a row of its own, only while it plays. On a phone the list moves with it, so
   nothing under the finger shifts.
 - A fixed set rests the settings: they stay in their place, dimmed and out of reach. Cards is the length of an arc, 5 to 30 in steps of five, and reads on from Shuffle's line; with Random it

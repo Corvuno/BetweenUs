@@ -51,6 +51,30 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => document.activeElement?.id) === 'btnMenu', 'focus did not return');
   });
 
+  for (const [name, size] of [['a phone', PHONE], ['a computer', COMPUTER]]) {
+    check(`After Dark in or out keeps Everything and Balanced by name, also after reopening: ${name}`, size, async page => {
+      await draw(page, 1);
+      const shown = () => page.evaluate(() => `${document.getElementById('deckName').textContent}, ${SAFE_BLOCKED_LEVELS.filter(l => state.activeToggles.has(l)).length} dark`);
+      const is = async (want, when) => { const now = await shown(); assert(now === want, `${when}: ${now}, not ${want}`); };
+      const dark = '[data-do="chapter"][data-id="afterdark"]', surface = '[data-do="chapter"][data-id="surface"]';
+      for (const [id, deck] of [['open', 'Everything'], ['balanced', 'Balanced']]) {
+        await open(page, 'deck');
+        await act(page, `[data-do="pick"][data-id="${id}"]`);
+        await act(page, dark); await is(`${deck}, 5 dark`, 'After Dark in');
+        assert(await page.locator(`${page$} [data-id="${id}"][aria-pressed="true"]`).count() === 1, `${deck} is not the picked deck`);
+        await act(page, surface); await is('Custom, 5 dark', 'another chapter out');
+        await act(page, dark); await is('Custom, 0 dark', 'After Dark out of a Custom deck');
+        await act(page, dark); await act(page, surface); await is(`${deck}, 5 dark`, 'the other chapter back');
+        await act(page, dark); await is(`${deck}, 0 dark`, 'After Dark out');
+        await act(page, dark); await act(page, '[data-do="select"]'); await wait(page);
+        await draw(page, 1); await page.reopen(); await is(`${deck}, 5 dark`, 'the app opened again');
+        await page.evaluate(() => { storeCurrentSession(); setActiveSessionId(''); pickDeck('friends'); openStoredSession(getStoredSessions().at(-1).id); });
+        await is(`${deck}, 5 dark`, 'a saved game opened');
+        await open(page, 'deck'); await act(page, dark); await act(page, '[data-do="select"]'); await wait(page);
+      }
+    });
+  }
+
   check('The Deck: a deck, a chapter, a category, None and All work at once and leave the card on the table', {}, async page => {
     await draw(page, 2); const card = await page.evaluate(() => shownCard().id);
     await open(page, 'deck');
