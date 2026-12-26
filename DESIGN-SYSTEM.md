@@ -83,6 +83,7 @@ text keeps its size. `typo()` sets the quotes and keeps the last two words of a 
 - What is pressed goes light at the touch and fades back in .24s, so the light is still there when the finger lifts. Its own letters or
   sign do it: gold goes to `--pressed`, a question from cream to gold, a coloured name brightens in its colour. Nothing moves and nothing
   stays lit. `press.js` marks it with `.down`, because a browser holds its own `:active` back until the finger lifts.
+  The colour a phone's browser lays over what is touched is off for the whole page (`html` in `styles.css`).
 - Under the mouse the whole of a pressable thing takes the full light, never only its arrow. It is lit already then, so a press with the
   mouse takes the light down (`--deep`) instead, and it comes back as the button is let go. The diamond and the lines that say what is
   picked stay out of both. Where the lights are down on the last card of an arc, the row under the mouse comes up once
