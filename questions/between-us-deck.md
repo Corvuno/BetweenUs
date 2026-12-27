@@ -778,6 +778,39 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
 
+## Patch v7.53 — the outside card review, third picks (#184)
+
+Romance 9 and Bare 3 kept as they are.
+
+- **Attract 7, question 554** (replacement)
+  - Old: "Who's occupying your daydreams — and has anyone inconvenient ever taken that spot?"
+  - New: "Who did you have a hopeless crush on, and how long did you keep it up?"
+  - Why: Asked two things, and naming who you think about now is risky at a table; from the outside card review.
+- **Raw 9, question 555** (replacement)
+  - Old: "What did you get away with this week?"
+  - New: "What do you want right now that you'd be embarrassed to ask for?"
+  - Why: Three steps lighter than Raw; from the outside card review.
+- **Connect 4, question 556** (replacement)
+  - Old: "Do you wait to make the first move, even when you're the one missing them?"
+  - New: "The way you get out of a conversation you've had enough of..."
+  - Why: Yes-or-no, read as romance, and close to the new Friendship 9; from the outside card review.
+- **Us: Friends 12, question 557** (replacement)
+  - Old: "Who would you introduce me to — and why?"
+  - New: "To a stranger who's about to meet me, you'd describe me as..."
+  - Why: Two steps lighter than Us: Friends and about a third person; from the outside card review.
+- **Attract 2, question 194** (rewording)
+  - Old: "Tell about a moment of chemistry with a stranger that went absolutely nowhere."
+  - New: "A moment of chemistry with a stranger that went absolutely nowhere..."
+  - Why: "Tell about" taken out; same card.
+- **Attract 3, question 195** (rewording)
+  - Old: "Tell about turning someone down — and admit whether you liked being asked."
+  - New: "The time you turned someone down, and whether you liked being asked..."
+  - Why: Two orders taken out; same card.
+- **Attract 9, question 558** (replacement)
+  - Old: "Tell about a voice that made you lose track of what was actually being said."
+  - New: "Which accent or way of talking are you helpless against?"
+  - Why: A twin of Attract 5 (the look that stopped you); from the outside card review.
+
 ## Patch v7.52 — the outside card review, second picks (#184)
 
 Raw 6 and Roots 2 back to their category's depth; Wish 8, Past 1 and Unwind 1 picked.
