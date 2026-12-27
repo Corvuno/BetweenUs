@@ -154,7 +154,7 @@ const NEWDECK_CARDS = [
   { id: 109, level: "connect", question: "What's the smallest thing you've done for someone that they still bring up years later?" },
   { id: 110, level: "connect", question: "When did a talk with someone you'd just met go far deeper than either of you planned?" },
   { id: 111, level: "connect", question: "Who taught you the most about how to be close to someone?" },
-  { id: 112, level: "connect", question: "Do you wait to make the first move, even when you're the one missing them?" },
+  { id: 556, level: "connect", question: "The way you get out of a conversation you've had enough of..." },
   { id: 113, level: "connect", question: "Who do you let interrupt you without ever getting annoyed?" },
   { id: 114, level: "connect", question: "What do you say easily in a message or a phone call that you'd never get out face to face?" },
   { id: 115, level: "connect", question: "Too much or too little: what do people say about how you talk, and are they right?" },
@@ -264,14 +264,14 @@ const NEWDECK_CARDS = [
 
   // ─── ATTRACT ───
   { id: 193, level: "attract", question: "What finally made the penny drop that someone was flirting with you?" },
-  { id: 194, level: "attract", question: "Tell about a moment of chemistry with a stranger that went absolutely nowhere." },
-  { id: 195, level: "attract", question: "Tell about turning someone down — and admit whether you liked being asked." },
+  { id: 194, level: "attract", question: "A moment of chemistry with a stranger that went absolutely nowhere..." },
+  { id: 195, level: "attract", question: "The time you turned someone down, and whether you liked being asked..." },
   { id: 196, level: "attract", question: "Looks aside, what kind of person do you fall for — and does that match who you pick?" },
   { id: 197, level: "attract", question: "Whose look stopped you mid-sentence — and what was it about them in that moment?" },
   { id: 198, level: "attract", question: "Which outfit on someone else never fails on you?" },
-  { id: 199, level: "attract", question: "Who's occupying your daydreams — and has anyone inconvenient ever taken that spot?" },
+  { id: 554, level: "attract", question: "Who did you have a hopeless crush on, and how long did you keep it up?" },
   { id: 200, level: "attract", question: "Who is your celebrity crush — and does that line up with your actual type?" },
-  { id: 201, level: "attract", question: "Tell about a voice that made you lose track of what was actually being said." },
+  { id: 558, level: "attract", question: "Which accent or way of talking are you helpless against?" },
   { id: 202, level: "attract", question: "Are you a different person when you're attracted to someone — and who shows up?" },
   { id: 203, level: "attract", question: "Guess what the person across from you finds attractive about you — then ask if you're right." },
   { id: 204, level: "attract", question: "Have you ever talked yourself into being attracted to someone — and how did that go?" },
@@ -383,7 +383,7 @@ const NEWDECK_CARDS = [
   { id: 550, level: "raw", question: "What are you ashamed of from this past month?" },
   { id: 295, level: "raw", question: "Say what you're most afraid is true about your life right now." },
   { id: 296, level: "raw", question: "What's the pettiest thing you've felt this evening?" },
-  { id: 297, level: "raw", question: "What did you get away with this week?" },
+  { id: 555, level: "raw", question: "What do you want right now that you'd be embarrassed to ask for?" },
   { id: 298, level: "raw", question: "Who have you been unfair to lately?" },
   { id: 299, level: "raw", question: "What are you afraid this game will ask you?" },
   { id: 300, level: "raw", question: "What are you hoping nobody here notices about you tonight?" },
@@ -414,7 +414,7 @@ const NEWDECK_CARDS = [
   { id: 321, level: "usfriend", question: "When were you proudest of me?" },
   { id: 322, level: "usfriend", question: "What's our running joke, and where did it start?" },
   { id: 323, level: "usfriend", question: "What's something about our friendship that's shifted — and have we talked about it?" },
-  { id: 324, level: "usfriend", question: "Who would you introduce me to — and why?" },
+  { id: 557, level: "usfriend", question: "To a stranger who's about to meet me, you'd describe me as..." },
 
   // ─── US: LOVE ───
   { id: 325, level: "uslove", question: "Name the thing I give you that you'd miss most." },
@@ -637,6 +637,11 @@ const RETIRED_CARDS = [
   { id: 526, level: "roots", question: "What can people still hear in you of where you come from?" },
   { id: 528, level: "past", question: "What chapter of your life are you in right now, and what would you call it?" },
   { id: 495, level: "unwind", question: "The holiday that went wrong and became the one you still talk about..." },
+  { id: 199, level: "attract", question: "Who's occupying your daydreams — and has anyone inconvenient ever taken that spot?" },
+  { id: 297, level: "raw", question: "What did you get away with this week?" },
+  { id: 112, level: "connect", question: "Do you wait to make the first move, even when you're the one missing them?" },
+  { id: 324, level: "usfriend", question: "Who would you introduce me to — and why?" },
+  { id: 201, level: "attract", question: "Tell about a voice that made you lose track of what was actually being said." },
 ];
 
 const ALL_CARDS = NEWDECK_CARDS.concat(COLBERT_CARDS, ARON_CARDS, MAGIC_CARDS);
