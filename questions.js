@@ -95,7 +95,7 @@ const NEWDECK_CARDS = [
   { id: 60, level: "work", question: "What do colleagues learn about you in the first week — and what only after a year?" },
 
   // ─── UNWIND ───
-  { id: 495, level: "unwind", question: "The holiday that went wrong and became the one you still talk about..." },
+  { id: 553, level: "unwind", question: "The last time you played like a child, and who started it..." },
   { id: 62, level: "unwind", question: "What's something you do now for fun that would've bored you stiff ten years ago?" },
   { id: 63, level: "unwind", question: "What reliably gets you out of your own head?" },
   { id: 64, level: "unwind", question: "The hour of the week that's entirely yours..." },
@@ -200,7 +200,7 @@ const NEWDECK_CARDS = [
   { id: 502, level: "wish", question: "The deadline you've set yourself, and how close you are to it..." },
   { id: 150, level: "wish", question: "What are you saving up for right now?" },
   { id: 151, level: "wish", question: "If you fast-forwarded five good years, what would you want to see?" },
-  { id: 507, level: "wish", question: "The thing you'd learn if time were no object at all..." },
+  { id: 540, level: "wish", question: "This week, more than anything, you're hoping..." },
   { id: 153, level: "wish", question: "What's a skill or trait you're actively working on right now that nobody's asked you to?" },
   { id: 154, level: "wish", question: "Which person you admire are you secretly trying to become a bit more like?" },
   { id: 155, level: "wish", question: "What do you want that would surprise the people who know you?" },
@@ -305,7 +305,7 @@ const NEWDECK_CARDS = [
   { id: 228, level: "spirit", question: "The closest thing I have to a ritual is..." },
 
   // ─── PAST ───
-  { id: 528, level: "past", question: "What chapter of your life are you in right now, and what would you call it?" },
+  { id: 552, level: "past", question: "The chapter of your life that just ended, and what you'd call it..." },
   { id: 503, level: "past", question: "A risk you took that could have gone either way..." },
   { id: 243, level: "past", question: "Tell about a time you surprised yourself with what you could survive." },
   { id: 244, level: "past", question: "What kept you somewhere long after you knew you should leave?" },
@@ -320,7 +320,7 @@ const NEWDECK_CARDS = [
 
   // ─── ROOTS ───
   { id: 229, level: "roots", question: "The emotional weather in the house you grew up in..." },
-  { id: 526, level: "roots", question: "What can people still hear in you of where you come from?" },
+  { id: 551, level: "roots", question: "What did you learn not to ask for at home, and do you ask for it now?" },
   { id: 231, level: "roots", question: "What did money, or the lack of it, do to the house you grew up in?" },
   { id: 232, level: "roots", question: "The day you finally understood something your parent did..." },
   { id: 508, level: "roots", question: "What was expected of you growing up — and are you still trying to deliver it?" },
@@ -380,7 +380,7 @@ const NEWDECK_CARDS = [
   { id: 291, level: "raw", question: "Who are you jealous of, currently?" },
   { id: 292, level: "raw", question: "What are you angry about that you've been calling something else?" },
   { id: 293, level: "raw", question: "What are you pretending to be fine with?" },
-  { id: 540, level: "raw", question: "This week, more than anything, you're hoping..." },
+  { id: 550, level: "raw", question: "What are you ashamed of from this past month?" },
   { id: 295, level: "raw", question: "Say what you're most afraid is true about your life right now." },
   { id: 296, level: "raw", question: "What's the pettiest thing you've felt this evening?" },
   { id: 297, level: "raw", question: "What did you get away with this week?" },
@@ -633,6 +633,10 @@ const RETIRED_CARDS = [
   { id: 128, level: "mind", question: "What useless thing do you remember perfectly?" },
   { id: 34, level: "life", question: "What's the strangest thing you've seen on public transport — or from behind the wheel?" },
   { id: 93, level: "world", question: "Who's the richest person you've ever actually met — and what surprised you?" },
+  { id: 507, level: "wish", question: "The thing you'd learn if time were no object at all..." },
+  { id: 526, level: "roots", question: "What can people still hear in you of where you come from?" },
+  { id: 528, level: "past", question: "What chapter of your life are you in right now, and what would you call it?" },
+  { id: 495, level: "unwind", question: "The holiday that went wrong and became the one you still talk about..." },
 ];
 
 const ALL_CARDS = NEWDECK_CARDS.concat(COLBERT_CARDS, ARON_CARDS, MAGIC_CARDS);

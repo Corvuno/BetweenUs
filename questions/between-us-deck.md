@@ -74,6 +74,7 @@ The card text itself lives only in `questions.js` — that is the single source 
 - **Life** — "Unlock your phone: how many unread messages, and who has waited longest?" (alternative for Life 1; benched, outside card review (#184); close to retired question 35)
 - **Home** — "What does your home sound like at night, and which sound would you miss?" (alternative for Home 8; benched, outside card review (#184))
 - **Friendship** — "Which two friends of yours should never be seated next to each other?" (alternative for Friendship 5; benched, outside card review (#184))
+- **Past or Warm** — "What can people still hear in you of where you come from?" (was Roots 2, too light for Roots; benched for Past or Warm (#184))
 
 ## WRITER BRIEFS — what each category is about
 
@@ -776,6 +777,32 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 # Change log
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
+
+## Patch v7.52 — the outside card review, second picks (#184)
+
+Raw 6 and Roots 2 back to their category's depth; Wish 8, Past 1 and Unwind 1 picked.
+
+- **Raw 6, question 550** (replacement)
+  - Old: "This week, more than anything, you're hoping..."
+  - New: "What are you ashamed of from this past month?"
+  - Why: About three steps lighter than Raw. The old card moves to Wish 8.
+- **Wish 8, question 540** (moved from Raw 6; question 507 retired)
+  - Old: "The thing you'd learn if time were no object at all..."
+  - New: "This week, more than anything, you're hoping..."
+  - Why: The outside review's alternatives for Wish 8 were too close to existing cards; the hoping card fits Wish better than Raw.
+- **Roots 2, question 551** (replacement)
+  - Old: "What can people still hear in you of where you come from?"
+  - New: "What did you learn not to ask for at home, and do you ask for it now?"
+  - Why: Lighter than Roots at band 6. Old card benched for Past or Warm.
+- **Past 1, question 552** (replacement)
+  - Old: "What chapter of your life are you in right now, and what would you call it?"
+  - New: "The chapter of your life that just ended, and what you'd call it..."
+  - Why: The chapter just closed fits Past better than the one you're in.
+- **Unwind 1, question 553** (replacement)
+  - Old: "The holiday that went wrong and became the one you still talk about..."
+  - New: "The last time you played like a child, and who started it..."
+  - Why: One of the Unwind cards about trips; an alternative written for Unwind 8. Quick 10 now sits close and gets a new card.
+- Bench: one added (Past or Warm).
 
 ## Patch v7.51 — the outside card review, first picks (#184)
 
