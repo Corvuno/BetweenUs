@@ -185,10 +185,12 @@ const threeMark = () => (isFixedSet() ? '' : markButton('three', SIGN.three(next
 const LOGO = (() => {
   const line = (cls, d, w, more = '') => `<path class="${cls}" pathLength="1" d="${d}" stroke-width="${w}" ${more}/>`;
   const run = ['M54 100H4', 'M146 100H196', 'M72 82H20', 'M128 82H180', 'M72 118H20', 'M128 118H180', 'M90 64H36', 'M110 64H164', 'M90 136H36', 'M110 136H164'];
-  const fine = ['M66 91H44', 'M134 91H156', 'M66 109H44', 'M134 109H156'];
+  const fine = ['M63 91H44', 'M137 91H156', 'M63 109H44', 'M137 109H156'];
+  // A dashed line gets no corner where it closes, so each diamond runs on a little past its first point.
+  const outline = x => `M${x} 100L${x + 36} 64L${x + 72} 100L${x + 36} 136L${x} 100l4 -4`;
   return `<svg class="logo" viewBox="0 56 200 88" fill="none" stroke="${INK.bright}" aria-hidden="true"><defs><linearGradient id="lgFade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0">`
     + [[0, 0], [.22, 1], [.78, 1], [1, 0]].map(([o, a]) => `<stop offset="${o}" stop-color="${INK.bright}" stop-opacity="${a}"/>`).join('') + '</linearGradient></defs>'
-    + `<path class="lg-heart" d="M74 100L100 74L126 100L100 126Z" stroke="none"/>${line('lg-a', 'M54 100L90 64L126 100L90 136Z', 3.4)}${line('lg-b', 'M74 100L110 64L146 100L110 136Z', 3.4)}`
+    + `<path class="lg-heart" d="M74 100L100 74L126 100L100 126Z" stroke="none"/>${line('lg-a', outline(54), 3.4)}${line('lg-b', outline(74), 3.4)}`
     + `<g class="lg-lines" stroke="url(#lgFade)">${run.map(d => line('', d, 2.2)).join('')}${fine.map(d => line('', d, 1.2, 'opacity=".6"')).join('')}</g></svg>`;
 })();
 

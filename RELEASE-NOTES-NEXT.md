@@ -15,3 +15,4 @@ Rules:
 -->
 
 - Five cards changed: four new questions and one moved to another category.
+- Smaller fixes throughout.

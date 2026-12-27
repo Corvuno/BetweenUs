@@ -530,6 +530,16 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     assert(await page.evaluate(() => ['brand', 'head', 'foot', 'cardGround'].every(id => getComputedStyle($(id)).opacity === '1')), 'something stayed dim');
   });
 
+  check('the start card\'s logo: every corner of both diamonds is closed, and no line runs into them', { reducedMotion: 'reduce' }, async page => {
+    const faults = await page.evaluate(() => {
+      const logo = document.querySelector('#faces .logo'), drawn = (path, x, y) => path.isPointInStroke(new DOMPoint(x, y)), tip = 2.1;
+      const open = [['.lg-a', 90], ['.lg-b', 110]].flatMap(([cls, x]) => [[x - 36 - tip, 100], [x, 64 - tip], [x + 36 + tip, 100], [x, 136 + tip]].filter(at => !drawn(logo.querySelector(cls), ...at)).map(at => `${cls} is open at ${at}`));
+      const inside = [...logo.querySelectorAll('.lg-lines path')].filter(path => [82, 91, 109, 118].some(y => [-1, 1].some(side => drawn(path, 100 + side * (46 - Math.abs(y - 100) - 2.6), y)))).map(path => `${path.getAttribute('d')} runs into a diamond`);
+      return [...open, ...inside];
+    });
+    assert(!faults.length, faults.join('; '));
+  });
+
   check('reduced motion: nothing travels, and every step still arrives', { reducedMotion: 'reduce' }, async page => {
     await next(page); await page.waitForTimeout(60);
     const moves = await page.evaluate(() => document.getAnimations().filter(a => a instanceof Animation && a.effect.getKeyframes().some(k => k.transform || k.clipPath || k.strokeDashoffset)).length);
