@@ -73,21 +73,60 @@ export default ({ check, assert, openApp, PHONE, COMPUTER, ROOT }) => {
     assert(await page.evaluate(() => !noteUndo), 'Undo stayed after a new card');
   });
 
-  check('saved games: rename, Escape keeps the old name, delete with Undo, and Play on keeps the game it replaces', {}, async page => {
-    await draw(page, 4); await menuTo(page); await press(page, 'save'); await press(page, 'startOver'); await draw(page, 2);
-    await menuTo(page, 'played', 'saved');
+  // two saved games of 4 and 3 cards and a third of 2 that isn't saved, with Saved games open
+  const threeGames = async page => {
+    for (const n of [4, 3]) { await draw(page, n); await menuTo(page); await press(page, 'save'); await press(page, 'startOver'); }
+    await draw(page, 2); await menuTo(page, 'played');
+    const saved = page.locator('#sheet .page:not(.leaving) [data-to="saved"]');   // on a computer the games stand in Played itself
+    if (await saved.count()) { await saved.click(); await page.waitForTimeout(350); }
+  };
+  const list = page => page.evaluate(() => [...document.querySelectorAll('#sheet .page:not(.leaving) .ev')].map(e => `${e.querySelector('.num').textContent}${e.matches('.on') ? '*' : ''}`).join());
+  const pressGame = async (page, cards) => { await page.locator('#sheet .page:not(.leaving) .ev', { has: page.locator('.num', { hasText: new RegExp(`^${cards}$`) }) }).click(); await page.waitForTimeout(280); };
+  const onTable = page => page.evaluate(() => state.sessionLog.length);
+
+  for (const [label, screen] of [['a phone', PHONE], ['a computer', COMPUTER]]) check(`Saved games: a press puts that game on the table, keeps the one that was there and moves nothing, on ${label}`, screen, async page => {
+    await threeGames(page);
+    assert(await list(page) === '2*,3,4', `at first: ${await list(page)}`);
+    await pressGame(page, 4);
+    assert(await list(page) === '2,3,4*' && await onTable(page) === 4, `after a press: ${await list(page)}, ${await onTable(page)} on the table`);
+    assert((await facts(page)).names.length === 3, 'the game that was not saved is gone');
+    await pressGame(page, 2);
+    assert(await list(page) === '2*,3,4' && await onTable(page) === 2, `and back: ${await list(page)}`);
+    await pressGame(page, 3);
+    await page.reopen();
+    assert(await onTable(page) === 3, `the app opened again with ${await onTable(page)} cards`);
+    await draw(page, 2);
+    assert(await page.evaluate(() => getStoredSessions().map(s => s.data.sessionLog.length).join()) === '4,4,2', 'a new card went into another game');
+  });
+
+  check('Saved games: with no room to keep the game on the table, a press leaves it there and says so', {}, async page => {
+    await threeGames(page);
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); }; });
+    await pressGame(page, 4);
+    assert(await onTable(page) === 2 && await list(page) === '2*,3,4', 'the game that could not be kept is gone');
+    assert((await page.locator('#noteText').textContent()) === 'Not saved. Your device is full.', 'no word about it');
+  });
+
+  for (const [label, screen] of [['a phone', PHONE], ['a computer', COMPUTER]]) check(`Saved games: Delete brings back the game played before it, or a fresh start; Undo puts it back on the table, on ${label}`, screen, async page => {
+    await threeGames(page); await pressGame(page, 4);
+    const before = await facts(page);
+    await press(page, 'delete');
+    assert(await list(page) === '2*,3' && await onTable(page) === 2, `after Delete: ${await list(page)}`);
+    await page.locator('#noteUndo').click(); await page.waitForTimeout(150);
+    assert(same(await facts(page), before) && await list(page) === '2,3,4*', `Undo: ${await list(page)}`);
+    await press(page, 'delete'); await press(page, 'delete');
+    assert(await list(page) === '3' && await onTable(page) === 0, `after both: ${await list(page)}`);
+    await pressGame(page, 3);
+    assert(await list(page) === '3*' && (await facts(page)).names.length === 1, 'a deleted game came back');
+  });
+
+  check('saved games: rename, and Escape keeps the old name', {}, async page => {
+    await draw(page, 4); await menuTo(page); await press(page, 'save'); await page.locator('#sheet .page [data-to="played"]').first().click(); await page.waitForTimeout(350);
+    await page.locator('#sheet .page:not(.leaving) [data-to="saved"]').click(); await page.waitForTimeout(350);
     await press(page, 'rename'); await page.keyboard.type('Oma & the <dog>'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
     await press(page, 'rename'); await page.keyboard.type('Nope'); await page.keyboard.press('Escape'); await page.waitForTimeout(150);
     assert((await facts(page)).names.join() === 'Oma & the <dog>' && await page.evaluate(() => sheetOpen()), `names: ${(await facts(page)).names}`);
     assert((await page.locator('#sheet .ev .say').first().textContent()) === 'Oma & the <dog>', 'the row does not show the new name');
-    await press(page, 'delete');
-    assert(!(await facts(page)).names.length, 'delete left the game');
-    await page.locator('#noteUndo').click(); await page.waitForTimeout(150);
-    assert((await facts(page)).names.length === 1, 'Undo did not bring the game back');
-    await press(page, 'playOn');
-    assert(await page.evaluate(() => state.sessionLog.length === 4 && getStoredSessions().length === 2 && !sheetOpen()), 'Play on lost a game');
-    await draw(page, 1);
-    assert(await page.evaluate(() => getStoredSessions().find(s => s.name.startsWith('Oma')).data.sessionLog.length === 5), 'the game that is played on does not keep its new card');
   });
 
   check('two games of one day with the same deck are told apart by their time', {}, async page => {

@@ -210,15 +210,7 @@ PAGES.deck = {
   title: 'The Deck', html: deckHTML, place: placeDeck, measured: measureDeck,
   desk: { width: 600, height: 760, fills: true },
   opened: () => { deckPage.saved = getStoredSessions().find(s => s.id === state.activeSessionId) ?? null; deckPage.row = false; deckPage.pointY = null; deckPage.open.clear(); if (isFixedSet()) deckPage.open.add('fixed'); },
-  // on a phone, how far the gold edge lies under the row that stays: that row carries the same brown (styles.css)
-  scrolled: (el, gone, edge) => {
-    const row = /** @type {HTMLElement | null} */ (el.querySelector('.drow.stays'));
-    if (!row) return;
-    const at = [...row.parentElement.children].indexOf(row) * KEEP_ROW, below = braked(at - gone, brakeFor(at));
-    restsAt(row, at);
-    row.style.setProperty('--edge', rem(edge - below));
-    row.style.setProperty('--holds', at > gone ? 'none' : 'auto');   // until it rests, a press beside it is for the row above
-  },
+  scrolled: (el, gone, edge) => rowStays(el, gone, edge, [...el.querySelectorAll('.decks > .drow')].findIndex(row => row.matches('.stays')) * KEEP_ROW),
   rests: REST_BAND,
   closed: () => { deckPage.row = false; $('sheet').classList.remove('low', 'mid'); },
   acts: {

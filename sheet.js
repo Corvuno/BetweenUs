@@ -228,6 +228,16 @@ function restsAt(part, at) {
   part?.style.setProperty('--at', rem(at));
   part?.style.setProperty('--brake', rem(brakeFor(at)));
 }
+/* The row with what is picked stays under the title too, `at` units down the rows. The gold edge comes to lie closer under it, and the
+   row carries the same brown (styles.css). */
+function rowStays(el, gone, edge, at) {
+  const row = /** @type {HTMLElement | null} */ (el.querySelector('.drow.stays'));
+  if (!row) return;
+  const below = braked(at - gone, brakeFor(at));
+  restsAt(row, at);
+  row.style.setProperty('--edge', rem(edge - below));
+  row.style.setProperty('--holds', at > gone ? 'none' : 'auto');   // until it rests, a press beside it is for the row above
+}
 function shadeEdges(el, scroll, gone, left) {
   const high = part => /** @type {HTMLElement | null} */ (scroll.querySelector(part))?.offsetHeight ?? 0;
   const { marginTop, marginBottom } = getComputedStyle(scroll);

@@ -5,7 +5,10 @@
 const HINT_BACK = 'Press a question to put it back on the table.';
 const NOW = 'now';               // the game on the table, when it isn't saved
 const GAMES_SHOWN = 4;           // on a phone; the rest is under Older
-const menuPage = { picked: '', older: false, device: false, renaming: false, way: 0, favourites: [], col: 157, left: 0, picStep: 1 };
+const GAME_ROW = 59, OLDER_ROW = 38;   // on a phone, the heights of a row of games and of Older
+const GAME_BAND = 69;                  // and what stays under the title: the row with the game on the table and the room round it
+// order: how the games stand while the page is open, so the one that is pressed stays under the finger; before: the game played before a press
+const menuPage = { order: [], before: '', older: false, device: false, renaming: false, way: 0, favourites: [], col: 157, left: 0, picStep: 1 };
 
 // ── The games ──
 /* A game's name without the deck it was given with it, which stands beside it already (and may have changed since):
@@ -22,13 +25,13 @@ function savedGames() {
   }).sort((a, b) => Number(b.playing) - Number(a.playing) || String(b.savedAt).localeCompare(String(a.savedAt)));
 }
 const currentGame = () => ({ id: NOW, name: eveningName(), deck: deckName(), title: 'Playing now', playing: true, saved: false, data: null, colour: deckColours()[0] ?? INK.stone, cards: state.sessionLog });
-// what the desk lists: the game on the table first, saved or not
-function deskGames() {
-  const saved = savedGames();
-  return saved[0]?.playing ? saved : [currentGame(), ...saved];
+// the games to choose from: the one on the table first, saved or not
+function gamesHere() {
+  const saved = savedGames(), games = saved[0]?.playing || !state.sessionLog.length ? saved : [currentGame(), ...saved], place = g => menuPage.order.indexOf(g.id);
+  return games.sort((a, b) => place(a) - place(b));
 }
-const gamesHere = () => (onDesk() ? deskGames() : savedGames());
-const pickedGame = () => { const games = gamesHere(); return games.find(g => g.id === menuPage.picked) ?? games[0]; };
+// the game on the table is the picked one; there is none before the first card
+const pickedGame = () => gamesHere().find(g => g.playing);
 const cardsWord = n => (n === 1 ? '1 card' : `${n} cards`);
 
 // ── Shared rows ──
@@ -46,9 +49,10 @@ const questionActs = {
 };
 
 // Save, on the Menu and in Played: the button turning into Saved is the answer, and only a failure needs words.
+const sayNotSaved = () => { if (storageFull) showNote('Not saved. Your device is full.'); };
 function saveGame() {
   if (storeCurrentSession()) return true;
-  if (storageFull) showNote('Not saved. Your device is full.');
+  sayNotSaved();
   return false;
 }
 
@@ -79,54 +83,83 @@ function playedHTML() {
 }
 
 // ── A saved game ──
-const gameSay = g => { const now = g.saved ? 'Playing now, saved' : 'Playing now'; return onDesk() && g.playing ? now : g.title; };
-const gameRow = (g, on) => `<button type="button" class="ev${on ? ' on' : ''}" data-key="${g.id}" data-do="game" data-id="${g.id}" aria-pressed="${on}"><span class="ln"><span class="list" style="color:${on ? g.colour : soft(g.colour)}">${g.deck}</span>${DOTS}<span class="num">${g.cards.length}</span></span><span class="say">${esc(gameSay(g))}</span>${on ? linePair(menuPage.col, [g.colour]) : underline(menuPage.col, '')}</button>`;
+const gameRow = (g, on) => `<button type="button" class="ev${on ? ' on' : ''}" data-key="${g.id}" data-do="game" data-id="${g.id}" aria-pressed="${on}"><span class="ln"><span class="list" style="color:${on ? g.colour : soft(g.colour)}">${g.deck}</span>${DOTS}<span class="num">${g.cards.length}</span></span><span class="say">${esc(g.title)}</span>${on ? linePair(menuPage.col, [g.colour]) : underline(menuPage.col, '')}</button>`;
 /* What can be done with a game. Renaming turns the row into the name itself: Enter or leaving it keeps the new name,
    Escape the old one. */
 function gameActs(g) {
-  if (!g.cards.length && !g.saved) return '<p class="say">Nothing drawn yet.</p>';
   if (!g.saved) return `<div class="act"><button type="button" class="save" data-do="save"><span class="press">Save</span>${diamond(false)}</button></div><p class="say">${soFar(g.cards.length, false)}</p>`;
-  const say = `<p class="say">${g.playing ? soFar(g.cards.length, true) : 'These questions won’t come again.'}</p>`;
+  const say = `<p class="say">${soFar(g.cards.length, true)}</p>`;
   if (menuPage.renaming) return `<div class="act" data-key="rename"><input class="sn" type="text" maxlength="80" value="${esc(g.name)}" aria-label="The name of this game" autocomplete="off" enterkeyhint="done"></div>${say}`;
-  return `<div class="act">${g.playing ? '<span class="sn">Playing now</span>' : '<button type="button" data-do="playOn"><span class="press">Play on</span></button>'}<span class="op2">${listButton('rename', 'Rename', '')}${listButton('delete', 'Delete', '')}</span></div>${say}`;
+  return `<div class="act"><span class="sn">Playing now</span><span class="op2">${listButton('rename', 'Rename', '')}${listButton('delete', 'Delete', '')}</span></div>${say}`;
 }
 function deviceHTML(g) {
-  if (!g.cards.length) return '';
-  if (!g.saved) return '<div class="hairline"></div>';
+  if (!g.saved) return `${onDesk() ? '' : openFileRow()}<div class="hairline"></div>`;
   const open = menuPage.device, step = (n, act, name, say) => `<button type="button" data-do="${act}"><span class="ln"><span class="num y">${n}</span><span class="list gold">${name}</span></span><span class="say">${say}</span></button>`;
   return `<section class="dev${open ? ' on' : ''}"><button type="button" class="nm" data-do="device" aria-expanded="${open}"><span class="ln"><span class="list gold">Move to another device</span>${DOTS}${DOWN}</span></button><div class="fold${open ? ' up' : ''}"><div><div class="steps">${step(1, 'makeFile', 'Make a file', 'Of this game. Then send it to yourself.')}${step(2, 'openFile', 'Open the file', `On the other device, go to Menu, Played${onDesk() ? '' : ', Saved games'}. Then press this.`)}</div></div></div><div class="hairline"></div></section>`;
 }
 const openFileRow = () => `<button type="button" class="it lone" data-do="openFile"><span class="list gold">Open a file</span><span class="say">${onDesk() ? 'A game from another device.' : 'A game you saved on another device.'}</span></button>`;
 const gameHTML = g => `${gameActs(g)}${deviceHTML(g)}${[...g.cards].reverse().map(questionRow).join('')}`;
 
+const NONE_YET = 'Nothing drawn yet.', PRESS_ONE = `${NONE_YET} Press a game to play on with it.`;
+
+/* On a phone the games stand in rows of two, and the row with the picked one stays under the title when the list goes on (styles.css). */
 function savedHTML() {
-  const games = savedGames(), g = pickedGame(), head = sheetHead('Saved games', '', { back: 'played', lines: 42 });
-  if (!g) return `${head}<div class="scroll"><div class="dark none"><p class="say mid">Nothing saved yet. Save is in Played.</p>${openFileRow()}</div></div>`;
-  const row = x => gameRow(x, x.id === g.id), older = games.slice(GAMES_SHOWN);
-  const olderOnes = menuPage.older ? `<div class="evs">${older.map(row).join('')}</div>` : '';
-  const more = older.length ? `<button type="button" class="ln to old" data-do="older" aria-expanded="${menuPage.older}"><span class="list">Older</span>${DOTS}<span class="num">${older.length}</span>${DOWN}</button>${olderOnes}` : '';
-  return `${head}<div class="scroll"><div class="plan"><div class="leaf"><div class="games"><div class="evs">${games.slice(0, GAMES_SHOWN).map(row).join('')}</div>${more}</div></div>${GOLD_EDGE}<div class="dark"><h3 class="label name-of">${esc(g.title)}</h3>${gameHTML(g)}</div></div></div>`;
+  const games = gamesHere(), g = pickedGame(), head = sheetHead('Saved games', '', { back: 'played', lines: 42 });
+  if (!games.some(x => x.saved)) return `${head}<div class="scroll"><div class="dark none"><p class="say mid">Nothing saved yet. Save is in Played.</p>${openFileRow()}</div></div>`;
+  const rows = list => list.filter((_, i) => i % 2 === 0).map((left, i) => {
+    const pair = [left, list[2 * i + 1]].filter(Boolean);
+    return `<div class="drow${pair.some(x => x.playing) ? ' stays' : ''}" data-key="${left.id}">${pair.map(x => gameRow(x, x.playing)).join('')}</div>`;
+  }).join('');
+  const older = games.slice(GAMES_SHOWN), olderOnes = menuPage.older ? rows(older) : '';
+  const more = older.length ? `<div class="older"><button type="button" class="ln to" data-do="older" aria-expanded="${menuPage.older}"><span class="list">Older</span>${DOTS}<span class="num">${older.length}</span>${DOWN}</button></div>${olderOnes}` : '';
+  const below = g ? `<h3 class="label name-of">${esc(g.title)}</h3>${gameHTML(g)}` : `<p class="say mid">${PRESS_ONE}</p>${openFileRow()}`;
+  return `${head}<div class="scroll"><div class="plan"><div class="leaf"><div class="games">${rows(games.slice(0, GAMES_SHOWN))}${more}</div></div>${GOLD_EDGE}<div class="dark${g ? '' : ' none'}" data-key="${g ? 'game' : 'none'}">${below}</div></div></div>`;
+}
+// where in the rows the one that stays is
+function gameRowAt() {
+  const i = gamesHere().findIndex(g => g.playing);
+  return (i >> 1) * GAME_ROW + (i >= GAMES_SHOWN ? OLDER_ROW : 0);
 }
 function deskPlayedHTML() {
-  const games = deskGames(), g = pickedGame(), [now, ...rest] = games, none = now.saved ? 'No others yet.' : 'Nothing saved yet.';
-  return `${BG}${sheetHead('Played', HINT_BACK, { back: 'menu' })}<div class="body"><div class="left scroll-left">${gameRow(now, g.id === now.id)}<h3 class="label">Saved games</h3>${rest.length ? rest.map(x => gameRow(x, x.id === g.id)).join('') : `<p class="say">${none}</p>`}${openFileRow()}</div><div class="right scroll" data-key="${g.id}">${gameHTML(g)}</div></div>`;
+  const games = gamesHere(), g = pickedGame(), saved = games.filter(x => x.saved), row = x => gameRow(x, x.playing);
+  const none = saved.length ? PRESS_ONE : NONE_YET, right = g ? gameHTML(g) : `<p class="say">${none}</p>`;
+  return `${BG}${sheetHead('Played', HINT_BACK, { back: 'menu' })}<div class="body"><div class="left scroll-left">${games.filter(x => !x.saved).map(row).join('')}<h3 class="label">Saved games</h3>${saved.map(row).join('') || '<p class="say">Nothing saved yet.</p>'}${openFileRow()}</div><div class="right scroll" data-key="${g?.id ?? ''}">${right}</div></div>`;
+}
+const holdOrder = () => { menuPage.order = gamesHere().map(g => g.id); };
+// the game on the table was just saved: it keeps its place in the list under its new id
+const nowIsSaved = () => { menuPage.order = menuPage.order.map(id => (id === NOW ? state.activeSessionId : id)); };
+// a list that was scrolled starts at the top of the new game's questions, with its row still under the title
+function toFirstQuestion() {
+  const scroll = pageEl().querySelector('.scroll'), leaf = /** @type {HTMLElement | null} */ (scroll.querySelector('.leaf'));
+  if (!leaf) return;
+  const rest = (leaf.offsetHeight + parseFloat(getComputedStyle(scroll).marginTop)) / sheet.s - GAME_BAND;
+  scroll.scrollTop = Math.min(scroll.scrollTop, (rest - brakeFor(rest)) * sheet.s);   // just before the edge slows down, so the heading has its room
 }
 const GAME_ACTS = {
   ...questionActs,
+  // a press puts the game on the table; the one that was there is kept, in its own place in the list
   game: d => {
-    if (d.id === pickedGame()?.id) return;
-    Object.assign(menuPage, { picked: d.id, renaming: false });
-    refreshSheet();
-    const right = pageEl().querySelector(onDesk() ? '.right' : '.dark');
-    fadeIn(right, 200);
+    if (d.id === pickedGame()?.id || d.id === NOW) return;
+    menuPage.renaming = false;
+    holdOrder();
+    if (!keepCurrentGame()) { sayNotSaved(); return; }
+    nowIsSaved();
+    const before = state.activeSessionId;
+    if (!openStoredSession(d.id)) return;
+    menuPage.before = before;
+    toFirstQuestion();
+    fadeIn(pageEl().querySelector(onDesk() ? '.right' : '.dark'), 200);
   },
-  older: () => { menuPage.older = !menuPage.older; refreshSheet(); },
-  save: () => { if (saveGame()) { menuPage.picked = state.activeSessionId; refreshSheet(); } },
-  playOn: () => {
-    const { id } = pickedGame();
-    closeSheet();
-    keepCurrentGame();
-    openStoredSession(id);
+  older: () => {
+    menuPage.older = !menuPage.older;
+    if (!menuPage.older) menuPage.order = [];   // the picked game comes first again, so it never folds away
+    refreshSheet();
+  },
+  save: () => {
+    holdOrder();
+    if (!saveGame()) return;
+    nowIsSaved();
+    refreshSheet();
   },
   rename: () => {
     menuPage.renaming = true;
@@ -135,15 +168,22 @@ const GAME_ACTS = {
     input.focus();
     input.select();
   },
+  // the game leaves the table as well: the one played before it comes back, or else a fresh start
   delete: () => {
-    const gone = deleteStoredSession(pickedGame().id);
-    menuPage.picked = '';
-    refreshSheet();
-    if (gone) showNote('Game deleted', { undo: () => { putBackStoredSession(gone); menuPage.picked = gone.entry.id; refreshSheet(); } });
+    holdOrder();
+    const was = tableNow(), { order, before } = menuPage, gone = deleteStoredSession(pickedGame().id);
+    if (!gone) return;
+    menuPage.before = '';
+    if (!before || !openStoredSession(before)) clearTable();
+    showNote('Game deleted', { undo: () => {
+      putBackStoredSession(gone);
+      Object.assign(menuPage, { order, before });
+      putTableBack(was);
+    } });
   },
   device: () => { menuPage.device = !menuPage.device; refreshSheet(); },
   makeFile: () => { const g = pickedGame(); saveGameFile({ name: g.name, cards: g.cards, data: g.playing ? restorableSession() : g.data }); },
-  openFile: () => chooseGameFile(() => { menuPage.picked = ''; if (sheet.open) refreshSheet(); }),
+  openFile: () => chooseGameFile(() => { menuPage.order = []; if (sheet.open) refreshSheet(); }),
 };
 // The sheet may be drawing itself anew when the field loses its focus, so the row follows once that is through.
 /** @param {boolean} keep  @param {EventTarget} field */
@@ -227,12 +267,13 @@ function placeGames(el) {
     if (edge) edge.innerHTML = surfaceDown(sheet.W, EDGE);
     return;
   }
-  const left = el.querySelector('.left'), row = el.querySelector('.ev.on'), head = 84, level = head + (row.offsetTop - left.scrollTop) / sheet.s + 23.5;
-  el.querySelector('.bg').innerHTML = surfaceSide(sheet.W, sheet.tall, { x: menuPage.left, y: clamp(level, head + 39, sheet.tall - 40), head, end: sheet.tall });
+  const left = el.querySelector('.left'), row = el.querySelector('.ev.on'), head = 84, level = row ? head + (row.offsetTop - left.scrollTop) / sheet.s + 23.5 : 0;
+  el.querySelector('.bg').innerHTML = surfaceSide(sheet.W, sheet.tall, { x: menuPage.left, y: clamp(level, head + 39, sheet.tall - 40), head, end: sheet.tall, half: row ? SWEEP[0] : 0 });
   left.onscroll = () => placeGames(el);
 }
+const EDGE_ONLY = 6;   // what stays under the title where no row does
 const DESK_MENU = { width: 570, height: 1 };
-const freshGames = () => Object.assign(menuPage, { picked: '', older: false, device: false, renaming: false });
+const freshGames = () => Object.assign(menuPage, { order: [], before: '', older: false, device: false, renaming: false });
 Object.assign(PAGES, {
   menu: {
     title: 'Menu', html: menuHTML, place: placeLeaf, measured: measureMenu, desk: DESK_MENU,
@@ -242,8 +283,8 @@ Object.assign(PAGES, {
       intermezzo: () => { setIntermezzo(!state.intermezzo); refreshSheet(); },
     },
   },
-  played: { title: 'Played', back: 'menu', html: () => (onDesk() ? deskPlayedHTML() : playedHTML()), place: placeGames, rests: 6, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
-  saved: { title: 'Saved games', back: 'played', html: () => (onDesk() ? deskPlayedHTML() : savedHTML()), place: placeGames, rests: 6, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
+  played: { title: 'Played', back: 'menu', html: () => (onDesk() ? deskPlayedHTML() : playedHTML()), place: placeGames, rests: EDGE_ONLY, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
+  saved: { title: 'Saved games', back: 'played', html: () => (onDesk() ? deskPlayedHTML() : savedHTML()), place: placeGames, get rests() { return pickedGame() ? GAME_BAND : EDGE_ONLY; }, scrolled: (el, gone, edge) => rowStays(el, gone, edge, gameRowAt()), measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
   favourites: { title: 'Favourites', back: 'menu', html: favouritesHTML, measured: measureMenu, desk: DESK_MENU, opened: () => { menuPage.favourites = [...state.favourites].reverse(); }, acts: questionActs },
   ways: { title: 'Ways to play', back: 'menu', html: waysHTML, measured: measureMenu, desk: DESK_MENU, opened: from => { menuPage.way = 0; PAGES.ways.back = from ?? ''; },   // from the card there is nothing behind it
     acts: { way: d => { menuPage.way = menuPage.way === +d.i ? -1 : +d.i; refreshSheet(); } } },

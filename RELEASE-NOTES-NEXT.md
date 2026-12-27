@@ -14,4 +14,5 @@ Rules:
 - The size label line ("**Medium update.**") is added by the script.
 -->
 
+- Press a saved game and you're playing it; the game you were in is kept.
 - Five cards changed: four new questions and one moved to another category.

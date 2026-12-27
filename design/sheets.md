@@ -44,5 +44,11 @@ Light surfaces lie on the dark; where a part begins the gold dips to a point at 
 
 **The Menu.** Played, Favourites, Save, Start over, and under How it works: Ways to play, which also opens straight from the start card and then has only its cross. Press a question in Played to have it come next; Back returns to the
 card that was there. A favourite that loses its star stays in the list until the sheet closes. A game as a file, to take it to another
-device, is under Saved games. A saved game is called by its day and time until it gets a name. When the device has no room left, Save says so in the note. Start over tells how many cards of the deck are left. Start over and Delete have an Undo. Playing on with an old game first keeps the one on the table.
+device, is under Saved games. A saved game is called by its day and time until it gets a name. When the device has no room left, Save says so in the note. Start over tells how many cards of the deck are left. Start over and Delete have an Undo.
+A press on a saved game puts it on the table at once, the way a press on a deck does, and the sheet stays open on it: the game that is
+lit in the list is always the one being played. The game that was there is kept first, also when it wasn't saved yet; when the device has
+no room for it, the press does nothing but say so. The games stay in their places while the page is open, so a second press goes back.
+Under the lit game stand Playing now, Rename, Delete, moving it to another device, and its questions. Delete takes the game off the table
+too: the one played before it comes back, or else a fresh start. On a phone the row with the game on the table stays under the title like
+the picked deck's, and pressing the other game in it starts at the top of that one's questions.
 Intermezzo is a line in the dev version only.

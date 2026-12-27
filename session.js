@@ -254,11 +254,13 @@ function putBackSavedData({ id, data }) {
 }
 
 // Loads a stored slot into the live view and binds it as active — from here
-// on, autoSaveSession() keeps writing new cards back into this same slot.
+// on, autoSaveSession() keeps writing new cards back into this same slot. It is also what the app opens with
+// next time, before anything new is drawn from it.
 function openStoredSession(id) {
-  const list = getStoredSessions();
-  const entry = list.find(s => s.id === id);
-  if (!entry) return;
-  restoreSessionData(entry.data);
-  setActiveSessionId(id);
+  const entry = getStoredSessions().find(s => s.id === id), was = state.activeSessionId;
+  if (!entry) return false;
+  setActiveSessionId(id);   // first, so what restoring draws already knows which game it is
+  if (!restoreSessionData(entry.data)) { setActiveSessionId(was); return false; }
+  try { localStorage.setItem('bu-session', JSON.stringify(entry.data)); } catch { /* storage full or blocked: this moment just isn't saved */ }
+  return true;
 }

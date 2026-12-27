@@ -258,9 +258,34 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
         return seen;
       }, name);
       const steps = at.slice(1).map((v, i) => at[i] - v);
-      assert(at[0] > 40 && Math.abs(at.at(-1) - 6) < 1, `${name}: from ${at[0]} to ${at.at(-1)}`);
+      assert(at[0] > 40 && Math.abs(at.at(-1) - (name === 'saved' ? 69 : 6)) < 1, `${name}: from ${at[0]} to ${at.at(-1)}`);
       assert(steps.every((v, i) => v > -.3 && (!i || Math.abs(v - steps[i - 1]) < 1)), `${name}: ${steps.map(v => v.toFixed(1))}`);
     }
+  });
+
+  check('Saved games on a phone: the row with the game on the table stays under the title, and a press there starts at its first question', { viewport: { width: 393, height: 735 }, hasTouch: true, isMobile: true }, async page => {
+    const r = await page.evaluate(async () => {
+      const wait = () => new Promise(done => setTimeout(done, 400));
+      for (let i = 0; i < 7; i++) { setActiveSessionId(''); state.sessionLog = ALL_CARDS.slice(i, i + 40).map(entryOf); storeCurrentSession(`Game ${i}`); }
+      openSheet('saved'); await wait();
+      const page = document.querySelector('#sheet .page:not(.leaving)'), list = page.querySelector('.scroll'), seen = [];
+      const press = async name => { [...page.querySelectorAll('.ev')].find(e => e.textContent.includes(name)).click(); await wait(); };
+      const place = () => {
+        const row = page.querySelector('.ev.on').getBoundingClientRect(), under = page.querySelector('.sh-head').getBoundingClientRect().bottom;
+        return { name: page.querySelector('.ev.on .say').textContent, top: (row.top - under) / sheet.s, hit: document.elementFromPoint(row.left + 20, row.top + 12)?.closest('.ev')?.textContent ?? '' };
+      };
+      page.querySelector('[data-do="older"]').click(); await wait();
+      for (const name of ['Game 6', 'Game 3', 'Game 1']) {
+        list.scrollTop = 0; await wait();
+        await press(name); list.scrollTop = 1500; await wait();
+        seen.push(place());
+      }
+      await press('Game 0');
+      const heading = page.querySelector('.name-of').getBoundingClientRect(), edge = page.querySelector('.edge').getBoundingClientRect().top;
+      return { seen, last: place(), first: (heading.top - edge) / sheet.s };
+    });
+    assert(r.seen.map(x => x.name).join() === 'Game 6,Game 3,Game 1' && r.seen.every(x => Math.abs(x.top - 5) < 1.5 && x.hit.includes(x.name)), JSON.stringify(r));
+    assert(r.last.name === 'Game 0' && r.last.top > 4 && r.last.top < 5 + 65 && Math.abs(r.first - 21) < 2, JSON.stringify(r));
   });
 
   check('The Deck on a phone: the deck becomes Custom under the title and nothing in the list moves', { viewport: { width: 393, height: 808 }, hasTouch: true, isMobile: true }, async page => {

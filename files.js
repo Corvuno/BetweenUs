@@ -27,9 +27,10 @@ function stateFileData(file) {
 }
 function parseJSON(text) { try { return JSON.parse(text); } catch (error) { console.warn('Could not read the state in this file:', error); return null; } }
 
-// The game on the table is kept before another one takes its place.
+// The game on the table is kept before another one takes its place. False: it could not be, and would be lost.
 function keepCurrentGame() {
-  if (!state.sessionLog.length || state.activeSessionId || !storeCurrentSession()) return false;
+  if (!state.sessionLog.length || state.activeSessionId) return true;
+  if (!storeCurrentSession()) return false;
   showNote('Your last game is kept in Played');
   return true;
 }
@@ -83,10 +84,18 @@ function chooseGameFile(opened) {
   input.click();
 }
 
-// Start over: every card back in, a new list and a fresh hand. A saved game stays as it was. Undo brings all of it
-// back: the hand and its order, the card on the table, the list, the stars and the saved game it was playing.
-function startOver() {
-  const was = { session: restorableSession(), log: state.sessionLog, activeSessionId: state.activeSessionId, handStarred: new Set(state.handStarred) };
+// Everything on the table, for an Undo: the hand and its order, the card, the list, the stars and the saved game it was playing.
+const tableNow = () => ({ session: restorableSession(), log: state.sessionLog, activeSessionId: state.activeSessionId, handStarred: new Set(state.handStarred) });
+function putTableBack(was) {
+  setActiveSessionId(was.activeSessionId);
+  restoreSessionData(was.session);
+  state.sessionLog = was.log;
+  state.handStarred = was.handStarred;
+  autoSaveSession();
+  refresh();
+}
+// Every card back in, a new list and a fresh hand. A saved game stays as it was.
+function clearTable() {
   setActiveSessionId('');
   Object.assign(state, { sessionLog: [], seenFrom: 0, pastHands: [] });
   lookingBack = null;
@@ -96,12 +105,9 @@ function startOver() {
   initDeck();
   autoSaveSession();
   refresh();
-  showNote('Every card back in', { undo: () => {
-    restoreSessionData(was.session);
-    state.sessionLog = was.log;
-    setActiveSessionId(was.activeSessionId);
-    state.handStarred = was.handStarred;
-    autoSaveSession();
-    refresh();
-  } });
+}
+function startOver() {
+  const was = tableNow();
+  clearTable();
+  showNote('Every card back in', { undo: () => putTableBack(was) });
 }

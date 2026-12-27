@@ -303,16 +303,18 @@ html:not(.wide, .upright, .side) .table, .unopened .table { visibility: hidden; 
   50% { translate: 0 calc(var(--rest) / 4); animation-timing-function: cubic-bezier(.3333, .6667, .6667, 1); }
   to { translate: 0 0; }
 }
-/* The row with the picked deck stays under the title and the other rows go by beneath it, so it brings along the brown it lies on:
+/* The row with the picked deck, or the game on the table, stays under the title and the other rows go by beneath it, so it brings along the brown it lies on:
    --edge (deck-sheet.js) says how far down the gold edge is. A sticky row stays as long as its parent does, so .decks runs on, unseen,
    to the end of the list. */
 .phone .plan { overflow: clip; }
+.decks { --above: .12rem; --below: .1rem; }
+.games { --above: .05rem; --below: .05rem; }
 .keeps > .scroll { overflow-anchor: none; }
-.phone .page--deck .leaf > .decks { display: block; pointer-events: none; padding: .12rem 0 0; margin-bottom: -59.9rem; }
-.phone .page--deck .decks::after { content: ''; display: block; height: 60rem; }
+.phone .leaf > :is(.decks, .games) { display: block; pointer-events: none; padding: var(--above) 0 0; margin-bottom: calc(var(--below) - 60rem); }
+.phone :is(.decks, .games)::after { content: ''; display: block; height: 60rem; }
 .drow { height: .32rem; padding: 0 var(--m); display: grid; grid-template-columns: 1.57rem 1.57rem; justify-content: space-between; pointer-events: auto; }
-.drow.stays { position: sticky; z-index: 1; top: calc(var(--room) + .12rem); }
-.drow.stays::before { content: ''; position: absolute; inset: calc(-.12rem - var(--room)) 0 0; pointer-events: var(--holds); background: linear-gradient(var(--surface) calc(var(--edge) + var(--room) - .72rem), var(--lip) calc(var(--edge) + var(--room))); }
+.drow.stays { position: sticky; z-index: 1; top: calc(var(--room) + var(--above)); }
+.drow.stays::before { content: ''; position: absolute; inset: calc(var(--above) * -1 - var(--room)) 0 0; pointer-events: var(--holds); background: linear-gradient(var(--surface) calc(var(--edge) + var(--room) - .72rem), var(--lip) calc(var(--edge) + var(--room))); }
 .was { position: absolute; inset: 0; padding: inherit; display: inherit; grid-template-columns: inherit; justify-content: inherit; animation: gone .1s ease-out forwards; }
 @keyframes gone { to { opacity: 0; } }
 .phone .page:has(.edge) > :is(.sh-head, .sh-foot)::after { content: none; }
@@ -500,6 +502,7 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 .dark.none { padding: .24rem var(--m) .46rem; text-align: center; }
 .dark.none > svg { width: .22rem; height: .22rem; margin: 0 auto .09rem; }
 .dark.none .it { width: 100%; margin-top: .18rem; }
+.phone .say + .it.lone { margin-top: .14rem; }
 .page--played .dark.none { padding: .18rem 0 .27rem; text-align: left; }
 .dark.list-only { padding-top: .06rem; }
 .page--ways .dark.list-only { padding-top: .17rem; }
@@ -510,14 +513,13 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 .qt { display: block; font: italic 550 .16rem/.21rem 'Bodoni Moda', serif; font-variation-settings: 'opsz' 11; color: var(--cream); text-wrap: pretty; transition: color .15s; }
 .st { position: absolute; right: -.12rem; top: 0; width: .44rem; height: .44rem; display: grid; place-items: center; }
 .st svg { width: .2rem; height: .2rem; }
-.games { position: relative; padding: .05rem var(--m) .14rem; }
-.evs { display: grid; grid-template-columns: 1.57rem 1.57rem; justify-content: space-between; row-gap: .09rem; }
+.games .drow { height: .59rem; }
+.older { height: .38rem; padding: 0 var(--m); pointer-events: auto; }
+.older .to { margin: -.09rem 0 0; }
 .ev { position: relative; display: flex; flex-direction: column; width: 1.57rem; height: .5rem; padding-top: .04rem; text-align: left; }
 .ev .say { display: block; margin-top: .01rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ev .rl { top: .38rem; }
 .ev .rl > * { animation: appear .2s ease-out; }
-.to.old { margin: 0 0 -.08rem; }
-.to.old + .evs { margin-top: .12rem; }
 .name-of { overflow: hidden; text-overflow: ellipsis; }
 .act { display: flex; align-items: center; justify-content: space-between; height: .32rem; margin: -.06rem 0; }
 .act button { height: .44rem; display: inline-flex; align-items: center; }
@@ -555,6 +557,7 @@ html.by-tab .stops:has(input:focus-visible) { outline: 2px solid var(--bright); 
 .scroll-left { padding: .14rem 0 .2rem var(--m); overflow: hidden auto; scrollbar-width: none; }
 .scroll-left .ev { width: var(--col); margin-bottom: .09rem; }
 .scroll-left .label { display: block; margin: .17rem 0 .07rem; }
+.scroll-left .label:first-child { margin-top: .08rem; }   /* the games under it stay where they were when the one above it is saved */
 .scroll-left .it { margin-top: .12rem; }
 .desk .right.scroll { flex: 1; min-width: 0; padding: .2rem var(--m) .34rem .36rem; }
 .desk .qt { text-wrap: balance; }

@@ -126,7 +126,8 @@ stands now. _[menu]_
 
 The evenings kept and the cards drawn so far. _[menu · around]_
 1. **What this is, Played, and a way back.**
-2. **Saved games**, each to play on with, rename, delete or take to another device as a file.
+2. **Saved games**: pressing one plays on with it; the one being played can be renamed, deleted or taken to
+   another device as a file.
 3. **Drawn so far**: every card drawn, each with its category's name and colour, its question
    and a way to keep it as a favourite. A question pressed here comes next.
 4. **A way to open a game from a file.** _[control, action]_
