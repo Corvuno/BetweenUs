@@ -14,4 +14,4 @@ Rules:
 - The size label line ("**Medium update.**") is added by the script.
 -->
 
-- Five cards changed: four new questions and one moved to another category.
+- Twelve cards changed: nine new questions, two reworded and one moved to another category.
