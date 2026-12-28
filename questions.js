@@ -277,7 +277,7 @@ const NEWDECK_CARDS = [
   { id: 204, level: "attract", question: "Have you ever talked yourself into being attracted to someone — and how did that go?" },
 
   // ─── ROMANCE ───
-  { id: 205, level: "date", question: "How do you behave in the first weeks of falling for someone — what's the telltale sign?" },
+  { id: 561, level: "date", question: "Your latest love: who said \"I love you\" first, and how did it go?" },
   { id: 206, level: "date", question: "Which pattern do you keep bringing into relationships, invited or not?" },
   { id: 207, level: "date", question: "How do you end things — and how do you want to be left?" },
   { id: 208, level: "date", question: "Tell about your best first date, and the moment you knew it was going well." },
@@ -644,6 +644,7 @@ const RETIRED_CARDS = [
   { id: 201, level: "attract", question: "Tell about a voice that made you lose track of what was actually being said." },
   { id: 10, level: "quick", question: "What's the most childish thing that still delights you?" },
   { id: 11, level: "quick", question: "Which season fits you best?" },
+  { id: 205, level: "date", question: "How do you behave in the first weeks of falling for someone — what's the telltale sign?" },
 ];
 
 const ALL_CARDS = NEWDECK_CARDS.concat(COLBERT_CARDS, ARON_CARDS, MAGIC_CARDS);

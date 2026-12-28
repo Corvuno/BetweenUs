@@ -778,7 +778,7 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
 
-## Patch v7.54 — the outside card review, Quick 10 and 11 (#184)
+## Patch v7.54 — the outside card review, Quick 10, Quick 11 and Romance 1 (#184)
 
 - **Quick 10, question 559** (replacement)
   - Old: "What's the most childish thing that still delights you?"
@@ -788,6 +788,10 @@ Entry format: each card's entry names its slot and question number (for example 
   - Old: "Which season fits you best?"
   - New: "Name a film you could watch again tonight."
   - Why: One of four answers, easy to guess, and one question-word start too many in Quick; from the outside card review. Written for Quick 10.
+- **Romance 1, question 561** (replacement)
+  - Old: "How do you behave in the first weeks of falling for someone — what's the telltale sign?"
+  - New: "Your latest love: who said "I love you" first, and how did it go?"
+  - Why: Doubled Attract 10 (who you turn into when you like someone), which stays; from the outside card review, shortened from the user's own idea.
 
 ## Patch v7.53 — the outside card review, third picks (#184)
 
