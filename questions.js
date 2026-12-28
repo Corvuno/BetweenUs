@@ -34,8 +34,8 @@ const NEWDECK_CARDS = [
   { id: 7, level: "quick", question: "What's the strangest thing someone might find in your bag?" },
   { id: 8, level: "quick", question: "What nickname do you go by — and who gave it?" },
   { id: 9, level: "quick", question: "Which texture can you not stop touching?" },
-  { id: 10, level: "quick", question: "What's the most childish thing that still delights you?" },
-  { id: 11, level: "quick", question: "Which season fits you best?" },
+  { id: 559, level: "quick", question: "What's the best thing you've eaten this month?" },
+  { id: 560, level: "quick", question: "Name a film you could watch again tonight." },
   { id: 12, level: "quick", question: "What do you quietly fix or straighten in other people's houses?" },
 
   // ─── WARM ───
@@ -642,6 +642,8 @@ const RETIRED_CARDS = [
   { id: 112, level: "connect", question: "Do you wait to make the first move, even when you're the one missing them?" },
   { id: 324, level: "usfriend", question: "Who would you introduce me to — and why?" },
   { id: 201, level: "attract", question: "Tell about a voice that made you lose track of what was actually being said." },
+  { id: 10, level: "quick", question: "What's the most childish thing that still delights you?" },
+  { id: 11, level: "quick", question: "Which season fits you best?" },
 ];
 
 const ALL_CARDS = NEWDECK_CARDS.concat(COLBERT_CARDS, ARON_CARDS, MAGIC_CARDS);

@@ -15,5 +15,5 @@ Rules:
 -->
 
 - Press a saved game and you're playing it; the game you were in is kept.
-- Twelve cards changed: nine new questions, two reworded and one moved to another category.
+- Fourteen cards changed: eleven new questions, two reworded and one moved to another category.
 - Smaller fixes throughout.
