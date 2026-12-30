@@ -13,7 +13,3 @@ Rules:
 - Do not add detail. Update or merge an existing headline instead of adding a new one.
 - The size label line ("**Medium update.**") is added by the script.
 -->
-
-- Press a saved game and you're playing it; the game you were in is kept.
-- Fifteen cards changed: twelve new questions, two reworded and one moved to another category.
-- Smaller fixes throughout.
