@@ -730,7 +730,8 @@ function buildPickOptions(step, replacing = null) {
   const picked = [];
   if (isArc) {
     /* Arc is the base: the options sit at the planned
-       card's depth, or the nearest depth there is, before anything else.
+       card's depth, or the nearest depth there is, before anything else;
+       a depth with no other category left borrows from the one beside it.
        Within that depth: unseen before seen, then the variety preferences. */
     const pool = tiers.flatMap((tier, ti) => {
       if (noADOpener) {
@@ -741,9 +742,11 @@ function buildPickOptions(step, replacing = null) {
       return cand.map((c, i) => ({ c, ti, i, k: Math.abs(levelDepth(c.level) - d) }));
     }).sort((x, y) => x.k - y.k || x.ti - y.ti || x.i - y.i);
     while (picked.length < need && pool.length) {
-      const group = pool.filter(x => x.k === pool[0].k && x.ti === pool[0].ti).map(x => x.c);
+      const { k, ti } = pool[0];
+      const group = pool.filter(x => x.k === k && x.ti === ti).map(x => x.c);
       const used = new Set([...kept, ...picked].map(c => c.level));
-      const card = group.find(c => !used.has(c.level) && !full(c)) ?? group.find(c => !full(c))
+      const near = group.some(c => !used.has(c.level)) ? group : pool.filter(x => x.k <= k + 1 && x.ti === ti).map(x => x.c);
+      const card = near.find(c => !used.has(c.level) && !full(c)) ?? group.find(c => !full(c))
         ?? group.find(c => !used.has(c.level)) ?? group[0];
       picked.push(card);
       pool.splice(pool.findIndex(x => x.c === card), 1);

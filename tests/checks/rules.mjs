@@ -55,10 +55,11 @@ export default ({ check, assert, openApp }) => {
       await next(page); await picker(page);
       const o = await options(page), others = await page.evaluate(() => {
         const { planned } = state.pickOptions, hand = new Set(state.visibleDeck.map(c => c.id)), seen = _seenSet();
-        return getFilteredCards().filter(c => levelDepth(c.level) === levelDepth(planned.level) && !hand.has(c.id) && !seen.has(c.id) && !_sittingOut(c) && !state.handOffered.has(c.id)).length;
+        return getFilteredCards().filter(c => levelDepth(c.level) === levelDepth(planned.level) && !hand.has(c.id) && !seen.has(c.id) && !_sittingOut(c) && !state.handOffered.has(c.id)).map(c => c.level);
       });
       assert(o.step === i && new Set(o.ids).size === 3 && o.ids.includes(o.planned), `step ${i}: ${JSON.stringify(o)}`);
-      if (others >= 2) assert(o.depths.every(d => d === o.depth), `step ${i}: options at depths ${o.depths}, planned at ${o.depth}`);
+      const reach = new Set(others).size >= 3 ? 0 : 1;   // a depth short of categories borrows from the one beside it
+      if (others.length >= 2) assert(o.depths.every(d => Math.abs(d - o.depth) <= reach), `step ${i}: options at depths ${o.depths}, planned at ${o.depth}`);
       await onTable(page).nth(i % 3).click(); await cardIs(page, i + 1);
       assert(await page.evaluate(id => shownCard().id === id, o.ids[i % 3]), `step ${i}: the card is not the one picked`);
     }
@@ -422,6 +423,15 @@ export default ({ check, assert, openApp }) => {
       return [fresh, offered, old, deckName()].join(' ');
     });
     assert(r === 'warm,us true warm,us,flesh Balanced', r);
+  });
+
+  check('Three offers three categories on the first card of an arc, also where one category is the lightest alone', {}, async page => {
+    const bad = await page.evaluate(() => ['balanced', 'friends'].flatMap(deck => {
+      state.randomMode = 'arc'; applyPreset(deck);
+      return Array.from({ length: 20 }, () => { initDeck(); return buildPickOptions(0).map(c => c.level); })
+        .filter(levels => new Set(levels).size !== 3).map(levels => `${deck}: ${levels.join(' / ')}`);
+    }));
+    assert(!bad.length, `${bad.length} repeated, such as ${bad[0]}`);
   });
 
   check('fixed sets play in order without Three and Twist: Colbert its fifteen, The 36 all of them', {}, async page => {
