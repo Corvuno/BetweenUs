@@ -50,7 +50,7 @@ function safeArea() {
 const G = { W: 0, H: 0, t: 1, k: 1, x: 0, top: 0, w: 0, h: 0, cy: 0, slants: true };
 // On a computer, at size 1. deck: the room the deck's name and sentence get, the same for every deck (styles.css, .wide .deck-line),
 // so nothing beside them moves when another is picked. clear: from there to the slant. air: from the last fine line to the divider.
-const HEAD_ROW = { deck: 160, clear: 31, air: 8 };
+const HEAD_ROW = { deck: 170, clear: 21, air: 8 };
 const headRow = (top, t) => top - 14 * t;   // the foot of that row, where the slant is nearest the words' end
 const TITLE_FITS = 4.3;   // a window too narrow for the title to hang between the slants, in heights of the title, does without them
 const FINE_GAP = 6;   // between a slant and its fine lines, in card units

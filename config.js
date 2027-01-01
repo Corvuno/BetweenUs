@@ -168,13 +168,13 @@ const PRESETS = {
     name: "Colbert", color: "#c07ad8", lean: 0,
     on:        ["colbert"],
     available: [],
-    subtitle:  "The questionnaire — fifteen, in order"
+    subtitle:  "What Stephen Colbert asked his guests."
   },
   aronmode: {
     name: "The 36", color: "#e75783", lean: 0,
     on:        ["aron"],
     available: [],
-    subtitle:  "The closeness study — thirty-six, in order"
+    subtitle:  "The questions that brought strangers closer."
   }
 };
 

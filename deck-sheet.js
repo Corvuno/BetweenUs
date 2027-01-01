@@ -78,7 +78,7 @@ function wildcardsHTML() {
 function fixedSetsHTML() {
   const on = isFixedSet(), open = deckPage.open.has('fixed');
   return section('fixed', { on, here: true, colour: FIXED_INK }, `<div class="row"><button type="button" class="nm" data-do="fold" data-id="fixed" aria-expanded="${open}"><span class="ln"><span class="list">Fixed Sets</span>${DOTS}${DOWN}</span><span class="say">Start to finish</span></button></div>${chapterLine(lineWhole(deckPage.right, on, FIXED_INK))}`
-    + fold(open, FIXED_SEQ_PRESETS.map(id => catButton('pick', id, PRESETS[id].name, CATEGORIES[PRESETS[id].on[0]].desc, PRESETS[id].color, state.activePreset === id)).join('')));
+    + fold(open, FIXED_SEQ_PRESETS.map(id => catButton('pick', id, PRESETS[id].name, PRESETS[id].subtitle, PRESETS[id].color, state.activePreset === id)).join('')));
 }
 const chaptersActs = () => `<div class="acts"><button type="button" data-do="${levelsPicked().length && !isFixedSet() ? 'none' : 'all'}"><span class="list">${levelsPicked().length && !isFixedSet() ? 'None' : 'All'}</span></button><button type="button" data-do="foldAll"><span class="list">${allOpen() ? 'Close all' : 'Open all'}</span></button></div>`;
 const chapters = () => Object.keys(CHAPTERS_META).filter(chapterExists).map(chapterHTML).join('') + wildcardsHTML() + fixedSetsHTML();

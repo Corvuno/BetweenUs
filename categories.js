@@ -15,7 +15,7 @@
 //                  actual cards ask you to reveal. Not the same axis as
 //                  `gate` — see the note below.
 //    focus       — -1 (about you) to 1 (about the two of you)
-//    desc        — the tooltip
+//    desc        — its line in The Deck; a fixed set has its deck's own (config.js)
 //    chapter     — which Play chapter it belongs to, or omitted (Colbert/
 //                  The 36/Backup aren't part of the guided evenings)
 //    gate        — true only for the five actual After Dark (✦) categories
@@ -143,10 +143,8 @@ const CATEGORIES = {
                 desc:"Ask each other what you'd never ask anyone else ✦",
                 chapter:"afterdark" },
 
-  colbert: { label:"Colbert", color:"#dcb04a", band:1, focus:0, ordered:true, optIn:true,
-             desc:"The Colbert Questionnaire — same 15 questions, asked in order" },
-  aron:    { label:"The 36",  color:"#cf6478", band:4, focus:0, ordered:true, optIn:true,
-             desc:"Arthur Aron's 36 questions — the closeness study. Alone, they play in their original order" },
+  colbert: { label:"Colbert", color:"#dcb04a", band:1, focus:0, ordered:true, optIn:true },
+  aron:    { label:"The 36",  color:"#cf6478", band:4, focus:0, ordered:true, optIn:true },
   magic:   { label:"Magical", color:"#d0c2ed", band:1, focus:0, ordered:true, optIn:true,
              desc:"Priya Parker's magical questions — light, surprising, proven" },
   backup:  { label:"Backup", color:"#5b554d", band:3, focus:0,

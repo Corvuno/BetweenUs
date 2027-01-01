@@ -788,4 +788,13 @@ export default ({ check, assert, openApp, PHONE, COMPUTER }) => {
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange'))); await page.waitForTimeout(400);
     assert(fetched === 0, 'it looked for one');
   });
+
+  check('every deck\'s line keeps to its two lines above the card on a computer', COMPUTER, async page => {
+    const tall = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const el = document.getElementById('deckLine'), two = parseFloat(getComputedStyle(el).lineHeight) * 2 + 1;
+      return Object.keys(PRESETS).filter(id => { pickDeck(id); refresh(); return el.offsetHeight > two; });
+    });
+    assert(!tall.length, `too long: ${tall.join()}`);
+  });
 };
