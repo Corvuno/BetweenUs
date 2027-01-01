@@ -15,3 +15,5 @@ Rules:
 -->
 
 - Three cards reworded so they invite a story instead of ordering one.
+
+- The links to the work and dev versions open those versions again, each with its own last game, and the work version opens on Coworkers.

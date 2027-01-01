@@ -6,6 +6,12 @@
 // single source of truth for what a saved session captures and how it's put
 // back, shared by the ephemeral autosave and every named slot.
 
+// Each version (config.js, BUILD PROFILE) keeps its own evening, so its link opens that version and never the
+// evening another one left behind. The work version keeps its own saved games too: one from the main version can
+// hold After Dark. The main version's names carry no ending; it shares its saved games with the dev version.
+const OWN = { work: '-work', editor: '-dev' }[window.BUILD_PROFILE] ?? '';
+const STORE = { evening: `bu-session${OWN}`, active: `bu-active-session-id${OWN}`, saved: WORKPLACE_MODE ? 'bu-sessions-work' : 'bu-sessions' };
+
 // ── LOG ───────────────────────────────────────────────────────────────────────
 function addToLog(card) {
   if (!card) return;
@@ -69,10 +75,13 @@ function numberedSession(data) {
     sitOut: data.sitOut && typeof data.sitOut === 'object' ? sitOutById(data.sitOut) : data.sitOut };
 }
 
-/* A saved hand's live cards. A card that is retired or no longer matches is left out, and the position moves
+// After Dark in a version that has none: a game opened from a file can still hold it.
+const lockedOut = level => (MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(level);
+
+/* A saved hand's live cards. A card that is retired, locked out or no longer matches is left out, and the position moves
    with it so the player lands on the same card they were on. */
 function liveHand(refs, position) {
-  const cards = refs.map(ref => CARDS_BY_ID.get(savedCardId(ref)) ?? null);
+  const cards = refs.map(ref => CARDS_BY_ID.get(savedCardId(ref)) ?? null).map(c => (c && lockedOut(c.level) ? null : c));
   const at = position ?? -1;
   return { cards: cards.filter(Boolean), position: at < 0 ? -1 : cards.slice(0, at).filter(Boolean).length };
 }
@@ -83,16 +92,15 @@ function restoreSessionData(data) {
   if (!data) return false;
   retireNote();
   try {
-    state.safeMode=data.safeMode||false; state.spiceMode=data.spiceMode??SPICE_MODE;
+    state.safeMode=data.safeMode||MASTER_SAFE||WORKPLACE_MODE; state.spiceMode=data.spiceMode??SPICE_MODE;
     state.randomMode=data.randomMode||'wild'; state.cardLimit=data.cardLimit;
     // ignore keys that no longer exist (e.g. a retired category like "abyss")
-    state.activeToggles=new Set((data.toggles||[]).filter(l => Object.prototype.hasOwnProperty.call(CATEGORIES, l)));
-    if (MASTER_SAFE) SAFE_BLOCKED_LEVELS.forEach(l => state.activeToggles.delete(l));
+    state.activeToggles=new Set((data.toggles||[]).filter(l => Object.prototype.hasOwnProperty.call(CATEGORIES, l) && !lockedOut(l)));
     adoptPreset(data.activePreset);
     intentFocus = data.lean ?? PRESETS[state.activePreset]?.lean ?? 0;   // older saves: where the deck puts it
     // restore session log
     if (window.LOG_PERSIST && Array.isArray(data.sessionLog)) {
-      state.sessionLog = data.sessionLog.filter(c => typeof c?.question === 'string' && typeof c?.level === 'string').map(currentEntry);
+      state.sessionLog = data.sessionLog.filter(c => typeof c?.question === 'string' && typeof c?.level === 'string' && !lockedOut(c.level)).map(currentEntry);
       state.seenFrom = Math.min(Math.max(+data.seenFrom || 0, 0), state.sessionLog.length);
       state.loggedQuestions = new Set(state.sessionLog.map(c => c.id).filter(Number.isInteger));
       state.skippedSeen = new Set(skippedSeenIds(data.skippedSeen));
@@ -122,7 +130,7 @@ function autoSaveSession() {
   if (!state.visibleDeck.length) return;
   try {
     const data = serializeSession();
-    localStorage.setItem('bu-session', JSON.stringify(data));
+    localStorage.setItem(STORE.evening, JSON.stringify(data));
     // Mirror into the bound stored slot, if any, so re-opening it later
     // (Played, under Saved) reflects the cards drawn since it was opened —
     // not just the moment it was stored.
@@ -145,14 +153,14 @@ function autoSaveSession() {
 // draw from ui.js's init block stands.
 function autoResumeSession() {
   getStoredSessions();   // reading the saved evenings rewrites any from before card numbers, once
-  try { state.activeSessionId = localStorage.getItem('bu-active-session-id') || ''; }
+  try { state.activeSessionId = localStorage.getItem(STORE.active) || ''; }
   catch { state.activeSessionId = ''; }
   try {
-    const v = localStorage.getItem('bu-session');
+    const v = localStorage.getItem(STORE.evening);
     if (!v) return;
     const data = JSON.parse(v);
     const numbered = numberedSession(data);
-    if (numbered !== data) localStorage.setItem('bu-session', JSON.stringify(numbered));   // found by wording once, then kept by number
+    if (numbered !== data) localStorage.setItem(STORE.evening, JSON.stringify(numbered));   // found by wording once, then kept by number
     restoreSessionData(numbered);
   } catch(e) { console.error('autoResumeSession:',e); }
 }
@@ -163,7 +171,7 @@ function autoResumeSession() {
 // ═══════════════════════════════════════════════════════════
 function getStoredSessions() {
   try {
-    const list = JSON.parse(localStorage.getItem('bu-sessions') || '[]');
+    const list = JSON.parse(localStorage.getItem(STORE.saved) || '[]');
     const numbered = list.map(s => { const data = numberedSession(s.data); return data === s.data ? s : { ...s, data }; });
     if (numbered.some((s, i) => s !== list[i])) saveStoredSessions(numbered);   // evenings from before card numbers are rewritten once
     return numbered;
@@ -172,13 +180,13 @@ function getStoredSessions() {
 // Whether it was kept: storage can be full or blocked, and then the list stays as it was.
 let storageFull = false;
 function saveStoredSessions(list) {
-  try { localStorage.setItem('bu-sessions', JSON.stringify(list)); return true; } catch (error) { storageFull = /quota/i.test(error.name); return false; }
+  try { localStorage.setItem(STORE.saved, JSON.stringify(list)); return true; } catch (error) { storageFull = /quota/i.test(error.name); return false; }
 }
 function setActiveSessionId(id) {
   state.activeSessionId = id || '';
   try {
-    if (id) localStorage.setItem('bu-active-session-id', id);
-    else localStorage.removeItem('bu-active-session-id');
+    if (id) localStorage.setItem(STORE.active, id);
+    else localStorage.removeItem(STORE.active);
   } catch { /* storage blocked: only this visit remembers */ }
 }
 // The evening's name: the saved one it is playing, or the name Save for later would give it.
@@ -261,6 +269,6 @@ function openStoredSession(id) {
   if (!entry) return false;
   setActiveSessionId(id);   // first, so what restoring draws already knows which game it is
   if (!restoreSessionData(entry.data)) { setActiveSessionId(was); return false; }
-  try { localStorage.setItem('bu-session', JSON.stringify(entry.data)); } catch { /* storage full or blocked: this moment just isn't saved */ }
+  try { localStorage.setItem(STORE.evening, JSON.stringify(entry.data)); } catch { /* storage full or blocked: this moment just isn't saved */ }
   return true;
 }
