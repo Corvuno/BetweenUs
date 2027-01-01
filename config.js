@@ -36,16 +36,12 @@
       SHOW_CARD_ID:     false,   // true → the card screen names the card's place and question number
       LOG_PERSIST:      true,    // true → the session log survives a page reload
       COLBERT_STRICT:   true,    // true → Colbert plays its canonical 15, in order
-      // what "Draw" plays, and what the app opens on. mode 'chapters' unions the
-      // listed chapters; mode 'all' mirrors the All button (everything except
-      // the opt-in-only lists). lean (optional): the You–Us lean to open on,
-      // -1 … 1; a deck otherwise brings its own (`lean` in PRESETS), and
-      // a chapter set or 'all' starts in the middle.
+      // the deck the app opens on, by its key in PRESETS; it opens the way picking that deck does.
       // "Into the Deep" starts deselected — playtesters found it too daring
       // to be on by default; people can switch it on themselves once they
-      // know what they're choosing. mode:'preset' routes through the same
-      // applyPreset() that picking a deck uses.
-      DEFAULT_SELECTION: { mode:'preset', preset:'balanced' },
+      // know what they're choosing.
+      DEFAULT_DECK:     'balanced',
+      MANIFEST:         'manifest.webmanifest',   // what a home-screen icon made from this version opens
     },
 
     // WORK — workplace-safe: adult content hard-locked, opens in Work mode.
@@ -59,11 +55,8 @@
       SHOW_CARD_ID:     false,
       LOG_PERSIST:      true,
       COLBERT_STRICT:   true,
-      // narrower room, and a touch softer than balanced — still a real conversation,
-      // just not one that needs Between Us, leaning towards You like Coworkers.
-      // 'surface' carries the light everyday categories, giving Work an easy
-      // on-ramp before the personal/reflective chapters.
-      DEFAULT_SELECTION: { mode:'chapters', chapters:['surface','findout','deeper'], lean:-0.5 },
+      DEFAULT_DECK:     'work',   // Coworkers
+      MANIFEST:         'manifest-work.webmanifest',
     },
 
     // EDITOR — development build: spice pre-activated, dev conveniences on.
@@ -77,7 +70,8 @@
       SHOW_CARD_ID:     true,
       LOG_PERSIST:      true,
       COLBERT_STRICT:   true,
-      DEFAULT_SELECTION: { mode:'all' },
+      DEFAULT_DECK:     'open',   // with SPICE_MODE: Everything, After Dark included
+      MANIFEST:         'manifest-dev.webmanifest',
     },
 
   };
@@ -86,6 +80,7 @@
   const _p = PROFILES[BUILD_PROFILE] || PROFILES.public;
   for (const _k in _p) window[_k] = _p[_k];
   window.BUILD_PROFILE     = BUILD_PROFILE;
+  document.querySelector('link[rel="manifest"]')?.setAttribute('href', window.MANIFEST);   // the single-file copies have none
 
   // ── NO INTRO — this is intentional ───────────────────────────────────────
   // Between Us has no onboarding screen. Users hand it to each other and they
@@ -108,7 +103,7 @@ const PRESETS = {
   // the Surface and Between Us, for any company: the Us categories for one kind
   // of company (colleagues, friends, love) wait to be switched on. Deliberately
   // short of Into the Deep and After Dark (see the
-  // "Into the Deep starts deselected" note on DEFAULT_SELECTION above). It
+  // "Into the Deep starts deselected" note on DEFAULT_DECK above). It
   // matches neither "Everything" (broader) nor any narrower preset, so it has
   // its own preset and button.
   balanced: {

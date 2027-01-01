@@ -217,16 +217,8 @@ function adoptPreset(mode) {
   state.activeToggles = new Set([...[...presetSelection(PRESETS[mode])].filter(l => !dark(l)), ...[...state.activeToggles].filter(dark)]);
 }
 
-// ── What the app opens on (config.js DEFAULT_SELECTION) ──
+// ── What the app opens on (config.js DEFAULT_DECK) ──
 function applyDefaultSelection() {
-  const d = window.DEFAULT_SELECTION || { mode: 'preset', preset: 'balanced' };
-  const opens = d.mode === 'preset' ? d.preset : 'open';
-  applyPreset(WORKPLACE_MODE ? 'work' : opens);
-  if (d.mode !== 'preset') {
-    state.activePreset = _lastPreset = _listedPreset = '';   // a chapter set or everything is no deck of its own
-    state.activeToggles.clear();
-    if (d.mode === 'chapters') setLevels(d.chapters.flatMap(id => CHAPTER_LEVELS[id]).filter(l => DECK_LEVELS.has(l)), true);
-    else setLevels(Object.keys(CATEGORIES).filter(l => categoryShown(l) && !OPT_IN_ONLY.includes(l)), true);
-  }
-  intentFocus = d.lean ?? PRESETS[d.preset]?.lean ?? 0;
+  applyPreset(window.DEFAULT_DECK);
+  intentFocus = PRESETS[window.DEFAULT_DECK].lean;
 }

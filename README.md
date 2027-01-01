@@ -21,17 +21,21 @@ the source instead — that's why plain filename links don't launch it.)
 
 [**▶ Open Between Us**](https://corvuno.github.io/BetweenUs/) — the site root redirects to the main version.
 
+The main, work and dev versions each pick up their own last game. Saved games are shared between main
+and dev; the work version keeps its own. Favourites are shared by all three.
+
 Hand out whichever URL you want — each one still always opens the same version, nobody has
 to pick anything. `between-us-work.html`/`between-us-dev.html` are only kept around as
 one-line redirects, for anyone with the old link bookmarked.
 
 ### Install it as an app
 
-Open the main **Play** link in Chrome/Edge (Android or PC) and choose **Install** (or **Add to
+Open the **Play** link of the version you want in Chrome/Edge (Android or PC) and choose **Install** (or **Add to
 Home screen**); on iPhone use Safari's Share → **Add to Home Screen**. It then opens full-window,
 with no browser around it, and works offline. Whenever there's a connection it loads the newest
 version from the site, so a change that lands on `main` shows up on the next open — no release
-needed. The pieces: `manifest.webmanifest` (name, colours, icons), `sw.js` (the offline copy and
+needed. The pieces: `manifest.webmanifest` (name, colours, icons; the work and dev versions have
+their own, so an icon made from one opens that version), `sw.js` (the offline copy and
 the always-fresh loading), `icons/` ("The spark, kept" — a standing card with the spark in it).
 The downloadable single-file builds skip all of this; they're plain offline files.
 

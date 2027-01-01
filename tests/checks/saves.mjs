@@ -23,6 +23,30 @@ export default ({ check, assert, openApp, PHONE, COMPUTER, ROOT }) => {
     assert(same(await facts(page), before) && await page.evaluate(() => tableView().kind === 'card'), 'the first press did more than lift the start card');
   });
 
+  check('each version opens as itself after a game in another one: its own deck, its own game, its own home-screen icon', {}, async page => {
+    const at = async profile => {
+      await page.goto(page.url0 + (profile ? `?profile=${profile}` : ''));
+      await page.waitForFunction(() => document.readyState === 'complete' && typeof tableView === 'function');
+      return page.evaluate(async () => {
+        const href = document.querySelector('link[rel="manifest"]').href, manifest = await (await fetch(href)).json();
+        return { deck: deckName(), log: state.sessionLog.length, saved: getStoredSessions().length, dark: [...state.activeToggles, ...state.visibleDeck.map(c => c.level)].some(l => SAFE_BLOCKED_LEVELS.includes(l)), id: manifest.id, opens: new URL(manifest.start_url, href).search };
+      });
+    };
+    const fresh = [await at('work'), await at('editor')].map(v => v.deck).join();
+    assert(fresh === 'Coworkers,Everything', `a first visit opens on ${fresh}`);
+    await at('');
+    await page.evaluate(() => { openAfterDark(); pickDeck('partner'); setLevels(['flesh', 'carnal'], true); selectionChanged(); NEXT_GUARD_MS.draw = 0; nextCard(); nextCard(); storeCurrentSession('Us'); autoSaveSession(); });
+    const work = await at('work'), dev = await at('editor'), main = await at('');
+    assert(work.deck === 'Coworkers' && !work.log && !work.saved && !work.dark && work.opens === '?profile=work', `work: ${JSON.stringify(work)}`);
+    assert(dev.deck === 'Everything' && !dev.log && dev.saved === 1 && dev.opens === '?profile=editor', `dev: ${JSON.stringify(dev)}`);
+    assert(main.deck === 'Partner' && main.log > 0 && main.saved === 1 && main.opens === '', `main: ${JSON.stringify(main)}`);
+    assert(new Set([work.id, dev.id, main.id]).size === 3, 'two versions install as the same app');
+    const game = await page.evaluate(() => serializeSession());
+    await at('work');
+    const opened = await page.evaluate(data => { restoreSessionData(data); return { safe: state.safeMode, dark: [...state.activeToggles, ...[...state.visibleDeck, ...state.fullDeck, ...state.sessionLog].map(c => c.level)].some(l => SAFE_BLOCKED_LEVELS.includes(l)) }; }, game);
+    assert(opened.safe && !opened.dark, `After Dark came into the work version with a game: ${JSON.stringify(opened)}`);
+  });
+
   check('a restored game shows its own deck and line: Custom, and a named one', {}, async page => {
     const words = () => page.evaluate(() => `${document.getElementById('deckName').textContent}|${document.getElementById('deckLine').textContent}`);
     await page.evaluate(() => { selectAll(); drawFirstCard(); }); await page.reopen();
