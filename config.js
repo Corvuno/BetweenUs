@@ -88,6 +88,8 @@
 })();
 const WORKPLACE_MODE    = window.WORKPLACE_MODE;
 const MASTER_SAFE       = window.MASTER_SAFE;
+// After Dark in a version that has none. Saved games, files, favourites and links can all still hold its cards.
+const lockedOut = level => (MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(level);
 const SPICE_MODE        = window.SPICE_MODE || false;
 
 

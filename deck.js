@@ -523,7 +523,7 @@ function _arcHand(hand){
 //     place in it as the deck is laid out today (cardSlot, categories.js), so it moves if cards are added or
 //     removed ahead of it in that category;
 //   - an older code-key form (date3, friends7, kinks2): the category's key and its place, same caveat.
-// A token that doesn't resolve is skipped rather than breaking the whole link. Sets state.queryDeckActive
+// A token that doesn't resolve, or names a card this version locks out, is skipped rather than breaking the whole link. Sets state.queryDeckActive
 // so autoSaveSession() (session.js) leaves the real saved session alone.
 function cardForQueryToken(token) {
   const t = token.trim().toLowerCase();
@@ -537,7 +537,7 @@ function applyQueryDeck() {
   const params = new URLSearchParams(location.search);
   const raw = params.get('Q') ?? params.get('q');
   if (!raw) return false;
-  const cards = raw.split(',').map(cardForQueryToken).filter(Boolean);
+  const cards = raw.split(',').map(cardForQueryToken).filter(c => c && !lockedOut(c.level));
   if (!cards.length) return false;
 
   state.queryDeckActive = true;

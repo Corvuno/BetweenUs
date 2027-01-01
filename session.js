@@ -75,9 +75,6 @@ function numberedSession(data) {
     sitOut: data.sitOut && typeof data.sitOut === 'object' ? sitOutById(data.sitOut) : data.sitOut };
 }
 
-// After Dark in a version that has none: a game opened from a file can still hold it.
-const lockedOut = level => (MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(level);
-
 /* A saved hand's live cards. A card that is retired, locked out or no longer matches is left out, and the position moves
    with it so the player lands on the same card they were on. */
 function liveHand(refs, position) {

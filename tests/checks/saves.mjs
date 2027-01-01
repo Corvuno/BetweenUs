@@ -55,6 +55,30 @@ export default ({ check, assert, openApp, PHONE, COMPUTER, ROOT }) => {
     assert((await words()) === 'Friends|Getting to know another side.', `Friends came back as ${await words()}`);
   });
 
+  check('After Dark never shows in the work version: not in Favourites, a link or an opened list, and the stars stay', {}, async page => {
+    const ids = await page.evaluate(() => {
+      const one = level => ALL_CARDS.find(c => c.level === level), dark = one('flesh'), light = one('culture');
+      [dark, light].forEach(c => toggleFavourite(c));
+      return { dark: dark.id, light: light.id, list: `1. [x]\n${dark.question}\n2. [x]\n${light.question}` };
+    });
+    const at = async query => { await page.goto(page.url0 + query); await page.waitForFunction(() => document.readyState === 'complete' && typeof tableView === 'function'); };
+    await at(`?profile=work&q=${ids.dark},${ids.light}`);
+    const hand = await page.evaluate(() => state.visibleDeck.map(c => c.id).join());
+    assert(hand === `${ids.light}`, `a link drew ${hand}`);
+    await at('?profile=work');
+    await menuTo(page, 'favourites');
+    const work = await page.evaluate(({ list }) => {
+      const shown = menuPage.favourites.map(c => c.id).join(), count = shownFavourites().length;
+      toggleFavourite(ALL_CARDS.find(c => c.level === 'home'));
+      openListFile(list);
+      return { shown, count, log: state.sessionLog.map(c => c.id).join() };
+    }, ids);
+    assert(work.shown === `${ids.light}` && work.count === 1 && work.log === `${ids.light}`, JSON.stringify(work));
+    await at('');
+    const main = await page.evaluate(() => shownFavourites().map(c => c.id));
+    assert(main.length === 3 && main.includes(ids.dark), `main kept ${main.join()}`);
+  });
+
   check('About stays where it was put when the app is opened again; an older save takes the deck\'s own place', {}, async page => {
     await page.evaluate(() => { pickDeck('solo'); drawFirstCard(); setLean(3); rebuildHand(); }); await page.reopen();
     assert(await page.evaluate(() => intentFocus) === .75, 'About moved');

@@ -33,6 +33,8 @@ function favouriteIndex(c) {
   if (!c) return -1;
   return state.favourites.findIndex(f => Number.isInteger(c.id) ? f.id === c.id : (!Number.isInteger(f.id) && f.question === c.question));
 }
+// What this version shows. The list itself stays whole: all versions share it, and a star must not get lost here.
+const shownFavourites = () => state.favourites.filter(c => !lockedOut(c.level));
 function isFavouriteCard(c) { return favouriteIndex(c) >= 0; }
 
 function loadFavourites() {

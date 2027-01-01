@@ -64,10 +64,11 @@ function openListFile(text) {
     if (question) imported.push(currentEntry({ question, level: 'deep' }));
   });
   if (!imported.length) return false;
+  const cards = imported.filter(c => !lockedOut(c.level));
   keepCurrentGame();
   setActiveSessionId('');
   lookingBack = null;
-  Object.assign(state, { pastHands: [], sessionLog: imported, seenFrom: 0, loggedQuestions: new Set(imported.map(c => c.id).filter(Number.isInteger)) });
+  Object.assign(state, { pastHands: [], sessionLog: cards, seenFrom: 0, loggedQuestions: new Set(cards.map(c => c.id).filter(Number.isInteger)) });
   return true;
 }
 /** @param {() => void} opened  what to do once a file is open */
