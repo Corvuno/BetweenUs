@@ -205,11 +205,16 @@ function deckColours() {
   return preset ? [preset.color] : customLevels().map(l => labelColor(levelColor(l)));
 }
 
-// A saved evening brings its deck back: the name, and the limits that go with it.
+// A saved evening brings its deck back: the name, and the limits that go with it. Everything and Balanced come
+// back with the categories they have now, so a game saved before such a deck changed matches its name again;
+// After Dark stays as it was saved.
 function adoptPreset(mode) {
   state.activePreset = PRESETS[mode] ? mode : '';
   _lastPreset = state.activePreset || 'open';
   _listedPreset = isFixedSet() ? 'open' : _lastPreset;
+  if (!EXACT_PRESETS.includes(state.activePreset)) return;
+  const dark = l => SAFE_BLOCKED_LEVELS.includes(l);
+  state.activeToggles = new Set([...[...presetSelection(PRESETS[mode])].filter(l => !dark(l)), ...[...state.activeToggles].filter(dark)]);
 }
 
 // ── What the app opens on (config.js DEFAULT_DECK) ──
