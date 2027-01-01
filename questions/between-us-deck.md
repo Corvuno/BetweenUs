@@ -75,6 +75,7 @@ The card text itself lives only in `questions.js` — that is the single source 
 - **Home** — "What does your home sound like at night, and which sound would you miss?" (alternative for Home 8; benched, outside card review (#184))
 - **Friendship** — "Which two friends of yours should never be seated next to each other?" (alternative for Friendship 5; benched, outside card review (#184))
 - **Past or Warm** — "What can people still hear in you of where you come from?" (was Roots 2, too light for Roots; benched for Past or Warm (#184))
+- **Attempts** — "When were you braver than you felt, and who noticed?" (alternative for Deep 7; benched for Attempts, outside card review (#184))
 
 ## WRITER BRIEFS — what each category is about
 
@@ -777,6 +778,22 @@ sometimes exact and unadorned is the right call, same as "just the two of you").
 # Change log
 
 Entry format: each card's entry names its slot and question number (for example **Friendship 7, question 214**) and says whether it was a rewording (same question number; the card keeps its place in saved evenings and Favourites) or a replacement (new question number; the old number and its last wording go to `RETIRED_CARDS` in `questions.js`, and are never reused). Entries below this line from before question numbers name the slot only.
+
+## Patch v7.55 — the outside card review, last picks (#184)
+
+- **Romance 4, question 208** (rewording)
+  - Old: "Tell about your best first date, and the moment you knew it was going well."
+  - New: "Your best first date, and the moment you knew it was going well..."
+  - Why: "Tell about" taken out; same card.
+- **Past 3, question 243** (rewording)
+  - Old: "Tell about a time you surprised yourself with what you could survive."
+  - New: "A time you surprised yourself with what you could survive..."
+  - Why: "Tell about" taken out; same card.
+- **Deep 7, question 271** (rewording)
+  - Old: "Tell about a kindness you got when you didn't think you deserved it."
+  - New: "A kindness you got when you didn't think you deserved it..."
+  - Why: "Tell about" taken out; same card.
+- Bench: one added (Attempts).
 
 ## Patch v7.54 — the outside card review, Quick 10, Quick 11 and Romance 1 (#184)
 
