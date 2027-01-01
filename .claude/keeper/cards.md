@@ -9,8 +9,9 @@ feedback only. The two build orders below are fixed (`baseline.md`); the notes u
 1. Decide what the card should get out of people, and check that almost everyone has an answer.
 2. Write three alternatives for the slot, each a complete question exactly as it would read on the
    card, at most 95 characters, numbered.
-3. Check each against the whole deck except Colbert, The 36 and Magical (grep its key nouns and
-   verbs), and say so; an unchecked claim is marked unverified.
+3. Check each against the whole deck except Colbert, The 36 and Magical, the retired cards and the
+   bench in `questions/between-us-deck.md` (grep its key nouns and verbs), and say so; an unchecked
+   claim is marked unverified. A benched card that fits the slot is offered as one of the three.
 4. Show it as plain text, not a code block: the bold line `Category, number, "current question
    text"`, then `Reason for change: …`, then `Alternative 1: …`, `Alternative 2: …`,
    `Alternative 3: …`, each on its own line. No pick.
