@@ -64,7 +64,7 @@ function menuItem(name, say, { to = '', act = '', count = null, off = false, don
 function menuHTML() {
   const drawn = state.sessionLog.length, saved = !!state.activeSessionId, touched = drawn > 0 || state.currentIndex >= 0;
   const items = menuItem('Played', 'This game, and saved ones.', { to: 'played', count: drawn })
-    + menuItem('Favourites', 'The ones you starred.', { to: 'favourites', count: state.favourites.length })
+    + menuItem('Favourites', 'The ones you starred.', { to: 'favourites', count: shownFavourites().length })
     + menuItem(saved ? 'Saved' : 'Save', drawn ? 'Find it again in Played.' : 'Once a card is drawn.', { act: 'save', off: !drawn, done: saved && drawn > 0 })
     + menuItem('Start over', touched ? 'All cards back, new list.' : 'Every card is still in.', { act: 'startOver', off: !touched, count: touched ? `${_unseenCount(state.fullDeck)} left` : null });
   const pause = state.intermezzo ? 'On: a pause after each arc.' : 'Off: arcs run on.', dev = window.SHOW_CARD_ID ? menuItem('Intermezzo', pause, { act: 'intermezzo' }) : '';
@@ -285,7 +285,7 @@ Object.assign(PAGES, {
   },
   played: { title: 'Played', back: 'menu', html: () => (onDesk() ? deskPlayedHTML() : playedHTML()), place: placeGames, rests: EDGE_ONLY, measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
   saved: { title: 'Saved games', back: 'played', html: () => (onDesk() ? deskPlayedHTML() : savedHTML()), place: placeGames, get rests() { return pickedGame() ? GAME_BAND : EDGE_ONLY; }, scrolled: (el, gone, edge) => rowStays(el, gone, edge, gameRowAt()), measured: measureMenu, desk: { ...DESK_MENU, fills: true }, opened: freshGames, acts: GAME_ACTS },
-  favourites: { title: 'Favourites', back: 'menu', html: favouritesHTML, measured: measureMenu, desk: DESK_MENU, opened: () => { menuPage.favourites = [...state.favourites].reverse(); }, acts: questionActs },
+  favourites: { title: 'Favourites', back: 'menu', html: favouritesHTML, measured: measureMenu, desk: DESK_MENU, opened: () => { menuPage.favourites = shownFavourites().reverse(); }, acts: questionActs },
   ways: { title: 'Ways to play', back: 'menu', html: waysHTML, measured: measureMenu, desk: DESK_MENU, opened: from => { menuPage.way = 0; PAGES.ways.back = from ?? ''; },   // from the card there is nothing behind it
     acts: { way: d => { menuPage.way = menuPage.way === +d.i ? -1 : +d.i; refreshSheet(); } } },
 });

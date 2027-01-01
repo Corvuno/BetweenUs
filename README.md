@@ -22,7 +22,8 @@ the source instead — that's why plain filename links don't launch it.)
 [**▶ Open Between Us**](https://corvuno.github.io/BetweenUs/) — the site root redirects to the main version.
 
 The main, work and dev versions each pick up their own last game. Saved games are shared between main
-and dev; the work version keeps its own. Favourites are shared by all three.
+and dev; the work version keeps its own. Favourites are shared by all three, but the work
+version doesn't show the After Dark ones.
 
 Hand out whichever URL you want — each one still always opens the same version, nobody has
 to pick anything. `between-us-work.html`/`between-us-dev.html` are only kept around as

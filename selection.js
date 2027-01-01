@@ -50,7 +50,7 @@ function categoryShown(l) {
   return categoryOffered(l) && (!limits || reachesLevel(limits, l));
 }
 // Whether this version of the app has the category at all.
-const categoryOffered = l => DECK_LEVELS.has(l) && (l !== 'backup' || !!window.SHOW_BACKUP) && !((MASTER_SAFE || WORKPLACE_MODE) && SAFE_BLOCKED_LEVELS.includes(l));
+const categoryOffered = l => DECK_LEVELS.has(l) && (l !== 'backup' || !!window.SHOW_BACKUP) && !lockedOut(l);
 const reachesLevel = (preset, l) => preset.on.includes(l) || preset.available.includes(l);
 
 const CHAPTER_LEVELS = Object.fromEntries(Object.keys(CHAPTERS_META)
