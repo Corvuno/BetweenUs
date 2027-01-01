@@ -104,20 +104,19 @@ const PRESETS = {
     available: ["colbert","aron","magic","flesh","carnal","kinks","backup"],
     subtitle:  "Everything on the table"
   },
-  // The public build's actual opening selection — Beneath the Surface +
-  // Between Us, deliberately short of Into the Deep and After Dark (see the
+  // The public build's actual opening selection — Warm, The Surface, Beneath
+  // the Surface and Between Us, for any company: the Us categories for one kind
+  // of company (colleagues, friends, love) wait to be switched on. Deliberately
+  // short of Into the Deep and After Dark (see the
   // "Into the Deep starts deselected" note on DEFAULT_SELECTION above). It
   // matches neither "Everything" (broader) nor any narrower preset, so it has
   // its own preset and button.
   balanced: {
     name: "Balanced", color: "#4a95b8", lean: 0,
-    on:        ["culture","life","home","work","unwind","world","self","mind","body","values","wish","attempts",
-                "family","spirit","past","connect","friends","date","attract","us","usfriend","uslove"],
-    // Arrive (warm/quick) and Into the Deep are listed
-    // as available, not left out: unlisted categories are hidden entirely, and
-    // a chapter with only some of its categories on shows "part" on load, so
-    // a first click would complete it instead of clearing it.
-    available: ["uscolleague","warm","quick","roots","deep","raw","shadow","grief","usintimate","flesh","carnal","bare","kinks","colbert","aron","magic","backup"],
+    on:        ["warm","culture","life","home","work","unwind","world","self","mind","body","values","wish","attempts",
+                "family","spirit","past","connect","friends","date","attract","us"],
+    // What starts off is listed as available, not left out: unlisted categories are hidden entirely.
+    available: ["quick","uscolleague","usfriend","uslove","roots","deep","raw","shadow","grief","usintimate","flesh","carnal","bare","kinks","colbert","aron","magic","backup"],
     subtitle:  "Just enough edge."
   },
   // Every preset below is banded: "on" respects the depth ceiling the

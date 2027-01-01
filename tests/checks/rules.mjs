@@ -412,6 +412,18 @@ export default ({ check, assert, openApp }) => {
     assert(names.join() === 'Balanced,Custom,Balanced,Friends,Custom,0,Custom,Off script.,false', names.join());
   });
 
+  check('Balanced has Warm on and the Us categories for one kind of company off, also in a game saved before that', {}, async page => {
+    const r = await page.evaluate(() => {
+      const is = () => ['warm', 'us', 'uscolleague', 'usfriend', 'uslove', 'flesh'].filter(l => state.activeToggles.has(l)).join();
+      const fresh = is(), offered = ['uscolleague', 'usfriend', 'uslove'].every(categoryShown);
+      const toggles = [...state.activeToggles].filter(l => l !== 'warm').concat('usfriend', 'uslove', 'flesh');
+      restoreSessionData({ ...serializeSession(), toggles });
+      const old = is(); toggleCategory('flesh');
+      return [fresh, offered, old, deckName()].join(' ');
+    });
+    assert(r === 'warm,us true warm,us,flesh Balanced', r);
+  });
+
   check('fixed sets play in order without Three and Twist: Colbert its fifteen, The 36 all of them', {}, async page => {
     const r = await page.evaluate(() => {
       twistOn = pickMode = true;

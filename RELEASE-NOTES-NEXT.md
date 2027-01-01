@@ -13,3 +13,4 @@ Rules:
 - Do not add detail. Update or merge an existing headline instead of adding a new one.
 - The size label line ("**Medium update.**") is added by the script.
 -->
+- Balanced now starts with Warm in, and leaves out the questions meant only for friends or couples. You can still switch them on.
